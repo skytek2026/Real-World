@@ -369,73 +369,11 @@ POLICIES.forEach((p, i) => {
 });
 
 /* ── Donut chart SVG ── */
-// Banded gradient gauge — matches the Risk Score gauge on the Vessel Details page.
-let __mpGaugeId = 0;
-function DonutSVG(score = 100) {
-  const rsScore = Math.min(100, Math.max(0, score));
-  const risk = rsScore <= 10
-    ? { label:'GOOD', c:'#16a34a', glow:'#86efac' }
-    : rsScore <= 25
-    ? { label:'AVERAGE RISK', c:'#d97706', glow:'#fef3c7' }
-    : { label:'BELOW AVERAGE', c:'#ea580c', glow:'#fca5a5' };
-  // Gauge geometry: 270° arc, start=135°, sweep clockwise
-  const CX = 100, CY = 108, R = 80, RO = 95, SW = 11;
-  const toRad = d => d * Math.PI / 180;
-  const pt = (a, rr) => [+(CX + rr * Math.cos(toRad(a))).toFixed(2), +(CY + rr * Math.sin(toRad(a))).toFixed(2)];
-  const [sox, soy] = pt(135, RO);
-  const [eox, eoy] = pt(45, RO);
-  const GAUGE_MAX = 100, GAUGE_START = 135, GAUGE_SWEEP_DEG = 270;
-  const gAngle = s => GAUGE_START + (Math.min(s, GAUGE_MAX) / GAUGE_MAX) * GAUGE_SWEEP_DEG;
-  const arcD = (a1, a2, rr) => {
-    const [x1, y1] = pt(a1, rr), [x2, y2] = pt(a2, rr);
-    const sw = ((a2 - a1) % 360 + 360) % 360;
-    return `M ${x1},${y1} A ${rr},${rr} 0 ${sw > 180 ? 1 : 0},1 ${x2},${y2}`;
-  };
-  // Banded segment color: green ≤10, orange ≤25, red >25
-  const gaugeColor = s => (s <= 10 ? '#16a34a' : s <= 25 ? '#d97706' : '#ea580c');
-  const N = 26, SEG_GAP = 0.9;
-  const whiteCasing = `<path d="${arcD(gAngle(0), gAngle(GAUGE_MAX), R)}" fill="none" stroke="#ffffff" stroke-width="${SW}" stroke-linecap="butt"/>`;
-  const segPaths = Array.from({ length: N }, (_, i) => {
-    const a1 = gAngle(i * GAUGE_MAX / N) + SEG_GAP;
-    const a2 = gAngle((i + 1) * GAUGE_MAX / N) - SEG_GAP;
-    const midScore = (i + 0.5) * GAUGE_MAX / N;
-    const filled = midScore <= rsScore;
-    return `<path d="${arcD(a1, a2, R)}" fill="none" stroke="${filled ? gaugeColor(midScore) : '#e5e7eb'}" stroke-width="${SW}" stroke-linecap="butt"/>`;
-  }).join('');
-  const glowColor = rsScore <= 10 ? '#86efac' : rsScore <= 25 ? '#fcd34d' : '#fca5a5';
-  const fillTipA = gAngle(Math.min(rsScore, GAUGE_MAX));
-  const fillTipB = gAngle(Math.max(0, Math.min(rsScore, GAUGE_MAX) - GAUGE_MAX * 0.08));
-  const glowPath = rsScore > 0 ? `<path d="${arcD(fillTipB, fillTipA, R)}" fill="none" stroke="${glowColor}" stroke-width="${SW + 8}" stroke-linecap="round" opacity="0.3"/>` : '';
-  const gid = `mpGaugeGlow${__mpGaugeId++}`;
-  return `
-    <div style="position:relative;width:100%;max-width:175px;">
-      <svg viewBox="0 0 200 200" style="width:100%;height:auto;overflow:visible;" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <radialGradient id="${gid}" cx="50%" cy="55%" r="42%">
-            <stop offset="0%" stop-color="${risk.glow}" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="${risk.glow}" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="100" cy="108" rx="70" ry="60" fill="url(#${gid})"/>
-        <path d="M ${sox},${soy} A ${RO},${RO} 0 1,1 ${eox},${eoy}"
-          fill="none" stroke="#dde4ef" stroke-width="1.5" stroke-dasharray="3 8.2" stroke-linecap="round"/>
-        ${glowPath}
-        ${whiteCasing}
-        ${segPaths}
-        <text x="100" y="122" text-anchor="middle" font-size="52" font-weight="800" fill="#111827" font-family="Exo,Inter,sans-serif">${rsScore}</text>
-      </svg>
-    </div>
-    <div style="display:flex;align-items:center;gap:4px;margin-top:-8px;">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${risk.c}" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8" fill="${risk.c}"/></svg>
-      <span style="font-size:12px;font-weight:700;color:${tc(risk.c)};letter-spacing:0.06em;">${risk.label}</span>
-    </div>`;
-}
-
 /* ── Top panels ── */
 function PanelPortfolioDetails() {
   const compStatus = PORTFOLIO.sanctioned ? 'SANCTIONED' : 'OK';
   const compBadge = compStatus === 'OK'
-    ? `<span class="pf-ok-badge" style="font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px;background:var(--brand-100,#dbeafe);color:var(--brand-700,#1d4ed8)">OK</span>`
+    ? `<span class="pf-ok-badge" style="font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px;background:#f0fdf4;color:#15803d">OK</span>`
     : `<span style="font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px;background:#fee2e2;color:#b91c1c">SANCTIONED</span>`;
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col min-w-0 overflow-hidden">
