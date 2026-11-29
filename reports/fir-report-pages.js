@@ -235,7 +235,7 @@
         </table>`)}
       ${sec(ICO.globe, 'Geographic activity', `
         <div class="ind-grid cols-5">
-          ${F.geographic.stats.map(s => `<div class="ind" style="padding:10px"><div class="iv num" style="font-size:18px">${s.v}</div><div class="ik" style="font-size:9px">${s.k}</div></div>`).join('')}
+          ${F.geographic.stats.map(s => `<div class="ind" style="padding:10px"><div class="iv num" style="font-size:20px">${s.v}</div><div class="ik" style="font-size:11px">${s.k}</div></div>`).join('')}
         </div>
         <div class="bar-list" style="margin-top:12px">
           ${F.geographic.trades.map(t => `
@@ -275,7 +275,7 @@
               </div>
               <div class="att-act">
                 <span class="pill pill-slate">${e.owner}</span>
-                <span style="font-size:10px;color:#9ca3af" class="num">Due ${e.due}</span>
+                <span style="font-size:11px;color:#9ca3af" class="num">Due ${e.due}</span>
               </div>
             </div>`).join('')}
         </div>`, 'Exceptions are vessels breaching a fleet rule at period end. Each carries an owning team and a due date; unresolved items roll forward.')}

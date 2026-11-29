@@ -158,7 +158,7 @@
           </div>
         </div>
         <div class="ind-grid cols-6" style="margin-top:12px">
-          ${V.voyage.stats.map(s => `<div class="ind" style="padding:10px"><div class="iv num" style="font-size:18px">${s.v}</div><div class="ik" style="font-size:9px">${s.k}</div></div>`).join('')}
+          ${V.voyage.stats.map(s => `<div class="ind" style="padding:10px"><div class="iv num" style="font-size:20px">${s.v}</div><div class="ik" style="font-size:11px">${s.k}</div></div>`).join('')}
         </div>
         <table class="rt" style="margin-top:12px">
           <thead><tr><th>Port</th><th>Country</th><th>Arrival</th><th>Departure</th><th class="r">Days</th></tr></thead>
@@ -185,7 +185,7 @@
                 <td style="color:#4b5563">${x.loc}</td>
                 <td class="r num" style="font-weight:600;color:#111827">${x.est}</td>
               </tr>
-              <tr><td></td><td colspan="4" style="padding-top:0;color:#6b7280;font-size:10.5px;border-bottom:1px solid #f3f4f6">${x.note}</td></tr>`).join('')}
+              <tr><td></td><td colspan="4" style="padding-top:0;color:#6b7280;font-size:11px;border-bottom:1px solid #f3f4f6">${x.note}</td></tr>`).join('')}
           </tbody>
         </table>`, 'Five-year record. One claim remains open with a $2.2m reserve.')}
       ${foot(6)}
@@ -284,7 +284,7 @@
           <div class="pos-main">
             <div class="pos-coords num">${p.lat} &nbsp; ${p.lon}</div>
             <div class="pos-area">${p.area}</div>
-            <div class="pos-status"><span class="pill pill-blue">${p.status}</span><span class="num" style="font-size:10.5px;color:#9ca3af">Last signal ${p.lastSignal}</span></div>
+            <div class="pos-status"><span class="pill pill-blue">${p.status}</span><span class="num" style="font-size:11px;color:#9ca3af">Last signal ${p.lastSignal}</span></div>
           </div>
           <div class="spec" style="flex:1">
             <div class="spec-row"><span class="spec-k">Speed</span><span class="spec-v num">${p.speed}</span></div>

@@ -127,7 +127,7 @@
             ${p.daily.map((d, i) => {
               const slot = 648 / p.daily.length, bw = Math.min(slot - 6, 26);
               const cx = 42 + slot * i + slot / 2, bh = d.v / 48 * 130;
-              return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(150 - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${d.v > p.threshold ? '#b91c1c' : 'var(--brand-600,#2d7ffb)'}" /><text x="${cx.toFixed(1)}" y="${(150 - bh - 5).toFixed(1)}" text-anchor="middle" class="pt-lbl" style="font-size:8.5px">${d.v}</text>`;
+              return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(150 - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${d.v > p.threshold ? '#b91c1c' : 'var(--brand-600,#2d7ffb)'}" /><text x="${cx.toFixed(1)}" y="${(150 - bh - 5).toFixed(1)}" text-anchor="middle" class="pt-lbl" style="font-size:11px">${d.v}</text>`;
             }).join('')}
             ${p.daily.map((d, i) => { const slot = 648 / p.daily.length; return `<text x="${(42 + slot * i + slot / 2).toFixed(1)}" y="166" text-anchor="middle" class="ax-lbl">${d.d}</text>`; }).join('')}
             <text x="10" y="86" text-anchor="middle" class="ax-title" transform="rotate(-90 10 86)">Vessels</text>

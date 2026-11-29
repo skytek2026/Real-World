@@ -365,7 +365,7 @@
               <div><div class="chg-t">${x.t}</div><div class="chg-d">${x.d}</div></div>
               <div class="chg-m">
                 <div style="font-weight:700;color:${tone(x.tone)}">${x.m}</div>
-                <div style="font-size:9.5px;color:#9ca3af;margin-top:1px">${x.trend}</div>
+                <div style="font-size:11px;color:#9ca3af;margin-top:1px">${x.trend}</div>
               </div>
             </div>`).join('')}
         </div>`, 'Patterns are identified where a cluster exceeds two standard deviations of its trailing twelve-month distribution, or where a new cause category appears.')}

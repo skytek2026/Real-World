@@ -223,7 +223,7 @@
       ${sec(ICO.ship, `Underlying vessel details — ${d.name}`, `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
           ${flagImg('gr')}
-          <span class="font-display" style="font-size:17px;font-weight:800;color:var(--brand-600,#2d7ffb);letter-spacing:.02em">${d.name}</span> ${flagCn('gr')}
+          <span class="font-display" style="font-size:20px;font-weight:800;color:var(--brand-600,#2d7ffb);letter-spacing:.02em">${d.name}</span> ${flagCn('gr')}
           <span class="pill pill-slate num">IMO ${d.imo}</span>
           <span class="pill pill-slate num">MMSI ${d.mmsi}</span>
           <span class="pill pill-red">4 events in 24 months</span>
@@ -244,7 +244,7 @@
                 <td style="color:#4b5563">${e.loc}</td>
                 <td class="r num" style="font-weight:600;color:#111827">${e.est}</td>
               </tr>
-              <tr><td></td><td colspan="4" style="padding-top:0;color:#6b7280;font-size:10.5px;border-bottom:1px solid #f3f4f6">${e.note}</td></tr>`).join('')}
+              <tr><td></td><td colspan="4" style="padding-top:0;color:#6b7280;font-size:11px;border-bottom:1px solid #f3f4f6">${e.note}</td></tr>`).join('')}
           </tbody>
         </table>`)}
       <p class="sec-note" style="margin-top:16px;padding-top:10px;border-top:1px solid #f3f4f6;color:#9ca3af">Reserves are indicative and subject to survey and adjustment. Real World Risk Scores are derived from vessel behaviour, compliance screening, casualty record and ownership data, and do not constitute underwriting advice.</p>

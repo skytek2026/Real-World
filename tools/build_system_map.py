@@ -63,13 +63,12 @@ AREA_OVERRIDE = {
     'Skytek Design System.html': 'Design system & docs', 'Skytek Design System-print.html': 'Design system & docs',
     'Changelog.html': 'Design system & docs', 'Modal - Component Spec.html': 'Design system & docs',
     'system_map.html': 'Design system & docs',
-    'VesselDetails-standalone.html': 'Standalone & legacy', 'Organisations Standalone.html': 'Standalone & legacy',
     'Sanction Compliance - Unverifiable.html': 'Standalone & legacy',
 }
 # On-screen names where the page title isn't descriptive enough
 NAME_OVERRIDE = {
     'AssetOffshoreDetails.html': 'Offshore Energy Details',
-    'VesselDetails.html': 'Vessel Details', 'VesselDetails-standalone.html': 'Vessel Details (standalone copy)',
+    'VesselDetails.html': 'Vessel Details',
     'VoyageHistory.html': 'Voyage History', 'VesselAffiliations.html': 'Vessel Affiliations',
     'MarinePortfolioDetails.html': 'Marine Portfolio Details',
     'Landing Page.html': 'Landing Page', 'index.html': 'Sign in (start page)', 'Login.html': 'Sign in',
@@ -77,7 +76,6 @@ NAME_OVERRIDE = {
     'AviationDashboard.html': 'Aviation Dashboard', 'OffshoreDashboard.html': 'Offshore/Energy Dashboard',
     'Dashboard.html': 'Dashboard', 'AllPortfolios.html': 'All Portfolios', 'Regions.html': 'Regions',
     'CreateNewMarineRegion.html': 'Add Region (marine)', 'CreateNewRegion.html': 'Add Region',
-    'Organisations Standalone.html': 'Organisations (standalone copy)',
     'WeeklyFleetReport.html': 'Weekly Fleet Monitoring Report (root copy)',
     'error_404.html': 'Page not found (404)', 'system_map.html': 'System map (this page)',
     'Skytek Design System-print.html': 'Skytek Design System (print)',

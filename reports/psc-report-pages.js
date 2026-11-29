@@ -380,9 +380,9 @@
         </table>`, 'Five items are open at the date of this report, two of them with the committee for a cover decision.')}
       ${sec(ICO.chart, 'Screening cadence', `
         <div class="kpi-grid cols-4">
-          <div class="kpi accent"><div class="k">Last full screen</div><div class="v num" style="font-size:15px;line-height:1.3">${P.summary.lastFullScreen}</div><div class="d">all ${P.summary.vesselsScreened.toLocaleString()} vessels</div></div>
+          <div class="kpi accent"><div class="k">Last full screen</div><div class="v num" style="font-size:16px;line-height:1.3">${P.summary.lastFullScreen}</div><div class="d">all ${P.summary.vesselsScreened.toLocaleString()} vessels</div></div>
           <div class="kpi"><div class="k">Screening frequency</div><div class="v num">Daily</div><div class="d">on list publication</div></div>
-          <div class="kpi"><div class="k">Next full screen</div><div class="v num" style="font-size:15px;line-height:1.3">30 Sep 2026</div><div class="d">with month-end reporting</div></div>
+          <div class="kpi"><div class="k">Next full screen</div><div class="v num" style="font-size:16px;line-height:1.3">30 Sep 2026</div><div class="d">with month-end reporting</div></div>
           <div class="kpi"><div class="k">Mean time to escalate</div><div class="v num">18h</div><div class="d">from confirmation</div></div>
         </div>`)}
       ${foot(9)}

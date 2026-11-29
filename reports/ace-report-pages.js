@@ -268,7 +268,7 @@
       ${head('05 &middot; Vessels contributing to the accumulation')}
       ${sec(ICO.globe, `Largest contributors \u2014 ${c.region}`, `
         <div class="kpi-grid cols-4">
-          <div class="kpi accent"><div class="k">Peak measured at</div><div class="v num" style="font-size:15px;line-height:1.3">${c.at}</div><div class="d">${P.concentrations[0].peak} vessels present</div></div>
+          <div class="kpi accent"><div class="k">Peak measured at</div><div class="v num" style="font-size:16px;line-height:1.3">${c.at}</div><div class="d">${P.concentrations[0].peak} vessels present</div></div>
           <div class="kpi"><div class="k">Top ten value</div><div class="v num">$616m</div><div class="d">of ${P.concentrations[0].value} at peak</div></div>
           <div class="kpi"><div class="k">Remaining vessels</div><div class="v num">${c.othersCount}</div><div class="d">${c.othersValue} combined</div></div>
           <div class="kpi"><div class="k">Declared values</div><div class="v num">${declared} / ${c.vessels.length}</div><div class="d">remainder estimated</div></div>

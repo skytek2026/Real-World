@@ -3,543 +3,168 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Real World — Modern Platform Design</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>Real World — Risk intelligence for insured assets</title>
+  <meta name="description" content="Real World by Skytek: one view of exposure, sanctions and catastrophe risk across marine, property, aviation, energy, cargo and ports portfolios." />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Landing page specific styles */
+    /* Landing page — Skytek DS v4.6 tokens; type uses the screen scale only (32 / 20 / 16 / 14 / 13 / 12) */
     html, body { margin: 0; padding: 0; }
-    body { background: var(--bg-app); }
+    body { background: var(--white); color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; line-height: 20px; }
+    a { color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-6); }
 
-    /* Header/Nav */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-sticky);
-      background: var(--white);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: var(--space-5) var(--space-10);
+    /* Header sits on the photo, then the page scrolls under nothing: no sticky chrome on a landing page */
+    .lp-head { position: absolute; inset: 0 0 auto; z-index: 2; }
+    .lp-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .lp-head img { height: 28px; width: auto; display: block; }
+    .lp-head nav { display: flex; align-items: center; gap: var(--space-6); }
+    .lp-head nav a:not(.ds-btn) { color: var(--white); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .lp-head nav a:not(.ds-btn):hover { text-decoration: underline; text-underline-offset: 3px; }
+    .lp-head nav a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; border-radius: 2px; }
+
+    /* Hero: the one bold moment */
+    .hero { position: relative; min-height: 640px; display: flex; align-items: flex-end; color: var(--white); background: #0a2230 url('images/login/marine.jpg') center 40% / cover no-repeat; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 22, 33, .7) 0, rgba(6, 22, 33, 0) 160px), linear-gradient(90deg, rgba(6, 22, 33, .88) 0%, rgba(6, 22, 33, .6) 45%, rgba(6, 22, 33, .15) 75%); }
+    .hero .wrap { position: relative; width: 100%; padding-bottom: 96px; padding-top: 140px; }
+    .hero h1 { margin: 0; max-width: 560px; font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; }
+    .hero p { margin: var(--space-4) 0 0; max-width: 520px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .88); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+    .hero .ds-btn--quiet { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .6); }
+    .hero .ds-btn--quiet:hover { background: rgba(255, 255, 255, .12); border-color: var(--white); }
+    .ds-btn { text-decoration: none; }
+
+    /* Domains: photo strip, captions under each photo */
+    .domains { padding: 72px 0 64px; }
+    .sec-h { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--text-primary); }
+    .sec-p { margin: var(--space-2) 0 0; max-width: 620px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+    .domain-grid { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8) var(--space-6); }
+    .domain-grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); background: var(--slate-100); }
+    .domain-grid h3 { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--brand-700); }
+    .domain-grid p { margin: var(--space-1) 0 0; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+
+    /* What it does: plain rows, left aligned */
+    .does { padding: 64px 0 72px; background: var(--slate-050); border-top: 1px solid var(--border-subtle); }
+    .does-list { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) 56px; }
+    .does-list li { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-4); align-items: start; }
+    .does-ic { width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--brand-050); color: var(--brand-700); display: grid; place-items: center; }
+    .does-list h3 { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 600; }
+    .does-list p { margin: var(--space-1) 0 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+
+    /* Close */
+    .close { padding: 64px 0; }
+    .close .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+
+    .lp-foot { border-top: 1px solid var(--border-subtle); padding: var(--space-6) 0; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+    .lp-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+    .lp-foot ul { list-style: none; display: flex; gap: var(--space-5); margin: 0; padding: 0; }
+    .lp-foot a { color: var(--text-secondary); text-decoration: none; }
+    .lp-foot a:hover { color: var(--brand-700); text-decoration: underline; }
+    .lp-foot a:focus-visible, .domain-grid a:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: 2px; }
+
+    @media (max-width: 900px) {
+      .domain-grid { grid-template-columns: 1fr 1fr; }
+      .does-list { grid-template-columns: 1fr; }
+      .hero { min-height: 560px; }
+      .hero::before { background: linear-gradient(180deg, rgba(6, 22, 33, .35) 0%, rgba(6, 22, 33, .85) 70%); }
     }
-
-    .header-content {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-8);
+    @media (max-width: 560px) {
+      .domain-grid { grid-template-columns: 1fr; }
+      .lp-head nav a:not(.ds-btn) { display: none; }
+      .hero h1 { font-size: 24px; line-height: 32px; }
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--text-primary);
-      font-size: 16px;
-    }
-
-    .logo-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--brand-600), var(--brand-400));
-      display: grid;
-      place-items: center;
-      color: white;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: var(--space-8);
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: color var(--motion-fast);
-    }
-
-    .nav-links a:hover {
-      color: var(--brand-600);
-    }
-
-    /* Hero */
-    .hero {
-      padding: var(--space-16) var(--space-10);
-      text-align: center;
-      background: linear-gradient(180deg, var(--brand-050) 0%, var(--white) 100%);
-    }
-
-    .hero-content {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: 48px;
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 var(--space-6);
-      color: var(--text-primary);
-    }
-
-    .hero p {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin: 0 0 var(--space-10);
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-5);
-      flex-wrap: wrap;
-    }
-
-    /* Features grid */
-    .features {
-      padding: var(--space-16) var(--space-10);
-      background: var(--white);
-    }
-
-    .features-content {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .features-header {
-      text-align: center;
-      margin-bottom: var(--space-12);
-    }
-
-    .features-header h2 {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 var(--space-5);
-    }
-
-    .features-header p {
-      font-size: 16px;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: var(--space-8);
-    }
-
-    .feature-card {
-      padding: var(--space-8);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      background: var(--white);
-      transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
-    }
-
-    .feature-card:hover {
-      border-color: var(--brand-400);
-      box-shadow: var(--shadow-md);
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
-      background: var(--brand-050);
-      display: grid;
-      place-items: center;
-      color: var(--brand-600);
-      font-size: 24px;
-      margin-bottom: var(--space-5);
-    }
-
-    .feature-card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin: 0 0 var(--space-3);
-      color: var(--text-primary);
-    }
-
-    .feature-card p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* Testimonials section */
-    .testimonials {
-      padding: var(--space-16) var(--space-10);
-      background: var(--bg-canvas);
-    }
-
-    .testimonials-content {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .testimonials-header {
-      text-align: center;
-      margin-bottom: var(--space-12);
-    }
-
-    .testimonials-header h2 {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 var(--space-5);
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: var(--space-8);
-    }
-
-    .testimonial {
-      padding: var(--space-8);
-      background: var(--white);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-    }
-
-    .testimonial-content {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-5);
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .testimonial-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--brand-100);
-      display: grid;
-      place-items: center;
-      color: var(--brand-600);
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .testimonial-author-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .testimonial-author-title {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* CTA section */
-    .cta-section {
-      padding: var(--space-16) var(--space-10);
-      background: linear-gradient(135deg, var(--brand-600), var(--brand-500));
-      text-align: center;
-      color: white;
-    }
-
-    .cta-content {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .cta-section h2 {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 var(--space-5);
-      color: white;
-    }
-
-    .cta-section p {
-      font-size: 16px;
-      line-height: 1.6;
-      margin: 0 0 var(--space-8);
-      opacity: 0.95;
-    }
-
-    /* Footer */
-    .footer {
-      padding: var(--space-12) var(--space-10);
-      background: var(--slate-900);
-      color: var(--text-inverse);
-      font-size: 13px;
-    }
-
-    .footer-content {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--space-10);
-      padding-bottom: var(--space-8);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: var(--space-8);
-    }
-
-    .footer-section h4 {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 0 0 var(--space-4);
-      opacity: 0.8;
-    }
-
-    .footer-section ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .footer-section a {
-      color: rgba(255, 255, 255, 0.7);
-      text-decoration: none;
-      transition: color var(--motion-fast);
-    }
-
-    .footer-section a:hover {
-      color: white;
-    }
-
-    .footer-bottom {
-      text-align: center;
-      opacity: 0.6;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .header-content {
-        flex-direction: column;
-        gap: var(--space-5);
-      }
-
-      .hero h1 {
-        font-size: 32px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      .features-header h2,
-      .testimonials-header h2,
-      .cta-section h2 {
-        font-size: 28px;
-      }
-
-      .features-grid,
-      .testimonials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: var(--space-12) var(--space-5);
-      }
-
-      .features,
-      .testimonials,
-      .cta-section {
-        padding: var(--space-12) var(--space-5);
-      }
-    }
-    html { scrollbar-width:thin; scrollbar-color:#51a2fc #f3f4f6; }
-</style>
+  </style>
 </head>
 <body>
-  <!-- Header/Navigation -->
-  <header class="header">
-    <div class="header-content">
-      <a href="#" class="logo">
-        <div class="logo-mark">S</div>
-        <span>Real World</span>
-      </a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#cta">Get Started</a></li>
-        </ul>
+  <a class="ds-skip-link" href="#main">Skip to content</a>
+
+  <header class="lp-head">
+    <div class="wrap">
+      <a href="Landing Page.html" aria-label="Real World by Skytek, home"><img src="images/skytek-realworld-landscape-white.png" alt="Real World by Skytek" width="135" height="28" /></a>
+      <nav aria-label="Main">
+        <a href="#domains">Domains</a>
+        <a href="#what-it-does">What it does</a>
+        <a href="ContactSupport.html">Contact</a>
+        <a class="ds-btn ds-btn--primary" href="Login.html">Sign in</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Design with purpose</h1>
-      <p>Build beautiful, accessible products with Skytek. A complete design system built for modern teams and real-world applications.</p>
-      <div class="hero-cta">
-        <button class="ds-btn ds-btn--primary ds-btn--lg">Start Building</button>
-        <button class="ds-btn ds-btn--secondary ds-btn--lg">View Documentation</button>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <h1 id="hero-h">One view of the risk in everything you insure.</h1>
+        <p>See exposure, sanctions and catastrophe risk across every vessel, building, aircraft and energy asset you insure, on one global map that updates as the world moves.</p>
+        <div class="hero-actions">
+          <a class="ds-btn ds-btn--primary ds-btn--lg" href="Login.html">Sign in</a>
+          <a class="ds-btn ds-btn--lg ds-btn--quiet" href="ContactSupport.html">Request a demo</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features Section -->
-  <section class="features" id="features">
-    <div class="features-content">
-      <div class="features-header">
-        <h2>Everything you need</h2>
-        <p>Comprehensive components and tokens designed for scale</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>Design Tokens</h3>
-          <p>Color, typography, spacing, and elevation tokens that scale with your product.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⚛️</div>
-          <h3>React Components</h3>
-          <p>Production-ready components built with accessibility and performance in mind.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📐</div>
-          <h3>Layout System</h3>
-          <p>Flexible grid and spacing system that adapts to any screen size.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">♿</div>
-          <h3>Accessibility</h3>
-          <p>WCAG 2.1 compliant components with semantic HTML and ARIA support.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📚</div>
-          <h3>Documentation</h3>
-          <p>Detailed guides, usage examples, and best practices for every component.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🚀</div>
-          <h3>Developer Ready</h3>
-          <p>TypeScript support, CSS variables, and a clean API for rapid development.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="testimonials" id="testimonials">
-    <div class="testimonials-content">
-      <div class="testimonials-header">
-        <h2>Loved by teams</h2>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial">
-          <div class="testimonial-content">"Skytek helped us ship our product faster while maintaining design consistency across teams."</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">JD</div>
-            <div>
-              <div class="testimonial-author-name">Jane Doe</div>
-              <div class="testimonial-author-title">Product Designer</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial">
-          <div class="testimonial-content">"The components are well-designed and the documentation is incredibly thorough. Highly recommend."</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">MS</div>
-            <div>
-              <div class="testimonial-author-name">Mark Smith</div>
-              <div class="testimonial-author-title">Frontend Engineer</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial">
-          <div class="testimonial-content">"Finally a design system that actually works in the real world. Integration was seamless."</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">EA</div>
-            <div>
-              <div class="testimonial-author-name">Emma Anderson</div>
-              <div class="testimonial-author-title">Design Lead</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="cta-section" id="cta">
-    <div class="cta-content">
-      <h2>Ready to build?</h2>
-      <p>Join hundreds of teams using Skytek to create beautiful, accessible products.</p>
-      <button class="ds-btn ds-btn--primary ds-btn--lg" style="background: white; color: var(--brand-600); border-color: white;">Get Started Today</button>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h4>Product</h4>
-        <ul>
-          <li><a href="#">Components</a></li>
-          <li><a href="#">Design Tokens</a></li>
-          <li><a href="#">Documentation</a></li>
+    <section class="domains" id="domains" aria-labelledby="domains-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="domains-h">Six lines of business, one portfolio view</h2>
+        <p class="sec-p">Each domain has its own dashboard, portfolios and regions, and they share one map, one risk score and one set of alerts.</p>
+        <ul class="domain-grid">
+          <li><img src="images/anchorage-aerial-cover.jpg" alt="" loading="lazy" style="object-position:50% 78%" /><h3>Marine</h3><p>Vessel positions, voyages, port calls and sanctions screening for hull and P&amp;I books.</p></li>
+          <li><img src="images/login/property.jpg" alt="" loading="lazy" /><h3>Property</h3><p>One intelligent view of your global property portfolio.</p></li>
+          <li><img src="images/login/aviation.jpg" alt="" loading="lazy" /><h3>Aviation</h3><p>Aviation intelligence for a connected global portfolio.</p></li>
+          <li><img src="images/sheng-hu-0wsMNnEFaTo-unsplash.jpg" alt="" loading="lazy" /><h3>Energy</h3><p>Monitor risks and potential exposure for your fixed and mobile energy assets.</p></li>
+          <li><img src="images/login/marine.jpg" alt="" loading="lazy" /><h3>Cargo</h3><p>Track cargo exposure and accumulation across every global trade lane.</p></li>
+          <li><img src="images/anchorage-aerial-cover.jpg" alt="" loading="lazy" style="object-position:50% 22%" /><h3>Ports</h3><p>Live visibility into port calls, congestion and accumulation risk.</p></li>
         </ul>
       </div>
-      <div class="footer-section">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#">Getting Started</a></li>
-          <li><a href="#">Guides</a></li>
-          <li><a href="#">API Reference</a></li>
+    </section>
+
+    <section class="does" id="what-it-does" aria-labelledby="does-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="does-h">What Real World does</h2>
+        <ul class="does-list">
+          <li>
+            <span class="does-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><h3>Screens every party against sanctions lists</h3><p>Each vessel, its flag, owner, operator and managers are checked against OFAC, UN, EU, Australia and OFSI. Anything that can’t be verified is flagged, never passed as clear.</p></div>
+          </li>
+          <li>
+            <span class="does-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <div><h3>Scores risk from 0 to 100</h3><p>One score per asset, portfolio and company, banded Good, Average and Below average, with the drivers behind every change.</p></div>
+          </li>
+          <li>
+            <span class="does-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span>
+            <div><h3>Tracks storms, quakes and fires against your assets</h3><p>Ongoing natural catastrophe and weather events are matched to the assets in their path, with forecast tracks and exposed value.</p></div>
+          </li>
+          <li>
+            <span class="does-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+            <div><h3>Writes the reports underwriters ask for</h3><p>Eighteen ready-made reports, from the weekly fleet report to portfolio exception, accumulation and sanctions audits, ready to print or save as PDF.</p></div>
+          </li>
         </ul>
       </div>
-      <div class="footer-section">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <div class="wrap">
+        <div>
+          <h2 class="sec-h" id="close-h">Already a customer?</h2>
+          <p class="sec-p">Sign in to your dashboard, or contact support if you need an account for your team.</p>
+        </div>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="ds-btn ds-btn--secondary ds-btn--lg" href="ContactSupport.html">Contact support</a>
+          <a class="ds-btn ds-btn--primary ds-btn--lg" href="Login.html">Sign in</a>
+        </div>
       </div>
-      <div class="footer-section">
-        <h4>Legal</h4>
+    </section>
+  </main>
+
+  <footer class="lp-foot">
+    <div class="wrap">
+      <span>© 2026 Real World Risk Intelligence. Powered by Skytek.</span>
+      <nav aria-label="Footer">
         <ul>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">License</a></li>
+          <li><a href="Login.html">Sign in</a></li>
+          <li><a href="ContactSupport.html">Contact support</a></li>
+          <li><a href="Skytek%20Design%20System.html">Design system</a></li>
+          <li><a href="Changelog.html">Changelog</a></li>
         </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Real World. All rights reserved.</p>
+      </nav>
     </div>
   </footer>
 </body>
