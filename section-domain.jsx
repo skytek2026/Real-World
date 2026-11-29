@@ -452,7 +452,7 @@ const LiveLeafletMap = () => {
       </div>`;
 
     sample.forEach(v => {
-      L.marker([v.lat, v.lng], { icon: mkIcon(v) })
+      L.marker([v.lat, v.lng], { icon: mkIcon(v), title: `${v.name}, ${v.type}`, alt: `${v.name}, ${v.type}` })
         .bindPopup(mkPopup(v), { className: "ds-vessel-popup", maxWidth: 320, minWidth: 300, closeButton: true, autoPanPadding: [30, 30] })
         .addTo(map);
     });

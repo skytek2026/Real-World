@@ -115,8 +115,8 @@ const ElevationUsage = () => (
                 zIndex: 10,
               }}
             >
-              <div className="t-label" style={{ marginBottom: 4 }}>Risk grade</div>
-              <select className="ds-input ds-select" style={{ height: 28, fontSize: 12 }}>
+              <label className="t-label" htmlFor="ex-elev-risk" style={{ display: "block", marginBottom: 4 }}>Risk grade</label>
+              <select id="ex-elev-risk" className="ds-input ds-select" style={{ height: 28, fontSize: 12 }}>
                 <option>All</option>
               </select>
             </div>

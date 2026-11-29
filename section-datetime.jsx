@@ -274,6 +274,7 @@ type DateRange = { start: DateValue; end: DateValue };
 
 // All three render the same input shell:
 <input className="ds-input" placeholder="dd MMM yyyy" value={display}
+       aria-label={label}   // e.g. "Effective date"; or link a visible <label htmlFor>
        onClick={openPicker} readOnly aria-haspopup="dialog" />`}</pre>
 );
 

@@ -99,12 +99,12 @@ const FilterPopBody = (close) => (
     </div>
     <div className="ds-popover-body">
       <div className="ds-field" style={{ gap: 4 }}>
-        <label className="ds-field-label" style={{ fontSize: 11 }}>Risk grade</label>
-        <select className="ds-input ds-select" style={{ height: 30, fontSize: 12 }}><option>All grades</option><option>A: low</option><option>D: high</option></select>
+        <label className="ds-field-label" htmlFor="ex-popover-1" style={{ fontSize: 11 }}>Risk grade</label>
+        <select id="ex-popover-1" className="ds-input ds-select" style={{ height: 30, fontSize: 12 }}><option>All grades</option><option>A: low</option><option>D: high</option></select>
       </div>
       <div className="ds-field" style={{ gap: 4 }}>
-        <label className="ds-field-label" style={{ fontSize: 11 }}>Flag state</label>
-        <select className="ds-input ds-select" style={{ height: 30, fontSize: 12 }}><option>Any</option><option>Panama</option><option>Liberia</option></select>
+        <label className="ds-field-label" htmlFor="ex-popover-2" style={{ fontSize: 11 }}>Flag state</label>
+        <select id="ex-popover-2" className="ds-input ds-select" style={{ height: 30, fontSize: 12 }}><option>Any</option><option>Panama</option><option>Liberia</option></select>
       </div>
       <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "var(--text-secondary)" }}>
         <input type="checkbox" defaultChecked /> AIS signal live only

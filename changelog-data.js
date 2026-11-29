@@ -38,6 +38,36 @@
 
 window.CHANGELOG_ENTRIES = [
   {
+    "version": "v4.6.1",
+    "dateISO": "2026-11-29T11:45:00Z",
+    "date": "29/11/2026",
+    "time": "11:45 UTC",
+    "updatedBy": "Claude",
+    "category": "Accessibility",
+    "impact": "Patch",
+    "summary": "Every example field, button and map marker in the documentation now has an accessible name (Section 508 / WCAG 1.3.1, 4.1.2). axe-core reports 0 naming violations across 954 controls, down from 97.",
+    "changes": [
+      "39 example fields: visible labels are now linked to their inputs, selects and textareas with htmlFor / id (Forms, Field states, Field groups, Apply, Layout, Popover, Elevation).",
+      "Table selection checkboxes are named: “Select all vessels” and “Select <vessel>”; row action buttons say “More actions for <vessel>”.",
+      "Icon-only buttons are named: Notifications, Edit, More actions, Close, Previous page, Next page.",
+      "Toggle switch examples now have visible labels (“Email alerts”, “SMS alerts”) linked with aria-labelledby.",
+      "Search and filter fields that relied on a placeholder now have a name, and use type=\"search\".",
+      "Vessel markers on the example map carry the vessel name and type (Leaflet title / alt).",
+      "The Iconography “Don't” example of an unnamed icon button is shown as an image of the button, so it no longer puts an unnamed control on the page.",
+      "Date picker code sample shows aria-label on the input."
+    ],
+    "reason": "Section 508 review: about 90 example controls in the docs had no programmatic name, so screen readers announced them as “edit text” or “button”.",
+    "affected": [
+      "Forms",
+      "Buttons",
+      "Tables",
+      "Apply",
+      "Layout",
+      "Maps",
+      "Iconography"
+    ]
+  },
+  {
     "version": "v4.6.0",
     "dateISO": "2026-11-28T17:00:00Z",
     "date": "28/11/2026",

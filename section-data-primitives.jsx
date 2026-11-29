@@ -4,7 +4,7 @@ const FilterBarDemo = () => (
   <div className="ds-filter-bar">
     <span className="ds-search-input">
       <Icon d={I.search} size={14} />
-      <input type="text" placeholder="Search vessels, IMO, flag…" defaultValue="atlantic" />
+      <input type="search" aria-label="Search vessels, IMO or flag" placeholder="Search vessels, IMO, flag…" defaultValue="atlantic" />
     </span>
     <span className="ds-chip ds-chip--filter">
       <span className="chip-label">Type:</span>
@@ -49,7 +49,7 @@ const FacetDropdownDemo = () => {
     <div className="ds-facet">
       <div className="ds-facet-head">
         <Icon d={I.search} size={14} stroke="var(--text-muted)"/>
-        <input type="text" placeholder="Filter types…" />
+        <input type="search" aria-label="Filter types" placeholder="Filter types…" />
       </div>
       <div className="ds-facet-body">
         {rows.map(([label, count, checked]) => (
@@ -109,7 +109,7 @@ const BulkActionBarDemo = () => {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "stretch" }}>
       <div className="ds-bulk-bar">
-        <input type="checkbox" className="ds-check" defaultChecked style={{ borderColor: "rgba(255,255,255,.4)" }}/>
+        <input type="checkbox" className="ds-check" aria-label="Select all vessels" defaultChecked style={{ borderColor: "rgba(255,255,255,.4)" }}/>
         <span className="count">{count}</span>
         <span style={{ fontSize: 12.5, opacity: 0.85 }}>vessels selected</span>
         <span className="divider"/>

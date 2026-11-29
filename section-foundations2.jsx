@@ -191,9 +191,9 @@ const A11yIconRules = () => (
       <div className="ds-card-head" style={{ background: "var(--danger-050)" }}><h3 className="ds-card-title" style={{ color: "var(--danger-700)" }}>DON'T</h3></div>
       <div className="ds-card-body" style={{ fontSize: 13, lineHeight: 1.6 }}>
         <div className="row" style={{ marginBottom: 12 }}>
-          <button className="ds-btn ds-btn--secondary ds-btn--icon">
+          <span className="ds-btn ds-btn--secondary ds-btn--icon" role="img" aria-label="Example of an icon-only button with no accessible name">
             <Lu name="filter" size={14}/>
-          </button>
+          </span>
           <code style={{ fontSize: 11, color: "var(--danger-700)" }}>icon-only · no aria-label</code>
         </div>
         <div className="row">

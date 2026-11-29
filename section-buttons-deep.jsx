@@ -155,7 +155,7 @@ const ButtonsDeep = () => (
           <div key={v.name} className="panel" style={{ display: "grid", gridTemplateColumns: "180px 1fr 240px", gap: 16, alignItems: "center", padding: 16 }}>
             <div>
               {v.name === "Icon-only" ? (
-                <button className={`ds-btn ${v.cls}`}><Icon d={I.edit} /></button>
+                <button className={`ds-btn ${v.cls}`} aria-label="Edit"><Icon d={I.edit} /></button>
               ) : (
                 <button className={`ds-btn ${v.cls}`}>{v.name}</button>
               )}

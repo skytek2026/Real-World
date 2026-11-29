@@ -46,11 +46,11 @@ const ProductShell = ({ active, title, children, breadcrumb, actions }) => (
     <div style={{ display: "grid", gridTemplateRows: "44px 1fr", minWidth: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px", background: "white", borderBottom: "1px solid var(--border-default)" }}>
         <div style={{ position: "relative", flex: 1, maxWidth: 280 }}>
-          <input className="ds-input" placeholder="Search…" style={{ paddingLeft: 28, height: 28 }} />
+          <input className="ds-input" type="search" aria-label="Search" placeholder="Search…" style={{ paddingLeft: 28, height: 28 }} />
           <span style={{ position: "absolute", left: 8, top: 7, color: "var(--text-muted)" }}><Icon d={I.search} size={14}/></span>
         </div>
         <div className="spacer-grow"/>
-        <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"><Icon d={I.bell}/></button>
+        <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" aria-label="Notifications"><Icon d={I.bell}/></button>
         <span className="ds-avatar" style={{ width: 24, height: 24, fontSize: 11 }}>JL</span>
       </div>
       <div style={{ overflow: "auto" }}>
@@ -171,7 +171,7 @@ const ApplyTable = () => (
         <div className="ds-card" style={{ padding: 0 }}>
           <div style={{ padding: 12, borderBottom: "1px solid var(--border-subtle)", display: "flex", gap: 8, alignItems: "center" }}>
             <div style={{ position: "relative", width: 280 }}>
-              <input className="ds-input" placeholder="Search vessels…" style={{ paddingLeft: 28, height: 28 }} />
+              <input className="ds-input" type="search" aria-label="Search vessels" placeholder="Search vessels…" style={{ paddingLeft: 28, height: 28 }} />
               <span style={{ position:"absolute", left:8, top:7, color:"var(--text-muted)" }}><Icon d={I.search} size={14}/></span>
             </div>
             <button className="ds-btn ds-btn--secondary ds-btn--sm"><Icon d={I.filter}/> Filters <span className="ds-badge ds-badge--info" style={{ marginLeft: 4 }}>3</span></button>
@@ -184,7 +184,7 @@ const ApplyTable = () => (
           <table className="ds-table is-compact">
             <thead>
               <tr>
-                <th style={{ width: 28 }}><input type="checkbox" className="ds-check"/></th>
+                <th style={{ width: 28 }}><input type="checkbox" className="ds-check" aria-label="Select all vessels"/></th>
                 <th>Vessel</th>
                 <th style={{ width: 100 }}>IMO</th>
                 <th style={{ width: 60 }}>Flag</th>
@@ -192,7 +192,7 @@ const ApplyTable = () => (
                 <th style={{ width: 130 }}>Status</th>
                 <th style={{ width: 130 }}>Last seen</th>
                 <th className="num" style={{ width: 130 }}>Sum insured</th>
-                <th style={{ width: 40 }}/>
+                <th style={{ width: 40 }}><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -207,7 +207,7 @@ const ApplyTable = () => (
                 ["Reykjavík Spirit","9551238","IS","A","Compliant","8m ago",26_400_000],
               ].map((r, i) => (
                 <tr key={i}>
-                  <td><input type="checkbox" className="ds-check"/></td>
+                  <td><input type="checkbox" className="ds-check" aria-label={`Select ${r[0]}`}/></td>
                   <td><strong>{r[0]}</strong></td>
                   <td className="t-mono" style={{ fontSize: 12 }}>{r[1]}</td>
                   <td>{r[2]}</td>
@@ -215,7 +215,7 @@ const ApplyTable = () => (
                   <td><span className={`ds-badge ds-badge--${r[4]==="Compliant"?"success":r[4]==="In review"?"info":r[4]==="At risk"?"warning":"danger"} ds-badge--dot`}>{r[4]}</span></td>
                   <td className="t-caption">{r[5]}</td>
                   <td className="num t-numeric">${r[6].toLocaleString()}</td>
-                  <td><button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--xs"><Icon d={I.more}/></button></td>
+                  <td><button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--xs" aria-label={`More actions for ${r[0]}`}><Icon d={I.more}/></button></td>
                 </tr>
               ))}
             </tbody>
@@ -343,10 +343,10 @@ const ApplyForm = () => (
           <div className="ds-card">
             <div className="ds-card-head"><h3 className="ds-card-title">Policy details</h3></div>
             <div className="ds-card-body" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap: 16 }}>
-              <div className="ds-field"><label className="ds-field-label">Policy number <span className="ds-field-required">*</span></label><input className="ds-input" defaultValue="44721"/></div>
-              <div className="ds-field"><label className="ds-field-label">Underwriter <span className="ds-field-required">*</span></label><select className="ds-input ds-select"><option>JL Marine Re</option></select></div>
-              <div className="ds-field"><label className="ds-field-label">Effective date <span className="ds-field-required">*</span></label><input className="ds-input" defaultValue="2026-05-01"/></div>
-              <div className="ds-field"><label className="ds-field-label">Expiry date <span className="ds-field-required">*</span></label><input className="ds-input" defaultValue="2027-04-30"/></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-1">Policy number <span className="ds-field-required">*</span></label><input id="ex-apply-1" className="ds-input" defaultValue="44721"/></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-2">Underwriter <span className="ds-field-required">*</span></label><select id="ex-apply-2" className="ds-input ds-select"><option>JL Marine Re</option></select></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-3">Effective date <span className="ds-field-required">*</span></label><input id="ex-apply-3" className="ds-input" defaultValue="2026-05-01"/></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-4">Expiry date <span className="ds-field-required">*</span></label><input id="ex-apply-4" className="ds-input" defaultValue="2027-04-30"/></div>
               <div className="ds-field" style={{ gridColumn: "1 / -1" }}>
                 <label className="ds-field-label">Coverage type</label>
                 <div className="row" style={{ gap: 16 }}>
@@ -355,11 +355,11 @@ const ApplyForm = () => (
                   <label className="row" style={{ gap: 4, fontSize: 13 }}><input type="radio" name="ct" className="ds-radio"/> War risk</label>
                 </div>
               </div>
-              <div className="ds-field"><label className="ds-field-label">Premium (USD)</label><input className="ds-input" defaultValue="−250" aria-invalid="true"/><div className="ds-field-error"><Icon d={I.alert} size={12}/> Must be a positive number.</div></div>
-              <div className="ds-field"><label className="ds-field-label">Deductible (USD)</label><input className="ds-input" defaultValue="50,000"/></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-5">Premium (USD)</label><input id="ex-apply-5" className="ds-input" defaultValue="−250" aria-invalid="true"/><div className="ds-field-error"><Icon d={I.alert} size={12}/> Must be a positive number.</div></div>
+              <div className="ds-field"><label className="ds-field-label" htmlFor="ex-apply-6">Deductible (USD)</label><input id="ex-apply-6" className="ds-input" defaultValue="50,000"/></div>
               <div className="ds-field" style={{ gridColumn: "1 / -1" }}>
-                <label className="ds-field-label">Notes</label>
-                <textarea className="ds-input" style={{ height: 64, padding: 8 }} placeholder="Optional context for the underwriter…"/>
+                <label className="ds-field-label" htmlFor="ex-apply-7">Notes</label>
+                <textarea id="ex-apply-7" className="ds-input" style={{ height: 64, padding: 8 }} placeholder="Optional context for the underwriter…"/>
               </div>
             </div>
             <div className="ds-card-foot">

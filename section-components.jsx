@@ -48,8 +48,8 @@ const ButtonsBlock = () => (
         <button className="ds-btn ds-btn--primary ds-btn--sm">sm</button>
         <button className="ds-btn ds-btn--primary ds-btn--md">md (default)</button>
         <button className="ds-btn ds-btn--primary ds-btn--lg">lg</button>
-        <button className="ds-btn ds-btn--secondary ds-btn--icon"><Icon d={I.edit} /></button>
-        <button className="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm"><Icon d={I.more} /></button>
+        <button className="ds-btn ds-btn--secondary ds-btn--icon" aria-label="Edit"><Icon d={I.edit} /></button>
+        <button className="ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm" aria-label="More actions"><Icon d={I.more} /></button>
       </div>
       <div className="row">
         <button className="ds-btn ds-btn--primary" disabled>Disabled</button>
@@ -75,44 +75,44 @@ const FormsBlock = () => (
   >
     <div className="grid-2" style={{ gap: 24 }}>
       <div className="ds-field">
-        <label className="ds-field-label">IMO number <span className="ds-field-required">*</span></label>
-        <input className="ds-input" placeholder="e.g. 9123456" defaultValue="9123456" />
+        <label className="ds-field-label" htmlFor="ex-components-1">IMO number <span className="ds-field-required">*</span></label>
+        <input id="ex-components-1" className="ds-input" placeholder="e.g. 9123456" defaultValue="9123456" />
         <div className="ds-field-help">7-digit International Maritime Organization number.</div>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Vessel type</label>
-        <select className="ds-input ds-select" defaultValue="bulk">
+        <label className="ds-field-label" htmlFor="ex-components-2">Vessel type</label>
+        <select id="ex-components-2" className="ds-input ds-select" defaultValue="bulk">
           <option value="bulk">Bulk carrier</option>
           <option value="tanker">Tanker</option>
           <option value="container">Container</option>
         </select>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Search</label>
+        <label className="ds-field-label" htmlFor="ex-components-3">Search</label>
         <div style={{ position: "relative" }}>
           <Icon d={I.search} size={14} stroke="var(--text-muted)" className="ico-14" />
-          <input className="ds-input" placeholder="Search vessels, regions, policies…" style={{ paddingLeft: 32 }} />
+          <input id="ex-components-3" className="ds-input" placeholder="Search vessels, regions, policies…" style={{ paddingLeft: 32 }} />
           <span style={{ position: "absolute", left: 10, top: 9, color: "var(--text-muted)", pointerEvents: "none" }}>
             <Icon d={I.search} size={14} stroke="currentColor" />
           </span>
         </div>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Effective date</label>
-        <input className="ds-input" type="text" defaultValue="2026-04-29" />
+        <label className="ds-field-label" htmlFor="ex-components-4">Effective date</label>
+        <input id="ex-components-4" className="ds-input" type="text" defaultValue="2026-04-29" />
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Notes</label>
-        <textarea className="ds-input" style={{ height: 72, padding: 8, resize: "vertical" }} placeholder="Optional context for the underwriter…" />
+        <label className="ds-field-label" htmlFor="ex-components-5">Notes</label>
+        <textarea id="ex-components-5" className="ds-input" style={{ height: 72, padding: 8, resize: "vertical" }} placeholder="Optional context for the underwriter…" />
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Premium (USD)</label>
-        <input className="ds-input" defaultValue="−250" aria-invalid="true" />
+        <label className="ds-field-label" htmlFor="ex-components-6">Premium (USD)</label>
+        <input id="ex-components-6" className="ds-input" defaultValue="−250" aria-invalid="true" />
         <div className="ds-field-error"><Icon d={I.alert} size={12} /> Must be a positive number.</div>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Disabled</label>
-        <input className="ds-input" defaultValue="Read only" disabled />
+        <label className="ds-field-label" htmlFor="ex-components-7">Disabled</label>
+        <input id="ex-components-7" className="ds-input" defaultValue="Read only" disabled />
       </div>
       <div className="ds-field">
         <label className="ds-field-label">Toggles & checks</label>
@@ -121,8 +121,8 @@ const FormsBlock = () => (
           <label className="row" style={{ gap: 4, fontSize: 13 }}><input type="checkbox" className="ds-check" /> Archived</label>
           <label className="row" style={{ gap: 4, fontSize: 13 }}><input type="radio" name="r" className="ds-radio" defaultChecked /> Daily</label>
           <label className="row" style={{ gap: 4, fontSize: 13 }}><input type="radio" name="r" className="ds-radio" /> Weekly</label>
-          <button role="switch" aria-checked="true" className="ds-switch" />
-          <button role="switch" aria-checked="false" className="ds-switch" />
+          <span className="row" style={{ gap: 6, fontSize: 13 }}><button role="switch" aria-checked="true" className="ds-switch" aria-labelledby="ex-sw-email" /><span id="ex-sw-email">Email alerts</span></span>
+          <span className="row" style={{ gap: 6, fontSize: 13 }}><button role="switch" aria-checked="false" className="ds-switch" aria-labelledby="ex-sw-sms" /><span id="ex-sw-sms">SMS alerts</span></span>
         </div>
       </div>
     </div>
@@ -457,7 +457,7 @@ const TablesBlock = () => {
       <table className="ds-table">
         <thead>
           <tr>
-            <th style={{ width: 28 }}><input type="checkbox" className="ds-check" /></th>
+            <th style={{ width: 28 }}><input type="checkbox" className="ds-check" aria-label="Select all vessels" /></th>
             {cols.map((c) => {
               const active = sort.key === c.key;
               return (
@@ -488,14 +488,14 @@ const TablesBlock = () => {
         <tbody>
           {rows.map((r) => (
             <tr key={r.imo}>
-              <td><input type="checkbox" className="ds-check" /></td>
+              <td><input type="checkbox" className="ds-check" aria-label={`Select ${r.name}`} /></td>
               <td><strong>{r.name}</strong></td>
               <td className="t-mono" style={{ fontSize: 12 }}>{r.imo}</td>
               <td>{r.flag}</td>
               <td><span className={`ds-rating ds-rating--${r.risk.toLowerCase()}`}>{r.risk}</span></td>
               <td><span className={`ds-badge ds-badge--${r.status==="Compliant"?"success":r.status==="In review"?"info":r.status==="At risk"?"warning":"danger"} ds-badge--dot`}>{r.status}</span></td>
               <td className="num">${r.sum.toLocaleString()}</td>
-              <td><button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"><Icon d={I.more} /></button></td>
+              <td><button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" aria-label={`More actions for ${r.name}`}><Icon d={I.more} /></button></td>
             </tr>
           ))}
         </tbody>
@@ -575,7 +575,7 @@ const OverlayBlock = () => (
           <div style={{ background: "white", width: 380, borderRadius: 8, boxShadow: "var(--shadow-xl)", overflow: "hidden" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border-subtle)", display: "flex", alignItems: "center" }}>
               <h3 className="ds-card-title" style={{ flex: 1 }}>Delete portfolio?</h3>
-              <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"><Icon d={I.x} /></button>
+              <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" aria-label="Close"><Icon d={I.x} /></button>
             </div>
             <div style={{ padding: "16px 20px", fontSize: 13, color: "var(--text-secondary)" }}>This will permanently remove <strong style={{ color: "var(--text-primary)" }}>Atlantic Hull 2026</strong>, its 142 policies, and all associated voyage data. This cannot be undone.</div>
             <div style={{ padding: "12px 20px", borderTop: "1px solid var(--border-subtle)", background: "var(--slate-050)", display: "flex", justifyContent: "flex-end", gap: 8 }}>
@@ -814,8 +814,8 @@ const PaginationBlock = () => (
               <div style={{ borderTop: "1px solid var(--border-subtle)", background: "var(--slate-050)", padding: "12px 8px", display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ fontSize: 11, color: "var(--text-muted)", textAlign: "center" }}>Showing 1–25 of 847 results</div>
                 {/* cramped numbered row: intentionally bad */}
-                <nav className="ds-pagination" aria-label="bad" style={{ justifyContent: "center", overflowX: "auto" }}>
-                  <button className="ds-page-btn" disabled style={{ minWidth: 26, height: 26, padding: 0 }}><Icon d={I.chevronLeft} size={12} /></button>
+                <nav className="ds-pagination" aria-label="Pagination (cramped example)" style={{ justifyContent: "center", overflowX: "auto" }}>
+                  <button className="ds-page-btn" disabled aria-label="Previous page" style={{ minWidth: 26, height: 26, padding: 0 }}><Icon d={I.chevronLeft} size={12} /></button>
                   <button className="ds-page-btn is-active" style={{ minWidth: 26, height: 26, padding: 0, fontSize: 11 }}>1</button>
                   <button className="ds-page-btn" style={{ minWidth: 26, height: 26, padding: 0, fontSize: 11 }}>2</button>
                   <button className="ds-page-btn" style={{ minWidth: 26, height: 26, padding: 0, fontSize: 11 }}>3</button>
@@ -823,7 +823,7 @@ const PaginationBlock = () => (
                   <button className="ds-page-btn" style={{ minWidth: 26, height: 26, padding: 0, fontSize: 11 }}>5</button>
                   <span className="ds-page-ellipsis" style={{ minWidth: 14, height: 26, fontSize: 11 }}>…</span>
                   <button className="ds-page-btn" style={{ minWidth: 26, height: 26, padding: 0, fontSize: 11 }}>34</button>
-                  <button className="ds-page-btn" style={{ minWidth: 26, height: 26, padding: 0 }}><Icon d={I.chevronRight} size={12} /></button>
+                  <button className="ds-page-btn" aria-label="Next page" style={{ minWidth: 26, height: 26, padding: 0 }}><Icon d={I.chevronRight} size={12} /></button>
                 </nav>
                 <div style={{ fontSize: 11, color: "var(--danger-600)", textAlign: "center", marginTop: 2 }}>26px hit targets · fails WCAG 2.5.5</div>
               </div>

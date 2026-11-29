@@ -25,44 +25,44 @@ const FormAnatomyDemo = () => (
 const FieldStatesDemo = () => (
   <div className="ds-field-grid">
     <div className="ds-field">
-      <label className="ds-field-label">Default</label>
-      <input className="ds-input" defaultValue="Pacific Pioneer"/>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-1">Default</label>
+      <input id="ex-forms-deep-1" className="ds-input" defaultValue="Pacific Pioneer"/>
       <div className="ds-field-help">Rest state with helper text.</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Focus</label>
-      <input className="ds-input" defaultValue="Pacific Pioneer" autoFocus style={{ borderColor: "var(--brand-400)", boxShadow: "var(--shadow-focus)" }}/>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-2">Focus</label>
+      <input id="ex-forms-deep-2" className="ds-input" defaultValue="Pacific Pioneer" autoFocus style={{ borderColor: "var(--brand-400)", boxShadow: "var(--shadow-focus)" }}/>
       <div className="ds-field-help">Brand-400 border + 3 px focus ring.</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Disabled</label>
-      <input className="ds-input" defaultValue="Pacific Pioneer" disabled/>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-3">Disabled</label>
+      <input id="ex-forms-deep-3" className="ds-input" defaultValue="Pacific Pioneer" disabled/>
       <div className="ds-field-help">User cannot edit. Won't submit. Use when the field doesn't apply.</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Read-only</label>
-      <input className="ds-input" defaultValue="IMO 9234567" readOnly style={{ background: "var(--slate-050)", color: "var(--text-primary)" }}/>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-4">Read-only</label>
+      <input id="ex-forms-deep-4" className="ds-input" defaultValue="IMO 9234567" readOnly style={{ background: "var(--slate-050)", color: "var(--text-primary)" }}/>
       <div className="ds-field-help">User can copy/select. Will submit. Use for computed or locked values.</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Error</label>
-      <input className="ds-input" defaultValue="123" aria-invalid="true"/>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-5">Error</label>
+      <input id="ex-forms-deep-5" className="ds-input" defaultValue="123" aria-invalid="true"/>
       <div className="ds-field-error">
         <Icon d={I.alert} size={12} stroke="currentColor"/> IMO must be 7 digits.
       </div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Async pending</label>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-6">Async pending</label>
       <span style={{ position: "relative" }}>
-        <input className="ds-input" defaultValue="9234567" style={{ paddingRight: 32 }}/>
+        <input id="ex-forms-deep-6" className="ds-input" defaultValue="9234567" style={{ paddingRight: 32 }}/>
         <span className="ds-spinner" style={{ position: "absolute", right: 10, top: 9 }}/>
       </span>
       <div className="ds-field-help">Checking registry…</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Async valid</label>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-7">Async valid</label>
       <span style={{ position: "relative" }}>
-        <input className="ds-input" defaultValue="9234567" style={{ paddingRight: 32 }}/>
+        <input id="ex-forms-deep-7" className="ds-input" defaultValue="9234567" style={{ paddingRight: 32 }}/>
         <span className="ds-validation-state-icon ds-field-valid" style={{ position: "absolute", right: 10, top: 8 }}>
           <Icon d={I.check} size={14} stroke="currentColor"/>
         </span>
@@ -70,9 +70,9 @@ const FieldStatesDemo = () => (
       <div className="ds-field-help" style={{ color: "var(--success-700)" }}>Matches MV PACIFIC PIONEER (Liberia).</div>
     </div>
     <div className="ds-field">
-      <label className="ds-field-label">Async invalid</label>
+      <label className="ds-field-label" htmlFor="ex-forms-deep-8">Async invalid</label>
       <span style={{ position: "relative" }}>
-        <input className="ds-input" defaultValue="0000001" aria-invalid="true" style={{ paddingRight: 32 }}/>
+        <input id="ex-forms-deep-8" className="ds-input" defaultValue="0000001" aria-invalid="true" style={{ paddingRight: 32 }}/>
         <span className="ds-validation-state-icon ds-field-invalid" style={{ position: "absolute", right: 10, top: 8 }}>
           <Icon d={I.x} size={14} stroke="currentColor"/>
         </span>
@@ -125,12 +125,12 @@ const LabelLayoutDemo = () => (
       <div className="panel-head"><h4>Top labels · default</h4></div>
       <div className="panel-body" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div className="ds-field">
-          <label className="ds-field-label">Vessel name</label>
-          <input className="ds-input" defaultValue="MV Pacific Pioneer"/>
+          <label className="ds-field-label" htmlFor="ex-forms-deep-9">Vessel name</label>
+          <input id="ex-forms-deep-9" className="ds-input" defaultValue="MV Pacific Pioneer"/>
         </div>
         <div className="ds-field">
-          <label className="ds-field-label">Flag</label>
-          <select className="ds-input ds-select" defaultValue="lr">
+          <label className="ds-field-label" htmlFor="ex-forms-deep-10">Flag</label>
+          <select id="ex-forms-deep-10" className="ds-input ds-select" defaultValue="lr">
             <option value="lr">Liberia</option>
             <option value="pa">Panama</option>
             <option value="mh">Marshall Islands</option>
@@ -143,12 +143,12 @@ const LabelLayoutDemo = () => (
       <div className="panel-head"><h4>Inline labels · dense</h4></div>
       <div className="panel-body" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 12, alignItems: "center" }}>
-          <label className="ds-field-label" style={{ marginBottom: 0 }}>Vessel name</label>
-          <input className="ds-input" defaultValue="MV Pacific Pioneer"/>
+          <label className="ds-field-label" htmlFor="ex-forms-deep-11" style={{ marginBottom: 0 }}>Vessel name</label>
+          <input id="ex-forms-deep-11" className="ds-input" defaultValue="MV Pacific Pioneer"/>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 12, alignItems: "center" }}>
-          <label className="ds-field-label" style={{ marginBottom: 0 }}>Flag</label>
-          <select className="ds-input ds-select" defaultValue="lr">
+          <label className="ds-field-label" htmlFor="ex-forms-deep-12" style={{ marginBottom: 0 }}>Flag</label>
+          <select id="ex-forms-deep-12" className="ds-input ds-select" defaultValue="lr">
             <option value="lr">Liberia</option>
             <option value="pa">Panama</option>
           </select>
@@ -164,20 +164,20 @@ const FieldGroupDemo = () => (
     <legend style={{ padding: "0 8px", fontSize: 12, fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Vessel identification</legend>
     <div className="ds-field-grid">
       <div className="ds-field">
-        <label className="ds-field-label">IMO number <span className="ds-field-required">*</span></label>
-        <input className="ds-input" defaultValue="9234567"/>
+        <label className="ds-field-label" htmlFor="ex-forms-deep-13">IMO number <span className="ds-field-required">*</span></label>
+        <input id="ex-forms-deep-13" className="ds-input" defaultValue="9234567"/>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">MMSI</label>
-        <input className="ds-input" defaultValue="636019825"/>
+        <label className="ds-field-label" htmlFor="ex-forms-deep-14">MMSI</label>
+        <input id="ex-forms-deep-14" className="ds-input" defaultValue="636019825"/>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Call sign</label>
-        <input className="ds-input" defaultValue="D5AB7"/>
+        <label className="ds-field-label" htmlFor="ex-forms-deep-15">Call sign</label>
+        <input id="ex-forms-deep-15" className="ds-input" defaultValue="D5AB7"/>
       </div>
       <div className="ds-field">
-        <label className="ds-field-label">Vessel name <span className="ds-field-required">*</span></label>
-        <input className="ds-input" defaultValue="MV Pacific Pioneer"/>
+        <label className="ds-field-label" htmlFor="ex-forms-deep-16">Vessel name <span className="ds-field-required">*</span></label>
+        <input id="ex-forms-deep-16" className="ds-input" defaultValue="MV Pacific Pioneer"/>
       </div>
     </div>
   </fieldset>

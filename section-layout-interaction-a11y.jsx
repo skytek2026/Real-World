@@ -25,11 +25,11 @@ const LayoutSection = () => (
           <div style={{ display: "grid", gridTemplateRows: "56px 1fr", minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px", background: "white", borderBottom: "1px solid var(--border-default)" }}>
               <div style={{ position: "relative", flex: 1, maxWidth: 320 }}>
-                <input className="ds-input" placeholder="Search vessels, regions…" style={{ paddingLeft: 28 }} />
+                <input className="ds-input" type="search" aria-label="Search vessels and regions" placeholder="Search vessels, regions…" style={{ paddingLeft: 28 }} />
                 <span style={{ position: "absolute", left: 8, top: 9, color: "var(--text-muted)" }}><Icon d={I.search} size={14} /></span>
               </div>
               <div className="spacer-grow" />
-              <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"><Icon d={I.bell} /></button>
+              <button className="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" aria-label="Notifications"><Icon d={I.bell} /></button>
               <span className="ds-avatar">JL</span>
             </div>
             <div style={{ padding: 24, overflow: "hidden" }}>
@@ -95,19 +95,19 @@ const LayoutSection = () => (
         <div className="ds-card">
           <div className="ds-card-head"><h3 className="ds-card-title">Single-column (default)</h3></div>
           <div className="ds-card-body" style={{ display: "grid", gap: 16 }}>
-            <div className="ds-field"><label className="ds-field-label">Portfolio name</label><input className="ds-input" defaultValue="Atlantic Hull 2026" /></div>
-            <div className="ds-field"><label className="ds-field-label">Underwriter</label><select className="ds-input ds-select"><option>JL Marine Re</option></select></div>
-            <div className="ds-field"><label className="ds-field-label">Effective date</label><input className="ds-input" defaultValue="2026-01-01" /></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-1">Portfolio name</label><input id="ex-layout-interaction-a11y-1" className="ds-input" defaultValue="Atlantic Hull 2026" /></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-2">Underwriter</label><select id="ex-layout-interaction-a11y-2" className="ds-input ds-select"><option>JL Marine Re</option></select></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-3">Effective date</label><input id="ex-layout-interaction-a11y-3" className="ds-input" defaultValue="2026-01-01" /></div>
           </div>
           <div className="ds-card-foot"><button className="ds-btn ds-btn--secondary">Cancel</button><button className="ds-btn ds-btn--primary">Save</button></div>
         </div>
         <div className="ds-card">
           <div className="ds-card-head"><h3 className="ds-card-title">Two-column (long forms)</h3></div>
           <div className="ds-card-body" style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr" }}>
-            <div className="ds-field"><label className="ds-field-label">IMO</label><input className="ds-input" defaultValue="9472183" /></div>
-            <div className="ds-field"><label className="ds-field-label">MMSI</label><input className="ds-input" defaultValue="248901000" /></div>
-            <div className="ds-field"><label className="ds-field-label">Flag</label><select className="ds-input ds-select"><option>Malta</option></select></div>
-            <div className="ds-field"><label className="ds-field-label">Type</label><select className="ds-input ds-select"><option>Bulk carrier</option></select></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-4">IMO</label><input id="ex-layout-interaction-a11y-4" className="ds-input" defaultValue="9472183" /></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-5">MMSI</label><input id="ex-layout-interaction-a11y-5" className="ds-input" defaultValue="248901000" /></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-6">Flag</label><select id="ex-layout-interaction-a11y-6" className="ds-input ds-select"><option>Malta</option></select></div>
+            <div className="ds-field"><label className="ds-field-label" htmlFor="ex-layout-interaction-a11y-7">Type</label><select id="ex-layout-interaction-a11y-7" className="ds-input ds-select"><option>Bulk carrier</option></select></div>
           </div>
           <div className="ds-card-foot"><button className="ds-btn ds-btn--secondary">Cancel</button><button className="ds-btn ds-btn--primary">Save</button></div>
         </div>
