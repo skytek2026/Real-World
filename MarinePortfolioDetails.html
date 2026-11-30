@@ -888,6 +888,10 @@ function UtilisationContent() {
   </div>`;
 }
 
+function syncAnalysisFoot() {   /* footer is shown on the PSC Analysis tab only */
+  const f = document.getElementById('analysis-foot'); if (f) f.hidden = analysisTab !== 'PSC Analysis';
+}
+
 function analysisContentFor(tab) {
   if (tab === 'PSC Analysis')             return PSCContent();
   if (tab === 'Avg / Utilisation Report') return UtilisationContent();
@@ -1309,6 +1313,10 @@ window.render = function() {
           <div class="p-3" id="analysis-content">
             ${analysisContentFor(analysisTab)}
           </div>
+          <!-- PSC Analysis footer; the Learn More destination is to be defined -->
+          <div class="ds-card-foot ds-card-foot--start" id="analysis-foot"${analysisTab === 'PSC Analysis' ? '' : ' hidden'}>
+            <button type="button" data-learn-more="psc-analysis">Learn More</button>
+          </div>
         </div>
         <!-- Policy list -->
         ${PolicySection()}
@@ -1353,6 +1361,7 @@ window.render = function() {
       if (sel && sel.value !== analysisTab) sel.value = analysisTab;
       const ac = document.getElementById('analysis-content');
       if (ac) ac.innerHTML = analysisContentFor(analysisTab);
+      syncAnalysisFoot();
       wireAnalysis();
     };
   });
@@ -1367,7 +1376,7 @@ window.render = function() {
       });
       positionTabPills();
       const ac = document.getElementById('analysis-content');
-      if (ac) ac.innerHTML = analysisContentFor(analysisTab); wireAnalysis();
+      if (ac) ac.innerHTML = analysisContentFor(analysisTab); syncAnalysisFoot(); wireAnalysis();
     };
   }
 
