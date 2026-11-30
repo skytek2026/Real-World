@@ -723,7 +723,7 @@ let state = {
   stsOpen: null,
   histSel: null,
   histPage: 1,
-  scExpanded: new Set(),
+  scExpanded: new Set([2]),   // Owner folder open by default
   timelinePos: 27/28,
   trackRange: { start:'2026-09-23', end:'2026-09-29', preset:'7d', detailed:false },
   casualtyExpanded: new Set([0]),
@@ -923,7 +923,7 @@ const STS_DATA = [
 const SANCTION_COMPLIANCE = [
   { relationship:'Vessel',            name:'COOL RUNNER',          link:true },
   { relationship:"Vessel's Flag",     name:'China' },
-  { relationship:'Owner',                name:'Hai Kuo Shipping 2047C Limited', link:true, countries:[['hk','Hong Kong'],['hk','Hong Kong'],['cn','China']] },
+  { relationship:'Owner',                name:'Hai Kuo Shipping 2047C Limited', link:true, countries:[['hk','Hong Kong'],['hk','Hong Kong'],['cn','China',{ ofac:'warn' }]] },
   { relationship:'Group Beneficial',     name:'Industrial and Commercial Bank of China Limited (ICBC)', link:true, countries:[['cn','China'],['cn','China'],['cn','China']] },
   { relationship:'Operator',             name:'ICBC Financial Leasing Company Limited', link:true, countries:[['cn','China'],['cn','China'],['cn','China']] },
   { relationship:'Third Party Operator', name:'Mediterranean Shipping Company S.A. (MSC)', link:true, countries:[['ch','Switzerland'],['ch','Switzerland'],['ch','Switzerland']] },
@@ -3528,8 +3528,9 @@ function InspectionTable() {
           ${(() => {
             const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-[#dcfce7]"><span class="w-1.5 h-1.5 rounded-full bg-[#16a34a]"></span>Ok</span>`;
             const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>Sanctioned</span>`;
+            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
             const LISTS = ['ofac','un','eu','aus','ofsi'];
-            const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${hit && hit[k] ? badBadge : okBadge}</td>`).join('');
+            const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge}</td>`).join('');
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
             let out = '', zi = 0;
             SANCTION_COMPLIANCE.forEach((r, i) => {
@@ -3543,11 +3544,11 @@ function InspectionTable() {
                 <td class="px-3 py-2">${nameCell}</td>
                 ${cells(null)}
               </tr>`;
-              if (open) kids.forEach(([cc, cn], k) => {
+              if (open) kids.forEach(([cc, cn, hit], k) => {
                 out += `<tr class="sc-child border-b border-ink-100" data-sc-parent="${i}">
                   <td class="px-3 py-2 text-ink-700"><span class="sc-child-rel">${r.relationship}'s ${['Registration','Control','Domicile'][k]} Country</span></td>
                   <td class="px-3 py-2 text-ink-900"><span class="inline-flex items-center gap-1">${flag(cc)} ${cn}</span></td>
-                  ${cells(null)}
+                  ${cells(hit || null)}
                 </tr>`;
               });
             });
@@ -3560,8 +3561,9 @@ function InspectionTable() {
             const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-[#dcfce7]"><span class="w-1.5 h-1.5 rounded-full bg-[#16a34a]"></span>Ok</span>`;
             const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>Sanctioned</span>`;
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
+            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
             const LISTS = [['ofac','OFAC'],['un','UN'],['eu','EU'],['aus','Australia'],['ofsi','OFSI']];
-            const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt title="${lbl} sanctions list">${lbl}</dt><dd>${hit && hit[k] ? badBadge : okBadge}</dd></div>`).join('')}</dl>`;
+            const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt title="${lbl} sanctions list">${lbl}</dt><dd>${hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge}</dd></div>`).join('')}</dl>`;
             return SANCTION_COMPLIANCE.map((r, i) => {
               const open = state.scExpanded.has(i), kids = r.countries || [];
               const name = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;
@@ -3573,11 +3575,11 @@ function InspectionTable() {
           <div class="sc-card-rel-row">${rel}</div>
           <div class="sc-card-name">${name}</div>
           ${lists(null)}
-          ${open ? `<div class="sc-card-kids" id="sc-card-kids-${i}">${kids.map(([cc, cn], k) => `
+          ${open ? `<div class="sc-card-kids" id="sc-card-kids-${i}">${kids.map(([cc, cn, hit], k) => `
             <div class="sc-card-kid">
               <div class="sc-card-kid-rel">${r.relationship}'s ${['Registration','Control','Domicile'][k]} Country</div>
               <div class="sc-card-kid-name">${flag(cc)}<span>${cn}</span></div>
-              ${lists(null)}
+              ${lists(hit || null)}
             </div>`).join('')}
           </div>` : ''}
         </article>`;
@@ -5379,7 +5381,7 @@ let state = {
   stsOpen: null,
   histSel: null,
   histPage: 1,
-  scExpanded: new Set(),
+  scExpanded: new Set([2]),   // Owner folder open by default
   timelinePos: 27/28,
   trackRange: { start:'2026-08-31', end:'2026-09-29', preset:'30d', detailed:false },
   casualtyExpanded: new Set([0]),
