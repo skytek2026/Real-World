@@ -158,8 +158,7 @@ function TableCard() {
   return `<section class="va-card" aria-labelledby="va-table-title">
     <div class="va-card-head" style="flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <h2 class="va-card-title" id="va-table-title">Voyage Data Table</h2>
-        <div class="ds-tabs" role="tablist" aria-label="Table view">
+        <div class="ds-tabs" role="tablist" aria-label="Voyage data view">
           <button class="ds-tab" role="tab" aria-selected="${S.tab==='assets'}" data-vtab="assets">Assets</button>
           <button class="ds-tab" role="tab" aria-selected="${S.tab==='aggregates'}" data-vtab="aggregates">Aggregates</button>
         </div>
@@ -170,6 +169,7 @@ function TableCard() {
         <button type="button" class="va-btn" data-download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download Asset Report</button>
       </div>
     </div>
+    <h2 class="va-card-title" id="va-table-title" style="padding:14px 16px 10px">Voyage Data Table</h2>
     <div id="va-table-body" style="overflow-x:auto">${S.tab==='assets' ? AssetsTable() : AggTable()}</div>
   </section>`;
 }
