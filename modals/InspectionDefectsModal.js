@@ -1,5 +1,5 @@
 /* InspectionDefectsModal — PSC inspection summary + defects list.
-   Usage: InspectionDefectsModal.open({ vessel, vesselHref, date, followup, authorisation, port, country, detained, defects:[{code,text,cls}] }) */
+   Usage: InspectionDefectsModal.open({ vessel, date, followup, authorisation, port, country, detained, defects:[{code,text,cls}] }) */
 (function () {
   let S = null, lastFocus = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -87,7 +87,7 @@
       <section class="idm-sec" aria-labelledby="idm-h1">
         <h3 class="idm-h" id="idm-h1">Inspection details</h3>
         <dl class="idm-dl">
-          <div><dt>Vessel</dt><dd><a href="${esc(d.vesselHref || '#')}">${esc(d.vessel)}</a></dd></div>
+          <div><dt>Vessel</dt><dd>${esc(d.vessel)}</dd></div>
           <div><dt>Inspection date</dt><dd>${esc(d.date)}</dd></div>
           <div><dt>Port</dt><dd>${esc(d.port)}</dd></div>
           <div><dt>Country</dt><dd>${esc(d.country)}</dd></div>
