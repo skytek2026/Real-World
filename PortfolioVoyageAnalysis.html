@@ -28,7 +28,7 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
 <style>
   html,body { font-family:'Inter',system-ui,sans-serif; }
   h1,h2,h3,h4,h5,h6,.font-display { font-family:'Exo','Inter',sans-serif; }
-  .va-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 2px 0 rgb(15 23 42 / .04),0 1px 3px 0 rgb(15 23 42 / .06);overflow:hidden}
+  .va-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden}   /* card-shadow-rest */
   .va-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #eceef2}
   .va-card-title{font:600 14px/20px 'Exo','Inter',sans-serif;color:#111827;margin:0}
   .va-table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px}
@@ -37,7 +37,7 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .va-table tbody tr:hover{background:#eff8fd}
   .va-table .num{text-align:right;font-variant-numeric:tabular-nums}
   .va-table th.num{text-align:right}
-  .va-table td.muted{color:#9ca3af}
+  .va-table td.muted{color:#6b7280}   /* text-muted */
   .va-table a{color:#0f6aa0;font-weight:600;text-decoration:none}
   .va-table a:hover{text-decoration:underline}
   .va-sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
@@ -45,11 +45,16 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .va-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;padding:12px 16px;border-top:1px solid #eceef2;background:#f9fafb}
   .va-controls fieldset{border:0;margin:0;padding:0}
   .va-controls legend{font:600 11px/14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:6px}
-  .va-opts{display:flex;gap:6px;flex-wrap:wrap}
-  .va-opt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;font-size:13px;color:#374151;cursor:pointer}
-  .va-opt:has(input:checked){border-color:#b8ddf5;background:#eff8fd;color:#0f6aa0;font-weight:600}
-  .va-opt input{accent-color:#1485c5;margin:0}
-  .va-opt:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .va-opts{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+  /* DS checkbox: 15px, brand-600 accent, 13px label */
+  .va-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#111827;cursor:pointer;min-height:32px}
+  .va-check input{width:15px;height:15px;margin:0;accent-color:#1485c5;cursor:pointer}
+  .va-check input:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5;border-radius:3px}
+  /* Segmented choices are DS Tabs (radios inside, so they stay one keyboard group) */
+  .ds-tabs .ds-tab input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  label.ds-tab{display:inline-flex;align-items:center;position:relative}
+  label.ds-tab:has(input:checked){background:#1a92d1;color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  label.ds-tab:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .va-search{height:32px;width:240px;max-width:100%;padding:0 10px 0 30px;border:1px solid #6b7280;border-radius:6px;font-size:13px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center}
   .va-search:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .va-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;color:#1f2937;font:500 13px/1 Inter,sans-serif;cursor:pointer}
@@ -79,13 +84,29 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ "density": "comfortable", "accent": 
 const SC = window.sharedChrome;
 const DEFAULT_PF = { name:'Europe Shipping' };
 const PORTFOLIO = (() => { try { const r = sessionStorage.getItem('selectedPortfolio'); return r ? { ...DEFAULT_PF, ...JSON.parse(r) } : DEFAULT_PF; } catch (e) { return DEFAULT_PF; } })();
-/* Design-system chart palette: travelling = chart-cat-1, loitering = chart-cat-2, port time = chart-cat-3 */
-const COL = { voyage:'#1485c5', loiter:'#d97706', port:'#16a34a' };
+/* Skytek DS skytekChartTheme (Domain primitives › Data visualisation), token values resolved.
+   Charts on this page never set colours, fonts or axis colours themselves. */
+const TOK = { 'chart-cat-1':'#1485c5', 'chart-cat-2':'#d97706', 'chart-cat-3':'#16a34a', 'chart-cat-4':'#9333ea', 'chart-cat-5':'#db2777', 'chart-cat-6':'#0891b2', 'chart-cat-7':'#65a30d', 'chart-cat-8':'#475569',
+  'font-sans':'Inter, system-ui, sans-serif', 'font-mono':"'JetBrains Mono', ui-monospace, monospace", 'text-primary':'#111827', 'text-secondary':'#4b5563', 'text-inverse':'#ffffff', 'bg-inverse':'#111827',
+  'chart-axis':'#9ca3af', 'chart-axis-label':'#6b7280', 'chart-grid':'#eceef2' };
+const skytekChartTheme = {
+  colors: ['chart-cat-1','chart-cat-2','chart-cat-3','chart-cat-4','chart-cat-5','chart-cat-6','chart-cat-7','chart-cat-8'].map(k => TOK[k]),
+  chart: { backgroundColor:'transparent', style:{ fontFamily:TOK['font-sans'] } },
+  title: { style:{ fontSize:'14px', fontWeight:'600', color:TOK['text-primary'] } },
+  xAxis: { lineColor:'transparent', tickColor:TOK['chart-axis'], labels:{ style:{ color:TOK['chart-axis-label'], fontFamily:TOK['font-mono'], fontSize:'11px' } } },
+  yAxis: { gridLineColor:TOK['chart-grid'], lineColor:TOK['chart-axis'], labels:{ style:{ color:TOK['chart-axis-label'], fontFamily:TOK['font-mono'], fontSize:'11px' } } },
+  legend: { itemStyle:{ fontSize:'12px', color:TOK['text-secondary'] } },
+  tooltip: { backgroundColor:TOK['bg-inverse'], borderWidth:0, borderRadius:6, shadow:false, style:{ color:TOK['text-inverse'], fontSize:'12px' } },
+  plotOptions: { series:{ animation:{ duration:200 }, marker:{ radius:3 } } },
+  credits: { enabled:false },
+};
+Highcharts.setOptions(skytekChartTheme);
+const themeColour = i => Highcharts.getOptions().colors[i];   /* series i → chart-cat-(i+1) */
 
 /* ── Data (from the proposal; monthly chart values read from the mock-up, approximate) ── */
 const STATS = [
   ['Time in ports', '53 days', '61 days'], ['Time loitering', '97 days', '115 days'], ['Time travelled', '175 days', '190 days'],
-  ['No. of port calls', '54', '43'], ['Total voyage (NM)', '47.7K NM', '51.1K NM'],
+  ['No. of port calls', '54', '43'], ['Total voyage (nm)', '47.7K nm', '51.1K nm'],
 ];
 const SPLIT = { 2026: { port:16.3, travel:53.9, loiter:29.9 }, 2025: { port:16.6, travel:51.9, loiter:31.4 } };
 const BUCKETS = {
@@ -113,7 +134,7 @@ const ASSETS = [
   ['2025_Ardm_06','ARDMORE DEFENDER','9707390','538005869',49124.04,11.72,174.58,91.69,98.73,126],
 ];
 const COLS = [
-  ['policy','Policy number','text'],['name','Asset name','link'],['imo','IMO','text'],['mmsi','MMSI','text'],['dist','Distance (NM)','num2'],['speed','Avg speed (kn)','num2'],
+  ['policy','Policy number','text'],['name','Asset name','link'],['imo','IMO','text'],['mmsi','MMSI','text'],['dist','Distance (nm)','num2'],['speed','Avg speed (kn)','num2'],
   ['voyage','Voyage duration (days)','num2'],['loiter','Loitering duration (days)','num2'],['portd','Port calls duration (days)','num2'],['calls','Port call count','num0'],
 ];
 
@@ -142,15 +163,18 @@ function BucketCard(b) {
   </section>`;
 }
 function ChartCard() {
-  const opt = (name, type, val, label, on) => `<label class="va-opt"><input type="${type}" name="${name}" value="${val}" ${on ? 'checked' : ''}>${label}</label>`;
+  const opt = (name, type, val, label, on) => type === 'checkbox'
+    ? `<label class="va-check"><input type="checkbox" name="${name}" value="${val}" ${on ? 'checked' : ''}>${label}</label>`
+    : `<label class="ds-tab"><input type="radio" name="${name}" value="${val}" ${on ? 'checked' : ''}>${label}</label>`;
+  const seg = (legend, inner) => `<div class="ds-tabs" role="radiogroup" aria-label="${legend}">${inner}</div>`;
   return `<section class="va-card mb-3" aria-labelledby="va-chart-title">
     <div class="va-card-head"><h2 class="va-card-title" id="va-chart-title">Voyage Chart: <span id="va-chart-sub">Duration totals</span></h2><span class="va-legend-note">2025 · ${ASSET_COUNT} assets</span></div>
     <div id="va-chart" style="height:380px;padding:8px 8px 0"></div>
     <form class="va-controls" id="va-controls" onsubmit="return false">
       <fieldset><legend>Dates</legend><div class="va-opts">${opt('group','checkbox','1','Group by quarter',S.group)}${opt('compare','checkbox','1','Compare previous year',S.compare)}</div></fieldset>
-      <fieldset><legend>Aggregates</legend><div class="va-opts">${opt('agg','radio','totals','Totals',S.agg==='totals')}${opt('agg','radio','averages','Averages',S.agg==='averages')}</div></fieldset>
-      <fieldset><legend>Data type</legend><div class="va-opts">${opt('type','radio','duration','Duration',S.type==='duration')}${opt('type','radio','distance','Distance',S.type==='distance')}</div></fieldset>
-      <fieldset><legend>Display</legend><div class="va-opts">${opt('display','radio','bars','Bars',S.display==='bars')}${opt('display','radio','lines','Lines',S.display==='lines')}</div></fieldset>
+      <fieldset><legend>Aggregates</legend>${seg('Aggregates', opt('agg','radio','totals','Totals',S.agg==='totals') + opt('agg','radio','averages','Averages',S.agg==='averages'))}</fieldset>
+      <fieldset><legend>Data type</legend>${seg('Data type', opt('type','radio','duration','Duration',S.type==='duration') + opt('type','radio','distance','Distance',S.type==='distance'))}</fieldset>
+      <fieldset><legend>Display</legend>${seg('Display', opt('display','radio','bars','Bars',S.display==='bars') + opt('display','radio','lines','Lines',S.display==='lines'))}</fieldset>
     </form>
   </section>`;
 }
@@ -169,7 +193,7 @@ function TableCard() {
         <button type="button" class="va-btn" data-download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download Asset Report</button>
       </div>
     </div>
-    <h2 class="va-card-title" id="va-table-title" style="padding:14px 16px 10px">Voyage Data Table</h2>
+    <h2 class="va-card-title" id="va-table-title" style="padding:12px 16px 8px">Voyage Data Table</h2>
     <div id="va-table-body" style="overflow-x:auto">${S.tab==='assets' ? AssetsTable() : AggTable()}</div>
   </section>`;
 }
@@ -190,7 +214,7 @@ const AGGREGATES = {
   totals:   { label:'Totals',   count:22,   dist:1123530.91, speed:null,  voyage:4170.55, loiter:2524.02, portd:1335.43, calls:989 },
   averages: { label:'Averages', count:null, dist:51069.59,   speed:11.22, voyage:189.57,  loiter:114.73,  portd:60.7,    calls:44.95 },
 };
-const AGG_COLS = [['count','Asset count','num0'],['dist','Distance (NM)','num2'],['speed','Avg speed (kn)','num2'],['voyage','Voyage duration (days)','num2'],
+const AGG_COLS = [['count','Asset count','num0'],['dist','Distance (nm)','num2'],['speed','Avg speed (kn)','num2'],['voyage','Voyage duration (days)','num2'],
   ['loiter','Loitering duration (days)','num2'],['portd','Port calls duration (days)','num2'],['calls','Port call count','num2']];
 function AggTable() {
   const cell = (v, kind) => v == null ? '<td class="num muted">—</td>' : `<td class="num">${kind === 'num2' && Number.isInteger(v) && kind !== 'calls' ? fmt(v, 'num0') : fmt(v, kind)}</td>`;
@@ -203,40 +227,45 @@ function AggTable() {
 function donut(el, year) {
   const d = SPLIT[year];
   Highcharts.chart(el, {
-    chart:{ type:'pie', backgroundColor:'transparent', style:{ fontFamily:'Inter, sans-serif' }, spacing:[4,4,4,4] }, credits:{ enabled:false }, title:{ text:year, verticalAlign:'middle', y:-6, style:{ fontFamily:'Exo, Inter, sans-serif', fontSize:'18px', fontWeight:'700', color:'#111827' } },
+    chart:{ type:'pie', spacing:[4,4,4,4], events:{ render(){                /* centre value: 24px Exo bold, drawn at the ring's measured centre */
+      const [cx, cy] = this.series[0].center;
+      if (!this.centreLabel) this.centreLabel = this.renderer.text(String(year), 0, 0).attr({ align:'center', zIndex:5 }).css({ fontFamily:'Exo, Inter, sans-serif', fontSize:'24px', fontWeight:'700', color:TOK['text-primary'] }).add();
+      this.centreLabel.attr({ x:this.plotLeft + cx, y:this.plotTop + cy + 8 });
+    } } },
+    title:{ text:null },
     accessibility:{ description:`${year}: travelling ${d.travel}%, loitering ${d.loiter}%, port visits ${d.port}% of voyage time.` },
     tooltip:{ pointFormat:'<b>{point.y:.1f}%</b> of voyage time' },
-    plotOptions:{ pie:{ innerSize:'64%', borderWidth:2, borderColor:'#fff', showInLegend:true, dataLabels:{ enabled:false } } },
-    legend:{ labelFormat:'{name} <b>{y:.1f}%</b>', itemStyle:{ fontSize:'12px', fontWeight:'500', color:'#4b5563' }, symbolRadius:2 },
-    series:[{ name:year, data:[{ name:'Travelling', y:d.travel, color:COL.voyage }, { name:'Loitering', y:d.loiter, color:COL.loiter }, { name:'Port visits', y:d.port, color:COL.port }] }],
+    plotOptions:{ pie:{ innerSize:'64%', borderWidth:2, borderColor:'#fff', showInLegend:true, center:['50%','50%'], dataLabels:{ enabled:false } } },
+    legend:{ layout:'vertical', align:'right', verticalAlign:'middle', labelFormat:'{name} <b>{y:.1f}%</b>', symbolRadius:2 },
+    series:[{ name:String(year), data:[{ name:'Travelling', y:d.travel }, { name:'Loitering', y:d.loiter }, { name:'Port visits', y:d.port }] }],
   });
 }
 function chartData() {
   const months = MONTHS.map(m => m + ' 2025');
   const per = v => S.agg === 'averages' ? v / ASSET_COUNT : v;
   let series = S.type === 'duration'
-    ? [['Total voyage duration', MONTHLY.voyage, COL.voyage], ['Total loitering duration', MONTHLY.loiter, COL.loiter], ['Total port calls duration', MONTHLY.port, COL.port]]
-    : [['Total voyage distance', MONTHLY.voyage.map(d => d * 264), COL.voyage], ['Total loitering distance', MONTHLY.loiter.map(d => d * 48), COL.loiter]];   /* sample: ~11 kn travelling, ~2 kn loitering */
+    ? [['Total voyage duration', MONTHLY.voyage, 0], ['Total loitering duration', MONTHLY.loiter, 1], ['Total port calls duration', MONTHLY.port, 2]]
+    : [['Total voyage distance', MONTHLY.voyage.map(d => d * 264), 0], ['Total loitering distance', MONTHLY.loiter.map(d => d * 48), 1]];   /* sample: ~11 kn travelling, ~2 kn loitering */
   if (S.agg === 'averages') series = series.map(([n, v, c]) => [n.replace('Total', 'Average'), v, c]);
   let cats = months;
   const group = v => [0,1,2,3].map(q => v.slice(q*3, q*3+3).reduce((a,b)=>a+b,0));
   if (S.group) { cats = ['Q1 2025','Q2 2025','Q3 2025','Q4 2025']; series = series.map(([n, v, c]) => [n, group(v), c]); }
-  const out = series.map(([n, v, c]) => ({ name:n, color:c, data:v.map(x => +per(x).toFixed(1)) }));
-  if (S.compare) series.forEach(([n, v, c], si) => out.push({ name:n + ' (2024, sample)', color:c, opacity:.45, dashStyle:'ShortDash', linkedTo:undefined, data:v.map((x, i) => +(per(x) * (0.9 + 0.06 * Math.sin(i + si))).toFixed(1)) }));
+  const out = series.map(([n, v, c]) => ({ name:n, color:themeColour(c), data:v.map(x => +per(x).toFixed(1)) }));
+  if (S.compare) series.forEach(([n, v, c], si) => out.push({ name:n + ' (2024, sample)', color:themeColour(c), opacity:.45, dashStyle:'ShortDash', linkedTo:undefined, data:v.map((x, i) => +(per(x) * (0.9 + 0.06 * Math.sin(i + si))).toFixed(1)) }));
   return { cats, out };
 }
 function drawChart() {
   const { cats, out } = chartData();
-  const unit = S.type === 'duration' ? 'days' : 'NM';
+  const unit = S.type === 'duration' ? 'days' : 'nm';
   document.getElementById('va-chart-sub').textContent = `${S.type === 'duration' ? 'Duration' : 'Distance'} ${S.agg}`;
   Highcharts.chart('va-chart', {
-    chart:{ type:S.display === 'bars' ? 'column' : 'line', backgroundColor:'transparent', style:{ fontFamily:'Inter, sans-serif' } }, credits:{ enabled:false }, title:{ text:null },
+    chart:{ type:S.display === 'bars' ? 'column' : 'line' }, title:{ text:null },
     accessibility:{ description:`${S.type} ${S.agg} by ${S.group ? 'quarter' : 'month'} for 2025.` },
-    xAxis:{ categories:cats, lineColor:'#d1d5db', labels:{ style:{ fontSize:'12px', color:'#6b7280' } } },
-    yAxis:{ title:{ text:unit, style:{ color:'#6b7280' } }, gridLineColor:'#eceef2', labels:{ style:{ fontSize:'12px', color:'#6b7280' }, formatter(){ return Highcharts.numberFormat(this.value, 0, '.', ','); } } },
+    xAxis:{ categories:cats },
+    yAxis:{ title:{ text:unit } },
     tooltip:{ shared:true, valueSuffix:' ' + unit, valueDecimals:1 },
-    legend:{ itemStyle:{ fontSize:'12px', fontWeight:'500', color:'#4b5563' }, symbolRadius:2 },
-    plotOptions:{ column:{ borderRadius:2, groupPadding:.12, pointPadding:.04, borderWidth:0 }, line:{ marker:{ radius:3 } } },
+    legend:{ symbolRadius:2 },
+    plotOptions:{ column:{ borderRadius:2, groupPadding:.12, pointPadding:.04, borderWidth:0 } },
     series:out,
   });
 }
