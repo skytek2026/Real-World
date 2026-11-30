@@ -922,7 +922,7 @@ const STS_DATA = [
 
 const SANCTION_COMPLIANCE = [
   { relationship:'Vessel',            name:'COOL RUNNER',          link:true },
-  { relationship:"Vessel's Flag",     name:'China' },
+  { relationship:"Vessel's Flag",     name:'China', cc:'cn' },
   { relationship:'Owner',                name:'Hai Kuo Shipping 2047C Limited', link:true, countries:[['hk','Hong Kong'],['hk','Hong Kong'],['cn','China',{ ofac:'warn' }]] },
   { relationship:'Group Beneficial',     name:'Industrial and Commercial Bank of China Limited (ICBC)', link:true, countries:[['cn','China'],['cn','China'],['cn','China']] },
   { relationship:'Operator',             name:'ICBC Financial Leasing Company Limited', link:true, countries:[['cn','China'],['cn','China'],['cn','China']] },
@@ -3547,7 +3547,7 @@ function InspectionTable() {
             let out = '', zi = 0;
             SANCTION_COMPLIANCE.forEach((r, i) => {
               const open = state.scExpanded.has(i), kids = r.countries || [];
-              const nameCell = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;
+              const nameCell = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : r.cc ? `<span class="inline-flex items-center gap-1 text-ink-900 font-medium">${flag(r.cc)} ${r.name}</span>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;
               const rel = kids.length
                 ? `<button type="button" class="sc-toggle" data-sc-toggle="${i}" aria-expanded="${open}" aria-controls="sc-kids-${i}">${folder(open)}<span>${r.relationship}</span></button>`
                 : `<span class="sc-rel">${r.relationship}</span>`;
@@ -3578,7 +3578,7 @@ function InspectionTable() {
             const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt tabindex="0" data-tip="${SC_HEAD_TIPS[lbl + ' List'] || ''}">${lbl}</dt><dd>${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</dd></div>`).join('')}</dl>`;
             return SANCTION_COMPLIANCE.map((r, i) => {
               const open = state.scExpanded.has(i), kids = r.countries || [];
-              const name = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;
+              const name = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : r.cc ? `<span class="inline-flex items-center gap-1 text-ink-900 font-medium">${flag(r.cc)} ${r.name}</span>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;
               const rel = kids.length
                 ? `<button type="button" class="sc-toggle" data-sc-toggle="${i}" aria-expanded="${open}" aria-controls="sc-card-kids-${i}">${folder(open)}<span>${r.relationship}</span></button>`
                 : `<span class="sc-card-rel">${r.relationship}</span>`;
