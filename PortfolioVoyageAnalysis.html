@@ -185,12 +185,18 @@ function AssetsTable() {
     <tbody>${rows.length ? rows.map(r => `<tr>${COLS.map(([k,l,kind],i) => kind==='link' ? `<td class="nowrap"><a href="VesselDetails.html">${r[i]}</a></td>` : `<td class="${kind.startsWith('num')?'num':''}">${fmt(r[i], kind)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${COLS.length}" style="text-align:center;color:#6b7280;padding:24px">No assets match “${S.q}”.</td></tr>`}</tbody></table>
     <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:12px;color:#6b7280;border-top:1px solid #eceef2"><span>Showing ${rows.length ? 1 : 0}–${rows.length} of ${rows.length} assets</span><span>Sample of ${ASSETS.length} of ${ASSET_COUNT} assets</span></div>`;
 }
+/* Aggregates for the whole portfolio (22 assets); averages = totals ÷ assets */
+const AGGREGATES = {
+  totals:   { label:'Totals',   count:22,   dist:1123530.91, speed:null,  voyage:4170.55, loiter:2524.02, portd:1335.43, calls:989 },
+  averages: { label:'Averages', count:null, dist:51069.59,   speed:11.22, voyage:189.57,  loiter:114.73,  portd:60.7,    calls:44.95 },
+};
+const AGG_COLS = [['count','Asset count','num0'],['dist','Distance (NM)','num2'],['speed','Avg speed (kn)','num2'],['voyage','Voyage duration (days)','num2'],
+  ['loiter','Loitering duration (days)','num2'],['portd','Port calls duration (days)','num2'],['calls','Port call count','num2']];
 function AggTable() {
-  const idx = [4,5,6,7,8,9];
-  const stat = i => { const v = ASSETS.map(r => r[i]); const sum = v.reduce((a,b)=>a+b,0); return { total: COLS[i][0]==='speed' ? null : sum, avg: sum / v.length, min: Math.min(...v), max: Math.max(...v) }; };
-  return `<table class="va-table"><thead><tr><th>Metric</th><th class="num">Total</th><th class="num">Average per asset</th><th class="num">Minimum</th><th class="num">Maximum</th></tr></thead>
-    <tbody>${idx.map(i => { const s = stat(i), k = COLS[i][2]; return `<tr><td>${COLS[i][1]}</td><td class="num${s.total==null?' muted':''}">${s.total==null?'—':fmt(s.total,k)}</td><td class="num">${fmt(s.avg,'num2')}</td><td class="num">${fmt(s.min,k)}</td><td class="num">${fmt(s.max,k)}</td></tr>`; }).join('')}</tbody></table>
-    <div style="padding:10px 16px;font-size:12px;color:#6b7280;border-top:1px solid #eceef2">Calculated from the ${ASSETS.length} assets listed under Assets.</div>`;
+  const cell = (v, kind) => v == null ? '<td class="num muted">—</td>' : `<td class="num">${kind === 'num2' && Number.isInteger(v) && kind !== 'calls' ? fmt(v, 'num0') : fmt(v, kind)}</td>`;
+  return `<table class="va-table" style="min-width:1000px"><thead><tr><th scope="col">Data type</th>${AGG_COLS.map(([k,l]) => `<th class="num" scope="col">${l}</th>`).join('')}</tr></thead>
+    <tbody>${['totals','averages'].map(r => { const row = AGGREGATES[r]; return `<tr><th scope="row" style="font-weight:600;color:#111827;text-transform:none;letter-spacing:0;font-size:13px;background:none;border-bottom:1px solid #eceef2">${row.label}</th>${AGG_COLS.map(([k,,kind]) => cell(row[k], kind)).join('')}</tr>`; }).join('')}</tbody></table>
+    <div style="padding:10px 16px;font-size:12px;color:#6b7280;border-top:1px solid #eceef2">Portfolio of ${ASSET_COUNT} assets · 2025-01-01 – 2025-12-31 · averages are per asset.</div>`;
 }
 
 /* ── Charts ── */
