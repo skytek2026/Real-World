@@ -3447,6 +3447,8 @@ const ASSOC_ROWS = [
     rel:['MV Northern Star','Levant Marine Services','Syria (country of interest)'] },
 ];
 function InspectionTable() {
+  // Sanction Compliance uses plain headers: no sorting on that tab
+  const plainHead = (label) => `<span class="text-xs font-semibold tracking-wider uppercase text-ink-500">${label}</span>`;
   const sortHead = (label) => `
   <button class="inline-flex items-start gap-1 text-left text-xs font-semibold tracking-wider uppercase text-ink-500 hover:text-ink-700">
     <span class="text-left">${label}</span>
@@ -3513,13 +3515,13 @@ function InspectionTable() {
       <table class="sc-table w-full text-xs min-w-[800px]">
         <thead class="bg-ink-50">
           <tr>
-            <th class="px-3 py-2 text-left">${sortHead('Relationship')}</th>
-            <th class="px-3 py-2 text-left">${sortHead('Name')}</th>
-            <th class="px-3 py-2 text-center">${sortHead('OFAC List')}</th>
-            <th class="px-3 py-2 text-center">${sortHead('UN List')}</th>
-            <th class="px-3 py-2 text-center">${sortHead('EU List')}</th>
-            <th class="px-3 py-2 text-center">${sortHead('Australia List')}</th>
-            <th class="px-3 py-2 text-center">${sortHead('OFSI List')}</th>
+            <th class="px-3 py-2 text-left">${plainHead('Relationship')}</th>
+            <th class="px-3 py-2 text-left">${plainHead('Name')}</th>
+            <th class="px-3 py-2 text-center">${plainHead('OFAC List')}</th>
+            <th class="px-3 py-2 text-center">${plainHead('UN List')}</th>
+            <th class="px-3 py-2 text-center">${plainHead('EU List')}</th>
+            <th class="px-3 py-2 text-center">${plainHead('Australia List')}</th>
+            <th class="px-3 py-2 text-center">${plainHead('OFSI List')}</th>
           </tr>
         </thead>
         <tbody>
@@ -3845,7 +3847,7 @@ function InspectionTable() {
         </article>`).join('')}
       </div>`}
     </div>
-    ${state.sectionTab === 'Risk Associations' ? '' : '<div style="flex-shrink:0">' + (() => {
+    ${(state.sectionTab === 'Risk Associations' || state.sectionTab === 'Sanction Compliance') ? '' : '<div style="flex-shrink:0">' + (() => {
       // each tab's real row count; 'rows per page' = the smallest option that shows them all
       const total = state.sectionTab === 'Ship-To-Ship' ? STS_DATA.length
         : state.sectionTab === 'Sanction Compliance' ? SANCTION_COMPLIANCE.length
