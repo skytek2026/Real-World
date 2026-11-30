@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio Voyage Analysis — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>
+const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#ec4899':'#be185d','#db2777':'#be185d','#16a34a':'#15803d','#dc2626':'#b91c1c','#d97706':'#b45309','#f97316':'#c2410c','#43a8df':'#0f6aa0','#1a92d1':'#0f6aa0','#84c5ec':'#0f6aa0','#9ca3af':'#6b7280'}[String(c).toLowerCase()] || c);   // text-safe version of a category colour (markers keep the original)
+
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans:['Inter','ui-sans-serif','system-ui','sans-serif'], display:['Exo','Inter','sans-serif'] },
+      colors: {
+        brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+        ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
+      },
+      boxShadow: {
+        'card':'0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)',
+        'card-hover':'0 4px 10px -2px rgb(15 23 42 / 0.08), 0 8px 24px -4px rgb(15 23 42 / 0.08)',
+      },
+    }},
+  };
+</script>
+<style>
+  html,body { font-family:'Inter',system-ui,sans-serif; }
+  h1,h2,h3,h4,h5,h6,.font-display { font-family:'Exo','Inter',sans-serif; }
+  .va-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 2px 0 rgb(15 23 42 / .04),0 1px 3px 0 rgb(15 23 42 / .06);overflow:hidden}
+  .va-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #eceef2}
+  .va-card-title{font:600 14px/20px 'Exo','Inter',sans-serif;color:#111827;margin:0}
+  .va-table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px}
+  .va-table th{font:600 11px/14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;text-align:left;padding:8px 12px;border-bottom:1px solid #e5e7eb;background:#f9fafb;white-space:nowrap}
+  .va-table td{padding:8px 12px;border-bottom:1px solid #eceef2;color:#111827}
+  .va-table tbody tr:hover{background:#eff8fd}
+  .va-table .num{text-align:right;font-variant-numeric:tabular-nums}
+  .va-table th.num{text-align:right}
+  .va-table td.muted{color:#9ca3af}
+  .va-table a{color:#0f6aa0;font-weight:600;text-decoration:none}
+  .va-table a:hover{text-decoration:underline}
+  .va-sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+  .va-sort:hover{color:#374151}.va-sort svg{opacity:.55}.va-sort.is-sorted svg{opacity:1;color:#0f6aa0}
+  .va-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;padding:12px 16px;border-top:1px solid #eceef2;background:#f9fafb}
+  .va-controls fieldset{border:0;margin:0;padding:0}
+  .va-controls legend{font:600 11px/14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:6px}
+  .va-opts{display:flex;gap:6px;flex-wrap:wrap}
+  .va-opt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;font-size:13px;color:#374151;cursor:pointer}
+  .va-opt:has(input:checked){border-color:#b8ddf5;background:#eff8fd;color:#0f6aa0;font-weight:600}
+  .va-opt input{accent-color:#1485c5;margin:0}
+  .va-opt:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .va-search{height:32px;width:240px;max-width:100%;padding:0 10px 0 30px;border:1px solid #6b7280;border-radius:6px;font-size:13px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center}
+  .va-search:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .va-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;color:#1f2937;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+  .va-btn:hover{background:#f9fafb;border-color:#d1d5db}
+  .va-legend-note{font-size:12px;color:#6b7280}
+  /* DS Tabs: 34px, 13px/600, padding 8px 20px, selected brand-500 pill */
+  .ds-tabs{display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #eceef2;border-radius:9999px}
+  .ds-tab{font:600 13px/18px Inter,sans-serif;padding:8px 20px;border:0;border-radius:9999px;background:transparent;color:#4b5563;cursor:pointer;white-space:nowrap}
+  .ds-tab:hover{color:#111827}
+  .ds-tab[aria-selected="true"]{background:#1a92d1;color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  .ds-tab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .va-table td.nowrap{white-space:nowrap}
+  @media (max-width: 1023px){ .va-grid-3{grid-template-columns:1fr !important} .va-stats{grid-template-columns:1fr !important} }
+</style>
+</head>
+<body class="bg-ink-100 text-ink-900" data-density="compact">
+<div id="app" class="min-h-screen w-full flex"></div>
+<script>
+window.PAGE = { id:'marine', title:'Marine', crumb:'Portfolio Voyage Analysis' };
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ "density": "comfortable", "accent": "azure", "sidebarExpanded": false, "showSparklines": true }/*EDITMODE-END*/;
+</script>
+<script src="shared/lucide-local.js"></script>
+<script src="shared/chrome.js?v=45"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/accessibility.js"></script>
+<script>
+const SC = window.sharedChrome;
+const DEFAULT_PF = { name:'Europe Shipping' };
+const PORTFOLIO = (() => { try { const r = sessionStorage.getItem('selectedPortfolio'); return r ? { ...DEFAULT_PF, ...JSON.parse(r) } : DEFAULT_PF; } catch (e) { return DEFAULT_PF; } })();
+/* Design-system chart palette: travelling = chart-cat-1, loitering = chart-cat-2, port time = chart-cat-3 */
+const COL = { voyage:'#1485c5', loiter:'#d97706', port:'#16a34a' };
+
+/* ── Data (from the proposal; monthly chart values read from the mock-up, approximate) ── */
+const STATS = [
+  ['Time in ports', '53 days', '61 days'], ['Time loitering', '97 days', '115 days'], ['Time travelled', '175 days', '190 days'],
+  ['No. of port calls', '54', '43'], ['Total voyage (NM)', '47.7K NM', '51.1K NM'],
+];
+const SPLIT = { 2026: { port:16.3, travel:53.9, loiter:29.9 }, 2025: { port:16.6, travel:51.9, loiter:31.4 } };
+const BUCKETS = {
+  values: { title:'Asset Values ($)', head:'Value (USD millions)', rows:[['<10',22,'100.0%'],['10–100',0,'—'],['100–300',0,'—'],['300–600',0,'—'],['Unknown',0,'—']] },
+  age:    { title:'Asset Age', head:'Age (years)', rows:[['<5',0,'—'],['5–10',1,'4.5%'],['10–20',20,'90.9%'],['20–30',1,'4.5%'],['30+',0,'—'],['Unknown',0,'—']] },
+  length: { title:'Asset Length (ft)', head:'Length (ft)', rows:[['<50',0,'—'],['50–82',1,'4.5%'],['82–115',20,'90.9%'],['115–164',1,'4.5%'],['164+',0,'—'],['Unknown',0,'—']] },
+};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHLY = {
+  voyage: [400,337,290,311,320,325,323,320,352,375,330,385],
+  loiter: [182,163,205,197,232,205,232,260,240,180,188,180],
+  port:   [ 85,104,170,135,113,111,110, 83, 52,113,128, 94],
+};
+const ASSET_COUNT = 22;
+const ASSETS = [
+  ['2025_Ardm_07','ARDMORE ENCOUNTER','9654579','538005093',66855.48,10.97,253.92,75.88,35.2,44],
+  ['2025_Ardm_01','ARDMORE CHEROKEE','9707845','538005865',52809.49,10.88,202.33,72.09,90.58,43],
+  ['2026','Macareo','9153056','775153000',30257.56,10.1,124.84,228.22,11.94,13],
+  ['2025_Ardm_18','ARDMORE SEAVANGUARD','9637088','538005249',56921.24,12.02,197.39,112.7,54.91,51],
+  ['2025_Ardm_20','ARDMORE SEAVENTURE','9539925','538004968',42643.86,11.06,160.63,162.77,41.6,41],
+  ['2025_Ardm_12','ARDMORE EXPLORER','9654581','538005088',47308.54,11.27,174.86,142.83,47.3,46],
+  ['2025_Ardm_02','ARDMORE CHEYENNE','9707857','538005866',55107.9,11.01,208.53,62.99,93.48,34],
+  ['2025_Ardm_10','Jag Prabhu','9654787','538005094',54461.73,11.04,205.54,103.79,55.67,44],
+  ['2025_Ardm_13','ARDMORE EXPORTER','9654775','538005089',56267.41,11.19,209.52,99.81,55.67,54],
+  ['2025_Ardm_06','ARDMORE DEFENDER','9707390','538005869',49124.04,11.72,174.58,91.69,98.73,126],
+];
+const COLS = [
+  ['policy','Policy number','text'],['name','Asset name','link'],['imo','IMO','text'],['mmsi','MMSI','text'],['dist','Distance (NM)','num2'],['speed','Avg speed (kn)','num2'],
+  ['voyage','Voyage duration (days)','num2'],['loiter','Loitering duration (days)','num2'],['portd','Port calls duration (days)','num2'],['calls','Port call count','num0'],
+];
+
+/* ── State ── */
+const S = { group:false, compare:false, agg:'totals', type:'duration', display:'bars', tab:'assets', q:'', sort:null, dir:1 };
+
+const fmt = (v, kind) => kind === 'num0' ? Math.round(v).toLocaleString('en-GB') : kind === 'num2' ? v.toLocaleString('en-GB', { minimumFractionDigits:2, maximumFractionDigits:2 }) : v;
+const sortIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>';
+
+function StatsCard() {
+  return `<section class="va-card mb-3" aria-labelledby="va-stats-title">
+    <div class="va-card-head"><h2 class="va-card-title" id="va-stats-title">Voyage Stats</h2></div>
+    <div class="va-stats" style="display:grid;grid-template-columns:minmax(320px,1.1fr) 1fr 1fr;gap:16px;align-items:center;padding:12px 16px;">
+      <table class="va-table"><thead><tr><th>Metric</th><th class="num">2026</th><th class="num">2025</th></tr></thead>
+        <tbody>${STATS.map(([k,a,b]) => `<tr><td>${k}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`).join('')}</tbody></table>
+      <div id="va-donut-2026" style="height:260px" aria-label="2026 voyage time split"></div>
+      <div id="va-donut-2025" style="height:260px" aria-label="2025 voyage time split"></div>
+    </div>
+  </section>`;
+}
+function BucketCard(b) {
+  return `<section class="va-card" aria-label="${b.title}">
+    <div class="va-card-head"><h2 class="va-card-title">${b.title}</h2></div>
+    <table class="va-table"><thead><tr><th>${b.head}</th><th class="num">No. of assets</th><th class="num">% of assets</th></tr></thead>
+      <tbody>${b.rows.map(([k,n,p]) => `<tr><td>${k}</td><td class="num${n ? '' : ' muted'}">${n}</td><td class="num${n ? '' : ' muted'}">${p}</td></tr>`).join('')}</tbody></table>
+  </section>`;
+}
+function ChartCard() {
+  const opt = (name, type, val, label, on) => `<label class="va-opt"><input type="${type}" name="${name}" value="${val}" ${on ? 'checked' : ''}>${label}</label>`;
+  return `<section class="va-card mb-3" aria-labelledby="va-chart-title">
+    <div class="va-card-head"><h2 class="va-card-title" id="va-chart-title">Voyage Chart: <span id="va-chart-sub">Duration totals</span></h2><span class="va-legend-note">2025 · ${ASSET_COUNT} assets</span></div>
+    <div id="va-chart" style="height:380px;padding:8px 8px 0"></div>
+    <form class="va-controls" id="va-controls" onsubmit="return false">
+      <fieldset><legend>Dates</legend><div class="va-opts">${opt('group','checkbox','1','Group by quarter',S.group)}${opt('compare','checkbox','1','Compare previous year',S.compare)}</div></fieldset>
+      <fieldset><legend>Aggregates</legend><div class="va-opts">${opt('agg','radio','totals','Totals',S.agg==='totals')}${opt('agg','radio','averages','Averages',S.agg==='averages')}</div></fieldset>
+      <fieldset><legend>Data type</legend><div class="va-opts">${opt('type','radio','duration','Duration',S.type==='duration')}${opt('type','radio','distance','Distance',S.type==='distance')}</div></fieldset>
+      <fieldset><legend>Display</legend><div class="va-opts">${opt('display','radio','bars','Bars',S.display==='bars')}${opt('display','radio','lines','Lines',S.display==='lines')}</div></fieldset>
+    </form>
+  </section>`;
+}
+function TableCard() {
+  return `<section class="va-card" aria-labelledby="va-table-title">
+    <div class="va-card-head" style="flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 class="va-card-title" id="va-table-title">Voyage Data Table</h2>
+        <div class="ds-tabs" role="tablist" aria-label="Table view">
+          <button class="ds-tab" role="tab" aria-selected="${S.tab==='assets'}" data-vtab="assets">Assets</button>
+          <button class="ds-tab" role="tab" aria-selected="${S.tab==='aggregates'}" data-vtab="aggregates">Aggregates</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="va-legend-note">2025-01-01 – 2025-12-31</span>
+        ${S.tab==='assets' ? `<input class="va-search" type="search" id="va-q" placeholder="Search assets" aria-label="Search assets" value="${S.q}">` : ''}
+        <button type="button" class="va-btn" data-download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download Asset Report</button>
+      </div>
+    </div>
+    <div id="va-table-body" style="overflow-x:auto">${S.tab==='assets' ? AssetsTable() : AggTable()}</div>
+  </section>`;
+}
+function rowsView() {
+  const q = S.q.trim().toLowerCase();
+  let rows = ASSETS.filter(r => !q || r.slice(0,4).some(v => String(v).toLowerCase().includes(q)));
+  if (S.sort != null) rows = rows.slice().sort((a,b) => (typeof a[S.sort] === 'number' ? a[S.sort] - b[S.sort] : String(a[S.sort]).localeCompare(String(b[S.sort]))) * S.dir);
+  return rows;
+}
+function AssetsTable() {
+  const rows = rowsView();
+  return `<table class="va-table" style="min-width:1320px"><thead><tr>${COLS.map(([k,l,kind],i) => `<th class="${kind.startsWith('num')?'num':''}" ${S.sort===i?`aria-sort="${S.dir>0?'ascending':'descending'}"`:''}><button class="va-sort${S.sort===i?' is-sorted':''}" data-sort="${i}">${l}${sortIcon}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.length ? rows.map(r => `<tr>${COLS.map(([k,l,kind],i) => kind==='link' ? `<td class="nowrap"><a href="VesselDetails.html">${r[i]}</a></td>` : `<td class="${kind.startsWith('num')?'num':''}">${fmt(r[i], kind)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${COLS.length}" style="text-align:center;color:#6b7280;padding:24px">No assets match “${S.q}”.</td></tr>`}</tbody></table>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:12px;color:#6b7280;border-top:1px solid #eceef2"><span>Showing ${rows.length ? 1 : 0}–${rows.length} of ${rows.length} assets</span><span>Sample of ${ASSETS.length} of ${ASSET_COUNT} assets</span></div>`;
+}
+function AggTable() {
+  const idx = [4,5,6,7,8,9];
+  const stat = i => { const v = ASSETS.map(r => r[i]); const sum = v.reduce((a,b)=>a+b,0); return { total: COLS[i][0]==='speed' ? null : sum, avg: sum / v.length, min: Math.min(...v), max: Math.max(...v) }; };
+  return `<table class="va-table"><thead><tr><th>Metric</th><th class="num">Total</th><th class="num">Average per asset</th><th class="num">Minimum</th><th class="num">Maximum</th></tr></thead>
+    <tbody>${idx.map(i => { const s = stat(i), k = COLS[i][2]; return `<tr><td>${COLS[i][1]}</td><td class="num${s.total==null?' muted':''}">${s.total==null?'—':fmt(s.total,k)}</td><td class="num">${fmt(s.avg,'num2')}</td><td class="num">${fmt(s.min,k)}</td><td class="num">${fmt(s.max,k)}</td></tr>`; }).join('')}</tbody></table>
+    <div style="padding:10px 16px;font-size:12px;color:#6b7280;border-top:1px solid #eceef2">Calculated from the ${ASSETS.length} assets listed under Assets.</div>`;
+}
+
+/* ── Charts ── */
+function donut(el, year) {
+  const d = SPLIT[year];
+  Highcharts.chart(el, {
+    chart:{ type:'pie', backgroundColor:'transparent', style:{ fontFamily:'Inter, sans-serif' }, spacing:[4,4,4,4] }, credits:{ enabled:false }, title:{ text:year, verticalAlign:'middle', y:-6, style:{ fontFamily:'Exo, Inter, sans-serif', fontSize:'18px', fontWeight:'700', color:'#111827' } },
+    accessibility:{ description:`${year}: travelling ${d.travel}%, loitering ${d.loiter}%, port visits ${d.port}% of voyage time.` },
+    tooltip:{ pointFormat:'<b>{point.y:.1f}%</b> of voyage time' },
+    plotOptions:{ pie:{ innerSize:'64%', borderWidth:2, borderColor:'#fff', showInLegend:true, dataLabels:{ enabled:false } } },
+    legend:{ labelFormat:'{name} <b>{y:.1f}%</b>', itemStyle:{ fontSize:'12px', fontWeight:'500', color:'#4b5563' }, symbolRadius:2 },
+    series:[{ name:year, data:[{ name:'Travelling', y:d.travel, color:COL.voyage }, { name:'Loitering', y:d.loiter, color:COL.loiter }, { name:'Port visits', y:d.port, color:COL.port }] }],
+  });
+}
+function chartData() {
+  const months = MONTHS.map(m => m + ' 2025');
+  const per = v => S.agg === 'averages' ? v / ASSET_COUNT : v;
+  let series = S.type === 'duration'
+    ? [['Total voyage duration', MONTHLY.voyage, COL.voyage], ['Total loitering duration', MONTHLY.loiter, COL.loiter], ['Total port calls duration', MONTHLY.port, COL.port]]
+    : [['Total voyage distance', MONTHLY.voyage.map(d => d * 264), COL.voyage], ['Total loitering distance', MONTHLY.loiter.map(d => d * 48), COL.loiter]];   /* sample: ~11 kn travelling, ~2 kn loitering */
+  if (S.agg === 'averages') series = series.map(([n, v, c]) => [n.replace('Total', 'Average'), v, c]);
+  let cats = months;
+  const group = v => [0,1,2,3].map(q => v.slice(q*3, q*3+3).reduce((a,b)=>a+b,0));
+  if (S.group) { cats = ['Q1 2025','Q2 2025','Q3 2025','Q4 2025']; series = series.map(([n, v, c]) => [n, group(v), c]); }
+  const out = series.map(([n, v, c]) => ({ name:n, color:c, data:v.map(x => +per(x).toFixed(1)) }));
+  if (S.compare) series.forEach(([n, v, c], si) => out.push({ name:n + ' (2024, sample)', color:c, opacity:.45, dashStyle:'ShortDash', linkedTo:undefined, data:v.map((x, i) => +(per(x) * (0.9 + 0.06 * Math.sin(i + si))).toFixed(1)) }));
+  return { cats, out };
+}
+function drawChart() {
+  const { cats, out } = chartData();
+  const unit = S.type === 'duration' ? 'days' : 'NM';
+  document.getElementById('va-chart-sub').textContent = `${S.type === 'duration' ? 'Duration' : 'Distance'} ${S.agg}`;
+  Highcharts.chart('va-chart', {
+    chart:{ type:S.display === 'bars' ? 'column' : 'line', backgroundColor:'transparent', style:{ fontFamily:'Inter, sans-serif' } }, credits:{ enabled:false }, title:{ text:null },
+    accessibility:{ description:`${S.type} ${S.agg} by ${S.group ? 'quarter' : 'month'} for 2025.` },
+    xAxis:{ categories:cats, lineColor:'#d1d5db', labels:{ style:{ fontSize:'12px', color:'#6b7280' } } },
+    yAxis:{ title:{ text:unit, style:{ color:'#6b7280' } }, gridLineColor:'#eceef2', labels:{ style:{ fontSize:'12px', color:'#6b7280' }, formatter(){ return Highcharts.numberFormat(this.value, 0, '.', ','); } } },
+    tooltip:{ shared:true, valueSuffix:' ' + unit, valueDecimals:1 },
+    legend:{ itemStyle:{ fontSize:'12px', fontWeight:'500', color:'#4b5563' }, symbolRadius:2 },
+    plotOptions:{ column:{ borderRadius:2, groupPadding:.12, pointPadding:.04, borderWidth:0 }, line:{ marker:{ radius:3 } } },
+    series:out,
+  });
+}
+
+/* ── Render ── */
+window.render = function() {
+  document.getElementById('app').innerHTML = `
+    ${SC.Sidebar()}
+    <div class="flex-1 min-w-0 flex flex-col" style="overflow:clip">
+      ${SC.Topbar()}
+      <main id="main-content" class="flex-1 min-w-0 overflow-y-auto scroll-thin bg-ink-100 px-4 lg:px-6 py-5">
+        <div class="mb-4">
+          <a href="MarinePortfolioDetails.html" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to Portfolio Details</a>
+          <h1 class="font-display text-ink-900" style="font-size:24px;line-height:32px;font-weight:600;margin:6px 0 0">Portfolio Voyage Analysis</h1>
+          <p class="text-ink-600" style="font-size:13px;margin:2px 0 0">${PORTFOLIO.name} · voyages, time at sea and port activity across the portfolio's assets</p>
+        </div>
+        ${StatsCard()}
+        <div class="va-grid-3 mb-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">${BucketCard(BUCKETS.values)}${BucketCard(BUCKETS.age)}${BucketCard(BUCKETS.length)}</div>
+        ${ChartCard()}
+        ${TableCard()}
+      </main>
+    </div>
+    ${SC.TweaksPanel()}`;
+  SC.wireChrome();
+  donut('va-donut-2026', 2026); donut('va-donut-2025', 2025); drawChart(); wire();
+};
+function redrawTable() { document.getElementById('va-table-body').innerHTML = S.tab === 'assets' ? AssetsTable() : AggTable(); wireTable(); }
+function wireTable() {
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const i = +b.dataset.sort; S.dir = S.sort === i ? -S.dir : 1; S.sort = i; redrawTable(); });
+}
+function wire() {
+  const f = document.getElementById('va-controls');
+  f.onchange = () => { S.group = f.group.checked; S.compare = f.compare.checked; S.agg = f.agg.value; S.type = f.type.value; S.display = f.display.value; drawChart(); };
+  document.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { S.tab = b.dataset.vtab; const card = b.closest('.va-card'); card.outerHTML = TableCard(); wire(); });
+  const q = document.getElementById('va-q'); if (q) q.oninput = () => { S.q = q.value; redrawTable(); };
+  wireTable();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => window.render()); else window.render();
+</script>
+</body>
+</html>
