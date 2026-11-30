@@ -668,7 +668,7 @@
 <script src="shared/lucide-local.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=44"></script>
+<script src="shared/chrome.js?v=45"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script>
@@ -3448,7 +3448,19 @@ const ASSOC_ROWS = [
 ];
 function InspectionTable() {
   // Sanction Compliance uses plain headers: no sorting on that tab
-  const plainHead = (label) => `<span class="text-xs font-semibold tracking-wider uppercase text-ink-500">${label}</span>`;
+  const SC_HEAD_TIPS = {
+    'Relationship': 'How this party is connected to the vessel: the vessel itself, its flag, owner, operator, managers, or a country linked to one of them.',
+    'Name': 'The vessel, company or country screened. Linked names open their details.',
+    'OFAC List': 'US Treasury, Office of Foreign Assets Control: Specially Designated Nationals (SDN) and other sanctions lists.',
+    'UN List': 'United Nations Security Council Consolidated Sanctions List.',
+    'EU List': 'European Union Consolidated List of persons, groups and entities subject to financial sanctions.',
+    'Australia List': 'Australian Government (DFAT) Consolidated List of sanctioned persons and entities.',
+    'OFSI List': 'UK HM Treasury, Office of Financial Sanctions Implementation: Consolidated List of Financial Sanctions Targets.',
+  };
+  const SC_LIST_NAMES = { ofac:'OFAC list', un:'UN list', eu:'EU list', aus:'Australia list', ofsi:'OFSI list' };
+  const scTip = (status, k) => status === 'warn' ? `Possible or partial match on the ${SC_LIST_NAMES[k]}: needs review.` : status ? `Positive match on the ${SC_LIST_NAMES[k]}.` : `No match on the ${SC_LIST_NAMES[k]}.`;
+  const withTip = (badge, text) => badge.replace('<span ', `<span data-tip="${text}" `);
+  const plainHead = (label) => `<span class="text-xs font-semibold tracking-wider uppercase text-ink-500" tabindex="0" data-tip="${SC_HEAD_TIPS[label] || ''}">${label}</span>`;
   const sortHead = (label) => `
   <button class="inline-flex items-start gap-1 text-left text-xs font-semibold tracking-wider uppercase text-ink-500 hover:text-ink-700">
     <span class="text-left">${label}</span>
@@ -3530,7 +3542,7 @@ function InspectionTable() {
             const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>Sanctioned</span>`;
             const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
             const LISTS = ['ofac','un','eu','aus','ofsi'];
-            const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge}</td>`).join('');
+            const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</td>`).join('');
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
             let out = '', zi = 0;
             SANCTION_COMPLIANCE.forEach((r, i) => {
@@ -3563,7 +3575,7 @@ function InspectionTable() {
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
             const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
             const LISTS = [['ofac','OFAC'],['un','UN'],['eu','EU'],['aus','Australia'],['ofsi','OFSI']];
-            const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt title="${lbl} sanctions list">${lbl}</dt><dd>${hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge}</dd></div>`).join('')}</dl>`;
+            const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt tabindex="0" data-tip="${SC_HEAD_TIPS[lbl + ' List'] || ''}">${lbl}</dt><dd>${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</dd></div>`).join('')}</dl>`;
             return SANCTION_COMPLIANCE.map((r, i) => {
               const open = state.scExpanded.has(i), kids = r.countries || [];
               const name = r.link ? `<a href="#" class="sc-link" onclick="event.preventDefault()">${r.name}</a>` : `<span class="text-ink-900 font-medium">${r.name}</span>`;

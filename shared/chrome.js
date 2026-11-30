@@ -1180,3 +1180,52 @@ window.sharedChrome = { Sidebar, Topbar, TweaksPanel, wireChrome, applyTweaks, s
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ---------------------------------------------------------------------------
+   Tooltips (Skytek DS · Tooltip): any element with data-tip="…".
+   Hover or keyboard focus shows it after 400 ms; it hides 100 ms after leaving.
+   Escape dismisses; pointer can move onto the tooltip (WCAG 1.4.13).
+   Screen readers get the same text as a description (aria-describedby).
+   --------------------------------------------------------------------------- */
+(function dsTooltips() {
+  if (window.__dsTooltips) return; window.__dsTooltips = true;
+  const css = document.createElement('style');
+  css.textContent = '.ds-tip{position:fixed;z-index:1300;max-width:240px;padding:6px 8px;border-radius:4px;background:#111827;color:#fff;font:500 12px/16px Inter,system-ui,sans-serif;box-shadow:0 6px 12px -2px rgba(15,23,42,.12),0 3px 6px -3px rgba(15,23,42,.10);pointer-events:auto;opacity:0;transition:opacity 140ms cubic-bezier(.16,1,.3,1)}' +
+    '.ds-tip.is-on{opacity:1}.ds-tip-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '[data-tip][tabindex]:focus-visible{outline:none;border-radius:4px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}';
+  document.head.appendChild(css);
+  let tip = null, target = null, tIn = 0, tOut = 0;
+  const descIds = new Map(); let srBox = null;
+  const describe = el => {                              /* screen-reader description, shared per text */
+    const text = el.getAttribute('data-tip'); if (!text || el.dataset.tipDesc) return;
+    if (!srBox) { srBox = document.createElement('div'); srBox.className = 'ds-tip-sr'; srBox.setAttribute('aria-hidden', 'false'); document.body.appendChild(srBox); }
+    let id = descIds.get(text);
+    if (!id) { id = 'ds-tip-' + descIds.size; const d = document.createElement('span'); d.id = id; d.textContent = text; srBox.appendChild(d); descIds.set(text, id); }
+    const cur = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+    if (!cur.includes(id)) el.setAttribute('aria-describedby', cur.concat(id).join(' '));
+    el.dataset.tipDesc = '1';
+  };
+  const place = () => {
+    if (!tip || !target) return;
+    const r = target.getBoundingClientRect(), t = tip.getBoundingClientRect(), gap = 8;
+    let top = r.top - t.height - gap; if (top < 4) top = r.bottom + gap;
+    let left = r.left + r.width / 2 - t.width / 2; left = Math.max(4, Math.min(left, innerWidth - t.width - 4));
+    tip.style.top = top + 'px'; tip.style.left = left + 'px';
+  };
+  const show = el => {
+    const text = el.getAttribute('data-tip'); if (!text) return;
+    clearTimeout(tOut); target = el;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'ds-tip'; tip.setAttribute('role', 'tooltip'); tip.addEventListener('mouseenter', () => clearTimeout(tOut)); tip.addEventListener('mouseleave', () => hide(100)); document.body.appendChild(tip); }
+    tip.textContent = text; tip.classList.remove('is-on'); place(); requestAnimationFrame(() => { place(); tip.classList.add('is-on'); });
+  };
+  const hide = (delay = 0) => { clearTimeout(tIn); clearTimeout(tOut); tOut = setTimeout(() => { if (tip) tip.classList.remove('is-on'); target = null; }, delay); };
+  const enter = e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (!el) return; describe(el); clearTimeout(tIn); clearTimeout(tOut); tIn = setTimeout(() => show(el), e.type === 'focusin' ? 0 : 400); };
+  const leave = e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (!el) return; if (e.relatedTarget && tip && tip.contains(e.relatedTarget)) return; hide(100); };
+  document.addEventListener('mouseover', enter); document.addEventListener('mouseout', leave);
+  document.addEventListener('focusin', enter); document.addEventListener('focusout', leave);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tip && tip.classList.contains('is-on')) hide(0); });
+  window.addEventListener('scroll', () => hide(0), true); window.addEventListener('resize', () => hide(0));
+  const prep = () => document.querySelectorAll('[data-tip]:not([data-tip-desc])').forEach(describe);
+  new MutationObserver(() => { clearTimeout(prep.t); prep.t = setTimeout(prep, 150); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prep); else prep();
+})();
