@@ -588,10 +588,16 @@
   #he-vessel-map .leaflet-bottom.leaflet-left { bottom:84px; left:2px; }
   #he-vessel-map .leaflet-bottom.leaflet-right { bottom:84px; right:2px; }
   /* Full screen (room permitting): legend + scale and the coordinates sit in the slider's row */
-  #he-vessel-tracking-card.is-fullscreen #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }   /* full screen: stacked legend */
-  @media (min-width:920px) {   /* stacked legend (145px) and coordinates (~170px) fit beside the 560px slider */
-    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }    /* scale's bottom aligned with the slider's */
-    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-right { bottom:27px; }   /* centred on the slider */
+  /* Legend stacked; legend + scale (left) and the coordinates (right) sit in the slider's row whenever the MAP is wide enough */
+  #he-map-wrapper { container-type:inline-size; container-name:hemap; }
+  #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }
+  @container hemap (min-width:830px) {    /* normal view: 480px slider */
+    #he-vessel-tracking-card:not(.is-fullscreen) #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }    /* scale's bottom aligned with the slider's */
+    #he-vessel-tracking-card:not(.is-fullscreen) #he-vessel-map .leaflet-bottom.leaflet-right { bottom:27px; }   /* centred on the slider */
+  }
+  @container hemap (min-width:920px) {    /* full screen: 560px slider */
+    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }
+    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-right { bottom:27px; }
   }
   #he-vessel-map .map-coords { margin:0 8px 4px 0 !important; background:rgba(255,255,255,.85); border:1px solid #d1d5db; border-radius:4px; padding:1px 8px; font-size:12px; line-height:1.3; color:#111827; font-variant-numeric:tabular-nums; white-space:nowrap; opacity:0; transition:opacity .15s; pointer-events:none; }
   #he-vessel-map .map-coords.is-on { opacity:1; }
