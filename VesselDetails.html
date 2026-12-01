@@ -493,12 +493,12 @@
   /* Fullscreen */
   #vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #vessel-tracking-card.is-fullscreen #map-wrapper { min-height:0; flex:1; }
-  #vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(640px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
+  #vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(560px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   .pulse-dot{width:7px;height:7px;border-radius:999px;background:#DC2626;flex-shrink:0;box-shadow:0 0 0 0 rgba(220,38,38,.6);animation:pulseDot 1.8s ease-out infinite;}
   @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}70%{box-shadow:0 0 0 6px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
   @media (prefers-reduced-motion: reduce){.pulse-dot{animation:none}}
   /* Timeline overlay */
-  .timeline-overlay { position:absolute; bottom:12px; left:50%; right:auto; transform:translateX(-50%); width:min(560px, calc(100% - 24px)); z-index:400; background:rgba(15,23,42,.82); border-radius:10px; padding:8px 12px; backdrop-filter:blur(4px); box-sizing:border-box; }   /* compact, centred */
+  .timeline-overlay { position:absolute; bottom:12px; left:50%; right:auto; transform:translateX(-50%); width:min(480px, calc(100% - 24px)); z-index:400; background:rgba(15,23,42,.82); border-radius:10px; padding:8px 12px; backdrop-filter:blur(4px); box-sizing:border-box; }   /* compact, centred */
   .timeline-track { position:relative; height:6px; background:rgba(255,255,255,.25); border-radius:999px; cursor:pointer; flex:1; }
   .timeline-fill  { position:absolute; left:0; top:0; bottom:0; background:var(--brand-500,#1485c5); border-radius:999px; pointer-events:none; }
   .timeline-thumb { position:absolute; top:50%; transform:translate(-50%,-50%); width:16px; height:16px; background:#fff; border:2px solid var(--brand-500,#1485c5); border-radius:999px; box-shadow:0 2px 4px 0 rgb(15 23 42 / .08), 0 1px 2px 0 rgb(15 23 42 / .06); pointer-events:none; cursor:grab; }
@@ -612,7 +612,7 @@
   .map-hint { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:450; padding:8px 14px; border-radius:8px; background:rgba(15,23,42,.82); color:#fff; font:500 13px/18px Inter,sans-serif; pointer-events:none; opacity:0; transition:opacity 200ms cubic-bezier(.16,1,.3,1); white-space:nowrap; }
   .map-hint.is-on { opacity:1; }
   .map-hint kbd { display:inline-block; min-width:20px; padding:0 6px; margin:0 2px; border:1px solid rgba(255,255,255,.45); border-radius:4px; font:600 12px/18px 'JetBrains Mono',ui-monospace,monospace; text-align:center; }
-  #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(640px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
+  #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(560px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   /* Voyage Track: timestamp points as direction chevrons (rotated to course over ground) */
   .trk-chev { display:grid; place-items:center; background:none; border:0; cursor:pointer; }
   .trk-chev > span { display:grid; place-items:center; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
