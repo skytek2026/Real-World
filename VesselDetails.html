@@ -493,12 +493,12 @@
   /* Fullscreen */
   #vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #vessel-tracking-card.is-fullscreen #map-wrapper { min-height:0; flex:1; }
-  #vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(720px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
+  #vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(640px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   .pulse-dot{width:7px;height:7px;border-radius:999px;background:#DC2626;flex-shrink:0;box-shadow:0 0 0 0 rgba(220,38,38,.6);animation:pulseDot 1.8s ease-out infinite;}
   @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}70%{box-shadow:0 0 0 6px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
   @media (prefers-reduced-motion: reduce){.pulse-dot{animation:none}}
   /* Timeline overlay */
-  .timeline-overlay { position:absolute; bottom:16px; left:12px; right:12px; z-index:400; background:rgba(15,23,42,.82); border-radius:12px; padding:12px 16px; backdrop-filter:blur(4px); }
+  .timeline-overlay { position:absolute; bottom:12px; left:50%; right:auto; transform:translateX(-50%); width:min(560px, calc(100% - 24px)); z-index:400; background:rgba(15,23,42,.82); border-radius:10px; padding:8px 12px; backdrop-filter:blur(4px); box-sizing:border-box; }   /* compact, centred */
   .timeline-track { position:relative; height:6px; background:rgba(255,255,255,.25); border-radius:999px; cursor:pointer; flex:1; }
   .timeline-fill  { position:absolute; left:0; top:0; bottom:0; background:var(--brand-500,#1485c5); border-radius:999px; pointer-events:none; }
   .timeline-thumb { position:absolute; top:50%; transform:translate(-50%,-50%); width:16px; height:16px; background:#fff; border:2px solid var(--brand-500,#1485c5); border-radius:999px; box-shadow:0 2px 4px 0 rgb(15 23 42 / .08), 0 1px 2px 0 rgb(15 23 42 / .06); pointer-events:none; cursor:grab; }
@@ -612,7 +612,7 @@
   .map-hint { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:450; padding:8px 14px; border-radius:8px; background:rgba(15,23,42,.82); color:#fff; font:500 13px/18px Inter,sans-serif; pointer-events:none; opacity:0; transition:opacity 200ms cubic-bezier(.16,1,.3,1); white-space:nowrap; }
   .map-hint.is-on { opacity:1; }
   .map-hint kbd { display:inline-block; min-width:20px; padding:0 6px; margin:0 2px; border:1px solid rgba(255,255,255,.45); border-radius:4px; font:600 12px/18px 'JetBrains Mono',ui-monospace,monospace; text-align:center; }
-  #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(720px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
+  #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(640px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   /* Voyage Track: timestamp points as direction chevrons (rotated to course over ground) */
   .trk-chev { display:grid; place-items:center; background:none; border:0; cursor:pointer; }
   .trk-chev > span { display:grid; place-items:center; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
@@ -5584,7 +5584,7 @@ function VesselTrackingCard() {
           <button type="button" class="tl-step" id="he-timeline-next" title="Step forward 1 hour" aria-label="Move vessel forward 1 hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
           <span id="he-tl-end" style="font-size:12px;color:#6b7280;white-space:nowrap;">${state.trackRange.end}</span>
         </div>
-        <div id="he-timeline-timestamp" style="font-size:12px;color:#6b7280;text-align:center;margin-top:4px;">Tue, 07 Oct 2025 09:00:00 GMT</div>
+        <div id="he-timeline-timestamp" style="font-size:11px;line-height:14px;color:#6b7280;text-align:center;margin-top:2px;">Tue, 07 Oct 2025 09:00:00 GMT</div>
       </div>
     </div>
   </div>`;
@@ -6222,6 +6222,9 @@ function initMap() {
   map.fitBounds(L.latLngBounds(route), { paddingTopLeft:[48,48], paddingBottomRight:[64,160], maxZoom:6, animate:false });
   map.setView(L.latLngBounds(route).getCenter(), map.getZoom() + 2, { animate:false });   // centred on the route
   map.panBy([0, 60], { animate:false });   // lift it clear of the timeline and legend along the bottom
+  window.__heMap = map;
+  setTimeout(() => heKeepVesselInView(false), 0);                       // the vessel starts inside the window
+  map.on('resize', () => setTimeout(() => heKeepVesselInView(false), 0));   // full screen, window resize
 
   // Origin / destination pins
   const pinIcon = (color) => L.divIcon({
@@ -6382,6 +6385,20 @@ function openTrackCalendar(anchor) {
 
 function _trpKey(e) { if (e.key === 'Escape') { const a = _trp && _trp.anchor; closeTrackCalendar(); (a || document.getElementById('he-hist-cal-btn'))?.focus(); } }
 
+/* Keep the vessel inside the visible map: pan just enough, clear of the controls drawn over the map */
+function heKeepVesselInView(animate) {
+  const map = window.__heMap, mk = window._vesselMarker__he;
+  if (!map || !mk || !map.panInside) return;
+  const box = map.getContainer().getBoundingClientRect(), card = document.getElementById('he-vessel-tracking-card');
+  const hidden = card && card.classList.contains('is-chrome-hidden');
+  let top = 24, left = 24, right = 24, bottom = 24;
+  if (!hidden) {
+    top = 64; left = 64; right = 64;                                   // full-screen / zoom (left) and map buttons (right)
+    const ov = card && card.querySelector('.timeline-overlay');
+    if (ov && ov.offsetParent) bottom = Math.max(24, box.bottom - ov.getBoundingClientRect().top + 16);   // above the slider
+  }
+  map.panInside(mk.getLatLng(), { paddingTopLeft:[left, top], paddingBottomRight:[right, bottom], animate:!!animate, duration:0.25 });
+}
 function heSetChromeHidden(v) {
   const card = document.getElementById('he-vessel-tracking-card'), live = document.getElementById('he-map-live');
   if (!card || card.classList.contains('is-chrome-hidden') === v) return;
@@ -6390,6 +6407,7 @@ function heSetChromeHidden(v) {
   card.classList.toggle('is-chrome-hidden', v);
   if (focusLost) document.getElementById('he-vessel-map')?.focus();   // focused control was hidden: keep focus on the map
   if (live) live.textContent = v ? 'Map controls hidden. Press H to show them.' : 'Map controls shown.';
+  if (!v) setTimeout(() => heKeepVesselInView(true), 0);              // controls back: keep the vessel clear of them
 }
 function closeTrackCalendar() {
   document.getElementById('he-trp')?.remove();
@@ -6542,6 +6560,7 @@ function wireTimeline() {
         const brg = Math.atan2((b[1] - a[1]) * Math.cos(lat), b[0] - a[0]) * 180 / Math.PI;
         const el = window._vesselMarker__he.getElement()?.querySelector('.vd-vessel');
         if (el) el.style.transform = `rotate(${brg}deg)`;
+        heKeepVesselInView(true);                                       // the vessel never leaves the window
       }
     }
   };
