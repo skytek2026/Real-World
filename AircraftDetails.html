@@ -76,6 +76,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=4"></script>
 <script>
 const SC = window.sharedChrome;
 const Ico = SC.I;
@@ -490,9 +491,18 @@ function initMap() {
       if (isFs) wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;';
       else wrap.style.cssText = 'height:340px;';
       acFsBtn.innerHTML = isFs ? MIN_ICO : MAX_ICO;
+      acChrome && acChrome.onFullscreen(isFs);
       setTimeout(() => acMap && acMap.invalidateSize(), 200);
     };
   }
+  /* Full screen: H hides / shows the map controls; Esc closes the menu, then leaves full screen (shared/map-chrome.js) */
+  const acWrap = document.getElementById('aircraft-map')?.parentElement, acLm = () => document.getElementById('map-layers-menu');
+  var acChrome = (window.MapChrome && acWrap && acFsBtn) ? MapChrome.attach({
+    key: 'aircraft', card: acWrap, stage: acWrap, fsClass: 'ac-is-fs', mapEl: document.getElementById('aircraft-map'),
+    isOpen: () => !!acLm() && !acLm().classList.contains('hidden'),
+    closeOpen: () => acLm()?.classList.add('hidden'),
+    exitFullscreen: () => acFsBtn.onclick(),
+  }) : null;
 
   /* Layers menu — matching Marine Dashboard pattern */
   const layersBtn  = document.getElementById('map-layers-btn');

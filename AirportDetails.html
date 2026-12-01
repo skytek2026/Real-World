@@ -148,6 +148,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=4"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script>
@@ -797,6 +798,14 @@ function initMap() {
   if(zin)  zin.innerHTML =`<span class="inline-flex items-center justify-center h-full w-full">${SC.I.plus}</span>`;
   if(zout) zout.innerHTML=`<span class="inline-flex items-center justify-center h-full w-full">${SC.I.minus}</span>`;
   wireMapControls();
+  /* Full screen: H hides / shows the map controls; Esc closes the menu, then leaves full screen (shared/map-chrome.js) */
+  const wrap = document.getElementById('airport-map-wrap'), lm = () => document.getElementById('ad-layers-menu');
+  window.__adChrome = (window.MapChrome && wrap) ? MapChrome.attach({
+    key: 'airport', card: wrap, stage: wrap, fsClass: 'ad-is-fs', mapEl: document.getElementById('airport-map'),
+    isOpen: () => !!lm() && !lm().classList.contains('hidden'),
+    closeOpen: () => lm()?.classList.add('hidden'),
+    exitFullscreen: () => document.getElementById('ad-fs-btn')?.click(),
+  }) : null;
 }
 
 /* Delegated map-control handler — attached once, survives re-renders. */
@@ -813,6 +822,7 @@ function wireMapControls() {
         const isFs = w.classList.toggle('ad-is-fs');
         w.style.cssText = isFs ? 'position:fixed;inset:0;z-index:9999;flex:none;' : '';
         fsBtn.innerHTML = isFs ? SC.I.minimize : SC.I.maximize;
+        window.__adChrome && window.__adChrome.onFullscreen(isFs);
         setTimeout(() => airportMap && airportMap.invalidateSize(), 200);
       }
       if (menu) menu.classList.add('hidden');
@@ -830,16 +840,7 @@ function wireMapControls() {
     }
     if (menu) menu.classList.add('hidden');
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const w = document.getElementById('airport-map-wrap');
-    if (w && w.classList.contains('ad-is-fs')) {
-      w.classList.remove('ad-is-fs'); w.style.cssText = '';
-      const fsBtn = document.getElementById('ad-fs-btn');
-      if (fsBtn) fsBtn.innerHTML = SC.I.maximize;
-      setTimeout(() => airportMap && airportMap.invalidateSize(), 200);
-    }
-  });
+  // Esc is handled by shared/map-chrome.js: it closes the Layers menu first, then leaves full screen
 }
 
 /* ---- Wiring ---- */
