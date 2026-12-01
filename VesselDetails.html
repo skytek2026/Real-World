@@ -6010,8 +6010,8 @@ function initMapEvents() {
   document.addEventListener('click', () => open(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
   sync();
-  // open by default; stays closed once closed (state.evMenuOpen survives page re-renders)
-  if (state.evMenuOpen !== false) requestAnimationFrame(() => open(true));
+  // closed by default (it covered the map, slider and coordinates on load); once opened it stays open across re-renders (state.evMenuOpen)
+  if (state.evMenuOpen === true) requestAnimationFrame(() => open(true));
 }
 
 let map = null;
