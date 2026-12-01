@@ -493,6 +493,7 @@
   /* Fullscreen */
   #vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #vessel-tracking-card.is-fullscreen #map-wrapper { min-height:0; flex:1; }
+  #vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(720px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   .pulse-dot{width:7px;height:7px;border-radius:999px;background:#DC2626;flex-shrink:0;box-shadow:0 0 0 0 rgba(220,38,38,.6);animation:pulseDot 1.8s ease-out infinite;}
   @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}70%{box-shadow:0 0 0 6px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
   @media (prefers-reduced-motion: reduce){.pulse-dot{animation:none}}
@@ -605,6 +606,7 @@
   #he-vessel-map .leaflet-tooltip-right::before { border-right-color:#111827 !important; }
   #he-vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #he-vessel-tracking-card.is-fullscreen #he-map-wrapper { min-height:0; flex:1; }
+  #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(720px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   /* Voyage Track: timestamp points as direction chevrons (rotated to course over ground) */
   .trk-chev { display:grid; place-items:center; background:none; border:0; cursor:pointer; }
   .trk-chev > span { display:grid; place-items:center; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
