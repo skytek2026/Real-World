@@ -313,6 +313,7 @@ html[data-theme="dark"] .map-filter-count { box-shadow:0 0 0 2px #161f2e; }
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=2"></script>
 <script>
 const SC = window.sharedChrome;
 const Ico = SC.I;
@@ -639,12 +640,20 @@ function initMap() {
       fsBtn.innerHTML = isFs ? Ico.minimize : Ico.maximize;
       fsBtn.title = isFs ? 'Exit fullscreen' : 'Toggle fullscreen';
       document.body.style.overflow = isFs ? 'hidden' : '';
+      mapChrome && mapChrome.onFullscreen(isFs);
       setTimeout(() => map.invalidateSize(), 260);
     };
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && container.classList.contains('is-fullscreen')) fsBtn.onclick();
-    });
   }
+  // Full screen: H hides / shows the map controls; Esc leaves full screen once no menu or drawer is open (shared/map-chrome.js)
+  const openMenus = () => container ? [...container.querySelectorAll('[id$="-menu"]')].filter(m => !m.classList.contains('hidden')) : [];
+  const mapChrome = (window.MapChrome && container) ? MapChrome.attach({
+    card: container,
+    stage: document.getElementById('prop-map').parentElement,
+    mapEl: document.getElementById('prop-map'),
+    isOpen: () => !!document.querySelector('#map-fdrawer.is-open') || openMenus().length > 0,
+    closeOpen: () => { if (typeof fdClose === 'function') fdClose(); openMenus().forEach(m => m.classList.add('hidden')); },
+    exitFullscreen: () => fsBtn.onclick(),
+  }) : null;
 
   // Map type selector
   const layersBtn = document.getElementById('map-layers-btn');

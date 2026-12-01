@@ -307,6 +307,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=2"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -581,6 +582,7 @@ let activeCovTab = 'CHW';
 let viewMode = 'Map';
 let rMap = null, rTile = null;
 let expandedRegions = new Set();
+let rgFs = false;   // map full screen; kept across re-renders (rc rebuilds the map container)
 let rMapType = 'satellite';
 let rLayersOpen = false;
 let regionsTab = 'My Monitored Regions';
@@ -1178,14 +1180,22 @@ function wire() {
   /* Regions fullscreen */
   const rgFsBtn = document.getElementById('rg-fs-btn');
   if (rgFsBtn) {
-    rgFsBtn.onclick = () => {
-      const mapParent = document.getElementById('regions-map').parentElement;
-      const isFs = mapParent.classList.toggle('rg-map-fs');
-      rgFsBtn.innerHTML = isFs
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 0-2-2h-3m-4 0H5a2 2 0 0 0-2 2v3"/></svg>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+    const mapParent = document.getElementById('regions-map').parentElement;
+    const setFs = (fs) => {
+      rgFs = fs; mapParent.classList.toggle('rg-map-fs', fs);
+      rgFsBtn.innerHTML = fs ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 0-2-2h-3m-4 0H5a2 2 0 0 0-2 2v3"/></svg>` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
       setTimeout(() => rMap && rMap.invalidateSize(), 200);
     };
+    if (rgFs) setFs(true);                                     // re-apply after a re-render
+    rgFsBtn.onclick = () => { setFs(!rgFs); rgChrome && rgChrome.onFullscreen(rgFs); };
+    // Full screen: H hides / shows the map controls; Esc leaves full screen once nothing is open (shared/map-chrome.js)
+    var rgChrome = window.MapChrome ? MapChrome.attach({
+      key: 'regions', card: mapParent, stage: mapParent, fsClass: 'rg-map-fs',
+      mapEl: document.getElementById('regions-map'),
+      isOpen: () => !!rLayersOpen || !!document.querySelector('#map-fdrawer.is-open'),
+      closeOpen: () => { if (typeof fdClose === 'function') fdClose(); if (rLayersOpen) { rLayersOpen = false; rc(); } },
+      exitFullscreen: () => { setFs(false); rgChrome && rgChrome.onFullscreen(false); },
+    }) : null;
   }
   /* Layers toggle */
   const layersBtn = document.getElementById('rg-layers-btn');
