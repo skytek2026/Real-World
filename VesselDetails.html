@@ -363,6 +363,7 @@
   .tl-step { width:26px; height:26px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:8px; background:rgba(255,255,255,.12); color:#e5e7eb; cursor:pointer; touch-action:manipulation; }
   .tl-step:hover:not(:disabled) { background:rgba(255,255,255,.22); color:#fff; }
   .tl-step:focus-visible { outline:2px solid var(--brand-400,#60a5fa); outline-offset:1px; }
+  .tl-step[aria-expanded="true"] { background:rgba(255,255,255,.22); color:#fff; }   /* slider date button while its picker is open */
   #tl-cal-btn:focus-visible { outline:2px solid var(--brand-400,#60a5fa); outline-offset:1px; }
   .pd-scroll { margin:0 0 8px; }
   #vessel-tracking-card > .flex-1.relative { border-radius:0 0 7px 7px; overflow:hidden; }
@@ -5564,7 +5565,7 @@ function VesselTrackingCard() {
       <!-- Timeline overlay -->
       <div class="timeline-overlay">
         <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" id="he-tl-cal-btn" class="hist-cal-btn" aria-haspopup="dialog" aria-expanded="false" data-tip="Change date range" aria-label="Date range ${histRangeAria()}. Change date range"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
+          <button type="button" id="he-tl-cal-btn" class="tl-step" aria-haspopup="dialog" aria-expanded="false" data-tip="Change date range" aria-label="Date range ${histRangeAria()}. Change date range"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
           <span id="he-tl-start" style="font-size:12px;color:#6b7280;white-space:nowrap;">${state.trackRange.start}</span>
           <button type="button" class="tl-step" id="he-timeline-prev" title="Step back 1 hour" aria-label="Move vessel back 1 hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
           <div class="timeline-track" id="he-timeline-slider" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="100">
