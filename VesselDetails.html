@@ -588,8 +588,9 @@
   #he-vessel-map .leaflet-bottom.leaflet-left { bottom:84px; left:2px; }
   #he-vessel-map .leaflet-bottom.leaflet-right { bottom:84px; right:2px; }
   /* Full screen (room permitting): legend + scale and the coordinates sit in the slider's row */
-  @media (min-width:1240px) {
-    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }    /* 60px stack, bottoms aligned with the slider */
+  #he-vessel-tracking-card.is-fullscreen #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }   /* full screen: stacked legend */
+  @media (min-width:920px) {   /* stacked legend (145px) and coordinates (~170px) fit beside the 560px slider */
+    #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }    /* scale's bottom aligned with the slider's */
     #he-vessel-tracking-card.is-fullscreen #he-vessel-map .leaflet-bottom.leaflet-right { bottom:27px; }   /* centred on the slider */
   }
   #he-vessel-map .map-coords { margin:0 8px 4px 0 !important; background:rgba(255,255,255,.85); border:1px solid #d1d5db; border-radius:4px; padding:1px 8px; font-size:12px; line-height:1.3; color:#111827; font-variant-numeric:tabular-nums; white-space:nowrap; opacity:0; transition:opacity .15s; pointer-events:none; }
@@ -611,6 +612,7 @@
   #he-vessel-map .leaflet-tooltip-right::before { border-right-color:#111827 !important; }
   #he-vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #he-vessel-tracking-card.is-fullscreen #he-map-wrapper { min-height:0; flex:1; }
+  #he-vessel-tracking-card.is-fullscreen { height:100vh !important; height:100dvh !important; }   /* beats the tablet rule that fixes the card at 440px */
   /* Full screen: H hides / shows every map overlay */
   #he-vessel-tracking-card.is-fullscreen.is-chrome-hidden #he-map-wrapper > :not(#he-vessel-map):not(#he-map-live) { display:none !important; }
   #he-vessel-tracking-card.is-fullscreen.is-chrome-hidden #he-vessel-map .leaflet-control-container { display:none; }
