@@ -5129,9 +5129,8 @@ const TR_PRESETS = [
   ['7d', 'Last 7 Days', () => [addDays(TODAY_ISO, -6), TODAY_ISO]],
   ['14d', 'Last 14 Days', () => [addDays(TODAY_ISO, -13), TODAY_ISO]],
   ['30d', 'Last 30 Days', () => [addDays(TODAY_ISO, -29), TODAY_ISO]],
-  ['90d', 'Last 90 Days', () => [addDays(TODAY_ISO, -89), TODAY_ISO]],
   ['6m', 'Last 6 Months', () => [addDays(addMonths(TODAY_ISO, -6), 1), TODAY_ISO]],
-  ['1y', 'Last Year', () => [addDays(addMonths(TODAY_ISO, -12), 1), TODAY_ISO]],
+  ['12m', 'Last 12 Months', () => [addDays(addMonths(TODAY_ISO, -12), 1), TODAY_ISO]],
   ['custom', 'Custom Range', null],
 ];
 const TR_MIN_ISO = addDays(addMonths(TODAY_ISO, -12), 1);   // ranges can reach back 12 months
@@ -6314,6 +6313,8 @@ const addMonths = (s, n) => { const d = fromIso(s); d.setUTCMonth(d.getUTCMonth(
 
 const TR_PRESETS = [
   ['today', 'Today', () => [TODAY_ISO, TODAY_ISO]],
+  ['7d', 'Last 7 Days', () => [addDays(TODAY_ISO, -6), TODAY_ISO]],
+  ['14d', 'Last 14 Days', () => [addDays(TODAY_ISO, -13), TODAY_ISO]],
   ['30d', 'Last 30 Days', () => [addDays(TODAY_ISO, -29), TODAY_ISO]],
   ['6m', 'Last 6 Months', () => [addDays(addMonths(TODAY_ISO, -6), 1), TODAY_ISO]],
   ['12m', 'Last 12 Months', () => [addDays(addMonths(TODAY_ISO, -12), 1), TODAY_ISO]],
