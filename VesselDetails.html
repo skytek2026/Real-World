@@ -588,10 +588,12 @@
   #he-vessel-map .leaflet-bottom.leaflet-left { bottom:84px; left:2px; }
   #he-vessel-map .leaflet-bottom.leaflet-right { bottom:84px; right:2px; }
   /* Full screen (room permitting): legend + scale and the coordinates sit in the slider's row */
-  /* Legend stacked; legend + scale (left) and the coordinates (right) sit in the slider's row whenever the MAP is wide enough */
+  /* Legend + scale (left) and the coordinates (right) sit in the slider's row whenever the MAP is wide enough; the legend stacks there
+     (and always in full screen). Narrower normal-view maps (tablet, phone) keep the one-line legend above the slider. */
   #he-map-wrapper { container-type:inline-size; container-name:hemap; }
-  #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }
+  #he-vessel-tracking-card.is-fullscreen #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }
   @container hemap (min-width:830px) {    /* normal view: 480px slider */
+    #he-vessel-tracking-card:not(.is-fullscreen) #he-vessel-map .track-legend { flex-direction:column; align-items:flex-start; gap:4px; }
     #he-vessel-tracking-card:not(.is-fullscreen) #he-vessel-map .leaflet-bottom.leaflet-left  { bottom:8px; }    /* scale's bottom aligned with the slider's */
     #he-vessel-tracking-card:not(.is-fullscreen) #he-vessel-map .leaflet-bottom.leaflet-right { bottom:27px; }   /* centred on the slider */
   }
