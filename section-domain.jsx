@@ -528,6 +528,35 @@ const MapToolbarPreview = () => (
   </div>
 );
 
+
+/* Map bottom row (v4.6.2): stacked legend + scale left, compact slider centre, coordinates right */
+const MapBottomRowPreview = () => (
+  <div role="img" aria-label="Example map bottom row: track legend and scale on the left, a 480 pixel timeline slider in the centre, pointer coordinates on the right"
+       style={{ position: "relative", height: 150, background: "var(--bg-canvas)", borderRadius: "var(--radius-md)", border: "1px solid var(--border-default)", overflow: "hidden" }}>
+    <div aria-hidden="true" style={{ position: "absolute", left: 10, bottom: 38, background: "var(--bg-surface)", border: "1px solid var(--border-default)", borderRadius: 8, padding: "8px 12px", display: "grid", gap: 4, fontSize: 12, boxShadow: "var(--card-shadow-rest)" }}>
+      {[["Service Speed", "var(--success-500)"], ["Low Speed", "var(--danger-500)"], ["No AIS", "repeating-linear-gradient(90deg,var(--slate-500) 0 4px,transparent 4px 8px)"]].map(([l, c]) => (
+        <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span style={{ width: 18, height: 3, borderRadius: 4, background: c }} />{l}</span>
+      ))}
+    </div>
+    <div aria-hidden="true" style={{ position: "absolute", left: 10, bottom: 8, fontSize: 12, padding: "1px 8px 2px", background: "rgba(255,255,255,.85)", border: "1px solid var(--slate-300)", borderBottom: "2px solid var(--slate-700)", borderRadius: 4 }}>300 km</div>
+    <div aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: 12, transform: "translateX(-50%)", width: "min(480px, calc(100% - 24px))", background: "rgba(15,23,42,.82)", borderRadius: 10, padding: "8px 12px", boxSizing: "border-box" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--slate-300)" }}>
+        <span style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(255,255,255,.12)", display: "grid", placeItems: "center", color: "#e5e7eb" }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <span>2026-08-31</span>
+        <span style={{ flex: 1, height: 6, borderRadius: 999, background: "rgba(255,255,255,.25)", position: "relative" }}>
+          <span style={{ position: "absolute", inset: "0 4% 0 0", borderRadius: 999, background: "var(--brand-500)" }} />
+          <span style={{ position: "absolute", top: "50%", left: "96%", width: 16, height: 16, transform: "translate(-50%,-50%)", borderRadius: 999, background: "#fff", border: "2px solid var(--brand-500)", boxSizing: "border-box" }} />
+        </span>
+        <span>2026-09-29</span>
+      </div>
+      <div style={{ fontSize: 11, lineHeight: "14px", color: "var(--slate-300)", textAlign: "center", marginTop: 2 }}>Mon, 28 Sep 2026 22:17:07 GMT</div>
+    </div>
+    <div aria-hidden="true" style={{ position: "absolute", right: 8, bottom: 30, fontSize: 12, padding: "1px 8px", background: "rgba(255,255,255,.85)", border: "1px solid var(--slate-300)", borderRadius: 4, fontVariantNumeric: "tabular-nums" }}>44.8125° N, 5.2163° W</div>
+  </div>
+);
+
 /* Filter menu: vessel/asset type toggle popover (mirrors map-filters-menu) */
 const FilterMenuPreview = () => {
   const [on, setOn] = React.useState(() => new Set(VESSEL_TYPE_PALETTE.map(t => t.k)));
@@ -928,6 +957,42 @@ export const propertyIcon = (color: string, glyph: string, alert = false) => L.d
       <p className="t-caption" style={{ marginTop: 8 }}>
         Menus open <em>left-of</em> their trigger (top-right controls open inward), 240 px wide, white surface, <code className="inline">--card-shadow-hover</code>, and dismiss on outside-click or <kbd>Esc</kbd>.
       </p>
+    </div>
+
+    <div className="subsection">
+      <h3 className="subsection-title">Full screen, the H toggle &amp; the bottom row</h3>
+      <p className="subsection-desc">
+        Every map shares one behaviour, provided by <code className="inline">shared/map-chrome.js</code>: Marine, Property, Aviation, Offshore, Regions, Ports, Weather,
+        Airport Details and Aircraft Details attach it, and the Vessel Details Voyage Track follows the same rules. Build new maps on it; never re-implement these keys per page.
+      </p>
+      <table className="spec-table">
+        <thead><tr><th style={{ width: 190 }}>Behaviour</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Full-screen layout</strong></td><td className="t-caption">The card covers the whole viewport (<code className="inline">position: fixed; inset: 0</code>, z-index 9999, no radius). Rows outside the map stage, such as the card title, keep their natural height; the map stage takes everything left. A class swap, not the browser Fullscreen API (no permission prompt).</td></tr>
+          <tr><td><strong>Hint</strong></td><td className="t-caption">Entering full screen shows “Press <kbd>H</kbd> to hide/show map controls” top-centre for 4 seconds: slate-900 at 82%, white 13/18 Inter 500, the key in a JetBrains Mono chip. The hint is <code className="inline">aria-hidden</code>; screen readers get the announcement below instead.</td></tr>
+          <tr><td><strong><kbd>H</kbd> toggle</strong></td><td className="t-caption">In full screen only, <kbd>H</kbd> hides or shows every overlay on the map: buttons, menus, Leaflet controls, legends, the slider. The map itself always stays. Ignored while typing in a field and with <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> or <kbd>Alt</kbd>. Hiding closes any open menu first.</td></tr>
+          <tr><td><strong>Announcements</strong></td><td className="t-caption">A polite live region says “Map controls hidden. Press H to show them.” or “Map controls shown.”</td></tr>
+          <tr><td><strong>Focus</strong></td><td className="t-caption">If the focused control is hidden, focus moves to the map element (given <code className="inline">tabindex="0"</code> if it has none), never to the page body.</td></tr>
+          <tr><td><strong><kbd>Esc</kbd> order</strong></td><td className="t-caption">The first <kbd>Esc</kbd> closes whatever is open (a menu, drawer or date picker). Only when nothing is open does <kbd>Esc</kbd> leave full screen. One press never does both.</td></tr>
+          <tr><td><strong>Leaving full screen</strong></td><td className="t-caption">Controls always come back; the hidden state never carries into the normal view. Inside full screen it survives page re-renders.</td></tr>
+          <tr><td><strong>Keep the vessel in view</strong></td><td className="t-caption">On load, on resize or full screen, on every slider step and when controls come back, the map pans just enough (<code className="inline">panInside</code>) to keep the vessel clear of the controls: 64px from the top, left and right while controls show, and 16px above the slider’s top edge; 24px all round when they are hidden. It never re-centres or zooms, so the operator keeps their framing.</td></tr>
+          <tr><td><strong>Compact slider</strong></td><td className="t-caption">Centred, 12px from the bottom, 480px wide in the normal view and 560px in full screen, never wider than the map minus 24px. Slate-900 at 82%, radius 10, padding 8/12. Left to right: the date-picker button (26px; opens the same range picker as the panel’s date button), start date, back one hour, the track, forward one hour, end date; the timestamp sits beneath in 11/14. Dates and timestamp are slate-300 (#D1D5DB, about 7:1 on the dark ground over any basemap); text-muted (#6B7280) is only about 2.3:1 there. The track is a <code className="inline">role="slider"</code> with the timestamp as its value text.</td></tr>
+          <tr><td><strong>Bottom row</strong></td><td className="t-caption">When there is room (map at least 830px wide in the normal view, 920px in full screen) the legend, stacked, and the scale sit at the left of the slider’s row with the scale’s bottom aligned to the slider’s, and the pointer coordinates sit at the right, centred on the slider. On narrower maps (tablet, phone) a one-line legend sits above the slider instead. Never put these over the map buttons.</td></tr>
+          <tr><td><strong>Coordinates</strong></td><td className="t-caption">Shown only while the pointer is over the map: “44.8125° N, 5.2163° W”, four decimals, hemisphere letters, tabular figures, white at 85% with a slate-300 border. <code className="inline">aria-live="off"</code>: it would otherwise chatter on every mouse move.</td></tr>
+        </tbody>
+      </table>
+      <MapBottomRowPreview />
+      <pre className="code" style={{ marginTop: 12 }}>{`const mc = MapChrome.attach({
+  card,            // element that gets the full-screen class
+  fsClass,         // default 'is-fullscreen'
+  key,             // remembers the hidden state across re-renders
+  stage,           // element holding the map and its overlays
+  mapEl,           // the Leaflet map element (always visible)
+  isOpen,          // () => true while a menu, drawer or picker is open
+  closeOpen,       // () => close them all
+  exitFullscreen,  // () => leave full screen
+});
+mc.onFullscreen(isFs);   // call from the page's full-screen button`}</pre>
     </div>
 
     <div className="subsection">

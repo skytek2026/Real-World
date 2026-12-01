@@ -311,6 +311,32 @@ const DateTimeSection = () => (
     </div>
 
     <div className="subsection">
+      <h3 className="subsection-title">Showing a date range</h3>
+      <p className="subsection-desc">
+        Wherever a chosen range is shown to a reader (a date-range button, a card subtitle, a report header) write it the same way: day, three-letter month, year,
+        with an arrow between the two dates. The year is written once when both dates share it, and on both dates when they differ.
+      </p>
+      <table className="spec-table">
+        <thead><tr><th style={{ width: 220 }}>Case</th><th style={{ width: 260 }}>Shown</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Same year</td><td><strong>31 Aug → 29 Sep 2026</strong></td><td className="t-caption">The start date drops its year.</td></tr>
+          <tr><td>Different years</td><td><strong>28 Dec 2025 → 03 Jan 2026</strong></td><td className="t-caption">Both years, always.</td></tr>
+          <tr><td>Same month</td><td><strong>01 Sep → 29 Sep 2026</strong></td><td className="t-caption">Never collapse to “1–29 Sep”; both dates stay complete.</td></tr>
+          <tr><td>Accessible name</td><td><code className="inline">Date range 31 Aug 2026 to 29 Sep 2026</code></td><td className="t-caption">Spoken in full: both years, and “to” in place of the arrow.</td></tr>
+          <tr><td>Machine-facing places</td><td><code className="inline">2026-08-31</code></td><td className="t-caption">Slider ends, exports, file names and filters use ISO dates instead.</td></tr>
+        </tbody>
+      </table>
+      <div className="grid-2" style={{ marginTop: 12, alignItems: "flex-start" }}>
+        <div className="callout">
+          <strong>Format.</strong> Two-digit day (<code className="inline">03</code>), English three-letter month with no full stop (<code className="inline">Sep</code>, never <code className="inline">Sept</code>), four-digit year. Dates are 13px bold and tabular; the arrow is the Lucide <code className="inline">arrow-right</code> icon at 16 × 12 in text-muted, <code className="inline">aria-hidden</code>, with 6px either side.
+        </div>
+        <div className="callout">
+          <strong>Why one rule.</strong> Operators compare ranges across cards and reports. A range that sometimes reads “Aug 31 – Sep 29” and sometimes “31/08–29/09” makes them stop and parse; one shape lets them read it at a glance.
+        </div>
+      </div>
+    </div>
+
+    <div className="subsection">
       <h3 className="subsection-title">Time picker</h3>
       <p className="subsection-desc">
         Segmented HH · MM · (SS) with explicit zone marker. Keyboard-first: arrow keys increment, tab moves between segments. Never a stepped dropdown.

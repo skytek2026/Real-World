@@ -38,6 +38,24 @@
 
 window.CHANGELOG_ENTRIES = [
   {
+    "version": "v4.6.2",
+    "dateISO": "2026-12-01T14:30:00Z",
+    "date": "01/12/2026",
+    "time": "14:30 UTC",
+    "updatedBy": "Claude",
+    "category": "Documentation",
+    "impact": "Documentation Only",
+    "summary": "Documents the shared map behaviour (full screen, H toggle, Esc order, compact slider, bottom row, keep-the-vessel-in-view), the date-range display rule, and the shared data-tip tooltip used on plain HTML pages.",
+    "changes": [
+      "Maps: new subsection “Full screen, the H toggle & the bottom row” covering shared/map-chrome.js: full-screen layout, the H hint, live-region announcements, focus handling, Esc order (close menus first, then leave full screen), restoring controls on exit, the keep-the-vessel-in-view rule, the 480px compact slider with its date-picker button, and legend / scale / coordinates in the slider row when the map is at least 830px wide (920px full screen). Includes a labelled preview and the MapChrome.attach API.",
+      "Date & time: new subsection “Showing a date range”: 31 Aug → 29 Sep 2026; both years when they differ; two-digit day and three-letter month; spoken as “Date range 31 Aug 2026 to 29 Sep 2026”; ISO in machine-facing places.",
+      "Tooltip: new section 12, “Plain HTML pages: data-tip”, documenting the shared tooltip in shared/chrome.js: 400ms open / instant on focus, 100ms close, hoverable, Esc, placement and flipping, aria-describedby descriptions, and the rule that a tip describes but never names.",
+      "Cache versions bumped for the three changed chapters and the changelog."
+    ],
+    "reason": "These behaviours shipped in the Real World product (Marine, Property, Aviation, Offshore, Regions, Ports, Weather, Airport, Aircraft and Vessel Details) without being written down, so new pages could not follow them.",
+    "affected": ["Maps & geospatial", "Date & time", "Tooltip", "shared/map-chrome.js", "shared/chrome.js"]
+  },
+  {
     "version": "v4.6.1",
     "dateISO": "2026-11-29T11:45:00Z",
     "date": "29/11/2026",

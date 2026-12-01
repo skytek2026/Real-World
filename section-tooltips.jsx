@@ -426,6 +426,37 @@ const TooltipSpec = () => (
       <strong>The tooltip test:</strong> hide every tooltip in the build and try to complete the task. If anything becomes
       impossible or ambiguous, that content was never tooltip content, promote it to a visible label, help text or an alert.
     </div>
+
+    {/* data-tip */}
+    <div className="subsection">
+      <h3 className="subsection-title"><span>Plain HTML pages: <code className="inline">data-tip</code></span><span className="ord">12</span></h3>
+      <p className="subsection-desc">
+        Pages without the React package (the Real World prototype pages) get the same tooltip from <code className="inline">shared/chrome.js</code>:
+        add <code className="inline">data-tip="…"</code> to any element. Nothing else to wire; elements added later are picked up automatically.
+      </p>
+      <pre className="code">{`<!-- Sanction Compliance: the badge names the result, the tip explains it -->
+<span class="badge badge--success" tabindex="0"
+      data-tip="No match on the OFAC list.">Ok</span>`}</pre>
+      <table className="spec-table" style={{ marginTop: 12 }}>
+        <thead><tr><th style={{ width: 170 }}>Behaviour</th><th>What the shared code does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Opening</strong></td><td className="t-caption">After 400ms of hover; at once on keyboard focus.</td></tr>
+          <tr><td><strong>Closing</strong></td><td className="t-caption">100ms after the pointer or focus leaves. The pointer can move onto the tip without it closing (WCAG 1.4.13, hoverable). <kbd>Esc</kbd> closes it at once; so do scrolling and resizing.</td></tr>
+          <tr><td><strong>Placement</strong></td><td className="t-caption">Above the trigger with an 8px gap, centred on it; flips below when it would come within 4px of the top; kept 4px inside the viewport’s sides.</td></tr>
+          <tr><td><strong>Look</strong></td><td className="t-caption">The Tooltip tokens: #111827 ground, white 12/16 Inter 500, radius 4, padding 6/8, max-width 240, tooltip shadow, 140ms fade. One shared element with <code className="inline">role="tooltip"</code> is reused for every tip.</td></tr>
+          <tr><td><strong>Screen readers</strong></td><td className="t-caption">Each distinct tip text gets one visually hidden description element, and every trigger with that text has its id added to <code className="inline">aria-describedby</code>; existing ids on the attribute are kept. This runs on load and again, debounced by 150ms, whenever the page adds elements.</td></tr>
+          <tr><td><strong>Focus ring</strong></td><td className="t-caption">A non-control given <code className="inline">tabindex="0"</code> so its tip is reachable by keyboard gets the standard brand-600 focus ring.</td></tr>
+        </tbody>
+      </table>
+      <div className="grid-2" style={{ marginTop: 12, alignItems: "flex-start" }}>
+        <div className="callout">
+          <strong>A tip describes; it does not name.</strong> The trigger still needs its own accessible name (visible text or <code className="inline">aria-label</code>). An icon-only button with only a <code className="inline">data-tip</code> has a description and no name.
+        </div>
+        <div className="callout warn">
+          <strong>Don’t</strong> put links, buttons or the only copy of essential information in a tip, and don’t add <code className="inline">data-tip</code> to something that already has a <code className="inline">title</code>: the reader would hear it twice.
+        </div>
+      </div>
+    </div>
   </>
 );
 
