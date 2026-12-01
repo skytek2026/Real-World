@@ -5564,6 +5564,7 @@ function VesselTrackingCard() {
       <!-- Timeline overlay -->
       <div class="timeline-overlay">
         <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="he-tl-cal-btn" class="hist-cal-btn" aria-haspopup="dialog" aria-expanded="false" data-tip="Change date range" aria-label="Date range ${histRangeAria()}. Change date range"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
           <span id="he-tl-start" style="font-size:12px;color:#6b7280;white-space:nowrap;">${state.trackRange.start}</span>
           <button type="button" class="tl-step" id="he-timeline-prev" title="Step back 1 hour" aria-label="Move vessel back 1 hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
           <div class="timeline-track" id="he-timeline-slider" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="100">
@@ -6350,11 +6351,12 @@ function openTrackCalendar(anchor) {
   el.querySelector('.trp-preset.is-active, .trp-preset')?.focus();
 }
 
-function _trpKey(e) { if (e.key === 'Escape') { closeTrackCalendar(); document.getElementById('he-hist-cal-btn')?.focus(); } }
+function _trpKey(e) { if (e.key === 'Escape') { const a = _trp && _trp.anchor; closeTrackCalendar(); (a || document.getElementById('he-hist-cal-btn'))?.focus(); } }
 
 function closeTrackCalendar() {
   document.getElementById('he-trp')?.remove();
   document.getElementById('he-hist-cal-btn')?.setAttribute('aria-expanded', 'false');
+  document.getElementById('he-tl-cal-btn')?.setAttribute('aria-expanded', 'false');
   document.removeEventListener('keydown', _trpKey);
   window.removeEventListener('resize', placeTrackCalendar);
   _trp = null;
@@ -6369,7 +6371,8 @@ function placeTrackCalendar() {
     if (vw < 768) { el.style.maxHeight = Math.max(240, vh - top - 8) + 'px'; el.style.overflowY = 'auto'; }
     else if (top + hgt > vh - 8) top = Math.max(8, b.top - hgt - 6);
   } else {
-    left = Math.min(Math.max(8, b.right - w), vw - w - 8); top = b.top - hgt - 8;
+    left = _trp.anchor.id === 'he-tl-cal-btn' ? Math.min(Math.max(8, b.left), vw - w - 8) : Math.min(Math.max(8, b.right - w), vw - w - 8);   /* slider button: open rightwards over the map */
+    top = b.top - hgt - 8;
     if (top < 8) top = Math.min(b.bottom + 8, vh - hgt - 8);
   }
   el.style.left = Math.max(8, left) + 'px'; el.style.top = Math.max(8, top) + 'px';
@@ -6460,6 +6463,8 @@ function wireTimeline() {
   const endMs   = new Date(state.trackRange.end + 'T23:59:59Z').getTime();
   const histCal = document.getElementById('he-hist-cal-btn');
   if (histCal) histCal.onclick = e => { e.stopPropagation(); if (document.getElementById('he-trp')) { closeTrackCalendar(); return; } openTrackCalendar(histCal); };
+  const tlCal = document.getElementById('he-tl-cal-btn');   /* slider's date button opens the same picker, anchored above itself */
+  if (tlCal) tlCal.onclick = e => { e.stopPropagation(); const same = document.getElementById('he-trp') && _trp && _trp.anchor === tlCal; closeTrackCalendar(); if (!same) openTrackCalendar(tlCal); };
 
   function interpolateRoute(t) {
     const route = window._vesselRoute__he;
