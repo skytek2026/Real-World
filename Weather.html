@@ -104,6 +104,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=4"></script>
 <script src="shared/storm-track.js?v=5"></script>
 <script>
 const SC = window.sharedChrome;
@@ -339,6 +340,14 @@ function initMap() {
 
   // Wire fullscreen + layers menu via a single delegated handler (survives re-renders)
   wireMapControls();
+  /* Full screen: H hides / shows the map controls; Esc leaves full screen once the menu is closed (shared/map-chrome.js) */
+  const wrap = document.getElementById('wx-map-wrap'), lm = () => document.getElementById('wx-layers-menu');
+  window.__wxChrome = (window.MapChrome && wrap) ? MapChrome.attach({
+    key: 'weather', card: wrap, stage: wrap, fsClass: 'wx-is-fs', mapEl: document.getElementById('weather-map'),
+    isOpen: () => !!lm() && !lm().classList.contains('hidden'),
+    closeOpen: () => lm()?.classList.add('hidden'),
+    exitFullscreen: () => document.getElementById('wx-fs-btn')?.click(),
+  }) : null;
 }
 
 /* Delegated map-control handler — attached once, works regardless of how many
@@ -356,6 +365,7 @@ function wireMapControls() {
         const isFs = w.classList.toggle('wx-is-fs');
         w.style.cssText = isFs ? 'position:fixed;inset:0;z-index:9999;' : '';
         fsBtn.innerHTML = isFs ? SC.I.minimize : SC.I.maximize;
+        window.__wxChrome && window.__wxChrome.onFullscreen(isFs);
         setTimeout(() => wxMap && wxMap.invalidateSize(), 200);
       }
       if (menu) menu.classList.add('hidden');

@@ -106,6 +106,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=45"></script>
+<script src="shared/map-chrome.js?v=4"></script>
 <link rel="stylesheet" href="modals/modal-base.css?v=3" />
 <script src="modals/AddPortModal.js"></script>
 <script>
@@ -315,9 +316,18 @@ function initMap() {
       else       { mapWrap.style.cssText = ''; document.body.style.overflow = ''; }
       fsBtn.innerHTML = isFs ? Ico.minimize : Ico.maximize;
       fsBtn.title = isFs ? 'Exit fullscreen' : 'Toggle fullscreen';
+      portsChrome && portsChrome.onFullscreen(isFs);
       setTimeout(() => portsMap && portsMap.invalidateSize(), 200);
     });
   }
+  /* Full screen: H hides / shows the map controls; Esc leaves full screen once the menu is closed (shared/map-chrome.js) */
+  const wrap = document.getElementById('map-wrap'), lm = () => document.getElementById('layers-menu');
+  var portsChrome = (window.MapChrome && wrap && fsBtn) ? MapChrome.attach({
+    key: 'ports', card: wrap, stage: wrap, fsClass: 'ports-is-fs', mapEl: document.getElementById('ports-map'),
+    isOpen: () => !!lm() && !lm().classList.contains('hidden'),
+    closeOpen: () => lm()?.classList.add('hidden'),
+    exitFullscreen: () => fsBtn.click(),
+  }) : null;
 }
 
 /* ---- Content ---- */

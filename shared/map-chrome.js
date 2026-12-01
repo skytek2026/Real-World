@@ -52,7 +52,9 @@
       e.preventDefault(); set(!cur.card.classList.contains('mc-hidden'));
     } else if (e.key === 'Escape') {
       let open = false; try { open = !!(cur.isOpen && cur.isOpen()); } catch (err) {}
-      if (!open) { e.preventDefault(); cur.exitFullscreen(); }     // menus / drawers close first
+      e.preventDefault();
+      if (open) { try { cur.closeOpen && cur.closeOpen(); } catch (err) {} }   // first Esc closes menus / drawers / pickers
+      else cur.exitFullscreen();                                                // next Esc leaves full screen
     }
   }, true);
   window.MapChrome = {
