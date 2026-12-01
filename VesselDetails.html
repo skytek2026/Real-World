@@ -606,6 +606,15 @@
   #he-vessel-map .leaflet-tooltip-right::before { border-right-color:#111827 !important; }
   #he-vessel-tracking-card.is-fullscreen { position:fixed; inset:0; z-index:9999; border-radius:0; }
   #he-vessel-tracking-card.is-fullscreen #he-map-wrapper { min-height:0; flex:1; }
+  /* Full screen: H (or the eye button) hides every map overlay except the toggle */
+  #he-map-hide-btn { display:none; }
+  #he-vessel-tracking-card.is-fullscreen #he-map-hide-btn { display:inline-flex; }
+  #he-vessel-tracking-card.is-fullscreen.is-chrome-hidden #he-map-wrapper > :not(#he-vessel-map):not(#he-map-hide-btn):not(#he-map-live) { display:none !important; }
+  #he-vessel-tracking-card.is-fullscreen.is-chrome-hidden #he-vessel-map .leaflet-control-container { display:none; }
+  #he-vessel-tracking-card.is-chrome-hidden #he-map-hide-btn { background:var(--brand-050,#eff8fd); border-color:var(--brand-200,#b8ddf5); color:var(--brand-700,#0f6aa0); left:12px !important; }
+  .map-hint { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:450; padding:8px 14px; border-radius:8px; background:rgba(15,23,42,.82); color:#fff; font:500 13px/18px Inter,sans-serif; pointer-events:none; opacity:0; transition:opacity 200ms cubic-bezier(.16,1,.3,1); white-space:nowrap; }
+  .map-hint.is-on { opacity:1; }
+  .map-hint kbd { display:inline-block; min-width:20px; padding:0 6px; margin:0 2px; border:1px solid rgba(255,255,255,.45); border-radius:4px; font:600 12px/18px 'JetBrains Mono',ui-monospace,monospace; text-align:center; }
   #he-vessel-tracking-card.is-fullscreen .timeline-overlay { left:50%; right:auto; width:min(720px, calc(100% - 24px)); transform:translateX(-50%); }   /* full screen: compact, centred slider */
   /* Voyage Track: timestamp points as direction chevrons (rotated to course over ground) */
   .trk-chev { display:grid; place-items:center; background:none; border:0; cursor:pointer; }
@@ -5490,6 +5499,9 @@ function VesselTrackingCard() {
         <svg id="he-fs-expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
         <svg id="he-fs-collapse-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 0 2-2h3M3 16h3a2 2 0 0 0 2 2v3"/></svg>
       </button>
+      <button id="he-map-hide-btn" class="map-btn" type="button" aria-pressed="false" aria-label="Hide map controls (H)" data-tip="Hide controls (H)" style="position:absolute;top:12px;left:56px;z-index:401;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+      <span id="he-map-live" class="sr-only" aria-live="polite"></span>
+      <div id="he-map-hint" class="map-hint" aria-hidden="true">Press <kbd>H</kbd> to hide map controls</div>
       <!-- Right-side tools — top-right -->
       <div style="position:absolute;top:12px;right:12px;z-index:500;display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
         <div style="position:relative;">
@@ -6281,8 +6293,27 @@ function wireMapControls() {
       const isFs = cardEl.classList.toggle('is-fullscreen');
       if (expandIcon)   expandIcon.style.display   = isFs ? 'none' : '';
       if (collapseIcon) collapseIcon.style.display = isFs ? ''     : 'none';
+      if (!isFs) heSetChromeHidden(false);                     // controls always come back on leaving full screen
+      const hint = document.getElementById('he-map-hint');
+      if (hint) { clearTimeout(hint._t); hint.classList.toggle('is-on', isFs); if (isFs) hint._t = setTimeout(() => hint.classList.remove('is-on'), 4000); }
       setTimeout(() => map && map.invalidateSize(), 80);
     };
+  }
+  const hideBtn = document.getElementById('he-map-hide-btn');
+  if (hideBtn) hideBtn.onclick = e => { e.stopPropagation(); heSetChromeHidden(!document.getElementById('he-vessel-tracking-card').classList.contains('is-chrome-hidden')); };
+  if (!window.__heMapKeys) {                                    // once per page: H toggles controls, Esc leaves full screen
+    window.__heMapKeys = true;
+    document.addEventListener('keydown', e => {
+      const card = document.getElementById('he-vessel-tracking-card');
+      if (!card || !card.classList.contains('is-fullscreen')) return;
+      const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) {
+        e.preventDefault(); heSetChromeHidden(!card.classList.contains('is-chrome-hidden'));
+      } else if (e.key === 'Escape') {
+        const somethingOpen = document.getElementById('he-trp') || [...card.querySelectorAll('[role="menu"]')].some(m => !m.classList.contains('hidden'));
+        if (!somethingOpen) document.getElementById('he-vt-map-fullscreen')?.click();   // menus / picker close first
+      }
+    }, true);
   }
 
   if (layersBtn && layersMenu) {
@@ -6357,6 +6388,20 @@ function openTrackCalendar(anchor) {
 
 function _trpKey(e) { if (e.key === 'Escape') { const a = _trp && _trp.anchor; closeTrackCalendar(); (a || document.getElementById('he-hist-cal-btn'))?.focus(); } }
 
+const HE_EYE_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>', HE_EYE_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+function heSetChromeHidden(v) {
+  const card = document.getElementById('he-vessel-tracking-card'), btn = document.getElementById('he-map-hide-btn'), live = document.getElementById('he-map-live');
+  if (!card || card.classList.contains('is-chrome-hidden') === v) return;
+  if (v) { closeTrackCalendar(); card.querySelectorAll('[role="menu"]').forEach(m => m.classList.add('hidden')); document.getElementById('he-map-hint')?.classList.remove('is-on'); }
+  card.classList.toggle('is-chrome-hidden', v);
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(v));
+    btn.setAttribute('aria-label', (v ? 'Show' : 'Hide') + ' map controls (H)'); btn.dataset.tip = (v ? 'Show' : 'Hide') + ' controls (H)';
+    btn.innerHTML = v ? HE_EYE_ON : HE_EYE_OFF;
+    if (v && card.contains(document.activeElement) && document.activeElement !== btn) btn.focus();   // keep focus on a visible control
+  }
+  if (live) live.textContent = v ? 'Map controls hidden. Press H to show them.' : 'Map controls shown.';
+}
 function closeTrackCalendar() {
   document.getElementById('he-trp')?.remove();
   document.getElementById('he-hist-cal-btn')?.setAttribute('aria-expanded', 'false');
