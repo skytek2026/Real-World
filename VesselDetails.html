@@ -466,16 +466,16 @@
   .br-tbd-ico svg { width:20px; height:20px; }
   .nc-hint { font-weight:500; color:var(--text-muted,#6b7280); }
   .nc-hint:empty { display:none; }
-  .hist-range { width:100%; display:flex; align-items:center; gap:12px; padding:12px 12px; background:#fff; border:1px solid var(--border-default,#e5e7eb); border-radius:8px; cursor:pointer; text-align:left; font:inherit; box-shadow:none; transition:border-color 140ms cubic-bezier(.16,1,.3,1), box-shadow 140ms cubic-bezier(.16,1,.3,1), background 140ms; }
+  .hist-range { width:100%; display:flex; align-items:center; gap:10px; padding:10px 10px 10px 12px; background:#fff; border:1px solid var(--border-default,#e5e7eb); border-radius:8px; cursor:pointer; text-align:left; font:inherit; box-shadow:none; transition:border-color 140ms cubic-bezier(.16,1,.3,1), box-shadow 140ms cubic-bezier(.16,1,.3,1), background 140ms; }
   .hist-range:hover { border-color:var(--border-strong,#d1d5db); background:var(--slate-50,#f9fafb); }
   .hist-range:focus-visible, .hist-range[aria-expanded="true"] { outline:none; border-color:var(--brand-600,#1485c5); box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
-  .hist-range-ico { width:36px; height:36px; border-radius:8px; background:var(--brand-050,#eff6ff); color:var(--brand-700,#0f6aa0); display:grid; place-items:center; flex-shrink:0; }
+  .hist-range-ico { width:32px; height:32px; border-radius:8px; background:var(--brand-050,#eff6ff); color:var(--brand-700,#0f6aa0); display:grid; place-items:center; flex-shrink:0; }
   .hist-range-body { flex:1; min-width:0; display:grid; gap:4px; }
   .hist-range-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .hist-range-tag { font-size:12px; font-weight:600; color:var(--brand-700,#0f6aa0); }
   .hist-range-days { font-size:12px; color:var(--text-muted,#6b7280); }
-  .hist-range-dates { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .hist-range-v { font-size:14px; font-weight:700; color:var(--text-primary,#111827); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .hist-range-dates { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .hist-range-v { font-size:13px; font-weight:700; color:var(--text-primary,#111827); font-variant-numeric:tabular-nums; white-space:nowrap; }
   .hist-range-arrow { color:var(--text-muted,#9ca3af); flex-shrink:0; }
   .hist-range-chev { color:var(--text-muted,#6b7280); flex-shrink:0; transition:transform 200ms cubic-bezier(.16,1,.3,1); }
   .hist-range[aria-expanded="true"] .hist-range-chev { transform:rotate(180deg); }
@@ -4368,7 +4368,7 @@ function VesselTrackingCard() {
         <span class="hist-range-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>
         <span class="hist-range-body">
           <span class="hist-range-top"><span class="hist-range-tag">${histRangeLabel()}</span><span class="hist-range-days">${histRangeDays()}</span></span>
-          <span class="hist-range-dates"><span class="hist-range-v">${histFmt(state.trackRange.start)}</span><svg class="hist-range-arrow lucide lucide-arrow-right" width="16" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="hist-range-v">${histFmt(state.trackRange.end)}</span></span>
+          <span class="hist-range-dates"><span class="hist-range-v">${histFmtStart(state.trackRange.start, state.trackRange.end)}</span><svg class="hist-range-arrow lucide lucide-arrow-right" width="16" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="hist-range-v">${histFmt(state.trackRange.end)}</span></span>
         </span>
         <span class="hist-range-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
       </button>
@@ -4495,7 +4495,9 @@ function drawHistList() {
   w.innerHTML = HistListHtml(); wireHistList();
   if (state.histSel != null) markHistSel(state.histSel);
 }
-function histFmt(isoStr) { return new Date(isoStr + 'T00:00:00Z').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' }); }
+const HIST_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function histFmt(isoStr) { const d = new Date(isoStr + 'T00:00:00Z'); return String(d.getUTCDate()).padStart(2, '0') + ' ' + HIST_MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }   // 29 Sep 2026
+function histFmtStart(s, e) { return s.slice(0, 4) === e.slice(0, 4) ? histFmt(s).slice(0, -5) : histFmt(s); }   // same year: the start date drops its year
 function histRangeLabel() { const p = (typeof TR_PRESETS !== 'undefined') && TR_PRESETS.find(x => x[0] === state.trackRange.preset); return p ? p[1] : 'Custom Range'; }
 function histRangeDays() { const n = Math.round((new Date(state.trackRange.end) - new Date(state.trackRange.start)) / 864e5) + 1; return n + (n === 1 ? ' day' : ' days') + (state.trackRange.detailed ? ' · Detailed track' : ''); }
 function histRangeAria() { return histFmt(state.trackRange.start) + ' to ' + histFmt(state.trackRange.end); }
@@ -5639,7 +5641,9 @@ function drawHistList() {
   if (state.histSel != null) markHistSel(state.histSel);
 }
 
-function histFmt(isoStr) { return new Date(isoStr + 'T00:00:00Z').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' }); }
+const HIST_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function histFmt(isoStr) { const d = new Date(isoStr + 'T00:00:00Z'); return String(d.getUTCDate()).padStart(2, '0') + ' ' + HIST_MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }   // 29 Sep 2026
+function histFmtStart(s, e) { return s.slice(0, 4) === e.slice(0, 4) ? histFmt(s).slice(0, -5) : histFmt(s); }   // same year: the start date drops its year
 
 function histRangeLabel() { const p = (typeof TR_PRESETS !== 'undefined') && TR_PRESETS.find(x => x[0] === state.trackRange.preset); return p ? p[1] : 'Custom Range'; }
 
@@ -5655,7 +5659,7 @@ function HistoricalEventsCard() {
         <span class="hist-range-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>
         <span class="hist-range-body">
           <span class="hist-range-top"><span class="hist-range-tag">${histRangeLabel()}</span><span class="hist-range-days">${histRangeDays()}</span></span>
-          <span class="hist-range-dates"><span class="hist-range-v">${histFmt(state.trackRange.start)}</span><svg class="hist-range-arrow lucide lucide-arrow-right" width="16" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="hist-range-v">${histFmt(state.trackRange.end)}</span></span>
+          <span class="hist-range-dates"><span class="hist-range-v">${histFmtStart(state.trackRange.start, state.trackRange.end)}</span><svg class="hist-range-arrow lucide lucide-arrow-right" width="16" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="hist-range-v">${histFmt(state.trackRange.end)}</span></span>
         </span>
         <span class="hist-range-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
       </button>
