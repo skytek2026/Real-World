@@ -1,6 +1,8 @@
 /* ---------------------------------------------------------------------------
    Map chrome toggle (Skytek DS). In full screen, H hides / shows every overlay
    on a map (buttons, menus, Leaflet controls, legends, sliders); Esc leaves
+   full screen once no menu or drawer is open. It also gives every attached
+   map a correct full-screen card (whole viewport; map fills what is left);
    full screen once no menu or drawer is open. Hint, screen-reader
    announcements and focus handling included.
 
@@ -20,6 +22,9 @@
   if (window.MapChrome) return;
   const css = document.createElement('style');
   css.textContent =
+    '.mc-card.mc-fs{position:fixed !important;inset:0 !important;margin:0 !important;width:auto !important;height:100vh !important;min-height:0 !important;max-height:none !important;z-index:9999 !important;border-radius:0 !important;border:0 !important;display:flex !important;flex-direction:column !important}' +
+    '.mc-card.mc-fs > .mc-stage{flex:1 1 auto !important;height:auto !important;min-height:0 !important;position:relative}' +
+    '.mc-card.mc-fs > :not(.mc-stage){flex:0 0 auto}' +
     '.mc-hidden .mc-stage > :not(.mc-map):not(.mc-live),.mc-hidden.mc-stage > :not(.mc-map):not(.mc-live){display:none !important}' +
     '.mc-hidden .mc-map .leaflet-control-container{display:none}' +
     '.mc-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
@@ -52,7 +57,8 @@
   }, true);
   window.MapChrome = {
     attach(o) {
-      o.stage.classList.add('mc-stage'); o.mapEl.classList.add('mc-map');
+      o.stage.classList.add('mc-stage'); o.mapEl.classList.add('mc-map'); o.card.classList.add('mc-card');
+      o.card.classList.toggle('mc-fs', isFs(o));                       // full-screen card geometry
       o.live = o.stage.querySelector(':scope > .mc-live') || Object.assign(document.createElement('span'), { className: 'mc-live' });
       o.live.setAttribute('aria-live', 'polite'); o.stage.appendChild(o.live);
       o.hint = o.stage.querySelector(':scope > .mc-hint') || Object.assign(document.createElement('div'), { className: 'mc-hint' });
@@ -61,6 +67,7 @@
       if (o.key && remembered[o.key] && isFs(o)) o.card.classList.add('mc-hidden');   // re-rendered while hidden
       return {
         onFullscreen(fs) {
+          o.card.classList.toggle('mc-fs', fs);
           if (!fs) { set(false); if (o.key) remembered[o.key] = false; }   // controls always return on leaving full screen
           clearTimeout(o.hint._t); o.hint.classList.toggle('is-on', fs);
           if (fs) o.hint._t = setTimeout(() => o.hint.classList.remove('is-on'), 4000);
