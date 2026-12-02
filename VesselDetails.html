@@ -1212,7 +1212,6 @@ function VesselDetailsCard() {
   const topTabs = [
     { k:'Vessel Details',  short:'Vessel',  icon:'ship'   },
     { k:'Company Details', short:'Company', icon:'office', badge:'i' },
-    { k:'Policy Details',  short:'Policy',  icon:'fileText' },
   ];
   
   const row = (label, value, isBold) => `
@@ -1275,24 +1274,22 @@ function VesselDetailsCard() {
         ${row('DOC Company:', ent('Scorpio Marine Management (India) Private Limited', ['in']), true)}`;
         })()}
       </div>`;
-  } else if (state.topTab === 'Policy Details') {
-    body = PolicyDetailsTable();
   }
 
   return `
   <div class="bg-white rounded-lg border border-ink-200 shadow-card flex flex-col h-full">
-    <div class="px-4 py-3 border-b border-ink-200 shrink-0 vd-tabs-host">
+    <div class="px-4 py-3 border-b border-ink-200 shrink-0 vd-tabs-host flex flex-col justify-center" style="min-height:69px">
       ${tabs(topTabs, state.topTab, 'data-top-tab', true)}
     </div>
-    <div class="${state.topTab === 'Policy Details' ? 'pd-scroll' : 'p-4'} flex-1 min-h-0 overflow-auto scroll-thin vd-kv-host">
+    <div class="p-4 flex-1 min-h-0 overflow-auto scroll-thin vd-kv-host">
       ${body}
     </div>
     ${footer}
   </div>`;
 }
 
-/* Policy Details table (fields as rows, portfolios as columns; sticky first column). Shown in the
-   Vessel Details card's "Policy Details" tab; PolicyDetailsCard() is no longer placed on the page. */
+/* Policy Details table (fields as rows, portfolios as columns; sticky first column).
+   Shown in its own Policy Details card, second in the top row. */
 function PolicyDetailsTable() {
   return `
       ${(() => {
@@ -1325,7 +1322,7 @@ function PolicyDetailsCard() {
   return `
   <div class="bg-white rounded-lg border border-ink-200 shadow-card flex flex-col h-full">
     <div class="px-4 py-3 border-b border-ink-200 shrink-0">
-      <div class="text-sm font-semibold text-ink-900">Policy Details</div>
+      <h2 class="h-11 flex items-center gap-2 text-sm font-semibold text-ink-900"><span class="inline-flex text-brand-700 [&_svg]:h-4 [&_svg]:w-4" aria-hidden="true">${SC.I.fileText || ''}</span>Policy Details</h2>
     </div>
     <div class="flex-1 min-h-0 overflow-auto scroll-thin pd-scroll">
       ${PolicyDetailsTable()}
@@ -4364,10 +4361,11 @@ function HistoricalDetailsBody() {
 function Content() {
   return `
   <div class="px-4 lg:px-6 py-4 space-y-3">
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-3 vessel-top-section">
-      <div class="md:col-span-12 xl:col-span-5" style="height:400px;">${VesselDetailsCard()}</div>
-      <div class="md:col-span-6 xl:col-span-3" style="height:400px;">${PortCallsCard()}</div>
-      <div class="md:col-span-6 xl:col-span-4" style="height:400px;">${CasualtyRiskCardCopy8()}</div>
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_minmax(0,0.95fr)_minmax(0,1.25fr)] gap-3 vessel-top-section">
+      <div style="height:400px;">${VesselDetailsCard()}</div>
+      <div style="height:400px;">${PolicyDetailsCard()}</div>
+      <div style="height:400px;">${PortCallsCard()}</div>
+      <div style="height:400px;">${CasualtyRiskCardCopy8()}</div>
     </section>
     <section>
       ${InspectionTable()}
@@ -5645,6 +5643,7 @@ window.render = function render() {
       } else { render(); }
     });
   };
+  if (state.topTab === 'Policy Details') state.topTab = 'Vessel Details';   // Policy has its own card now
   wireTab('data-top-tab',         'topTab');
   wireTab('data-top-right-tab',   'topRightTab');
   wireTab('data-top-right-tab-copy', 'topRightTabCopy');

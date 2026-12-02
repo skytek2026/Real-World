@@ -111,8 +111,11 @@
   .ds-card-foot{padding:12px 16px;border-top:1px solid #ECEEF2;background:#F9FAFB;display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-shrink:0;border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;}
   .ds-card-foot--end{justify-content:flex-end;}
   .ds-card-foot--center{justify-content:center;}
+  .mr-group{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#f9fafb;border-bottom:1px solid #eceef2;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+  .mr-group-n{display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:999px;background:#eceef2;color:#4b5563;text-align:center;letter-spacing:0}
   .ds-foot-btn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;text-decoration:none;}
   .ds-foot-btn:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
+  .ds-foot-btn.is-disabled{color:#9ca3af;cursor:not-allowed;background:transparent}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
 </style>
 
@@ -312,6 +315,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 const SC = window.sharedChrome;
 
 /* ── Data ─────────────────────────────────────────────────────────────────── */
+const MAX_MY_REGIONS = 10;   // a user can create at most 10 of their own regions
 const TABS_DATA = {
   marine: {
     label:'Marine',
@@ -334,12 +338,6 @@ const TABS_DATA = {
         {name:'Red Sea Corridor',              exposure:'$3.1M'},
         {name:'Gulf of Aden',                  exposure:'$2.8M'},
         {name:'Black Sea Eastern Zone',        exposure:'$1.8M'},
-      ]},
-      {id:'country-fee', name:'Country Fee',    count:646,  exposure:'$11.4B',  sub:[
-        {name:'UK Continental Shelf',          exposure:'$4.8B'},
-        {name:'Norwegian Territorial Waters',  exposure:'$3.2B'},
-        {name:'Mediterranean Zone',            exposure:'$2.1B'},
-        {name:'Baltic Sea Region',             exposure:'$1.3B'},
       ]},
     ],
     realRegions:[
@@ -585,7 +583,6 @@ let expandedRegions = new Set();
 let rgFs = false;   // map full screen; kept across re-renders (rc rebuilds the map container)
 let rMapType = 'satellite';
 let rLayersOpen = false;
-let regionsTab = 'My Monitored Regions';
 // Map filter (Region Source): which sets of regions are drawn. Both = unfiltered.
 // Map filter: main regions (the two groups the map draws) with their sub-regions (each region on the map).
 // Stored as the regions that are UNticked, so switching tabs (each has its own monitored regions) stays correct.
@@ -822,49 +819,50 @@ function initMap() {
 
 /* ── Panels ───────────────────────────────────────────────────────────────── */
 function PanelMyRegions(d) {
-  const CHEV = (open) => `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .15s;transform:${open?'rotate(90deg)':'rotate(0)'};flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg>`;
+  /* One card, two groups: the user's own regions, then the Skytek regions they monitor */
+  const groupHead = (id, label, n, col) => `<div class="mr-group" id="${id}" role="heading" aria-level="3">
+      <span>${label} <span class="mr-group-n">${n}</span></span><span>${col}</span>
+    </div>`;
   return `
   <div class="info-panel" style="flex:1;min-width:0;padding:0;display:flex;flex-direction:column;overflow:hidden">
-    <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <div class="rtabs" id="rg-mytabs">
-        <span class="rtab-pill is-init" id="rg-mytabs-pill"></span>
-        ${[['My Monitored Regions','My Regions'],['Skytek Regions','Skytek Regions']].map(([t,short]) => `<button class="rtab" aria-selected="${regionsTab===t}" data-regions-tab="${t}"><span class="rtab-label">${short}</span></button>`).join('')}
+    <div style="padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
+      <div style="font-size:14px;font-weight:700;color:#111827">My Monitored Regions</div>
+    </div>
+    <div style="flex:1;min-height:0;overflow-y:auto;max-height:392px" class="scroll-thin">
+      <div role="group" aria-labelledby="mr-g-mine">
+        ${groupHead('mr-g-mine', 'My Regions', `${d.myRegions.length} / ${MAX_MY_REGIONS}`, 'Threshold / Exposure')}
+        <div style="padding:0 16px">
+        ${d.myRegions.map(r => {
+          const open = expandedRegions.has(r.id);
+          const hasSub = r.sub && r.sub.length > 0;
+          return `<div class="r-row" data-folder="${r.id}" style="cursor:${hasSub?'pointer':'default'}">
+            <span style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+              ${open && hasSub ? FOLDER_OPEN_SVG : FOLDER_SVG}
+            </span>
+            <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
+            <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
+          </div>
+          ${open && hasSub ? r.sub.map(s => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 12px;border-bottom:1px solid #f9fafb;font-size:14px">
+            <span style="width:12px;height:1px;background:#e5e7eb;flex-shrink:0"></span>
+            <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer" data-region-link="${s.name.replace(/"/g,'&quot;')}">${s.name}</span>
+            <span style="color:#6b7280;font-variant-numeric:tabular-nums;font-size:12px">${s.exposure}</span>
+          </div>`).join('') : ''}`;
+        }).join('')}
+        </div>
+      </div>
+      <div role="group" aria-labelledby="mr-g-skytek">
+        ${groupHead('mr-g-skytek', 'Skytek Regions', SKYTEK_REGION_LIST.length, 'Our Exposure')}
+        <div style="padding:0 16px">
+        ${SKYTEK_REGION_LIST.map(r => `<div class="r-row" style="cursor:default">
+          <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-region-link="${r.name}">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
+          <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
+        </div>`).join('')}
+        </div>
       </div>
     </div>
-    ${regionsTab === 'Skytek Regions' ? `
-    <div style="padding:8px 16px;display:flex;justify-content:space-between;font-size:12px;color:#6b7280;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <span>Name</span><span>Our Exposure</span>
-    </div>
-    <div style="flex:1;min-height:0;overflow-y:auto;padding:0 16px;max-height:392px" class="scroll-thin">
-      ${SKYTEK_REGION_LIST.map(r => `<div class="r-row" style="cursor:default">
-        <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-region-link="${r.name}">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
-        <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
-      </div>`).join('')}
-    </div>` : `
-    <div style="padding:8px 16px;display:flex;justify-content:space-between;font-size:12px;color:#6b7280;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <span>Name</span><span style="text-align:right;margin-left:12px">Threshold / Exposure</span>
-    </div>
-    <div style="flex:1;min-height:0;overflow-y:auto;padding:0 16px;max-height:392px" class="scroll-thin">
-      ${d.myRegions.map(r => {
-        const open = expandedRegions.has(r.id);
-        const hasSub = r.sub && r.sub.length > 0;
-        return `<div class="r-row" data-folder="${r.id}" style="cursor:${hasSub?'pointer':'default'}">
-          <span style="display:flex;align-items:center;gap:4px;flex-shrink:0">
-            ${open && hasSub ? FOLDER_OPEN_SVG : FOLDER_SVG}
-          </span>
-          <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
-          <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
-        </div>
-        ${open && hasSub ? r.sub.map(s => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 12px;border-bottom:1px solid #f9fafb;font-size:14px">
-          <span style="width:12px;height:1px;background:#e5e7eb;flex-shrink:0"></span>
-          <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer" data-region-link="${s.name.replace(/"/g,'&quot;')}">${s.name}</span>
-          <span style="color:#6b7280;font-variant-numeric:tabular-nums;font-size:12px">${s.exposure}</span>
-        </div>`).join('') : ''}`;
-      }).join('')}
-    </div>`}
     <div class="ds-card-foot ds-card-foot--center">
-      ${regionsTab === 'Skytek Regions'
-        ? `<a href="CreateNewMarineRegion.html" class="ds-foot-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Configure Regions</a>`
+      ${d.myRegions.length >= MAX_MY_REGIONS
+        ? `<span class="ds-foot-btn is-disabled" role="link" aria-disabled="true" title="You have reached the limit of ${MAX_MY_REGIONS} regions. Remove one to add another."><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Region</span>`
         : `<a href="CreateNewMarineRegion.html" class="ds-foot-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Region</a>`}
     </div>
   </div>`;
@@ -904,7 +902,7 @@ function PanelRealWorldRegions(d) {
 function PanelStats(d) {
   const s = d.stats[activeCovTab] || Object.values(d.stats)[0];
   return `
-  <div class="info-panel" style="flex:2;min-width:0;min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden">
+  <div class="info-panel" style="flex:1;min-width:0;min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden">
     <div style="font-size:14px;font-weight:700;color:#111827;padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">${d.statsTitle}</div>
     <div style="padding:16px 16px 0;flex-shrink:0">
     <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Date Range:</div>
@@ -1070,7 +1068,7 @@ function rc() {
 
 window.addEventListener('resize', () => positionMyTabsPill());
 
-function positionMyTabsPill() { positionRtabPill('rg-mytabs', '_rgMyPill'); positionRtabPill('rg-covtabs', '_rgCovPill'); positionRtabPill('rg-viewtabs', '_rgViewPill'); }
+function positionMyTabsPill() { positionRtabPill('rg-covtabs', '_rgCovPill'); positionRtabPill('rg-viewtabs', '_rgViewPill'); }
 function positionRtabPill(gid, key) {
   const group = document.getElementById(gid);
   const pill = document.getElementById(gid + '-pill');
@@ -1163,11 +1161,6 @@ function wire() {
   document.querySelectorAll('[data-cov]').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     activeCovTab = b.dataset.cov;
-    rc();
-  }));
-  document.querySelectorAll('[data-regions-tab]').forEach(b => b.addEventListener('click', () => {
-    if (regionsTab === b.dataset.regionsTab) return;
-    regionsTab = b.dataset.regionsTab;
     rc();
   }));
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
