@@ -149,13 +149,15 @@ function quotaToneFor(used) {
 }
 
 function QuotaCard({ used }) {
-  const { remaining, atLimit, nearLimit, tone } = quotaToneFor(used);
+  /* Same layout as SkytekQuotaCard: icon, two lines of text, progress bar, n/limit */
+  const { remaining, atLimit, tone } = quotaToneFor(used);
+  const pct = Math.min(100, used / REGION_LIMIT * 100);
   return (
     <div className="flex items-center gap-3 px-3 py-3 flex-wrap rounded-lg" style={{background:tone.bg,border:'1px solid '+tone.bd}}>
       <span style={{width:'30px',height:'30px',borderRadius:'8px',background:'#fff',border:'1px solid '+tone.bd,color:tone.dot,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-        {icon(atLimit ? 'CircleAlert' : nearLimit ? 'TriangleAlert' : 'Map', 16)}
+        {icon(atLimit ? 'CircleAlert' : 'Map', 16)}
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0" style={{flex:'1 1 220px'}}>
         <div className="text-sm font-bold" style={{color:tone.fg}}>
           {atLimit ? 'Custom region limit reached — ' + REGION_LIMIT + ' of ' + REGION_LIMIT + ' used'
                    : used + ' of ' + REGION_LIMIT + ' custom regions used'}
@@ -163,14 +165,13 @@ function QuotaCard({ used }) {
         <div className="text-xs" style={{color:tone.fg,opacity:.85}}>
           {atLimit
             ? 'Delete an existing custom region on the Regions page before creating a new one.'
-            : 'You can create ' + (remaining === 1 ? '1 more region' : remaining + ' more regions') + ' on this plan. This one will be number ' + (used + 1) + '.'}
+            : 'You can create ' + (remaining === 1 ? '1 more' : remaining + ' more') + '. This one will be number ' + (used + 1) + '.'}
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <div className="flex items-center gap-[3px]" title={used + ' of ' + REGION_LIMIT + ' custom regions used'}>
-          {Array.from({length:REGION_LIMIT}).map((_,i) => (
-            <span key={i} style={{width:'9px',height:'18px',borderRadius:'2px',background:i < used ? tone.dot : '#fff',border:'1px solid '+(i < used ? tone.dot : tone.bd)}}></span>
-          ))}
+        <div role="progressbar" aria-label="Custom regions used" aria-valuemin="0" aria-valuemax={REGION_LIMIT} aria-valuenow={used}
+             style={{width:'96px',height:'8px',borderRadius:'9999px',background:'#fff',border:'1px solid '+tone.bd,overflow:'hidden'}}>
+          <div style={{width:pct+'%',height:'100%',background:tone.dot}}></div>
         </div>
         <span className="text-xl font-bold whitespace-nowrap" style={{color:tone.fg,fontVariantNumeric:'tabular-nums'}}>{used}<span className="text-sm font-bold" style={{opacity:.6}}>/{REGION_LIMIT}</span></span>
       </div>
