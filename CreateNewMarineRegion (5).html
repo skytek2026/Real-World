@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Add Region — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
+    colors: {
+      brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+      ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
+    },
+    boxShadow: { 'card':'0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)' },
+  } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand-700,#0f6aa0);text-decoration:none}a:hover{color:var(--brand-800,#0d5580)}
+  .scroll-thin,.ds-scroll{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb,#1a92d1) #f3f4f6}
+  .scroll-thin::-webkit-scrollbar,.ds-scroll::-webkit-scrollbar{width:6px;height:6px}
+  .scroll-thin::-webkit-scrollbar-track,.ds-scroll::-webkit-scrollbar-track{background:#f3f4f6}
+  .scroll-thin::-webkit-scrollbar-thumb,.ds-scroll::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb,#1a92d1);border-radius:999px}
+  .scroll-thin::-webkit-scrollbar-thumb:hover,.ds-scroll::-webkit-scrollbar-thumb:hover{background:var(--brand-500,#1485c5)}
+  input[type="checkbox"]{accent-color:var(--brand-600,#2563eb)}
+  .leaflet-control-zoom,.leaflet-bar{border:1px solid #e5e7eb!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;border-radius:8px!important;overflow:hidden}
+  .leaflet-bar a{background:#fff!important;color:#374151!important;line-height:30px!important}
+  .leaflet-bar a:hover{background:#f3f4f6!important}
+  .cnr-label{font-size:14px;font-weight:500;color:#374151}
+  .cnr-input{width:100%;height:34px;border:1px solid #e5e7eb;border-radius:8px;padding:0 12px;font-size:14px;color:#111827;background:#fff;outline:none;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+  .cnr-input:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
+  .cnr-input::placeholder{color:#6b7280}
+  select.cnr-input{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center}
+  .cnr-tab{height:30px;padding:0 16px;border-radius:9999px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#6b7280;background:transparent;transition:background .15s,color .15s}
+  .cnr-tab:hover:not(.active){color:#111827}
+  .cnr-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
+  .cnr-tab-n{display:inline-block;min-width:18px;height:18px;line-height:18px;margin-left:6px;padding:0 5px;border-radius:9999px;background:var(--brand-100,#dceffb);color:var(--brand-700,#0f6aa0);font-size:11px;font-weight:700;text-align:center}
+  .cnr-tab.active .cnr-tab-n{background:#fff}
+  .cnr-check{display:flex;align-items:center;gap:8px;font-size:14px;color:#374151;cursor:pointer;padding:4px 0}
+  .cnr-check input{width:15px;height:15px;accent-color:var(--brand-600,#2563eb);cursor:pointer;flex-shrink:0}
+  .cnr-btn{height:34px;padding:0 16px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s;display:inline-flex;align-items:center;gap:4px}
+  .cnr-btn-primary{background:var(--brand-500,#1a92d1);color:#fff;border:1px solid var(--brand-500,#1a92d1)}
+  .cnr-btn-primary:hover{background:var(--brand-600,#1485c5)}
+  .cnr-btn-ghost{background:#fff;color:#374151;border:1px solid #e5e7eb}
+  .cnr-btn-ghost:hover{background:#f9fafb}
+  .cnr-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 12px;border-radius:9999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600}
+  .cnr-chip button{border:0;background:transparent;cursor:pointer;color:#60a5fa;display:flex;padding:2px;border-radius:9999px}
+  .cnr-chip button:hover{color:#1d4ed8;background:#dbeafe}
+  .cnr-map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgb(15 23 42 / .05);cursor:pointer}
+  .cnr-map-btn:hover{background:#f3f4f6}
+  .cnr-map-btn:active{background:#e5e7eb}
+  .cnr-draw{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;color:#374151;cursor:pointer;transition:background .15s,color .15s}
+  .cnr-draw:hover{background:#f3f4f6}
+  .cnr-draw.active{background:#eff6ff;color:#2563eb}
+  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px}
+  .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 20px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color .18s,background .18s;white-space:nowrap}
+  .ds-tab:hover{color:#111827}
+  .ds-tab[aria-selected="true"],.ds-tab[aria-selected="true"]:hover{background:var(--brand-500,#1a92d1);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  @media(max-width:640px){.ds-tabs{width:100%;display:flex}.ds-tab{flex:1 1 0;padding:8px 12px;font-size:12px}}
+  @media(max-width:900px){.cnr-cols{grid-template-columns:1fr!important}.cnr-map-wrap{height:340px!important}}
+  html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+</style>
+</head>
+<body class="bg-white text-gray-900">
+<div id="app" class="h-screen w-full flex overflow-hidden"></div>
+<script>
+window.PAGE = { id:'regions', title:'Add Region', crumb:'Regions' };
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "compact",
+  "accent": "blue",
+  "sidebarExpanded": false
+}/*EDITMODE-END*/;
+</script>
+<script src="shared/lucide-local.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="shared/chrome.js?v=45"></script>
+<script type="text/babel">
+/* CreateNewMarineRegion screen (previously CreateNewMarineRegion.jsx; inlined so the page also works when opened from disk) */
+/* Add Region — create a monitored region by drawing on the map or adding HRA / Port / Country / Sea coverage. */
+const { useState, useEffect, useRef } = React;
+const SC = window.sharedChrome;
+
+const MAP_TILES = {
+  satellite:{ label:'Satellite',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr:'Tiles © Esri', bg:'#0b1220' },
+  street:   { label:'Street View', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',                    attr:'Tiles © Esri', bg:'#e8e2d8' },
+  dark:     { label:'Dark Mode',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',         attr:'Tiles © Esri', bg:'#0b1220' },
+  light:    { label:'Light Mode',  url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',        attr:'Tiles © Esri', bg:'#f3f4f6' },
+};
+const MAP_TYPE_ORDER = ['satellite','street','dark','light'];
+const REGION_TYPES = ['Monitored Region','Exclusion Region','Trading Area','War Risk Area','Sanctioned Area'];
+const REGION_GROUPS = ['Other','Oil Fields','Ports','War Zones','Piracy','Trade Lanes'];
+const COUNTRIES = ['Panama','Liberia','Marshall Islands','Singapore','Nigeria','Yemen','Somalia','Libya','Iran','Venezuela','Russia','Ukraine','Malta','Cyprus','Greece','Turkey'];
+const COVERAGE_TABS = ['HRA','Port','Country','Sea'];
+// Joint War Committee listing the predefined HRAs follow (update when a new circular is issued)
+const JWC_LISTING = { url:'https://lmalloyds.com/wp-content/uploads/2026/09/JWLA-035-Black-Sea.pdf', date:'16th September 2026', ref:'JWLA-035 Black Sea' };
+const HRAS = ['Gulf of Aden HRA','Indian Ocean HRA','Gulf of Guinea HRA','Southern Red Sea HRA','Strait of Hormuz HRA'];
+const PORTS = ['Rotterdam','Singapore','Houston','Lagos','Novorossiysk','Fujairah','Santos','Shanghai'];
+const SEAS = ['Black Sea','Red Sea','Baltic Sea','South China Sea','Sea of Azov','Persian Gulf','Mediterranean Sea'];
+const COUNTRY_INCLUDES = ['Border','Internal Waters','Territorial Waters','EEZ','Border, Internal and Territorial Waters'];
+const REGION_LIMIT = 10;
+const SKYTEK_LIMIT = 50;        // Skytek regions a user can monitor (separate from the custom limit)
+// Skytek regions already monitored (the 12 listed on the Regions page): they start ticked and drawn on the map
+const SKYTEK_MONITORED_IDS = ['red-sea','persian-gulf','hormuz','gulf-of-aden','gulf-of-guinea','black-sea','east-med','venezuela','malacca','south-china','indian-hra','baltic'];
+const QUOTA_KEY = 'rw_custom_regions_used';
+function loadUsed() { try { const v = parseInt(localStorage.getItem(QUOTA_KEY), 10); if (!isNaN(v)) return Math.min(v, REGION_LIMIT); } catch (e) {} return 7; }
+const DRAW_TOOLS = [
+  { id:'rect',    label:'Draw rectangle',  icon:'Square' },
+  { id:'polygon', label:'Draw polygon',    icon:'Pentagon' },
+  { id:'freehand',label:'Freehand select', icon:'Lasso' },
+  { id:'erase',   label:'Clear selection', icon:'Eraser' },
+];
+const REACT_SVG_ATTRS = { 'stroke-width':'strokeWidth','stroke-linecap':'strokeLinecap','stroke-linejoin':'strokeLinejoin','stroke-dasharray':'strokeDasharray','stroke-dashoffset':'strokeDashoffset','fill-rule':'fillRule','clip-rule':'clipRule','stroke-miterlimit':'strokeMiterlimit' };
+const camelAttrs = (o) => Object.fromEntries(Object.entries(o||{}).map(([k,v]) => [REACT_SVG_ATTRS[k] || k, v]));
+
+function icon(name, size) {
+  const d = window.lucide && window.lucide.icons && window.lucide.icons[name];
+  if (!d) return null;
+  const [tag, attrs, ch] = d;
+  return React.createElement(tag, { ...camelAttrs(attrs), width:size||14, height:size||14, key:name },
+    (ch||[]).map(([t,ca],i)=>React.createElement(t,{...camelAttrs(ca),key:i})));
+}
+
+function Field({ label, children, hint }) {
+  return (
+    <div className="grid items-center gap-3" style={{gridTemplateColumns:'190px minmax(0,1fr)'}}>
+      <label className="cnr-label">{label}{hint ? <span className="block text-xs font-normal text-ink-500 mt-0.5">{hint}</span> : null}</label>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+function quotaToneFor(used) {
+  const remaining = Math.max(0, REGION_LIMIT - used);
+  const atLimit = remaining === 0;
+  const nearLimit = !atLimit && remaining <= 4;
+  const tone = atLimit ? { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca', dot:'#dc2626' }
+             : nearLimit ? { fg:'var(--brand-700,#1d4ed8)', bg:'var(--brand-50,#eff6ff)', bd:'var(--brand-200,#b8ddf5)', dot:'var(--brand-600,#2563eb)' }
+             : { fg:'var(--brand-700,#1d4ed8)', bg:'var(--brand-50,#eff6ff)', bd:'var(--brand-200,#b8ddf5)', dot:'var(--brand-600,#2563eb)' };   // blue, as near the limit; red only at the limit
+  return { remaining, atLimit, nearLimit, tone };
+}
+
+function QuotaCard({ used }) {
+  /* Same layout as SkytekQuotaCard: icon, two lines of text, progress bar, n/limit */
+  const { remaining, atLimit, tone } = quotaToneFor(used);
+  const pct = Math.min(100, used / REGION_LIMIT * 100);
+  return (
+    <div className="flex items-center gap-3 px-3 py-3 flex-wrap rounded-lg" style={{background:tone.bg,border:'1px solid '+tone.bd}}>
+      <span style={{width:'30px',height:'30px',borderRadius:'8px',background:'#fff',border:'1px solid '+tone.bd,color:tone.dot,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+        {icon(atLimit ? 'CircleAlert' : 'Map', 16)}
+      </span>
+      <div className="min-w-0" style={{flex:'1 1 220px'}}>
+        <div className="text-sm font-bold" style={{color:tone.fg}}>
+          {atLimit ? 'Custom region limit reached — ' + REGION_LIMIT + ' of ' + REGION_LIMIT + ' used'
+                   : used + ' of ' + REGION_LIMIT + ' custom regions used'}
+        </div>
+        <div className="text-xs" style={{color:tone.fg,opacity:.85}}>
+          {atLimit
+            ? 'Delete an existing custom region on the Regions page before creating a new one.'
+            : 'You can create ' + (remaining === 1 ? '1 more' : remaining + ' more') + '. This one will be number ' + (used + 1) + '.'}
+        </div>
+      </div>
+      <div className="ml-auto flex items-center gap-2">
+        <div role="progressbar" aria-label="Custom regions used" aria-valuemin="0" aria-valuemax={REGION_LIMIT} aria-valuenow={used}
+             style={{width:'96px',height:'8px',borderRadius:'9999px',background:'#fff',border:'1px solid '+tone.bd,overflow:'hidden'}}>
+          <div style={{width:pct+'%',height:'100%',background:tone.dot}}></div>
+        </div>
+        <span className="text-xl font-bold whitespace-nowrap" style={{color:tone.fg,fontVariantNumeric:'tabular-nums'}}>{used}<span className="text-sm font-bold" style={{opacity:.6}}>/{REGION_LIMIT}</span></span>
+      </div>
+    </div>
+  );
+}
+
+const SKYTEK_REGIONS = [
+  { id:'persian-gulf',   name:'Persian Gulf',              cat:'War Risk',   vessels:412, coords:[[30.2,48.0],[29.0,50.5],[26.6,56.4],[24.2,54.2],[24.6,51.0],[27.4,48.6]] },
+  { id:'hormuz',         name:'Strait of Hormuz',          cat:'Chokepoint', vessels:186, coords:[[27.2,55.8],[26.9,57.4],[25.5,57.2],[25.9,55.7]] },
+  { id:'gulf-of-oman',   name:'Gulf of Oman',              cat:'War Risk',   vessels:231, coords:[[26.6,56.3],[25.6,61.6],[22.6,60.0],[24.0,56.9]] },
+  { id:'red-sea',        name:'Red Sea',                   cat:'War Risk',   vessels:298, coords:[[27.9,34.2],[27.5,36.0],[20.0,38.8],[14.0,42.6],[12.6,43.4],[13.4,42.2],[19.0,37.6],[26.0,33.6]] },
+  { id:'gulf-of-aden',   name:'Gulf of Aden',              cat:'Piracy',     vessels:174, coords:[[12.9,43.3],[12.6,51.5],[10.9,51.2],[11.6,44.2]] },
+  { id:'indian-hra',     name:'Indian Ocean HRA',          cat:'Piracy',     vessels:520, coords:[[15.0,45.0],[15.0,78.0],[-5.0,78.0],[-5.0,45.0]] },
+  { id:'gulf-of-guinea', name:'Gulf of Guinea',            cat:'Piracy',     vessels:264, coords:[[6.5,-5.0],[6.5,9.5],[-2.0,9.5],[-2.0,-5.0]] },
+  { id:'black-sea',      name:'Black Sea',                 cat:'War Risk',   vessels:143, coords:[[46.6,29.2],[46.6,41.8],[40.9,41.5],[40.9,29.0]] },
+  { id:'east-med',       name:'Eastern Mediterranean',     cat:'War Risk',   vessels:337, coords:[[36.9,27.5],[36.9,36.2],[31.2,34.2],[31.5,27.5]] },
+  { id:'venezuela',      name:'Venezuela & S. Caribbean',  cat:'Sanctions',  vessels:96,  coords:[[12.8,-72.0],[12.8,-60.0],[9.4,-60.0],[9.4,-72.0]] },
+  { id:'malacca',        name:'Strait of Malacca',         cat:'Chokepoint', vessels:389, coords:[[6.0,95.2],[6.0,100.4],[1.2,104.4],[0.6,103.0],[3.4,97.4]] },
+  { id:'south-china',    name:'South China Sea',           cat:'War Risk',   vessels:604, coords:[[23.0,108.5],[23.0,120.5],[3.0,112.0],[3.0,105.0]] },
+  { id:'gulf-of-mexico', name:'Gulf of Mexico',            cat:'Weather',    vessels:278, coords:[[30.4,-96.8],[30.4,-81.2],[21.5,-84.5],[18.6,-88.0],[18.6,-96.8]] },
+  { id:'baltic',         name:'Baltic Sea',                cat:'Sanctions',  vessels:212, coords:[[65.5,20.5],[60.2,28.2],[54.4,19.5],[54.6,11.2],[59.0,17.4]] },
+  { id:'port-fujairah',  name:'Port of Fujairah',          cat:'War Risk',   vessels:58,  coords:[[25.45,56.20],[25.45,56.55],[24.95,56.55],[24.95,56.20]] },
+  { id:'port-novoross',  name:'Port of Novorossiysk',      cat:'War Risk',   vessels:41,  coords:[[44.85,37.60],[44.85,37.95],[44.55,37.95],[44.55,37.60]] },
+  { id:'port-lagos',     name:'Port of Lagos',             cat:'Piracy',     vessels:67,  coords:[[6.55,3.25],[6.55,3.55],[6.25,3.55],[6.25,3.25]] },
+  { id:'port-odesa',     name:'Port of Odesa',             cat:'War Risk',   vessels:23,  coords:[[46.65,30.60],[46.65,30.90],[46.35,30.90],[46.35,30.60]] },
+  { id:'cty-iran',       name:'Iran territorial waters',   cat:'Sanctions',  vessels:118, coords:[[30.0,48.9],[27.2,52.0],[26.5,57.0],[25.2,61.4],[24.9,59.0],[26.0,54.5],[28.6,50.5]] },
+  { id:'cty-yemen',      name:'Yemen territorial waters',  cat:'War Risk',   vessels:77,  coords:[[16.6,41.9],[13.0,43.3],[12.4,45.0],[13.6,48.5],[15.1,52.2],[14.6,52.4],[12.0,45.0],[12.6,43.2],[16.3,41.6]] },
+  { id:'cty-libya',      name:'Libya territorial waters',  cat:'War Risk',   vessels:54,  coords:[[33.4,11.5],[32.9,15.0],[31.4,19.9],[32.9,23.0],[32.4,25.1],[31.6,25.1],[30.4,19.9],[32.1,15.0],[32.6,11.5]] },
+  { id:'bab-el-mandeb', name:'Bab-el-Mandeb', cat:'Chokepoint', vessels:212, coords:[[13.4,42.6],[13.4,43.8],[12.2,43.8],[12.2,42.6]] },
+  { id:'somali-basin', name:'Somali Basin', cat:'Piracy', vessels:143, coords:[[5.0,46.0],[5.0,55.0],[-2.0,55.0],[-2.0,46.0]] },
+  { id:'sulu-celebes', name:'Sulu & Celebes Seas', cat:'Piracy', vessels:167, coords:[[9.0,118.0],[9.0,125.5],[1.5,125.5],[1.5,118.0]] },
+  { id:'singapore-strait', name:'Singapore Strait', cat:'Piracy', vessels:455, coords:[[1.45,103.4],[1.45,104.5],[1.05,104.5],[1.05,103.4]] },
+  { id:'mozambique-ch', name:'Mozambique Channel', cat:'Piracy', vessels:88, coords:[[-11.0,38.5],[-11.0,45.5],[-24.5,45.5],[-24.5,38.5]] },
+  { id:'niger-delta', name:'Niger Delta', cat:'Piracy', vessels:121, coords:[[5.6,4.6],[5.6,8.6],[3.6,8.6],[3.6,4.6]] },
+  { id:'port-bandar-abbas', name:'Port of Bandar Abbas', cat:'Sanctions', vessels:64, coords:[[27.35,56.05],[27.35,56.45],[26.95,56.45],[26.95,56.05]] },
+  { id:'port-hodeidah', name:'Port of Hodeidah', cat:'War Risk', vessels:19, coords:[[15.03,42.72],[15.03,43.12],[14.63,43.12],[14.63,42.72]] },
+  { id:'port-aden', name:'Port of Aden', cat:'War Risk', vessels:27, coords:[[12.99,44.78],[12.99,45.18],[12.59,45.18],[12.59,44.78]] },
+  { id:'port-umm-qasr', name:'Port of Umm Qasr', cat:'War Risk', vessels:38, coords:[[30.23,47.75],[30.23,48.15],[29.83,48.15],[29.83,47.75]] },
+  { id:'port-tartus', name:'Port of Tartus', cat:'Sanctions', vessels:12, coords:[[35.1,35.66],[35.1,36.06],[34.7,36.06],[34.7,35.66]] },
+  { id:'port-sevastopol', name:'Port of Sevastopol', cat:'War Risk', vessels:16, coords:[[44.82,33.32],[44.82,33.72],[44.42,33.72],[44.42,33.32]] },
+  { id:'cty-ukraine', name:'Ukraine territorial waters', cat:'War Risk', vessels:73, coords:[[46.6,29.6],[46.6,36.6],[44.6,36.6],[44.6,29.6]] },
+  { id:'cty-russia-bs', name:'Russia (Black Sea) waters', cat:'Sanctions', vessels:96, coords:[[45.4,36.6],[45.4,40.0],[43.4,40.0],[43.4,36.6]] },
+  { id:'cty-syria', name:'Syria territorial waters', cat:'Sanctions', vessels:21, coords:[[36.0,35.4],[36.0,36.0],[34.6,36.0],[34.6,35.4]] },
+  { id:'cty-somalia', name:'Somalia territorial waters', cat:'Piracy', vessels:58, coords:[[11.8,43.4],[11.8,51.6],[-1.6,51.6],[-1.6,43.4]] },
+  { id:'cty-sudan', name:'Sudan territorial waters', cat:'War Risk', vessels:26, coords:[[22.0,36.6],[22.0,38.8],[17.8,38.8],[17.8,36.6]] },
+  { id:'cty-lebanon', name:'Lebanon territorial waters', cat:'War Risk', vessels:18, coords:[[34.7,35.0],[34.7,35.6],[33.0,35.6],[33.0,35.0]] },
+  { id:'sea-azov', name:'Sea of Azov', cat:'War Risk', vessels:39, coords:[[47.3,35.0],[47.3,39.3],[45.3,39.3],[45.3,35.0]] },
+  { id:'arabian-sea', name:'Arabian Sea', cat:'Piracy', vessels:488, coords:[[24.0,57.0],[24.0,72.0],[8.0,72.0],[8.0,57.0]] },
+  { id:'caspian', name:'Caspian Sea', cat:'Sanctions', vessels:74, coords:[[46.8,47.0],[46.8,54.0],[36.8,54.0],[36.8,47.0]] },
+  { id:'caribbean', name:'Caribbean Sea', cat:'Weather', vessels:356, coords:[[22.0,-86.0],[22.0,-61.0],[10.0,-61.0],[10.0,-86.0]] },
+  { id:'north-sea', name:'North Sea', cat:'Weather', vessels:612, coords:[[60.5,-2.5],[60.5,8.5],[51.5,8.5],[51.5,-2.5]] },
+  { id:'sea-of-japan', name:'Sea of Japan', cat:'War Risk', vessels:301, coords:[[46.0,129.0],[46.0,140.5],[34.5,140.5],[34.5,129.0]] },
+  { id:'suez-approaches', name:'Suez Canal Approaches', cat:'Chokepoint', vessels:263, coords:[[31.6,32.0],[31.6,32.8],[29.8,32.8],[29.8,32.0]] },
+  { id:'southern-red-sea', name:'Southern Red Sea', cat:'War Risk', vessels:187, coords:[[16.5,39.5],[16.5,43.5],[12.6,43.5],[12.6,39.5]] },
+  { id:'gulf-of-guinea-west', name:'Gulf of Guinea (West)', cat:'Piracy', vessels:96, coords:[[6.5,-8.0],[6.5,-3.0],[3.0,-3.0],[3.0,-8.0]] },
+  { id:'bay-of-bengal', name:'Bay of Bengal Anchorages', cat:'Piracy', vessels:74, coords:[[22.5,88.0],[22.5,92.5],[19.5,92.5],[19.5,88.0]] },
+  { id:'celebes-sea', name:'Celebes Sea', cat:'Piracy', vessels:58, coords:[[7.0,119.0],[7.0,125.0],[1.0,125.0],[1.0,119.0]] },
+  { id:'kerch-strait', name:'Kerch Strait', cat:'War Risk', vessels:33, coords:[[45.6,36.3],[45.6,36.8],[45.0,36.8],[45.0,36.3]] },
+  { id:'lake-maracaibo', name:'Lake Maracaibo Approaches', cat:'Sanctions', vessels:29, coords:[[11.8,-71.9],[11.8,-70.9],[10.4,-70.9],[10.4,-71.9]] },
+  { id:'port-mariupol', name:'Port of Mariupol', cat:'War Risk', vessels:4, coords:[[47.27,37.35],[47.27,37.75],[46.87,37.75],[46.87,37.35]] },
+  { id:'port-berdyansk', name:'Port of Berdyansk', cat:'War Risk', vessels:3, coords:[[46.94,36.6],[46.94,37.0],[46.54,37.0],[46.54,36.6]] },
+  { id:'port-latakia', name:'Port of Latakia', cat:'Sanctions', vessels:9, coords:[[35.73,35.57],[35.73,35.97],[35.33,35.97],[35.33,35.57]] },
+  { id:'port-port-sudan', name:'Port Sudan', cat:'War Risk', vessels:22, coords:[[19.81,37.02],[19.81,37.42],[19.41,37.42],[19.41,37.02]] },
+  { id:'port-mogadishu', name:'Port of Mogadishu', cat:'Piracy', vessels:11, coords:[[2.23,45.14],[2.23,45.54],[1.83,45.54],[1.83,45.14]] },
+  { id:'port-bushehr', name:'Port of Bushehr', cat:'Sanctions', vessels:17, coords:[[29.18,50.63],[29.18,51.03],[28.78,51.03],[28.78,50.63]] },
+  { id:'port-ust-luga', name:'Port of Ust-Luga', cat:'Sanctions', vessels:41, coords:[[59.88,28.2],[59.88,28.6],[59.48,28.6],[59.48,28.2]] },
+  { id:'port-la-guaira', name:'Port of La Guaira', cat:'Sanctions', vessels:14, coords:[[10.8,-67.13],[10.8,-66.73],[10.4,-66.73],[10.4,-67.13]] },
+  { id:'cty-israel', name:'Israel territorial waters', cat:'War Risk', vessels:47, coords:[[33.1,34.2],[33.1,34.9],[31.3,34.9],[31.3,34.2]] },
+  { id:'cty-egypt-red', name:'Egypt (Red Sea) waters', cat:'War Risk', vessels:88, coords:[[28.0,32.6],[28.0,36.8],[22.0,36.8],[22.0,32.6]] },
+  { id:'cty-eritrea', name:'Eritrea territorial waters', cat:'War Risk', vessels:12, coords:[[18.0,38.5],[18.0,43.2],[12.5,43.2],[12.5,38.5]] },
+  { id:'cty-djibouti', name:'Djibouti territorial waters', cat:'Piracy', vessels:23, coords:[[12.7,42.8],[12.7,43.8],[11.0,43.8],[11.0,42.8]] },
+  { id:'cty-myanmar', name:'Myanmar territorial waters', cat:'Sanctions', vessels:31, coords:[[20.5,92.0],[20.5,98.5],[10.0,98.5],[10.0,92.0]] },
+  { id:'cty-north-korea', name:'North Korea territorial waters', cat:'Sanctions', vessels:6, coords:[[42.3,124.2],[42.3,130.7],[37.7,130.7],[37.7,124.2]] },
+  { id:'cty-cuba', name:'Cuba territorial waters', cat:'Sanctions', vessels:28, coords:[[23.4,-85.0],[23.4,-74.1],[19.8,-74.1],[19.8,-85.0]] },
+  { id:'celtic-sea', name:'Celtic Sea', cat:'Weather', vessels:143, coords:[[52.0,-11.0],[52.0,-5.0],[49.0,-5.0],[49.0,-11.0]] },
+  { id:'bay-of-biscay', name:'Bay of Biscay', cat:'Weather', vessels:219, coords:[[47.5,-9.5],[47.5,-1.5],[43.4,-1.5],[43.4,-9.5]] },
+  { id:'aegean', name:'Aegean Sea', cat:'War Risk', vessels:272, coords:[[41.0,22.5],[41.0,28.0],[35.5,28.0],[35.5,22.5]] },
+  { id:'adriatic', name:'Adriatic Sea', cat:'Weather', vessels:164, coords:[[45.8,12.2],[45.8,19.6],[40.0,19.6],[40.0,12.2]] },
+  { id:'east-china-sea', name:'East China Sea', cat:'War Risk', vessels:497, coords:[[33.0,120.0],[33.0,130.0],[25.0,130.0],[25.0,120.0]] },
+  { id:'yellow-sea', name:'Yellow Sea', cat:'War Risk', vessels:386, coords:[[40.0,118.5],[40.0,126.5],[33.0,126.5],[33.0,118.5]] },
+];
+/* Which sub-tab each Skytek region sits under (matches the custom-region coverage tabs) */
+const SKYTEK_KIND = {
+  'suez-approaches':'HRA', 'southern-red-sea':'HRA', 'gulf-of-guinea-west':'HRA', 'bay-of-bengal':'HRA', 'celebes-sea':'HRA', 'kerch-strait':'HRA', 'lake-maracaibo':'HRA', 'port-mariupol':'Port', 'port-berdyansk':'Port', 'port-latakia':'Port', 'port-port-sudan':'Port', 'port-mogadishu':'Port', 'port-bushehr':'Port', 'port-ust-luga':'Port', 'port-la-guaira':'Port', 'cty-israel':'Country', 'cty-egypt-red':'Country', 'cty-eritrea':'Country', 'cty-djibouti':'Country', 'cty-myanmar':'Country', 'cty-north-korea':'Country', 'cty-cuba':'Country', 'celtic-sea':'Sea', 'bay-of-biscay':'Sea', 'aegean':'Sea', 'adriatic':'Sea', 'east-china-sea':'Sea', 'yellow-sea':'Sea', 
+  'bab-el-mandeb':'HRA', 'somali-basin':'HRA', 'sulu-celebes':'HRA', 'singapore-strait':'HRA', 'mozambique-ch':'HRA', 'niger-delta':'HRA', 'port-bandar-abbas':'Port', 'port-hodeidah':'Port', 'port-aden':'Port', 'port-umm-qasr':'Port', 'port-tartus':'Port', 'port-sevastopol':'Port', 'cty-ukraine':'Country', 'cty-russia-bs':'Country', 'cty-syria':'Country', 'cty-somalia':'Country', 'cty-sudan':'Country', 'cty-lebanon':'Country', 'sea-azov':'Sea', 'arabian-sea':'Sea', 'caspian':'Sea', 'caribbean':'Sea', 'north-sea':'Sea', 'sea-of-japan':'Sea', 
+  'indian-hra':'HRA', 'gulf-of-aden':'HRA', 'gulf-of-guinea':'HRA', 'hormuz':'HRA', 'malacca':'HRA',
+  'port-fujairah':'Port', 'port-novoross':'Port', 'port-lagos':'Port', 'port-odesa':'Port',
+  'venezuela':'Country', 'cty-iran':'Country', 'cty-yemen':'Country', 'cty-libya':'Country',
+  'persian-gulf':'Sea', 'gulf-of-oman':'Sea', 'red-sea':'Sea', 'black-sea':'Sea', 'east-med':'Sea', 'south-china':'Sea', 'gulf-of-mexico':'Sea', 'baltic':'Sea',
+};
+const CAT_TONE = {
+  'War Risk':   { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca' },
+  'Piracy':     { fg:'#b45309', bg:'#fffbeb', bd:'#fef3c7' },
+  'Sanctions':  { fg:'#9333ea', bg:'#eff6ff', bd:'#dbeafe' },
+  'Chokepoint': { fg:'#15803d', bg:'#f0fdf4', bd:'#99f6e4' },
+  'Weather':    { fg:'#0369a1', bg:'#f0f9ff', bd:'#bae6fd' },
+};
+
+const SHAPE_STYLE = { color:'var(--brand-600,#2563eb)', weight:2, fillColor:'var(--brand-600,#1485c5)', fillOpacity:.18 };
+const DRAFT_STYLE = { color:'var(--brand-600,#2563eb)', weight:2, dashArray:'5 4', fillColor:'var(--brand-600,#1485c5)', fillOpacity:.1 };
+
+function SkytekQuotaCard({ used }) {
+  const remaining = Math.max(0, SKYTEK_LIMIT - used), atLimit = remaining === 0;
+  const tone = atLimit ? { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca', dot:'#dc2626' }
+                       : { fg:'var(--brand-700,#1d4ed8)', bg:'var(--brand-50,#eff6ff)', bd:'var(--brand-200,#b8ddf5)', dot:'var(--brand-600,#2563eb)' };
+  const pct = Math.min(100, used / SKYTEK_LIMIT * 100);
+  return (
+    <div className="flex items-center gap-3 px-3 py-3 flex-wrap rounded-lg" style={{background:tone.bg,border:'1px solid '+tone.bd}}>
+      <span style={{width:'30px',height:'30px',borderRadius:'8px',background:'#fff',border:'1px solid '+tone.bd,color:tone.dot,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+        {atLimit ? icon('CircleAlert',16) : (icon('Globe',16) || icon('Map',16))}
+      </span>
+      <div className="min-w-0" style={{flex:'1 1 220px'}}>
+        <div className="text-sm font-bold" style={{color:tone.fg}}>
+          {atLimit ? 'Skytek region limit reached — ' + SKYTEK_LIMIT + ' of ' + SKYTEK_LIMIT + ' monitored'
+                   : used + ' of ' + SKYTEK_LIMIT + ' Skytek regions monitored'}
+        </div>
+        <div className="text-xs" style={{color:tone.fg,opacity:.85}}>
+          {atLimit
+            ? 'Untick a region, or remove one on the Regions page, to add another.'
+            : 'You can monitor ' + (remaining === 1 ? '1 more' : remaining + ' more') + '. Skytek regions don\'t count towards your custom region limit.'}
+        </div>
+      </div>
+      <div className="ml-auto flex items-center gap-2">
+        <div role="progressbar" aria-label="Skytek regions monitored" aria-valuemin="0" aria-valuemax={SKYTEK_LIMIT} aria-valuenow={used}
+             style={{width:'96px',height:'8px',borderRadius:'9999px',background:'#fff',border:'1px solid '+tone.bd,overflow:'hidden'}}>
+          <div style={{width:pct+'%',height:'100%',background:tone.dot}}></div>
+        </div>
+        <span className="text-xl font-bold whitespace-nowrap" style={{color:tone.fg,fontVariantNumeric:'tabular-nums'}}>{used}<span className="text-sm font-bold" style={{opacity:.6}}>/{SKYTEK_LIMIT}</span></span>
+      </div>
+    </div>
+  );
+}
+
+function SkytekPicker({ selected, onToggle, onClear, onSetSelected }) {
+  const [q, setQ] = useState('');
+  const [kind, setKind] = useState(COVERAGE_TABS[0]);
+  const inKind = SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === kind);
+  const list = inKind.filter(r => !q.trim() || r.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const selIn = k => SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === k && selected.includes(r.id)).length;
+  const countIn = k => SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === k).length;
+  const used = selected.length, full = used >= SKYTEK_LIMIT;
+  /* Select all: acts on the regions shown in this tab (after any search), never past the 50 limit */
+  const [note, setNote] = useState('');
+  const allRef = useRef(null);
+  const listSel = list.filter(r => selected.includes(r.id)).length;
+  const allOn = list.length > 0 && listSel === list.length;
+  const someOn = listSel > 0 && !allOn;
+  const canAdd = SKYTEK_LIMIT - used;
+  useEffect(() => { if (allRef.current) allRef.current.indeterminate = someOn; });   /* every render: a click resets it natively */
+  useEffect(() => { setNote(''); }, [kind, q]);
+  const toggleAll = () => {
+    if (allOn) {
+      const ids = list.map(r => r.id);
+      onSetSelected(selected.filter(id => !ids.includes(id)));
+      setNote('');
+      return;
+    }
+    const missing = list.filter(r => !selected.includes(r.id)).map(r => r.id);
+    const add = missing.slice(0, Math.max(0, canAdd));
+    onSetSelected([...selected, ...add]);
+    setNote(add.length < missing.length
+      ? `Only ${add.length} of ${missing.length} added: the limit is ${SKYTEK_LIMIT} Skytek regions.`
+      : '');
+  };
+  const allDisabled = !list.length || (!allOn && canAdd <= 0);
+  return (
+    <>
+      <SkytekQuotaCard used={used} />
+      <div className="relative">
+        <span style={{position:'absolute',left:'9px',top:'50%',transform:'translateY(-50%)',color:'#6b7280',display:'flex',pointerEvents:'none'}}>{icon('Search',14)}</span>
+        <input className="cnr-input" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search regions" style={{paddingLeft:'28px'}} />
+      </div>
+      <div className="rounded-lg border border-ink-200 overflow-hidden">
+        <div className="px-3 py-3 border-b border-ink-200 bg-ink-50 flex items-center gap-2 flex-wrap">
+          <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200" role="tablist" aria-label="Skytek region type">
+            {COVERAGE_TABS.map(t => (
+              <button key={t} role="tab" aria-selected={kind===t} className={'cnr-tab' + (kind===t?' active':'')} onClick={()=>setKind(t)}>
+                {t}<span className="cnr-tab-n" aria-label={selIn(t) ? `${selIn(t)} of ${countIn(t)} selected` : `${countIn(t)} regions`}>{selIn(t) ? `${selIn(t)}/${countIn(t)}` : countIn(t)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="px-3 py-2 bg-ink-50 border-b border-ink-200 flex items-center gap-2">
+          <label className="flex items-center gap-2" style={{cursor:allDisabled?'not-allowed':'pointer',opacity:allDisabled?.55:1}}
+                 title={!allOn && canAdd <= 0 && list.length ? 'Skytek region limit of ' + SKYTEK_LIMIT + ' reached' : undefined}>
+            <input ref={allRef} type="checkbox" checked={allOn} disabled={allDisabled} onChange={toggleAll}
+                   aria-label={(allOn ? 'Deselect all ' : 'Select all ') + list.length + ' ' + kind + ' regions' + (q.trim() ? ' matching your search' : '')}
+                   style={{width:'15px',height:'15px',accentColor:'var(--brand-600,#2563eb)',flexShrink:0,cursor:'inherit'}} />
+            <span className="text-xs font-bold uppercase tracking-wide text-ink-500">{allOn ? 'Deselect all' : 'Select all'} · {list.length} region{list.length===1?'':'s'}</span>
+          </label>
+          {selected.length ? <button onClick={onClear} className="ml-auto text-xs font-semibold text-ink-500" style={{border:0,background:'transparent',cursor:'pointer'}}>Clear {selected.length} selected</button> : null}
+        </div>
+        <div aria-live="polite">{note ? <div className="px-3 py-2 text-xs font-semibold border-b" style={{color:'#b91c1c',background:'#fef2f2',borderColor:'#fecaca'}}>{note}</div> : null}</div>
+        <div className="flex flex-col divide-y divide-ink-100 overflow-y-auto scroll-thin" style={{maxHeight:'560px'}}>
+          {list.map(r => {
+            const on = selected.includes(r.id);
+            return (
+              <label key={r.id} className="flex items-center gap-2 px-3 py-2" style={{background:on?'var(--brand-50,#eff6ff)':'#fff',cursor:(full&&!on)?'not-allowed':'pointer',opacity:(full&&!on)?.55:1}}>
+                <input type="checkbox" checked={on} disabled={full&&!on} onChange={()=>onToggle(r.id)} style={{width:'15px',height:'15px',accentColor:'var(--brand-600,#2563eb)',flexShrink:0,cursor:'inherit'}} />
+                <span className="text-sm font-semibold text-ink-900 truncate">{r.name}</span>
+              </label>
+            );
+          })}
+          {!list.length ? <div className="px-3 py-6 text-center text-xs text-ink-500">{q.trim() ? 'No regions match your search.' : `No Skytek ${kind} regions yet.`}</div> : null}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function RegionMap({ mapType, tool, shapes, onAddShape, onEraseShape, onDone, apiRef, overlays }) {
+  const ref = useRef(null);
+  const mapRef = useRef(null);
+  const shapeLayerRef = useRef(null);
+  const overlayRef = useRef(null);
+  const draftRef = useRef(null);
+  const cb = useRef({});
+  cb.current = { onAddShape, onEraseShape, onDone, tool };
+
+  useEffect(() => {
+    const map = L.map(ref.current, { center:[24,10], zoom:2, zoomControl:true, scrollWheelZoom:true, worldCopyJump:true });
+    mapRef.current = map;
+    L.tileLayer(MAP_TILES[mapType].url, { attribution:MAP_TILES[mapType].attr, maxZoom:16 }).addTo(map);
+    ref.current.style.background = MAP_TILES[mapType].bg;
+    shapeLayerRef.current = L.layerGroup().addTo(map);
+    overlayRef.current = L.layerGroup().addTo(map);
+    draftRef.current = L.layerGroup().addTo(map);
+    setTimeout(() => map.invalidateSize(), 120);
+    return () => { map.remove(); mapRef.current = null; };
+  }, [mapType]);
+
+  /* Render committed shapes */
+  useEffect(() => {
+    const map = mapRef.current, grp = shapeLayerRef.current;
+    if (!map || !grp) return;
+    grp.clearLayers();
+    shapes.forEach(s => {
+      const layer = s.kind === 'rect'
+        ? L.rectangle(s.coords, SHAPE_STYLE)
+        : L.polygon(s.coords, SHAPE_STYLE);
+      layer.bindTooltip(s.label, { sticky:true, className:'airport-tip', opacity:1 });
+      layer.on('click', (e) => {
+        if (cb.current.tool !== 'erase') return;
+        L.DomEvent.stop(e);
+        cb.current.onEraseShape(s.id);
+      });
+      layer.on('mouseover', () => { if (cb.current.tool === 'erase') layer.setStyle({ color:'#dc2626', fillColor:'#ea580c', fillOpacity:.25 }); });
+      layer.on('mouseout',  () => layer.setStyle(SHAPE_STYLE));
+      grp.addLayer(layer);
+    });
+  }, [shapes, mapType]);
+
+  /* Selected Skytek regions overlay */
+  useEffect(() => {
+    const map = mapRef.current, grp = overlayRef.current;
+    if (!map || !grp) return;
+    grp.clearLayers();
+    const list = overlays || [];
+    if (!list.length) return;
+    list.forEach(r => {
+      const tone = CAT_TONE[r.cat] || CAT_TONE['War Risk'];
+      const layer = L.polygon(r.coords, { color:tone.fg, weight:2, fillColor:tone.fg, fillOpacity:.16 });
+      layer.bindTooltip('<b>' + r.name + '</b><br>' + r.cat, { sticky:true, className:'airport-tip', opacity:1 });
+      grp.addLayer(layer);
+    });
+    const b = L.latLngBounds([].concat(...list.map(r => r.coords)));
+    if (b.isValid()) map.fitBounds(b, { padding:[40,40], maxZoom:6, animate:true });
+  }, [overlays, mapType]);
+
+  /* Drawing interactions */
+  useEffect(() => {
+    const map = mapRef.current, draft = draftRef.current;
+    if (!map || !draft) return;
+    const el = ref.current;
+    el.style.cursor = tool && tool !== 'erase' ? 'crosshair' : '';
+    draft.clearLayers();
+    if (!tool || tool === 'erase') return;
+
+    let dragging = false, origin = null, preview = null, pts = [], moved = 0;
+    const toLatLng = (ev) => map.containerPointToLatLng(
+      L.point(ev.clientX, ev.clientY).subtract(L.point(el.getBoundingClientRect().left, el.getBoundingClientRect().top)));
+    const commit = (kind, coords) => {
+      draft.clearLayers();
+      preview = null; pts = []; origin = null;
+      cb.current.onAddShape({ kind, coords });
+      cb.current.onDone();
+    };
+
+    const onDown = (ev) => {
+      if (ev.button != null && ev.button !== 0) return;
+      if (ev.pointerType === 'touch' && ev.isPrimary === false) return;
+      dragging = true; moved = 0; origin = toLatLng(ev);
+      if (ev.preventDefault) ev.preventDefault();
+      map.dragging.disable();
+      if (tool === 'rect') {
+        preview = L.rectangle([origin, origin], DRAFT_STYLE).addTo(draft);
+      } else {
+        pts = [origin];
+        preview = L.polyline(pts, DRAFT_STYLE).addTo(draft);
+      }
+    };
+    const onMove = (ev) => {
+      if (!dragging || !preview) return;
+      if (ev.preventDefault && ev.cancelable) ev.preventDefault();
+      moved += 1;
+      const ll = toLatLng(ev);
+      if (tool === 'rect') preview.setBounds(L.latLngBounds(origin, ll));
+      else { pts.push(ll); preview.setLatLngs(pts); }
+    };
+    const onUp = (ev) => {
+      if (!dragging) return;
+      dragging = false;
+      map.dragging.enable();
+      const end = moved ? toLatLng(ev) : origin;
+      if (tool === 'rect') {
+        const b = L.latLngBounds(origin, end);
+        if (Math.abs(b.getNorth() - b.getSouth()) < 0.02) { draft.clearLayers(); return; }
+        commit('rect', [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]]);
+      } else {
+        if (pts.length < 3) { draft.clearLayers(); return; }
+        commit('freehand', pts.map(p => [p.lat, p.lng]));
+      }
+    };
+
+    /* Polygon: tap/click to place vertices, double-tap / Enter / Done to close */
+    const onClick = (e) => {
+      pts.push(e.latlng);
+      draft.clearLayers();
+      L.polyline(pts.concat(pts.length > 2 ? [pts[0]] : []), DRAFT_STYLE).addTo(draft);
+      pts.forEach(p => L.circleMarker(p, { radius:4, color:'#fff', weight:2, fillColor:'var(--brand-600,#2563eb)', fillOpacity:1 }).addTo(draft));
+    };
+    const finishPoly = () => {
+      if (pts.length < 3) return;
+      commit('polygon', pts.map(p => [p.lat, p.lng]));
+    };
+    const onKey = (ev) => { if (ev.key === 'Enter') finishPoly(); if (ev.key === 'Escape') { draft.clearLayers(); pts = []; cb.current.onDone(); } };
+
+    if (tool === 'polygon') {
+      map.doubleClickZoom.disable();
+      map.on('click', onClick);
+      map.on('dblclick', finishPoly);
+      window.addEventListener('keydown', onKey);
+      cb.current.finishPoly = finishPoly;
+      if (apiRef) apiRef.current = { finishPoly };
+    } else {
+      el.style.touchAction = 'none';
+      el.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove, { passive:false });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+      window.addEventListener('keydown', onKey);
+    }
+    return () => {
+      map.off('click', onClick); map.off('dblclick', finishPoly);
+      el.style.touchAction = '';
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('keydown', onKey);
+      cb.current.finishPoly = null;
+      if (apiRef) apiRef.current = {};
+      map.dragging.enable(); map.doubleClickZoom.enable();
+      draft.clearLayers();
+    };
+  }, [tool, mapType]);
+
+  return <div ref={ref} className="absolute inset-0" style={{zIndex:0}}></div>;
+}
+
+function AddRegion() {
+  const [name, setName] = useState('');
+  const [valueThreshold, setValueThreshold] = useState('0');
+  const [vesselThreshold, setVesselThreshold] = useState('0');
+  const [regionType, setRegionType] = useState(REGION_TYPES[0]);
+  const [regionGroup, setRegionGroup] = useState(REGION_GROUPS[0]);
+  const [historyValuations, setHistoryValuations] = useState(false);
+  const [tab, setTab] = useState('Country');
+  const [country, setCountry] = useState('');
+  const [includes, setIncludes] = useState(['Border']);
+  const [hra, setHra] = useState('');
+  const [port, setPort] = useState('');
+  const [sea, setSea] = useState('');
+  const [added, setAdded] = useState([]);
+  const [cardTab, setCardTab] = useState('Skytek Regions');
+  const [skytekSel, setSkytekSel] = useState(SKYTEK_MONITORED_IDS);
+  const skytekTab = cardTab === 'Skytek Regions';
+  const toggleSkytek = (id) => setSkytekSel(s => s.includes(id) ? s.filter(x => x !== id) : [...s, id]);
+  const selectedRegions = SKYTEK_REGIONS.filter(r => skytekSel.includes(r.id));
+  const saveSkytek = () => { if (skytekSel.length) window.location.href = 'Regions.html'; };
+  const [mapType, setMapType] = useState('street');
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [tool, setTool] = useState(null);
+  const [shapes, setShapes] = useState([]);
+  const shapeSeq = useRef(0);
+  const addShape = (s) => setShapes(list => {
+    shapeSeq.current += 1;
+    const n = list.filter(x => x.kind === s.kind).length + 1;
+    const kindLabel = s.kind === 'rect' ? 'Rectangle' : s.kind === 'polygon' ? 'Polygon' : 'Freehand area';
+    return [...list, { ...s, id:shapeSeq.current, label:kindLabel + ' ' + n }];
+  });
+  const eraseShape = (id) => setShapes(list => list.filter(s => s.id !== id));
+  const mapCb = useRef({});
+  const [used] = useState(loadUsed);
+  const remaining = Math.max(0, REGION_LIMIT - used);
+  const atLimit = remaining === 0;
+  const nearLimit = !atLimit && remaining <= 2;
+  const quotaTone = atLimit ? { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca', dot:'#dc2626' }
+                  : nearLimit ? { fg:'#b45309', bg:'#fffbeb', bd:'#fef3c7', dot:'#eab308' }
+                  : { fg:'var(--brand-700,#1d4ed8)', bg:'var(--brand-50,#eff6ff)', bd:'var(--brand-200,#b8ddf5)', dot:'var(--brand-600,#2563eb)' };
+  const saveRegion = () => {
+    if (atLimit) return;
+    try { localStorage.setItem(QUOTA_KEY, String(used + 1)); } catch (e) {}
+    window.location.href = 'Regions.html';
+  };
+
+  const toggleInclude = (v) => setIncludes(s => s.includes(v) ? s.filter(x => x !== v) : [...s, v]);
+  const pending = { HRA:hra, Port:port, Country:country, Sea:sea }[tab];
+  const addCoverage = () => {
+    if (!pending) return;
+    const detail = tab === 'Country' ? (includes.join(', ') || '—') : null;
+    setAdded(a => [...a, { kind:tab, value:pending, detail }]);
+    if (tab === 'Country') setCountry(''); else if (tab === 'HRA') setHra(''); else if (tab === 'Port') setPort(''); else setSea('');
+  };
+
+  return (
+    <div className="p-4 flex flex-col gap-3">
+      <div className="bg-white rounded-lg border border-ink-200 shadow-card overflow-hidden">
+        <div className="px-4 py-3 border-b border-ink-200 flex items-center gap-3 flex-wrap">
+          <div className="ds-tabs" role="tablist">
+            {['Skytek Regions','Create A Custom Region'].map(t => (
+              <button key={t} role="tab" aria-selected={cardTab===t} className="ds-tab" onClick={()=>setCardTab(t)}>{t}</button>
+            ))}
+          </div>
+        </div>
+        <div className="cnr-cols grid" style={{gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)'}}>
+          {/* Form column */}
+          <div className="p-4 flex flex-col gap-3 border-r border-ink-100">
+          {cardTab === 'Skytek Regions' ? (
+            <SkytekPicker selected={skytekSel} onToggle={toggleSkytek} onClear={()=>setSkytekSel([])} onSetSelected={setSkytekSel} />
+          ) : (<>
+          <QuotaCard used={3} />
+          {/* Reserved for later: near-limit (blue) and at-limit (red) states */}
+          {false && <QuotaCard used={used} />}
+          {false && <QuotaCard used={REGION_LIMIT} />}
+            <Field label="Name:">
+              <input className="cnr-input" value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. North Sea Block A" list="cnr-name-suggestions" />
+              <datalist id="cnr-name-suggestions"><option>North Sea Block A</option><option>Gulf of Guinea Watch</option><option>Black Sea Exclusion</option></datalist>
+            </Field>
+            <Field label="Value Threshold ($):">
+              <input className="cnr-input" type="number" min="0" value={valueThreshold} onChange={e=>setValueThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
+            </Field>
+            <Field label="Vessel Count Threshold:">
+              <input className="cnr-input" type="number" min="0" value={vesselThreshold} onChange={e=>setVesselThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
+            </Field>
+            <Field label="Region Type:">
+              <select className="cnr-input" value={regionType} onChange={e=>setRegionType(e.target.value)}>{REGION_TYPES.map(t=><option key={t}>{t}</option>)}</select>
+            </Field>
+            <Field label="Region Group:">
+              <select className="cnr-input" value={regionGroup} onChange={e=>setRegionGroup(e.target.value)}>{REGION_GROUPS.map(t=><option key={t}>{t}</option>)}</select>
+            </Field>
+            <Field label="Region History Valuations:">
+              <label className="cnr-check"><input type="checkbox" checked={historyValuations} onChange={e=>setHistoryValuations(e.target.checked)} /><span className="text-ink-500 text-xs">Backfill exposure history for this region</span></label>
+            </Field>
+
+            {/* Coverage builder */}
+            <div className="mt-1 rounded-lg border border-ink-200 overflow-hidden">
+              <div className="px-3 py-3 border-b border-ink-200 bg-ink-50 flex items-center gap-2 flex-wrap">
+                <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200">
+                  {COVERAGE_TABS.map(t => (
+                    <button key={t} className={'cnr-tab' + (tab===t?' active':'')} onClick={()=>setTab(t)}>{t}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="p-3 flex flex-col gap-3">
+                {tab === 'Country' ? (
+                  <>
+                    <Field label="Add Country:">
+                      <input className="cnr-input" value={country} onChange={e=>setCountry(e.target.value)} placeholder="Search countries" list="cnr-countries" />
+                      <datalist id="cnr-countries">{COUNTRIES.map(c=><option key={c}>{c}</option>)}</datalist>
+                    </Field>
+                    <div>
+                      <div className="cnr-label mb-1">Include:</div>
+                      <div className="flex flex-col">
+                        {COUNTRY_INCLUDES.map(v => (
+                          <label key={v} className="cnr-check"><input type="checkbox" checked={includes.includes(v)} onChange={()=>toggleInclude(v)} />{v}</label>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <Field label={`Add ${tab}:`}>
+                    <select className="cnr-input" value={{HRA:hra,Port:port,Sea:sea}[tab]} onChange={e=>{const v=e.target.value; tab==='HRA'?setHra(v):tab==='Port'?setPort(v):setSea(v);}}>
+                      <option value="">Select {tab.toLowerCase()}…</option>
+                      {(tab==='HRA'?HRAS:tab==='Port'?PORTS:SEAS).map(o=><option key={o}>{o}</option>)}
+                    </select>
+                  </Field>
+                )}
+                {tab === 'HRA' ? (
+                  <div className="text-xs text-ink-600" style={{lineHeight:'18px'}}>
+                    <p>All predefined High Risk Areas (HRA) are in accordance with the latest Joint War Committee's listing which can be found at:{' '}
+                      <a href={JWC_LISTING.url} target="_blank" rel="noopener noreferrer" className="font-semibold" style={{color:'var(--brand-700,#0f6aa0)',textDecoration:'underline',wordBreak:'break-all'}}>{JWC_LISTING.url}<span className="sr-only"> (opens in a new tab)</span></a>
+                    </p>
+                    <p className="mt-1">Date {JWC_LISTING.date}: <span className="font-semibold text-ink-900">{JWC_LISTING.ref}</span></p>
+                  </div>
+                ) : null}
+                <div className="flex items-center gap-2">
+                  <button className="cnr-btn cnr-btn-primary" onClick={addCoverage} disabled={!pending} style={!pending?{opacity:.45,cursor:'not-allowed'}:null}>{icon('Plus',14)}Add</button>
+                  {added.length ? <span className="text-xs text-ink-500">{added.length} area{added.length>1?'s':''} added</span> : null}
+                </div>
+                {added.length ? (
+                  <div className="flex flex-wrap gap-1 pt-1 border-t border-ink-100">
+                    {added.map((a,i) => (
+                      <span key={i} className="cnr-chip" title={a.detail || a.kind}>
+                        <span className="text-xs font-bold uppercase tracking-wide text-brand-400">{a.kind}</span>{a.value}
+                        <button onClick={()=>setAdded(list=>list.filter((_,j)=>j!==i))} aria-label={'Remove '+a.value}>{icon('X',12)}</button>
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </>)}
+          </div>
+
+          {/* Map column */}
+          <div className="cnr-map-wrap relative" style={{minHeight: skytekTab ? '780px' : '560px'}}>
+            <RegionMap mapType={mapType} tool={tool} shapes={shapes} onAddShape={addShape} onEraseShape={eraseShape} onDone={()=>setTool(null)} apiRef={mapCb} overlays={skytekTab ? selectedRegions : null} />
+            {skytekTab ? null : (
+            <div className="absolute flex flex-col gap-2" style={{top:'88px',left:'12px',zIndex:400}}>
+              <div className="rounded-lg overflow-hidden border border-ink-200 shadow-card flex flex-col divide-y divide-ink-200">
+                {DRAW_TOOLS.map(t => (
+                  <button key={t.id} className={'cnr-draw' + (tool===t.id?' active':'')} title={t.label} onClick={()=>setTool(tool===t.id?null:t.id)}>
+                    {icon(t.icon,15)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            )}
+            <div className="absolute" style={{top:'12px',right:'12px',zIndex:400}}>
+              <div className="relative">
+                <button className="cnr-map-btn" title="Layers" aria-expanded={layersOpen} onClick={()=>setLayersOpen(o=>!o)}>{icon('Layers',16)}</button>
+                {layersOpen ? (
+                  <div className="absolute bg-white border border-ink-200 rounded-xl shadow-card overflow-hidden py-1" style={{top:0,right:'calc(100% + 8px)',width:'160px'}}>
+                    {MAP_TYPE_ORDER.map(k => (
+                      <button key={k} onClick={()=>{setMapType(k);setLayersOpen(false);}}
+                        className="w-full flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-ink-50"
+                        style={{border:0,background:'transparent',cursor:'pointer',fontFamily:'inherit',color:'#374151',fontWeight:mapType===k?700:400}}>
+                        <span>{MAP_TILES[k].label}</span>
+                        <span style={{color:'var(--brand-600,#2563eb)',opacity:mapType===k?1:0,display:'flex'}}>{icon('Check',15)}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            {skytekTab && !selectedRegions.length ? (
+              <div className="absolute left-1/2 -translate-x-1/2 px-3 py-2 rounded-full bg-ink-900/85 text-white text-[12px] font-medium whitespace-nowrap" style={{bottom:'14px',zIndex:400}}>Select regions to preview them on the map</div>
+            ) : null}
+            {shapes.length ? (
+              <div className="absolute flex flex-col gap-1 items-end" style={{top:'12px',right:'56px',zIndex:400}}>
+                {shapes.map(s => (
+                  <span key={s.id} className="flex items-center gap-1 pl-2 pr-1 py-1 rounded-lg bg-white border border-ink-200 shadow-card text-xs font-semibold text-ink-700 whitespace-nowrap">
+                    <span style={{width:'8px',height:'8px',borderRadius:'2px',background:'var(--brand-600,#1485c5)',border:'1px solid var(--brand-600,#2563eb)'}}></span>
+                    {s.label}
+                    <button onClick={()=>eraseShape(s.id)} aria-label={'Remove '+s.label} style={{border:0,background:'transparent',cursor:'pointer',color:'#6b7280',display:'flex',padding:'2px'}}>{icon('X',11)}</button>
+                  </span>
+                ))}
+                <button onClick={()=>setShapes([])} className="px-2 py-1 rounded-lg bg-white border border-ink-200 shadow-card text-xs font-semibold text-ink-500" style={{cursor:'pointer'}}>Clear all</button>
+              </div>
+            ) : null}
+            {tool ? (
+              <div className="absolute left-1/2 -translate-x-1/2 px-3 py-2 rounded-full bg-ink-900/85 text-white text-[12px] font-medium whitespace-nowrap" style={{bottom:'14px',zIndex:400}}>
+                {tool === 'erase' ? 'Tap a shape to remove it'
+                  : tool === 'rect' ? 'Drag on the map to draw a rectangle'
+                  : tool === 'polygon' ? 'Tap to place points, then Done'
+                  : 'Drag to lasso an area'}
+                {tool === 'polygon' ? (
+                  <button onClick={()=>{ const f = mapCb.current && mapCb.current.finishPoly; if (f) f(); }} className="ml-2 px-2 py-0.5 rounded-full bg-white text-ink-900 text-xs font-bold" style={{border:0,cursor:'pointer'}}>Done</button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="px-4 py-3 border-t border-ink-200 bg-ink-50 flex items-center justify-end gap-2">
+          <a href="Regions.html" className="cnr-btn cnr-btn-ghost" style={{textDecoration:'none'}}>Cancel</a>
+          {skytekTab ? (<>
+            <span className="mr-auto text-xs text-ink-500">{skytekSel.length ? skytekSel.length + ' Skytek region' + (skytekSel.length>1?'s':'') + ' selected' : 'No regions selected'}</span>
+            <button className="cnr-btn cnr-btn-primary" onClick={saveSkytek} disabled={!skytekSel.length} title={skytekSel.length ? 'Add selected regions' : 'Select at least one region'} style={!skytekSel.length?{opacity:.45,cursor:'not-allowed'}:null}>Save Selection</button>
+          </>) : (<>
+            <span className="mr-auto text-xs text-ink-500">{atLimit ? 'No custom regions remaining' : remaining + ' of ' + REGION_LIMIT + ' custom regions remaining'}</span>
+            <button className="cnr-btn cnr-btn-primary" onClick={saveRegion} disabled={atLimit} title={atLimit ? 'Custom region limit reached' : 'Save region'} style={atLimit?{opacity:.45,cursor:'not-allowed'}:null}>Save</button>
+          </>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+document.getElementById('app').innerHTML = `
+  ${SC.Sidebar()}
+  <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+    ${SC.Topbar()}
+    <main id="cnr-main" class="flex-1 min-h-0 overflow-y-auto scroll-thin bg-gray-100"></main>
+  </div>
+  ${SC.TweaksPanel()}
+`;
+SC.wireChrome();
+ReactDOM.createRoot(document.getElementById('cnr-main')).render(<AddRegion />);
+</script>
+</body>
+</html>
