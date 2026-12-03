@@ -107,6 +107,10 @@
   html[data-theme="dark"] .dash-opt-name mark { background:rgba(96,165,250,.28); }
   html[data-theme="dark"] .dash-opt-sub, html[data-theme="dark"] .dash-opt-type, html[data-theme="dark"] .dash-empty { color:#93a0b4; }
   html[data-theme="dark"] .dash-hint { border-color:#1f2a3d; color:#7d8aa0; }
+  /* Organisation logo above the welcome message. In dark mode it sits on a white plate so dark lettering stays visible
+     (var() keeps the shared dark-theme scanner from remapping the plate). */
+  .org-logo { display:block; height:32px; width:auto; }
+  html[data-theme="dark"] .org-logo-wrap { background: var(--org-logo-plate, #fff); padding:6px 10px; border-radius:8px; }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased" data-density="compact">
@@ -303,6 +307,9 @@ function wireSearch() {
   }
 }
 
+/* The signed-in user's organisation. The logo is a placeholder until real organisation branding is wired in. */
+const ORG = { name:'Tokio Marine', logo:'images/org/org-logo.png' };
+
 function Content() {
   const now = new Date();
   const hour = now.getHours();
@@ -310,6 +317,7 @@ function Content() {
   return `
   <div class="mx-auto max-w-[1200px] px-6 lg:px-8 py-density">
     <section class="flex flex-col items-center text-center gap-3 pt-6 pb-8">
+      <div class="org-logo-wrap mb-2"><img class="org-logo" src="${ORG.logo}" alt="${ORG.name}" /></div>
       <div class="relative">
         <div class="h-[72px] w-[72px] rounded-full p-[3px] bg-gradient-to-br from-brand-400 to-brand-600">
           <div class="h-full w-full rounded-full bg-white p-[2px]">
