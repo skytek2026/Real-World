@@ -3935,7 +3935,7 @@ function AssocRoleMenu() {
 }
 
 const STS_DEFAULTS = { ports:true, clusters:true, chains:false, dist:'' };
-const STS_EXCL = [['ports','Ports'],['clusters','Clusters'],['chains','STS Chains']];
+const STS_EXCL = [['ports','Exclude Ports'],['clusters','Exclude Clusters'],['chains','Exclude STS Chains']];
 const STS_DIST = [['','Any distance'],['12','> 12 nm'],['24','> 24 nm'],['50','> 50 nm'],['100','> 100 nm'],['200','> 200 nm']];
 function StsFilters() {
   const f = state.stsF, open = state.stsOpen;
@@ -3959,11 +3959,12 @@ function stsDrawerBody() {
   const chev = '<svg class="ds-fdrawer-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
   const sec = (i, title, active, acts, items) => `<div class="ds-fdrawer-section${stsAcc === i ? ' is-open' : ''}">
     <button type="button" class="ds-fdrawer-acc-head" data-sts-acc="${i}" aria-expanded="${stsAcc === i}"><span class="ds-fdrawer-sec-title">${title}${active ? '<span class="ds-fdrawer-dot"></span>' : ''}</span>${chev}</button>
-    <div class="ds-fdrawer-acc-body"><div class="ds-fdrawer-acts">${acts}</div><div class="ds-fdrawer-list scroll-thin">${items}</div></div></div>`;
+    <div class="ds-fdrawer-acc-body">${acts ? `<div class="ds-fdrawer-acts">${acts}</div>` : ''}<div class="ds-fdrawer-list scroll-thin">${items}</div></div></div>`;
   const exAny = STS_EXCL.some(([k]) => f[k]);
   return `<div class="ds-fdrawer-body">
-    ${sec(0, 'Exclude from results', exAny,
-      `<button type="button" class="ds-fdrawer-act" data-sts-act="ex-all" ${STS_EXCL.every(([k]) => f[k]) ? 'disabled' : ''}>Select all</button><button type="button" class="ds-fdrawer-act" data-sts-act="ex-none" ${exAny ? '' : 'disabled'}>Unselect all</button>`,
+    ${sec(0, 'STS events', exAny,
+      '',
+      `<label class="ds-fdrawer-item"><input type="checkbox" data-sts-all ${exAny ? '' : 'checked'}>Display All STS Events</label>` +
       STS_EXCL.map(([k, l]) => `<label class="ds-fdrawer-item"><input type="checkbox" data-sts-f="${k}" ${f[k] ? 'checked' : ''}>${l}</label>`).join(''))}
     ${sec(1, 'Distance to coast', !!f.dist,
       `<button type="button" class="ds-fdrawer-act" data-sts-act="dist-reset" ${f.dist ? '' : 'disabled'}>Reset</button>`,
@@ -3993,7 +3994,8 @@ function stsDrawerEl() {
   });
   el.addEventListener('change', e => {
     const c = e.target;
-    if (c.dataset.stsF) state.stsF = { ...state.stsF, [c.dataset.stsF]: c.checked };
+    if (c.hasAttribute('data-sts-all')) state.stsF = { ...state.stsF, ports:!c.checked, clusters:!c.checked, chains:!c.checked };   // Display All = no exclusions; unticking it excludes all three
+    else if (c.dataset.stsF) state.stsF = { ...state.stsF, [c.dataset.stsF]: c.checked };
     else if (c.dataset.stsDist !== undefined) state.stsF = { ...state.stsF, dist: c.dataset.stsDist };
     else return;
     upd();
