@@ -38,6 +38,30 @@
 
 window.CHANGELOG_ENTRIES = [
   {
+    "version": "v4.6.3",
+    "dateISO": "2026-12-03T12:45:00Z",
+    "date": "03/12/2026",
+    "time": "12:45 UTC",
+    "updatedBy": "Claude",
+    "category": "Token",
+    "impact": "Patch",
+    "summary": "Form-field borders are lighter: --border-control moves from slate-500 (#6B7280) to slate-400 (#9CA3AF), an accepted contrast exception (DS2).",
+    "changes": [
+      "--border-control: var(--slate-500) → var(--slate-400), #6B7280 → #9CA3AF, in styles.css, tokens.css, tokens.json, the manifest and the token reference.",
+      "Applies to the resting border of every input, select, textarea, search field, checkbox and radio. Checked states (brand-600), the focus ring and error borders are unchanged.",
+      "Contrast: 2.54:1 on white and 2.43:1 on bg-app (was 4.83:1), below the 3:1 of WCAG 1.4.11 (Section 508). Recorded as accepted exception DS2 in the README and the Input guidelines.",
+      "Real World product: the shared field-border rules and five page-level field borders updated to #9CA3AF.",
+      "_ds_bundle.js rebuilt from all 35 current sources (15 had changed since the last build)."
+    ],
+    "reason": "Product owner preferred a lighter, greyer field border (#9CA3AF), accepting that it falls below the 3:1 non-text contrast guideline.",
+    "affected": [
+      "Tokens",
+      "Forms",
+      "Input",
+      "Accessibility"
+    ]
+  },
+  {
     "version": "v4.6.2",
     "dateISO": "2026-12-01T14:30:00Z",
     "date": "01/12/2026",

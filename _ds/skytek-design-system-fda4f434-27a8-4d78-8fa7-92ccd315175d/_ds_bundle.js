@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"SkytekDesignSystem_fda4f4","components":[],"sourceHashes":{"app.jsx":"071204816197","changelog-data.js":"afd7d78027ab","charts-lib.jsx":"ca3992d6434e","components/rw-modal-demos.js":"963abccc4df0","components/rw-modal.js":"f0a26e37e953","copy-utilities.js":"73fe93021d23","icons.jsx":"52a28f0f1bff","section-apply.jsx":"f5c7bb331aad","section-asset-identity.jsx":"8082c6dc211a","section-buttons-deep.jsx":"d5893d8a7418","section-charts.jsx":"101a8c7962d4","section-components.jsx":"6858b9fa1218","section-data-primitives.jsx":"993684d50bc3","section-datetime.jsx":"b670893bf5c3","section-domain.jsx":"065a3acdf8b9","section-elevation-usage.jsx":"2f0af26cd3ba","section-elevation.jsx":"6b549c8ef895","section-event-log.jsx":"012e7b2af41b","section-export.jsx":"840faa537898","section-filterdrawer.jsx":"cfed59542120","section-forms-deep.jsx":"84fda37e33d4","section-foundations-meta.jsx":"2bf01b8e630e","section-foundations.jsx":"0b7f773119d7","section-foundations2.jsx":"4d4c9ca834fe","section-handoff.jsx":"73ff7021b531","section-layout-interaction-a11y.jsx":"0a4215cbd1f7","section-modal.jsx":"801dff64b9b0","section-popover.jsx":"14fdf0ef548b","section-states.jsx":"0b7d6ba7a243","section-stewardship.jsx":"243a7753d964","section-toast.jsx":"ad61e0e7b76b","section-token-index.jsx":"c53859c71dbe","section-tooltips.jsx":"3094e504ef07","section-voice.jsx":"781aaeca9d49","tweaks-panel.jsx":"3231aeb591fb"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"SkytekDesignSystem_fda4f4","components":[],"sourceHashes":{"app.jsx":"071204816197","changelog-data.js":"8fac47e16234","charts-lib.jsx":"ca3992d6434e","components/rw-modal-demos.js":"963abccc4df0","components/rw-modal.js":"f0a26e37e953","copy-utilities.js":"73fe93021d23","icons.jsx":"52a28f0f1bff","section-apply.jsx":"4166532222ae","section-asset-identity.jsx":"8082c6dc211a","section-buttons-deep.jsx":"069c68c5ef7e","section-charts.jsx":"101a8c7962d4","section-components.jsx":"c088f3238cc2","section-data-primitives.jsx":"b094f008c20d","section-datetime.jsx":"63a263cad703","section-domain.jsx":"32ee44bde0cf","section-elevation-usage.jsx":"a3a8cb463c96","section-elevation.jsx":"6b549c8ef895","section-event-log.jsx":"012e7b2af41b","section-export.jsx":"840faa537898","section-filterdrawer.jsx":"cfed59542120","section-forms-deep.jsx":"dc6047d32468","section-foundations-meta.jsx":"2bf01b8e630e","section-foundations.jsx":"0b7f773119d7","section-foundations2.jsx":"c896023d36cb","section-handoff.jsx":"73ff7021b531","section-layout-interaction-a11y.jsx":"984c54b6fd7a","section-modal.jsx":"801dff64b9b0","section-popover.jsx":"fc46927323eb","section-states.jsx":"0b7d6ba7a243","section-stewardship.jsx":"243a7753d964","section-toast.jsx":"ad61e0e7b76b","section-token-index.jsx":"c53859c71dbe","section-tooltips.jsx":"ae1b27e1f683","section-voice.jsx":"781aaeca9d49","tweaks-panel.jsx":"3231aeb591fb"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -774,6 +774,78 @@ try { (() => {
    ============================================================================ */
 
 window.CHANGELOG_ENTRIES = [
+  {
+    "version": "v4.6.3",
+    "dateISO": "2026-12-03T12:45:00Z",
+    "date": "03/12/2026",
+    "time": "12:45 UTC",
+    "updatedBy": "Claude",
+    "category": "Token",
+    "impact": "Patch",
+    "summary": "Form-field borders are lighter: --border-control moves from slate-500 (#6B7280) to slate-400 (#9CA3AF), an accepted contrast exception (DS2).",
+    "changes": [
+      "--border-control: var(--slate-500) → var(--slate-400), #6B7280 → #9CA3AF, in styles.css, tokens.css, tokens.json, the manifest and the token reference.",
+      "Applies to the resting border of every input, select, textarea, search field, checkbox and radio. Checked states (brand-600), the focus ring and error borders are unchanged.",
+      "Contrast: 2.54:1 on white and 2.43:1 on bg-app (was 4.83:1), below the 3:1 of WCAG 1.4.11 (Section 508). Recorded as accepted exception DS2 in the README and the Input guidelines.",
+      "Real World product: the shared field-border rules and five page-level field borders updated to #9CA3AF.",
+      "_ds_bundle.js rebuilt from all 35 current sources (15 had changed since the last build)."
+    ],
+    "reason": "Product owner preferred a lighter, greyer field border (#9CA3AF), accepting that it falls below the 3:1 non-text contrast guideline.",
+    "affected": [
+      "Tokens",
+      "Forms",
+      "Input",
+      "Accessibility"
+    ]
+  },
+  {
+    "version": "v4.6.2",
+    "dateISO": "2026-12-01T14:30:00Z",
+    "date": "01/12/2026",
+    "time": "14:30 UTC",
+    "updatedBy": "Claude",
+    "category": "Documentation",
+    "impact": "Documentation Only",
+    "summary": "Documents the shared map behaviour (full screen, H toggle, Esc order, compact slider, bottom row, keep-the-vessel-in-view), the date-range display rule, and the shared data-tip tooltip used on plain HTML pages.",
+    "changes": [
+      "Maps: new subsection “Full screen, the H toggle & the bottom row” covering shared/map-chrome.js: full-screen layout, the H hint, live-region announcements, focus handling, Esc order (close menus first, then leave full screen), restoring controls on exit, the keep-the-vessel-in-view rule, the 480px compact slider with its date-picker button, and legend / scale / coordinates in the slider row when the map is at least 830px wide (920px full screen). Includes a labelled preview and the MapChrome.attach API.",
+      "Date & time: new subsection “Showing a date range”: 31 Aug → 29 Sep 2026; both years when they differ; two-digit day and three-letter month; spoken as “Date range 31 Aug 2026 to 29 Sep 2026”; ISO in machine-facing places.",
+      "Tooltip: new section 12, “Plain HTML pages: data-tip”, documenting the shared tooltip in shared/chrome.js: 400ms open / instant on focus, 100ms close, hoverable, Esc, placement and flipping, aria-describedby descriptions, and the rule that a tip describes but never names.",
+      "Cache versions bumped for the three changed chapters and the changelog."
+    ],
+    "reason": "These behaviours shipped in the Real World product (Marine, Property, Aviation, Offshore, Regions, Ports, Weather, Airport, Aircraft and Vessel Details) without being written down, so new pages could not follow them.",
+    "affected": ["Maps & geospatial", "Date & time", "Tooltip", "shared/map-chrome.js", "shared/chrome.js"]
+  },
+  {
+    "version": "v4.6.1",
+    "dateISO": "2026-11-29T11:45:00Z",
+    "date": "29/11/2026",
+    "time": "11:45 UTC",
+    "updatedBy": "Claude",
+    "category": "Accessibility",
+    "impact": "Patch",
+    "summary": "Every example field, button and map marker in the documentation now has an accessible name (Section 508 / WCAG 1.3.1, 4.1.2). axe-core reports 0 naming violations across 954 controls, down from 97.",
+    "changes": [
+      "39 example fields: visible labels are now linked to their inputs, selects and textareas with htmlFor / id (Forms, Field states, Field groups, Apply, Layout, Popover, Elevation).",
+      "Table selection checkboxes are named: “Select all vessels” and “Select <vessel>”; row action buttons say “More actions for <vessel>”.",
+      "Icon-only buttons are named: Notifications, Edit, More actions, Close, Previous page, Next page.",
+      "Toggle switch examples now have visible labels (“Email alerts”, “SMS alerts”) linked with aria-labelledby.",
+      "Search and filter fields that relied on a placeholder now have a name, and use type=\"search\".",
+      "Vessel markers on the example map carry the vessel name and type (Leaflet title / alt).",
+      "The Iconography “Don't” example of an unnamed icon button is shown as an image of the button, so it no longer puts an unnamed control on the page.",
+      "Date picker code sample shows aria-label on the input."
+    ],
+    "reason": "Section 508 review: about 90 example controls in the docs had no programmatic name, so screen readers announced them as “edit text” or “button”.",
+    "affected": [
+      "Forms",
+      "Buttons",
+      "Tables",
+      "Apply",
+      "Layout",
+      "Maps",
+      "Iconography"
+    ]
+  },
   {
     "version": "v4.6.0",
     "dateISO": "2026-11-28T17:00:00Z",
@@ -3792,6 +3864,8 @@ const ProductShell = ({
   }
 }, /*#__PURE__*/React.createElement("input", {
   className: "ds-input",
+  type: "search",
+  "aria-label": "Search",
   placeholder: "Search\u2026",
   style: {
     paddingLeft: 28,
@@ -3810,7 +3884,8 @@ const ProductShell = ({
 }))), /*#__PURE__*/React.createElement("div", {
   className: "spacer-grow"
 }), /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"
+  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm",
+  "aria-label": "Notifications"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.bell
 })), /*#__PURE__*/React.createElement("span", {
@@ -4028,6 +4103,8 @@ const ApplyTable = () => /*#__PURE__*/React.createElement(React.Fragment, null, 
   }
 }, /*#__PURE__*/React.createElement("input", {
   className: "ds-input",
+  type: "search",
+  "aria-label": "Search vessels",
   placeholder: "Search vessels\u2026",
   style: {
     paddingLeft: 28,
@@ -4070,7 +4147,8 @@ const ApplyTable = () => /*#__PURE__*/React.createElement(React.Fragment, null, 
   }
 }, /*#__PURE__*/React.createElement("input", {
   type: "checkbox",
-  className: "ds-check"
+  className: "ds-check",
+  "aria-label": "Select all vessels"
 })), /*#__PURE__*/React.createElement("th", null, "Vessel"), /*#__PURE__*/React.createElement("th", {
   style: {
     width: 100
@@ -4100,11 +4178,14 @@ const ApplyTable = () => /*#__PURE__*/React.createElement(React.Fragment, null, 
   style: {
     width: 40
   }
-}))), /*#__PURE__*/React.createElement("tbody", null, [["M/V Stratos", "9472183", "MT", "A", "Compliant", "2m ago", 28_400_000], ["Aegean Pioneer", "9301847", "GR", "B", "In review", "11m ago", 14_900_000], ["Bristol Endeavour", "9618742", "GB", "C", "At risk", "32m ago", 19_500_000], ["Norwegian Beacon", "9510938", "NO", "A", "Compliant", "4m ago", 31_200_000], ["Helios Carrier", "9432751", "PA", "E", "Sanctioned", "2h ago", 12_700_000], ["Lisbon Trader", "9388321", "PT", "B", "Compliant", "6m ago", 17_200_000], ["Suez Voyager", "9470922", "EG", "D", "At risk", "18m ago", 22_100_000], ["Reykjavík Spirit", "9551238", "IS", "A", "Compliant", "8m ago", 26_400_000]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
+}, /*#__PURE__*/React.createElement("span", {
+  className: "sr-only"
+}, "Actions")))), /*#__PURE__*/React.createElement("tbody", null, [["M/V Stratos", "9472183", "MT", "A", "Compliant", "2m ago", 28_400_000], ["Aegean Pioneer", "9301847", "GR", "B", "In review", "11m ago", 14_900_000], ["Bristol Endeavour", "9618742", "GB", "C", "At risk", "32m ago", 19_500_000], ["Norwegian Beacon", "9510938", "NO", "A", "Compliant", "4m ago", 31_200_000], ["Helios Carrier", "9432751", "PA", "E", "Sanctioned", "2h ago", 12_700_000], ["Lisbon Trader", "9388321", "PT", "B", "Compliant", "6m ago", 17_200_000], ["Suez Voyager", "9470922", "EG", "D", "At risk", "18m ago", 22_100_000], ["Reykjavík Spirit", "9551238", "IS", "A", "Compliant", "8m ago", 26_400_000]].map((r, i) => /*#__PURE__*/React.createElement("tr", {
   key: i
 }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("input", {
   type: "checkbox",
-  className: "ds-check"
+  className: "ds-check",
+  "aria-label": `Select ${r[0]}`
 })), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, r[0])), /*#__PURE__*/React.createElement("td", {
   className: "t-mono",
   style: {
@@ -4119,7 +4200,8 @@ const ApplyTable = () => /*#__PURE__*/React.createElement(React.Fragment, null, 
 }, r[5]), /*#__PURE__*/React.createElement("td", {
   className: "num t-numeric"
 }, "$", r[6].toLocaleString()), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--xs"
+  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--xs",
+  "aria-label": `More actions for ${r[0]}`
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.more
 }))))))), /*#__PURE__*/React.createElement("div", {
@@ -4343,36 +4425,44 @@ const ApplyForm = () => /*#__PURE__*/React.createElement(React.Fragment, null, /
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-1"
 }, "Policy number ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-apply-1",
   className: "ds-input",
   defaultValue: "44721"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-2"
 }, "Underwriter ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("select", {
+  id: "ex-apply-2",
   className: "ds-input ds-select"
 }, /*#__PURE__*/React.createElement("option", null, "JL Marine Re"))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-3"
 }, "Effective date ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-apply-3",
   className: "ds-input",
   defaultValue: "2026-05-01"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-4"
 }, "Expiry date ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-apply-4",
   className: "ds-input",
   defaultValue: "2027-04-30"
 })), /*#__PURE__*/React.createElement("div", {
@@ -4421,8 +4511,10 @@ const ApplyForm = () => /*#__PURE__*/React.createElement(React.Fragment, null, /
 }), " War risk"))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-5"
 }, "Premium (USD)"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-apply-5",
   className: "ds-input",
   defaultValue: "\u2212250",
   "aria-invalid": "true"
@@ -4434,8 +4526,10 @@ const ApplyForm = () => /*#__PURE__*/React.createElement(React.Fragment, null, /
 }), " Must be a positive number.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-6"
 }, "Deductible (USD)"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-apply-6",
   className: "ds-input",
   defaultValue: "50,000"
 })), /*#__PURE__*/React.createElement("div", {
@@ -4444,8 +4538,10 @@ const ApplyForm = () => /*#__PURE__*/React.createElement(React.Fragment, null, /
     gridColumn: "1 / -1"
   }
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-apply-7"
 }, "Notes"), /*#__PURE__*/React.createElement("textarea", {
+  id: "ex-apply-7",
   className: "ds-input",
   style: {
     height: 64,
@@ -5418,7 +5514,8 @@ const ButtonsDeep = () => /*#__PURE__*/React.createElement(React.Fragment, null,
     padding: 16
   }
 }, /*#__PURE__*/React.createElement("div", null, v.name === "Icon-only" ? /*#__PURE__*/React.createElement("button", {
-  className: `ds-btn ${v.cls}`
+  className: `ds-btn ${v.cls}`,
+  "aria-label": "Edit"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.edit
 })) : /*#__PURE__*/React.createElement("button", {
@@ -7355,11 +7452,13 @@ const ButtonsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }, "md (default)"), /*#__PURE__*/React.createElement("button", {
   className: "ds-btn ds-btn--primary ds-btn--lg"
 }, "lg"), /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--secondary ds-btn--icon"
+  className: "ds-btn ds-btn--secondary ds-btn--icon",
+  "aria-label": "Edit"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.edit
 })), /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm"
+  className: "ds-btn ds-btn--secondary ds-btn--icon ds-btn--sm",
+  "aria-label": "More actions"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.more
 }))), /*#__PURE__*/React.createElement("div", {
@@ -7406,10 +7505,12 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-1"
 }, "IMO number ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-components-1",
   className: "ds-input",
   placeholder: "e.g. 9123456",
   defaultValue: "9123456"
@@ -7418,8 +7519,10 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }, "7-digit International Maritime Organization number.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-2"
 }, "Vessel type"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-components-2",
   className: "ds-input ds-select",
   defaultValue: "bulk"
 }, /*#__PURE__*/React.createElement("option", {
@@ -7431,7 +7534,8 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }, "Container"))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-3"
 }, "Search"), /*#__PURE__*/React.createElement("div", {
   style: {
     position: "relative"
@@ -7442,6 +7546,7 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
   stroke: "var(--text-muted)",
   className: "ico-14"
 }), /*#__PURE__*/React.createElement("input", {
+  id: "ex-components-3",
   className: "ds-input",
   placeholder: "Search vessels, regions, policies\u2026",
   style: {
@@ -7462,16 +7567,20 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 })))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-4"
 }, "Effective date"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-components-4",
   className: "ds-input",
   type: "text",
   defaultValue: "2026-04-29"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-5"
 }, "Notes"), /*#__PURE__*/React.createElement("textarea", {
+  id: "ex-components-5",
   className: "ds-input",
   style: {
     height: 72,
@@ -7482,8 +7591,10 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-6"
 }, "Premium (USD)"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-components-6",
   className: "ds-input",
   defaultValue: "\u2212250",
   "aria-invalid": "true"
@@ -7495,8 +7606,10 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }), " Must be a positive number.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-components-7"
 }, "Disabled"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-components-7",
   className: "ds-input",
   defaultValue: "Read only",
   disabled: true
@@ -7549,15 +7662,33 @@ const FormsBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
   type: "radio",
   name: "r",
   className: "ds-radio"
-}), " Weekly"), /*#__PURE__*/React.createElement("button", {
+}), " Weekly"), /*#__PURE__*/React.createElement("span", {
+  className: "row",
+  style: {
+    gap: 6,
+    fontSize: 13
+  }
+}, /*#__PURE__*/React.createElement("button", {
   role: "switch",
   "aria-checked": "true",
-  className: "ds-switch"
-}), /*#__PURE__*/React.createElement("button", {
+  className: "ds-switch",
+  "aria-labelledby": "ex-sw-email"
+}), /*#__PURE__*/React.createElement("span", {
+  id: "ex-sw-email"
+}, "Email alerts")), /*#__PURE__*/React.createElement("span", {
+  className: "row",
+  style: {
+    gap: 6,
+    fontSize: 13
+  }
+}, /*#__PURE__*/React.createElement("button", {
   role: "switch",
   "aria-checked": "false",
-  className: "ds-switch"
-})))));
+  className: "ds-switch",
+  "aria-labelledby": "ex-sw-sms"
+}), /*#__PURE__*/React.createElement("span", {
+  id: "ex-sw-sms"
+}, "SMS alerts"))))));
 const BadgesBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
   id: "c-badges",
   name: "Badges & Status",
@@ -8251,7 +8382,8 @@ const TablesBlock = () => {
     }
   }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
-    className: "ds-check"
+    className: "ds-check",
+    "aria-label": "Select all vessels"
   })), cols.map(c => {
     const active = sort.key === c.key;
     return /*#__PURE__*/React.createElement("th", {
@@ -8281,7 +8413,8 @@ const TablesBlock = () => {
     key: r.imo
   }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
-    className: "ds-check"
+    className: "ds-check",
+    "aria-label": `Select ${r.name}`
   })), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, r.name)), /*#__PURE__*/React.createElement("td", {
     className: "t-mono",
     style: {
@@ -8294,7 +8427,8 @@ const TablesBlock = () => {
   }, r.status)), /*#__PURE__*/React.createElement("td", {
     className: "num"
   }, "$", r.sum.toLocaleString()), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("button", {
-    className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"
+    className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm",
+    "aria-label": `More actions for ${r.name}`
   }, /*#__PURE__*/React.createElement(Icon, {
     d: I.more
   }))))))), /*#__PURE__*/React.createElement("div", {
@@ -8464,7 +8598,8 @@ const OverlayBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
     flex: 1
   }
 }, "Delete portfolio?"), /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"
+  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm",
+  "aria-label": "Close"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.x
 }))), /*#__PURE__*/React.createElement("div", {
@@ -9050,7 +9185,7 @@ const PaginationBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
   }
 }, "Showing 1\u201325 of 847 results"), /*#__PURE__*/React.createElement("nav", {
   className: "ds-pagination",
-  "aria-label": "bad",
+  "aria-label": "Pagination (cramped example)",
   style: {
     justifyContent: "center",
     overflowX: "auto"
@@ -9058,6 +9193,7 @@ const PaginationBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
 }, /*#__PURE__*/React.createElement("button", {
   className: "ds-page-btn",
   disabled: true,
+  "aria-label": "Previous page",
   style: {
     minWidth: 26,
     height: 26,
@@ -9123,6 +9259,7 @@ const PaginationBlock = () => /*#__PURE__*/React.createElement(ComponentBlock, {
   }
 }, "34"), /*#__PURE__*/React.createElement("button", {
   className: "ds-page-btn",
+  "aria-label": "Next page",
   style: {
     minWidth: 26,
     height: 26,
@@ -9557,7 +9694,8 @@ const FilterBarDemo = () => /*#__PURE__*/React.createElement("div", {
   d: I.search,
   size: 14
 }), /*#__PURE__*/React.createElement("input", {
-  type: "text",
+  type: "search",
+  "aria-label": "Search vessels, IMO or flag",
   placeholder: "Search vessels, IMO, flag\u2026",
   defaultValue: "atlantic"
 })), /*#__PURE__*/React.createElement("span", {
@@ -9625,7 +9763,8 @@ const FacetDropdownDemo = () => {
     size: 14,
     stroke: "var(--text-muted)"
   }), /*#__PURE__*/React.createElement("input", {
-    type: "text",
+    type: "search",
+    "aria-label": "Filter types",
     placeholder: "Filter types\u2026"
   })), /*#__PURE__*/React.createElement("div", {
     className: "ds-facet-body"
@@ -9729,6 +9868,7 @@ const BulkActionBarDemo = () => {
   }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     className: "ds-check",
+    "aria-label": "Select all vessels",
     defaultChecked: true,
     style: {
       borderColor: "rgba(255,255,255,.4)"
@@ -10636,6 +10776,7 @@ type DateRange = { start: DateValue; end: DateValue };
 
 // All three render the same input shell:
 <input className="ds-input" placeholder="dd MMM yyyy" value={display}
+       aria-label={label}   // e.g. "Effective date"; or link a visible <label htmlFor>
        onClick={openPicker} readOnly aria-haspopup="dialog" />`);
 const DateTimeSection = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
   className: "subsection",
@@ -10682,6 +10823,56 @@ const DateTimeSection = () => /*#__PURE__*/React.createElement(React.Fragment, n
     background: "var(--bg-canvas)"
   }
 }, /*#__PURE__*/React.createElement(RangePickerDemo, null)))), /*#__PURE__*/React.createElement("div", {
+  className: "subsection"
+}, /*#__PURE__*/React.createElement("h3", {
+  className: "subsection-title"
+}, "Showing a date range"), /*#__PURE__*/React.createElement("p", {
+  className: "subsection-desc"
+}, "Wherever a chosen range is shown to a reader (a date-range button, a card subtitle, a report header) write it the same way: day, three-letter month, year, with an arrow between the two dates. The year is written once when both dates share it, and on both dates when they differ."), /*#__PURE__*/React.createElement("table", {
+  className: "spec-table"
+}, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+  style: {
+    width: 220
+  }
+}, "Case"), /*#__PURE__*/React.createElement("th", {
+  style: {
+    width: 260
+  }
+}, "Shown"), /*#__PURE__*/React.createElement("th", null, "Note"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Same year"), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "31 Aug \u2192 29 Sep 2026")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "The start date drops its year.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Different years"), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "28 Dec 2025 \u2192 03 Jan 2026")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Both years, always.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Same month"), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "01 Sep \u2192 29 Sep 2026")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Never collapse to \u201C1\u201329 Sep\u201D; both dates stay complete.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Accessible name"), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "Date range 31 Aug 2026 to 29 Sep 2026")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Spoken in full: both years, and \u201Cto\u201D in place of the arrow.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Machine-facing places"), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "2026-08-31")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Slider ends, exports, file names and filters use ISO dates instead.")))), /*#__PURE__*/React.createElement("div", {
+  className: "grid-2",
+  style: {
+    marginTop: 12,
+    alignItems: "flex-start"
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  className: "callout"
+}, /*#__PURE__*/React.createElement("strong", null, "Format."), " Two-digit day (", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "03"), "), English three-letter month with no full stop (", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "Sep"), ", never ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "Sept"), "), four-digit year. Dates are 13px bold and tabular; the arrow is the Lucide ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "arrow-right"), " icon at 16 \xD7 12 in text-muted, ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "aria-hidden"), ", with 6px either side."), /*#__PURE__*/React.createElement("div", {
+  className: "callout"
+}, /*#__PURE__*/React.createElement("strong", null, "Why one rule."), " Operators compare ranges across cards and reports. A range that sometimes reads \u201CAug 31 \u2013 Sep 29\u201D and sometimes \u201C31/08\u201329/09\u201D makes them stop and parse; one shape lets them read it at a glance."))), /*#__PURE__*/React.createElement("div", {
   className: "subsection"
 }, /*#__PURE__*/React.createElement("h3", {
   className: "subsection-title"
@@ -11436,7 +11627,9 @@ const LiveLeafletMap = () => {
       </div>`;
     sample.forEach(v => {
       L.marker([v.lat, v.lng], {
-        icon: mkIcon(v)
+        icon: mkIcon(v),
+        title: `${v.name}, ${v.type}`,
+        alt: `${v.name}, ${v.type}`
       }).bindPopup(mkPopup(v), {
         className: "ds-vessel-popup",
         maxWidth: 320,
@@ -11624,6 +11817,159 @@ const MapToolbarPreview = () => /*#__PURE__*/React.createElement("div", {
     borderRadius: 4
   }
 }, "Controls only (basemap omitted)"));
+
+/* Map bottom row (v4.6.2): stacked legend + scale left, compact slider centre, coordinates right */
+const MapBottomRowPreview = () => /*#__PURE__*/React.createElement("div", {
+  role: "img",
+  "aria-label": "Example map bottom row: track legend and scale on the left, a 480 pixel timeline slider in the centre, pointer coordinates on the right",
+  style: {
+    position: "relative",
+    height: 150,
+    background: "var(--bg-canvas)",
+    borderRadius: "var(--radius-md)",
+    border: "1px solid var(--border-default)",
+    overflow: "hidden"
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  "aria-hidden": "true",
+  style: {
+    position: "absolute",
+    left: 10,
+    bottom: 38,
+    background: "var(--bg-surface)",
+    border: "1px solid var(--border-default)",
+    borderRadius: 8,
+    padding: "8px 12px",
+    display: "grid",
+    gap: 4,
+    fontSize: 12,
+    boxShadow: "var(--card-shadow-rest)"
+  }
+}, [["Service Speed", "var(--success-500)"], ["Low Speed", "var(--danger-500)"], ["No AIS", "repeating-linear-gradient(90deg,var(--slate-500) 0 4px,transparent 4px 8px)"]].map(([l, c]) => /*#__PURE__*/React.createElement("span", {
+  key: l,
+  style: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    width: 18,
+    height: 3,
+    borderRadius: 4,
+    background: c
+  }
+}), l))), /*#__PURE__*/React.createElement("div", {
+  "aria-hidden": "true",
+  style: {
+    position: "absolute",
+    left: 10,
+    bottom: 8,
+    fontSize: 12,
+    padding: "1px 8px 2px",
+    background: "rgba(255,255,255,.85)",
+    border: "1px solid var(--slate-300)",
+    borderBottom: "2px solid var(--slate-700)",
+    borderRadius: 4
+  }
+}, "300 km"), /*#__PURE__*/React.createElement("div", {
+  "aria-hidden": "true",
+  style: {
+    position: "absolute",
+    left: "50%",
+    bottom: 12,
+    transform: "translateX(-50%)",
+    width: "min(480px, calc(100% - 24px))",
+    background: "rgba(15,23,42,.82)",
+    borderRadius: 10,
+    padding: "8px 12px",
+    boxSizing: "border-box"
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  style: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    fontSize: 12,
+    color: "var(--slate-300)"
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    width: 26,
+    height: 26,
+    borderRadius: 8,
+    background: "rgba(255,255,255,.12)",
+    display: "grid",
+    placeItems: "center",
+    color: "#e5e7eb"
+  }
+}, /*#__PURE__*/React.createElement("svg", {
+  width: "14",
+  height: "14",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2.5",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}, /*#__PURE__*/React.createElement("rect", {
+  x: "3",
+  y: "4",
+  width: "18",
+  height: "18",
+  rx: "2"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M16 2v4M8 2v4M3 10h18"
+}))), /*#__PURE__*/React.createElement("span", null, "2026-08-31"), /*#__PURE__*/React.createElement("span", {
+  style: {
+    flex: 1,
+    height: 6,
+    borderRadius: 999,
+    background: "rgba(255,255,255,.25)",
+    position: "relative"
+  }
+}, /*#__PURE__*/React.createElement("span", {
+  style: {
+    position: "absolute",
+    inset: "0 4% 0 0",
+    borderRadius: 999,
+    background: "var(--brand-500)"
+  }
+}), /*#__PURE__*/React.createElement("span", {
+  style: {
+    position: "absolute",
+    top: "50%",
+    left: "96%",
+    width: 16,
+    height: 16,
+    transform: "translate(-50%,-50%)",
+    borderRadius: 999,
+    background: "#fff",
+    border: "2px solid var(--brand-500)",
+    boxSizing: "border-box"
+  }
+})), /*#__PURE__*/React.createElement("span", null, "2026-09-29")), /*#__PURE__*/React.createElement("div", {
+  style: {
+    fontSize: 11,
+    lineHeight: "14px",
+    color: "var(--slate-300)",
+    textAlign: "center",
+    marginTop: 2
+  }
+}, "Mon, 28 Sep 2026 22:17:07 GMT")), /*#__PURE__*/React.createElement("div", {
+  "aria-hidden": "true",
+  style: {
+    position: "absolute",
+    right: 8,
+    bottom: 30,
+    fontSize: 12,
+    padding: "1px 8px",
+    background: "rgba(255,255,255,.85)",
+    border: "1px solid var(--slate-300)",
+    borderRadius: 4,
+    fontVariantNumeric: "tabular-nums"
+  }
+}, "44.8125\xB0 N, 5.2163\xB0 W"));
 
 /* Filter menu: vessel/asset type toggle popover (mirrors map-filters-menu) */
 const FilterMenuPreview = () => {
@@ -12490,6 +12836,69 @@ export const propertyIcon = (color: string, glyph: string, alert = false) => L.d
   className: "subsection"
 }, /*#__PURE__*/React.createElement("h3", {
   className: "subsection-title"
+}, "Full screen, the H toggle & the bottom row"), /*#__PURE__*/React.createElement("p", {
+  className: "subsection-desc"
+}, "Every map shares one behaviour, provided by ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "shared/map-chrome.js"), ": Marine, Property, Aviation, Offshore, Regions, Ports, Weather, Airport Details and Aircraft Details attach it, and the Vessel Details Voyage Track follows the same rules. Build new maps on it; never re-implement these keys per page."), /*#__PURE__*/React.createElement("table", {
+  className: "spec-table"
+}, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+  style: {
+    width: 190
+  }
+}, "Behaviour"), /*#__PURE__*/React.createElement("th", null, "Rule"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Full-screen layout")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "The card covers the whole viewport (", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "position: fixed; inset: 0"), ", z-index 9999, no radius). Rows outside the map stage, such as the card title, keep their natural height; the map stage takes everything left. A class swap, not the browser Fullscreen API (no permission prompt).")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Hint")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Entering full screen shows \u201CPress ", /*#__PURE__*/React.createElement("kbd", null, "H"), " to hide/show map controls\u201D top-centre for 4 seconds: slate-900 at 82%, white 13/18 Inter 500, the key in a JetBrains Mono chip. The hint is ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "aria-hidden"), "; screen readers get the announcement below instead.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("kbd", null, "H"), " toggle")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "In full screen only, ", /*#__PURE__*/React.createElement("kbd", null, "H"), " hides or shows every overlay on the map: buttons, menus, Leaflet controls, legends, the slider. The map itself always stays. Ignored while typing in a field and with ", /*#__PURE__*/React.createElement("kbd", null, "Ctrl"), ", ", /*#__PURE__*/React.createElement("kbd", null, "Cmd"), " or ", /*#__PURE__*/React.createElement("kbd", null, "Alt"), ". Hiding closes any open menu first.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Announcements")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "A polite live region says \u201CMap controls hidden. Press H to show them.\u201D or \u201CMap controls shown.\u201D")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Focus")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "If the focused control is hidden, focus moves to the map element (given ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "tabindex=\"0\""), " if it has none), never to the page body.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("kbd", null, "Esc"), " order")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "The first ", /*#__PURE__*/React.createElement("kbd", null, "Esc"), " closes whatever is open (a menu, drawer or date picker). Only when nothing is open does ", /*#__PURE__*/React.createElement("kbd", null, "Esc"), " leave full screen. One press never does both.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Leaving full screen")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Controls always come back; the hidden state never carries into the normal view. Inside full screen it survives page re-renders.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Keep the vessel in view")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "On load, on resize or full screen, on every slider step and when controls come back, the map pans just enough (", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "panInside"), ") to keep the vessel clear of the controls: 64px from the top, left and right while controls show, and 16px above the slider\u2019s top edge; 24px all round when they are hidden. It never re-centres or zooms, so the operator keeps their framing.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Compact slider")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Centred, 12px from the bottom, 480px wide in the normal view and 560px in full screen, never wider than the map minus 24px. Slate-900 at 82%, radius 10, padding 8/12. Left to right: the date-picker button (26px; opens the same range picker as the panel\u2019s date button), start date, back one hour, the track, forward one hour, end date; the timestamp sits beneath in 11/14. Dates and timestamp are slate-300 (#D1D5DB, about 7:1 on the dark ground over any basemap); text-muted (#6B7280) is only about 2.3:1 there. The track is a ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "role=\"slider\""), " with the timestamp as its value text.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Bottom row")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "When there is room (map at least 830px wide in the normal view, 920px in full screen) the legend, stacked, and the scale sit at the left of the slider\u2019s row with the scale\u2019s bottom aligned to the slider\u2019s, and the pointer coordinates sit at the right, centred on the slider. On narrower maps (tablet, phone) a one-line legend sits above the slider instead. Never put these over the map buttons.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Coordinates")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Shown only while the pointer is over the map: \u201C44.8125\xB0 N, 5.2163\xB0 W\u201D, four decimals, hemisphere letters, tabular figures, white at 85% with a slate-300 border. ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "aria-live=\"off\""), ": it would otherwise chatter on every mouse move.")))), /*#__PURE__*/React.createElement(MapBottomRowPreview, null), /*#__PURE__*/React.createElement("pre", {
+  className: "code",
+  style: {
+    marginTop: 12
+  }
+}, `const mc = MapChrome.attach({
+  card,            // element that gets the full-screen class
+  fsClass,         // default 'is-fullscreen'
+  key,             // remembers the hidden state across re-renders
+  stage,           // element holding the map and its overlays
+  mapEl,           // the Leaflet map element (always visible)
+  isOpen,          // () => true while a menu, drawer or picker is open
+  closeOpen,       // () => close them all
+  exitFullscreen,  // () => leave full screen
+});
+mc.onFullscreen(isFs);   // call from the page's full-screen button`)), /*#__PURE__*/React.createElement("div", {
+  className: "subsection"
+}, /*#__PURE__*/React.createElement("h3", {
+  className: "subsection-title"
 }, "Filter menu"), /*#__PURE__*/React.createElement("p", {
   className: "subsection-desc"
 }, "The ", /*#__PURE__*/React.createElement("strong", null, "filter"), " control opens a type toggle: a header with ", /*#__PURE__*/React.createElement("strong", null, "All / None"), " shortcuts, a section label, and one row per type, a checkbox, the type's marker glyph in its locked color, and the label. Toggling a type hides or shows its markers (and their labels) in place; the selection persists in page state, so it survives basemap switches and re-renders. Marine filters by ", /*#__PURE__*/React.createElement("code", {
@@ -13078,12 +13487,15 @@ const ElevationUsage = () => /*#__PURE__*/React.createElement(React.Fragment, nu
     boxShadow: "var(--card-shadow-active)",
     zIndex: 10
   }
-}, /*#__PURE__*/React.createElement("div", {
+}, /*#__PURE__*/React.createElement("label", {
   className: "t-label",
+  htmlFor: "ex-elev-risk",
   style: {
+    display: "block",
     marginBottom: 4
   }
 }, "Risk grade"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-elev-risk",
   className: "ds-input ds-select",
   style: {
     height: 28,
@@ -15317,8 +15729,10 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-1"
 }, "Default"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-1",
   className: "ds-input",
   defaultValue: "Pacific Pioneer"
 }), /*#__PURE__*/React.createElement("div", {
@@ -15326,8 +15740,10 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "Rest state with helper text.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-2"
 }, "Focus"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-2",
   className: "ds-input",
   defaultValue: "Pacific Pioneer",
   autoFocus: true,
@@ -15340,8 +15756,10 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "Brand-400 border + 3 px focus ring.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-3"
 }, "Disabled"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-3",
   className: "ds-input",
   defaultValue: "Pacific Pioneer",
   disabled: true
@@ -15350,8 +15768,10 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "User cannot edit. Won't submit. Use when the field doesn't apply.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-4"
 }, "Read-only"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-4",
   className: "ds-input",
   defaultValue: "IMO 9234567",
   readOnly: true,
@@ -15364,8 +15784,10 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "User can copy/select. Will submit. Use for computed or locked values.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-5"
 }, "Error"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-5",
   className: "ds-input",
   defaultValue: "123",
   "aria-invalid": "true"
@@ -15378,12 +15800,14 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }), " IMO must be 7 digits.")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-6"
 }, "Async pending"), /*#__PURE__*/React.createElement("span", {
   style: {
     position: "relative"
   }
 }, /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-6",
   className: "ds-input",
   defaultValue: "9234567",
   style: {
@@ -15401,12 +15825,14 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "Checking registry\u2026")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-7"
 }, "Async valid"), /*#__PURE__*/React.createElement("span", {
   style: {
     position: "relative"
   }
 }, /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-7",
   className: "ds-input",
   defaultValue: "9234567",
   style: {
@@ -15431,12 +15857,14 @@ const FieldStatesDemo = () => /*#__PURE__*/React.createElement("div", {
 }, "Matches MV PACIFIC PIONEER (Liberia).")), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-8"
 }, "Async invalid"), /*#__PURE__*/React.createElement("span", {
   style: {
     position: "relative"
   }
 }, /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-8",
   className: "ds-input",
   defaultValue: "0000001",
   "aria-invalid": "true",
@@ -15480,15 +15908,19 @@ const LabelLayoutDemo = () => /*#__PURE__*/React.createElement("div", {
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-9"
 }, "Vessel name"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-9",
   className: "ds-input",
   defaultValue: "MV Pacific Pioneer"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-10"
 }, "Flag"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-forms-deep-10",
   className: "ds-input ds-select",
   defaultValue: "lr"
 }, /*#__PURE__*/React.createElement("option", {
@@ -15519,10 +15951,12 @@ const LabelLayoutDemo = () => /*#__PURE__*/React.createElement("div", {
   }
 }, /*#__PURE__*/React.createElement("label", {
   className: "ds-field-label",
+  htmlFor: "ex-forms-deep-11",
   style: {
     marginBottom: 0
   }
 }, "Vessel name"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-11",
   className: "ds-input",
   defaultValue: "MV Pacific Pioneer"
 })), /*#__PURE__*/React.createElement("div", {
@@ -15534,10 +15968,12 @@ const LabelLayoutDemo = () => /*#__PURE__*/React.createElement("div", {
   }
 }, /*#__PURE__*/React.createElement("label", {
   className: "ds-field-label",
+  htmlFor: "ex-forms-deep-12",
   style: {
     marginBottom: 0
   }
 }, "Flag"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-forms-deep-12",
   className: "ds-input ds-select",
   defaultValue: "lr"
 }, /*#__PURE__*/React.createElement("option", {
@@ -15568,33 +16004,41 @@ const FieldGroupDemo = () => /*#__PURE__*/React.createElement("fieldset", {
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-13"
 }, "IMO number ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-13",
   className: "ds-input",
   defaultValue: "9234567"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-14"
 }, "MMSI"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-14",
   className: "ds-input",
   defaultValue: "636019825"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-15"
 }, "Call sign"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-15",
   className: "ds-input",
   defaultValue: "D5AB7"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-forms-deep-16"
 }, "Vessel name ", /*#__PURE__*/React.createElement("span", {
   className: "ds-field-required"
 }, "*")), /*#__PURE__*/React.createElement("input", {
+  id: "ex-forms-deep-16",
   className: "ds-input",
   defaultValue: "MV Pacific Pioneer"
 }))));
@@ -16788,8 +17232,10 @@ const A11yIconRules = () => /*#__PURE__*/React.createElement("div", {
   style: {
     marginBottom: 12
   }
-}, /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--secondary ds-btn--icon"
+}, /*#__PURE__*/React.createElement("span", {
+  className: "ds-btn ds-btn--secondary ds-btn--icon",
+  role: "img",
+  "aria-label": "Example of an icon-only button with no accessible name"
 }, /*#__PURE__*/React.createElement(Lu, {
   name: "filter",
   size: 14
@@ -18135,6 +18581,8 @@ const LayoutSection = () => /*#__PURE__*/React.createElement(React.Fragment, nul
   }
 }, /*#__PURE__*/React.createElement("input", {
   className: "ds-input",
+  type: "search",
+  "aria-label": "Search vessels and regions",
   placeholder: "Search vessels, regions\u2026",
   style: {
     paddingLeft: 28
@@ -18152,7 +18600,8 @@ const LayoutSection = () => /*#__PURE__*/React.createElement(React.Fragment, nul
 }))), /*#__PURE__*/React.createElement("div", {
   className: "spacer-grow"
 }), /*#__PURE__*/React.createElement("button", {
-  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm"
+  className: "ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm",
+  "aria-label": "Notifications"
 }, /*#__PURE__*/React.createElement(Icon, {
   d: I.bell
 })), /*#__PURE__*/React.createElement("span", {
@@ -18265,21 +18714,27 @@ const LayoutSection = () => /*#__PURE__*/React.createElement(React.Fragment, nul
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-1"
 }, "Portfolio name"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-layout-interaction-a11y-1",
   className: "ds-input",
   defaultValue: "Atlantic Hull 2026"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-2"
 }, "Underwriter"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-layout-interaction-a11y-2",
   className: "ds-input ds-select"
 }, /*#__PURE__*/React.createElement("option", null, "JL Marine Re"))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-3"
 }, "Effective date"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-layout-interaction-a11y-3",
   className: "ds-input",
   defaultValue: "2026-01-01"
 }))), /*#__PURE__*/React.createElement("div", {
@@ -18304,28 +18759,36 @@ const LayoutSection = () => /*#__PURE__*/React.createElement(React.Fragment, nul
 }, /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-4"
 }, "IMO"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-layout-interaction-a11y-4",
   className: "ds-input",
   defaultValue: "9472183"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-5"
 }, "MMSI"), /*#__PURE__*/React.createElement("input", {
+  id: "ex-layout-interaction-a11y-5",
   className: "ds-input",
   defaultValue: "248901000"
 })), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-6"
 }, "Flag"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-layout-interaction-a11y-6",
   className: "ds-input ds-select"
 }, /*#__PURE__*/React.createElement("option", null, "Malta"))), /*#__PURE__*/React.createElement("div", {
   className: "ds-field"
 }, /*#__PURE__*/React.createElement("label", {
-  className: "ds-field-label"
+  className: "ds-field-label",
+  htmlFor: "ex-layout-interaction-a11y-7"
 }, "Type"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-layout-interaction-a11y-7",
   className: "ds-input ds-select"
 }, /*#__PURE__*/React.createElement("option", null, "Bulk carrier")))), /*#__PURE__*/React.createElement("div", {
   className: "ds-card-foot"
@@ -19064,10 +19527,12 @@ const FilterPopBody = close => /*#__PURE__*/React.createElement(React.Fragment, 
   }
 }, /*#__PURE__*/React.createElement("label", {
   className: "ds-field-label",
+  htmlFor: "ex-popover-1",
   style: {
     fontSize: 11
   }
 }, "Risk grade"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-popover-1",
   className: "ds-input ds-select",
   style: {
     height: 30,
@@ -19080,10 +19545,12 @@ const FilterPopBody = close => /*#__PURE__*/React.createElement(React.Fragment, 
   }
 }, /*#__PURE__*/React.createElement("label", {
   className: "ds-field-label",
+  htmlFor: "ex-popover-2",
   style: {
     fontSize: 11
   }
 }, "Flag state"), /*#__PURE__*/React.createElement("select", {
+  id: "ex-popover-2",
   className: "ds-input ds-select",
   style: {
     height: 30,
@@ -22997,7 +23464,70 @@ const TooltipSpec = () => /*#__PURE__*/React.createElement(React.Fragment, null,
   className: "t-caption"
 }, r))))), /*#__PURE__*/React.createElement("div", {
   className: "callout"
-}, /*#__PURE__*/React.createElement("strong", null, "The tooltip test:"), " hide every tooltip in the build and try to complete the task. If anything becomes impossible or ambiguous, that content was never tooltip content, promote it to a visible label, help text or an alert."));
+}, /*#__PURE__*/React.createElement("strong", null, "The tooltip test:"), " hide every tooltip in the build and try to complete the task. If anything becomes impossible or ambiguous, that content was never tooltip content, promote it to a visible label, help text or an alert."), /*#__PURE__*/React.createElement("div", {
+  className: "subsection"
+}, /*#__PURE__*/React.createElement("h3", {
+  className: "subsection-title"
+}, /*#__PURE__*/React.createElement("span", null, "Plain HTML pages: ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "data-tip")), /*#__PURE__*/React.createElement("span", {
+  className: "ord"
+}, "12")), /*#__PURE__*/React.createElement("p", {
+  className: "subsection-desc"
+}, "Pages without the React package (the Real World prototype pages) get the same tooltip from ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "shared/chrome.js"), ": add ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "data-tip=\"\u2026\""), " to any element. Nothing else to wire; elements added later are picked up automatically."), /*#__PURE__*/React.createElement("pre", {
+  className: "code"
+}, `<!-- Sanction Compliance: the badge names the result, the tip explains it -->
+<span class="badge badge--success" tabindex="0"
+      data-tip="No match on the OFAC list.">Ok</span>`), /*#__PURE__*/React.createElement("table", {
+  className: "spec-table",
+  style: {
+    marginTop: 12
+  }
+}, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+  style: {
+    width: 170
+  }
+}, "Behaviour"), /*#__PURE__*/React.createElement("th", null, "What the shared code does"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Opening")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "After 400ms of hover; at once on keyboard focus.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Closing")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "100ms after the pointer or focus leaves. The pointer can move onto the tip without it closing (WCAG 1.4.13, hoverable). ", /*#__PURE__*/React.createElement("kbd", null, "Esc"), " closes it at once; so do scrolling and resizing.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Placement")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Above the trigger with an 8px gap, centred on it; flips below when it would come within 4px of the top; kept 4px inside the viewport\u2019s sides.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Look")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "The Tooltip tokens: #111827 ground, white 12/16 Inter 500, radius 4, padding 6/8, max-width 240, tooltip shadow, 140ms fade. One shared element with ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "role=\"tooltip\""), " is reused for every tip.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Screen readers")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "Each distinct tip text gets one visually hidden description element, and every trigger with that text has its id added to ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "aria-describedby"), "; existing ids on the attribute are kept. This runs on load and again, debounced by 150ms, whenever the page adds elements.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Focus ring")), /*#__PURE__*/React.createElement("td", {
+  className: "t-caption"
+}, "A non-control given ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "tabindex=\"0\""), " so its tip is reachable by keyboard gets the standard brand-600 focus ring.")))), /*#__PURE__*/React.createElement("div", {
+  className: "grid-2",
+  style: {
+    marginTop: 12,
+    alignItems: "flex-start"
+  }
+}, /*#__PURE__*/React.createElement("div", {
+  className: "callout"
+}, /*#__PURE__*/React.createElement("strong", null, "A tip describes; it does not name."), " The trigger still needs its own accessible name (visible text or ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "aria-label"), "). An icon-only button with only a ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "data-tip"), " has a description and no name."), /*#__PURE__*/React.createElement("div", {
+  className: "callout warn"
+}, /*#__PURE__*/React.createElement("strong", null, "Don\u2019t"), " put links, buttons or the only copy of essential information in a tip, and don\u2019t add ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "data-tip"), " to something that already has a ", /*#__PURE__*/React.createElement("code", {
+  className: "inline"
+}, "title"), ": the reader would hear it twice."))));
 window.TooltipSpec = TooltipSpec;
 })(); } catch (e) { __ds_ns.__errors.push({ path: "section-tooltips.jsx", error: String((e && e.message) || e) }); }
 
