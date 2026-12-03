@@ -143,19 +143,19 @@ function LoginScreen() {
         <div className="flex lg:justify-end items-start lg:items-center">
           <form
             onSubmit={onSignIn}
-            className="w-full max-w-md bg-white/80 backdrop-blur-2xl backdrop-saturate-150 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_32px_64px_-16px_rgba(15,23,42,.35),0_16px_32px_-8px_rgba(15,23,42,.18)] ring-1 ring-white/60 p-8">
+            className="w-full max-w-md bg-white/60 backdrop-blur-3xl backdrop-saturate-150 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_32px_64px_-16px_rgba(15,23,42,.35),0_16px_32px_-8px_rgba(15,23,42,.18)] ring-1 ring-white/60 p-8">
             
-            <div className="flex items-center gap-2 text-ink-700 text-xs font-bold uppercase tracking-[0.18em]">
+            <div className="flex items-center gap-2 text-ink-800 text-xs font-bold uppercase tracking-[0.18em]">
               <span className="h-px w-6 bg-ink-300" /> Sign in
             </div>
             <h2 className="mt-2 text-2xl font-bold text-ink-900" style={{ fontFamily: 'Exo, sans-serif' }}>
               Welcome back
             </h2>
-            <p className="mt-1 text-sm text-ink-700">Continue to your risk dashboard.</p>
+            <p className="mt-1 text-sm text-ink-800">Continue to your risk dashboard.</p>
 
             <div className="mt-6 space-y-3">
               <label className="block">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink-700">Email</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink-800">Email</span>
                 <input
                   type="email"
                   defaultValue="paul.kiernan@realworld.com"
@@ -164,8 +164,8 @@ function LoginScreen() {
               </label>
               <label className="block">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink-700">Password</span>
-                  <a className="text-xs font-semibold text-brand-800 hover:underline">Forgot?</a>
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink-800">Password</span>
+                  <a className="text-xs font-semibold text-ink-900 underline underline-offset-2 hover:text-brand-800">Forgot?</a>
                 </div>
                 <input
                   type="password"
@@ -176,7 +176,7 @@ function LoginScreen() {
 
               <label className="flex items-center gap-2 pt-1">
                 <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-ink-400 text-brand-600 accent-brand-600 focus:ring-brand-400" />
-                <span className="text-xs text-ink-700">Keep me signed in on this device</span>
+                <span className="text-xs text-ink-800">Keep me signed in on this device</span>
               </label>
             </div>
 
@@ -198,25 +198,25 @@ function LoginScreen() {
               }
             </button>
 
-            <div className="mt-5 flex items-center gap-3 text-xs text-ink-700">
+            <div className="mt-5 flex items-center gap-3 text-xs text-ink-800">
               <div className="flex-1 h-px bg-ink-200" />
               <span>OR</span>
               <div className="flex-1 h-px bg-ink-200" />
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <button type="button" className="h-10 rounded-lg border border-ink-200 bg-white hover:bg-ink-50 text-xs font-semibold text-ink-700 flex items-center justify-center gap-2">
+              <button type="button" className="h-10 rounded-lg border border-ink-200 bg-white hover:bg-ink-50 text-xs font-semibold text-ink-800 flex items-center justify-center gap-2">
                 <svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 8 3l5.7-5.7C34.6 6.5 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" /><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 8 3l5.7-5.7C34.6 6.5 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" /><path fill="#4CAF50" d="M24 44c5.5 0 10.5-2.1 14.3-5.6l-6.6-5.6C29.6 34.6 27 35.5 24 35.5c-5.3 0-9.7-3.4-11.3-8L6 32.4C9.4 39.5 16.1 44 24 44z" /><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.6 5.6c-.5.4 7-5.2 7-15.3 0-1.3-.1-2.4-.4-3.5z" /></svg>
                 SSO
               </button>
-              <button type="button" className="h-10 rounded-lg border border-ink-200 bg-white hover:bg-ink-50 text-xs font-semibold text-ink-700 flex items-center justify-center gap-2">
+              <button type="button" className="h-10 rounded-lg border border-ink-200 bg-white hover:bg-ink-50 text-xs font-semibold text-ink-800 flex items-center justify-center gap-2">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85V21c0 .26.18.58.69.48A10 10 0 0 0 12 2z" /></svg>
                 SAML
               </button>
             </div>
 
-            <p className="mt-6 text-xs text-ink-700 text-center">
-              By continuing, you agree to our <a className="font-semibold text-ink-700 hover:text-ink-800">Terms</a> and <a className="font-semibold text-ink-700 hover:text-ink-800">Privacy Policy</a>.
+            <p className="mt-6 text-xs text-ink-800 text-center">
+              By continuing, you agree to our <a className="font-semibold text-ink-800 hover:text-ink-800">Terms</a> and <a className="font-semibold text-ink-800 hover:text-ink-800">Privacy Policy</a>.
             </p>
           </form>
         </div>
