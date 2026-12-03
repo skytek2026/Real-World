@@ -1300,11 +1300,16 @@ function VesselDetailsCard() {
 
 /* Policy Details: one block per portfolio (pinned name band, then label / value rows).
    Reads top to bottom so the card only scrolls vertically. */
-function PolicyDetailsList() {
-  const PF = [
+/* Portfolios this vessel's policy sits in (one Policy Details block each). */
+function policyPortfolios() {
+  return [
     { name:POLICY.portfolios, signedLine:POLICY.signedLine, exposure:POLICY.exposure, totalInsured:POLICY.totalInsured, warExp:POLICY.warExp, warTotal:POLICY.warTotal, premium:POLICY.premium, period:'2025-02-20 / 2027-02-20', assured:VESSEL.name, contractRef:'MH-25-00417', umr:'B0509MH2500417', policyType:'Hull & Machinery', placementType:'Open Market', insurer:'Lloyd\'s Syndicate 2987', broker:'Marsh Ltd', delegate:'-', underwriter:'J. Harrington' },
     { name:'test', signedLine:'-', exposure:POLICY.exposure, totalInsured:POLICY.totalInsured, warExp:'-', warTotal:'-', premium:'-', period:'-', assured:'-', contractRef:'-', umr:'-', policyType:'-', placementType:'-', insurer:'-', broker:'-', delegate:'-', underwriter:'-' },
   ];
+}
+
+function PolicyDetailsList() {
+  const PF = policyPortfolios();
   const ROWS = [['Signed Line','signedLine'],['Exposure Value','exposure'],['Total Insured Value','totalInsured'],['War Exposure','warExp'],['War Total Insured Value','warTotal'],['Premium Details','premium'],['Coverage Period','period'],['Assured Details','assured'],['Contract Ref','contractRef'],['UMR','umr'],['Policy Type','policyType'],['Placement Type','placementType'],['Insurer','insurer'],['Broker','broker'],['Delegate','delegate'],['Underwriter','underwriter']];
   const val = v => (v === '-' || v === '' || v == null)
     ? '<span class="text-ink-400" aria-label="Not recorded">—</span>'
@@ -1328,10 +1333,15 @@ function PolicyDetailsCard() {
       <span class="${isBold?'font-semibold text-ink-900':'text-ink-700'}">${value}</span>
     </div>`;
     
+  const pfCount = policyPortfolios().length;
+  const pfLabel = `This policy is in ${pfCount} portfolio${pfCount === 1 ? '' : 's'}`;
+  const pfBadge = pfCount > 1
+    ? `<span class="ml-auto inline-flex items-center gap-1 h-6 px-2 rounded-full bg-ink-100 text-ink-700 text-xs font-semibold tabular-nums" tabindex="0" role="img" aria-label="${pfLabel}" data-tip="${pfLabel}">${pfCount}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>`
+    : '';
   return `
   <div class="bg-white rounded-lg border border-ink-200 shadow-card flex flex-col h-full">
     <div class="px-4 py-3 border-b border-ink-200 shrink-0">
-      <h2 class="h-11 flex items-center gap-2 text-sm font-semibold text-ink-900"><span class="inline-flex text-brand-700 [&_svg]:h-4 [&_svg]:w-4" aria-hidden="true">${SC.I.fileText || ''}</span>Policy Details</h2>
+      <h2 class="h-11 flex items-center gap-2 text-sm font-semibold text-ink-900"><span class="inline-flex text-brand-700 [&_svg]:h-4 [&_svg]:w-4" aria-hidden="true">${SC.I.fileText || ''}</span>Policy Details${pfBadge}</h2>
     </div>
     <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scroll-thin">
       ${PolicyDetailsList()}
