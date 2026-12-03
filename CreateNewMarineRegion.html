@@ -340,7 +340,7 @@ function SkytekPicker({ selected, onSetSelected, details, onSetDetails }) {
           <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200" role="tablist" aria-label="Skytek region type">
             {COVERAGE_TABS.map(t => (
               <button key={t} role="tab" aria-selected={kind===t} className={'cnr-tab' + (kind===t?' active':'')} onClick={()=>setKind(t)}>
-                {t}<span className="cnr-tab-n" aria-label={`${selIn(t)} of ${countIn(t)} added`}>{selIn(t)}/{countIn(t)}</span>
+                {t}<span className="cnr-tab-n" aria-label={`${selIn(t)} added`}>{selIn(t)}</span>
               </button>
             ))}
           </div>
