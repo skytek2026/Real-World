@@ -17,7 +17,7 @@ tailwind.config = {
         display: ['Exo','ui-sans-serif','system-ui','sans-serif'],
       },
       colors: {
-        brand: { 50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#0d5580' },
+        brand: { 50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580',900:'#0d5580' }  /* Skytek DS v4.6.3 brand ramp */,
         ink:   { 50:'#f9fafb',100:'#f3f4f6',200:'#e5e7eb',300:'#d1d5db',400:'#9ca3af',500:'#6b7280',600:'#4b5563',700:'#374151',800:'#1f2937',900:'#111827' },
       },
     },
@@ -159,7 +159,7 @@ function LoginScreen() {
                 <input
                   type="email"
                   defaultValue="paul.kiernan@realworld.com"
-                  className="mt-1 w-full h-11 rounded-lg border border-ink-500 bg-white px-4 text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+                  className="mt-1 w-full h-11 rounded-lg border border-ink-400 bg-white px-4 text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
                 
               </label>
               <label className="block">
@@ -170,12 +170,12 @@ function LoginScreen() {
                 <input
                   type="password"
                   defaultValue="••••••••••"
-                  className="mt-1 w-full h-11 rounded-lg border border-ink-500 bg-white px-4 text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+                  className="mt-1 w-full h-11 rounded-lg border border-ink-400 bg-white px-4 text-sm text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
                 
               </label>
 
               <label className="flex items-center gap-2 pt-1">
-                <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-ink-300 accent-brand-600" />
+                <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-ink-400 text-brand-600 accent-brand-600 focus:ring-brand-400" />
                 <span className="text-xs text-ink-600">Keep me signed in on this device</span>
               </label>
             </div>
