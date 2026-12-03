@@ -117,6 +117,50 @@
   .ds-foot-btn:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
   .ds-foot-btn.is-disabled{color:#9ca3af;cursor:not-allowed;background:transparent}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+  /* All Regions table (third row) */
+  .ar-search{position:relative;max-width:320px;color:#6b7280}
+  .ar-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .ar-search input{width:100%;height:38px;padding:0 12px 0 34px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:14px;color:#111827;background:#fff}
+  .ar-search input:focus{outline:none;border-color:var(--brand-600,#2d7ffb);box-shadow:0 0 0 3px rgba(45,127,251,.25)}
+  .ar-scroll{overflow-x:auto}
+  .ar-tbl{width:100%;min-width:960px;border-collapse:collapse;font-size:14px}
+  .ar-tbl th{padding:10px 12px;font-size:12px;line-height:16px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid #e5e7eb;background:#fff;vertical-align:bottom}
+  .ar-tbl th .ar-sort{white-space:nowrap}
+  .ar-tbl td{padding:11px 12px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ar-tbl tbody tr:nth-child(even) td{background:#f9fafb}
+  .ar-tbl tbody tr:hover td{background:#eff6ff}
+  .ar-tbl .ar-name{max-width:240px}
+  .ar-link{display:block;max-width:100%;padding:0;border:0;background:none;font:inherit;color:var(--brand-700,#1f5fc7);font-weight:500;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ar-link:hover{text-decoration:underline}
+  .ar-sort{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+  .ar-sort:hover{color:#111827}
+  .ar-act{text-align:center!important;width:80px}
+  .ar-del{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6b7280;cursor:pointer}
+  .ar-del:hover{background:#fef2f2;color:#dc2626}
+  .ar-empty{color:#9ca3af}
+  .ar-none{text-align:center;color:#6b7280;padding:24px 12px!important}
+  .ar-foot{flex-wrap:wrap;gap:16px;font-size:13px;color:#4b5563}
+  .ar-per{display:inline-flex;align-items:center;gap:8px}
+  .ar-per select{height:32px;padding:0 8px;border:1px solid #d1d5db;border-radius:8px;font:inherit;background:#fff;color:#111827}
+  .ar-pager{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+  .ar-pg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:var(--brand-700,#1f5fc7);cursor:pointer}
+  .ar-pg:hover:not([disabled]){background:#eff6ff;border-color:var(--brand-300,#bfdbfe)}
+  .ar-pg[disabled]{color:#cbd5e1;cursor:not-allowed}
+  :is(.ar-sort,.ar-link,.ar-del,.ar-pg,.ar-per select):focus-visible{outline:2px solid var(--brand-600,#2d7ffb);outline-offset:2px}
+  /* Phones: each row becomes a card that keeps its column headings */
+  @media(max-width:767px){
+    .ar-tbl{min-width:0}
+    .ar-tbl thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 12px 8px}
+    .ar-tbl thead th{display:none;padding:4px 0;border:0}
+    .ar-tbl thead th[aria-sort]{display:block}
+    .ar-tbl tbody tr{display:block;margin:0 12px 12px;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+    .ar-tbl tbody td{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;white-space:normal;background:#fff!important}
+    .ar-tbl tbody td::before{content:attr(data-label);font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em}
+    .ar-tbl .ar-name{max-width:none}
+    .ar-link{white-space:normal;text-align:right}
+    .ar-act{width:auto;text-align:right!important}
+    .ar-pager{margin-left:0}
+  }
 </style>
 
 <style>
@@ -315,7 +359,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 const SC = window.sharedChrome;
 
 /* ── Data ─────────────────────────────────────────────────────────────────── */
-const MAX_MY_REGIONS = 10;   // a user can create at most 10 of their own regions
+const MAX_MY_REGIONS = 20;       // a user can create at most 20 of their own regions
+const MAX_SKYTEK_REGIONS = 50;   // Skytek regions a user can monitor
 const TABS_DATA = {
   marine: {
     label:'Marine',
@@ -851,7 +896,7 @@ function PanelMyRegions(d) {
         </div>
       </div>
       <div role="group" aria-labelledby="mr-g-skytek">
-        ${groupHead('mr-g-skytek', 'Skytek Regions', SKYTEK_REGION_LIST.length, 'Our Exposure')}
+        ${groupHead('mr-g-skytek', 'Skytek Regions', `${SKYTEK_REGION_LIST.length} / ${MAX_SKYTEK_REGIONS}`, 'Our Exposure')}
         <div style="padding:0 16px">
         ${SKYTEK_REGION_LIST.map(r => `<div class="r-row" style="cursor:default">
           <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-region-link="${r.name}">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
@@ -1007,6 +1052,154 @@ function ListView(d) {
   </div>`;
 }
 
+/* ── All Regions (third row) ─────────────────────────────────────────────────
+   Search by name or group, sort (Group, Name, Exposure, Policy Count), paginate, delete. Sample data. */
+const ALL_REGIONS = [
+  { group:'HRA', name:'Venezuela [JWC]', type:'Exclusion Region', exposure:17.7e6, policies:4, tValue:null, tCount:1, history:true },
+  { group:'Other', name:'Test', type:'Monitored Region', exposure:103.7e6, policies:12, tValue:1.0e6, tCount:null, history:false },
+  { group:'Other', name:'Taiwan', type:'Monitored Region', exposure:56.7e6, policies:1, tValue:500e6, tCount:10, history:true },
+  { group:'HRA', name:'Syria [JWC]', type:'Monitored Region', exposure:5.7e6, policies:3, tValue:500e6, tCount:null, history:true },
+  { group:'HRA', name:'Sea of Azov and Black Sea [JWC]', type:'Monitored Region', exposure:4.1e6, policies:1, tValue:3.0e9, tCount:10, history:true },
+  { group:'Other', name:'Red Sea case - South Africa Route', type:'Monitored Region', exposure:null, policies:null, tValue:null, tCount:null, history:true },
+  { group:'Other', name:'Red Sea case - Gulf of Aden', type:'Monitored Region', exposure:null, policies:null, tValue:null, tCount:null, history:true },
+  { group:'HRA', name:'Persian Gulf, Oman, IO, Aden, Red Sea [JWC]', type:'Monitored Region', exposure:295.2e6, policies:15, tValue:null, tCount:null, history:true },
+  { group:'Real-Time Risk (Marine)', name:'Palmi, Calabria, Provincia di Reggio Calabria', type:'Real-Time Risk', exposure:31.2e6, policies:null, tValue:null, tCount:null, history:false },
+  { group:'HRA', name:'North Korea [Sanctioned]', type:'Exclusion Region', exposure:null, policies:null, tValue:null, tCount:1, history:true },
+  { group:'Piracy', name:'Malacca Strait', type:'Monitored Region', exposure:88.4e6, policies:9, tValue:50e6, tCount:25, history:true },
+  { group:'Ports', name:'Lagos Anchorage', type:'Monitored Region', exposure:12.3e6, policies:5, tValue:10e6, tCount:null, history:false },
+  { group:'HRA', name:'Kerch Strait [JWC]', type:'Exclusion Region', exposure:2.6e6, policies:2, tValue:null, tCount:1, history:true },
+  { group:'Sanctioned Area', name:'Iran [Sanctioned]', type:'Sanctioned Area', exposure:null, policies:null, tValue:null, tCount:1, history:true },
+  { group:'HRA', name:'Gulf of Guinea [JWC]', type:'War Risk Area', exposure:64.9e6, policies:7, tValue:100e6, tCount:20, history:true },
+  { group:'Ports', name:'Fujairah Anchorage', type:'Monitored Region', exposure:41.5e6, policies:6, tValue:25e6, tCount:15, history:true },
+  { group:'War Zones', name:'Eastern Mediterranean', type:'War Risk Area', exposure:120.8e6, policies:11, tValue:250e6, tCount:null, history:true },
+  { group:'Ports', name:'Black Sea Ports', type:'Monitored Region', exposure:9.8e6, policies:4, tValue:null, tCount:5, history:false },
+  { group:'Trade Lanes', name:'Baltic Sanctions Watch', type:'Trading Area', exposure:22.4e6, policies:3, tValue:20e6, tCount:null, history:true },
+  { group:'Trade Lanes', name:'Arabian Sea Corridor', type:'Trading Area', exposure:77.1e6, policies:8, tValue:null, tCount:30, history:false },
+];
+let arRows = ALL_REGIONS.slice(), arQuery = '', arSort = { key:'name', dir:'desc' }, arPage = 1, arPer = 10, arMsg = '';
+const AR_COLS = [
+  { key:'group',    label:'Group',                  sort:true },
+  { key:'name',     label:'Name',                   sort:true },
+  { key:'type',     label:'Region Type' },
+  { key:'exposure', label:'Exposure',               sort:true, num:true },
+  { key:'policies', label:'Policy Count',           sort:true, num:true },
+  { key:'tValue',   label:'Threshold Value',        num:true },
+  { key:'tCount',   label:'Threshold Count',        num:true },
+  { key:'history',  label:'Region History Enabled' },
+];
+const arMoney = v => v == null ? null : v >= 1e9 ? '$' + (v/1e9).toFixed(1) + 'B' : '$' + (v/1e6).toFixed(1) + 'M';
+const arEsc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const AR_DASH = '<span class="ar-empty" aria-label="None">—</span>';
+function arView() {
+  const q = arQuery.trim().toLowerCase();
+  const rows = arRows.filter(r => !q || r.name.toLowerCase().includes(q) || r.group.toLowerCase().includes(q));
+  const { key, dir } = arSort, m = dir === 'asc' ? 1 : -1;
+  rows.sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;            // empty values always last
+    if (y == null) return -1;
+    return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * m;
+  });
+  const pages = Math.max(1, Math.ceil(rows.length / arPer));
+  if (arPage > pages) arPage = pages;
+  const start = (arPage - 1) * arPer;
+  return { rows, pages, start, shown: rows.slice(start, start + arPer) };
+}
+function arCell(r, c) {
+  if (c.key === 'name') return `<button type="button" class="ar-link" data-region-link="${arEsc(r.name)}" title="${arEsc(r.name)}">${arEsc(r.name)}</button>`;
+  if (c.key === 'exposure' || c.key === 'tValue') return arMoney(r[c.key]) || AR_DASH;
+  if (c.key === 'policies' || c.key === 'tCount') return r[c.key] == null ? AR_DASH : r[c.key].toLocaleString();
+  if (c.key === 'history') return r.history ? 'Yes' : 'No';
+  return arEsc(r[c.key]);
+}
+function arSortIco(k) {
+  const on = arSort.key === k, up = on && arSort.dir === 'asc', down = on && arSort.dir === 'desc';
+  return `<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1 9 5H1z" fill="${up?'var(--brand-600,#2d7ffb)':'#cbd5e1'}"/><path d="M5 13 1 9h8z" fill="${down?'var(--brand-600,#2d7ffb)':'#cbd5e1'}"/></svg>`;
+}
+function AllRegionsBody() {
+  const v = arView(), total = v.rows.length;
+  const from = total ? v.start + 1 : 0, to = Math.min(total, v.start + arPer);
+  return `
+    <div class="ar-scroll scroll-thin">
+      <table class="ar-tbl">
+        <caption class="sr-only">All regions${arQuery.trim() ? ' matching “' + arEsc(arQuery.trim()) + '”' : ''}, page ${arPage} of ${v.pages}</caption>
+        <thead><tr>
+          ${AR_COLS.map(c => c.sort
+            ? `<th scope="col" aria-sort="${arSort.key===c.key ? (arSort.dir==='asc'?'ascending':'descending') : 'none'}"><button type="button" class="ar-sort" data-ar-sort="${c.key}">${c.label}${arSortIco(c.key)}</button></th>`
+            : `<th scope="col">${c.label}</th>`).join('')}
+          <th scope="col" class="ar-act">Actions</th>
+        </tr></thead>
+        <tbody>
+          ${v.shown.map(r => `<tr>
+            ${AR_COLS.map(c => `<td data-label="${c.label}"${c.key==='name'?' class="ar-name"':''}>${arCell(r, c)}</td>`).join('')}
+            <td data-label="Actions" class="ar-act"><button type="button" class="ar-del" data-ar-del="${arEsc(r.name)}" aria-label="Delete ${arEsc(r.name)}" title="Delete region"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></td>
+          </tr>`).join('')}
+          ${total ? '' : `<tr><td colspan="${AR_COLS.length + 1}" class="ar-none">No regions match your search.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+    <div class="ds-card-foot ar-foot">
+      <span class="ar-count">${total} result${total===1?'':'s'}${total ? ` (${from}–${to} shown)` : ''}</span>
+      <label class="ar-per">Items per page
+        <select id="ar-per">${[10,20,50].map(n => `<option value="${n}"${n===arPer?' selected':''}>${n}</option>`).join('')}</select>
+      </label>
+      <span class="ar-pager">
+        <span>Page ${arPage} of ${v.pages}</span>
+        <button type="button" class="ar-pg" data-ar-page="-1" aria-label="Previous page"${arPage<=1?' disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button type="button" class="ar-pg" data-ar-page="1" aria-label="Next page"${arPage>=v.pages?' disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </span>
+    </div>`;
+}
+function AllRegionsCard() {
+  return `
+  <section class="info-panel ar-card" aria-labelledby="ar-title" style="padding:0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="padding:16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
+      <h2 id="ar-title" style="margin:0;font-size:14px;font-weight:700;color:#111827">All Regions</h2>
+    </div>
+    <div style="padding:12px 16px 4px">
+      <div class="ar-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ar-q" type="search" value="${arEsc(arQuery)}" placeholder="Search by name or group name" aria-label="Search regions by name or group name" autocomplete="off">
+      </div>
+    </div>
+    <div id="ar-body">${AllRegionsBody()}</div>
+    <div id="ar-live" class="sr-only" aria-live="polite"></div>
+  </section>`;
+}
+function arRender() {
+  const body = document.getElementById('ar-body');
+  if (!body) return;
+  body.innerHTML = AllRegionsBody();
+  arWire();
+}
+function arWire() {
+  const q = document.getElementById('ar-q');
+  if (q && !q._wired) { q._wired = true; q.addEventListener('input', () => { arQuery = q.value; arPage = 1; arRender(); }); }
+  document.querySelectorAll('#ar-body [data-ar-sort]').forEach(b => b.onclick = () => {
+    const k = b.dataset.arSort;
+    arSort = arSort.key === k ? { key:k, dir: arSort.dir === 'asc' ? 'desc' : 'asc' } : { key:k, dir: (k==='exposure'||k==='policies') ? 'desc' : 'asc' };
+    arPage = 1; arRender();
+    const again = document.querySelector(`#ar-body [data-ar-sort="${k}"]`); if (again) again.focus();
+  });
+  document.querySelectorAll('#ar-body [data-ar-page]').forEach(b => b.onclick = () => {
+    arPage += +b.dataset.arPage; arRender();
+    const again = document.querySelector(`#ar-body [data-ar-page="${b.dataset.arPage}"]`);
+    (again && !again.disabled ? again : document.querySelector('#ar-body .ar-pg:not([disabled])'))?.focus();
+  });
+  const per = document.getElementById('ar-per');
+  if (per) per.onchange = () => { arPer = +per.value; arPage = 1; arRender(); document.getElementById('ar-per')?.focus(); };
+  document.querySelectorAll('#ar-body [data-ar-del]').forEach(b => b.onclick = () => {
+    const name = b.dataset.arDel;
+    arRows = arRows.filter(r => r.name !== name);
+    arMsg = 'Deleted ' + name + '.';
+    arRender();
+    const live = document.getElementById('ar-live'); if (live) live.textContent = arMsg;
+    document.getElementById('ar-q')?.focus();
+  });
+  document.querySelectorAll('#ar-body [data-region-link]').forEach(el => el.onclick = e => { e.stopPropagation(); window.__regionGo && window.__regionGo(el.dataset.regionLink); });
+}
+
 /* ── Content ──────────────────────────────────────────────────────────────── */
 function Content() {
   const d = TABS_DATA[activeTab];
@@ -1039,19 +1232,20 @@ function Content() {
     <!-- Map or List — wrapped in a card with header containing tabs -->
     <div style="padding:0 16px 16px;flex-shrink:0">
       <div style="height:500px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column">
-        <!-- Card header with Map/List toggle -->
-        <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:8px;flex-shrink:0;background:#fff;">
-          <div class="rtabs rtabs--view" id="rg-viewtabs" role="tablist">
-            <span class="rtab-pill is-init" id="rg-viewtabs-pill"></span>
-            <button class="rtab" role="tab" aria-selected="${viewMode==='Map'}" data-view="Map"><span class="rtab-label">${MAP_ICO} Map</span></button>
-            <button class="rtab" role="tab" aria-selected="${viewMode==='List'}" data-view="List"><span class="rtab-label">${LIST_ICO} List</span></button>
-          </div>
+        <!-- Card header (the List view moved to the All Regions card below) -->
+        <div style="padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0;background:#fff;">
+          <h2 style="margin:0;font-size:14px;font-weight:700;color:#111827">Region Map</h2>
         </div>
         <!-- Body -->
         <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;">
-          ${viewMode === 'Map' ? MapView() : ListView(d)}
+          ${MapView()}
         </div>
       </div>
+    </div>
+
+    <!-- Third row: All Regions table -->
+    <div style="padding:0 16px 16px;flex-shrink:0">
+      ${AllRegionsCard()}
     </div>
   </div>`;
 }
@@ -1217,6 +1411,7 @@ function wire() {
   }, { once: true });
 
   if (viewMode === 'Map') setTimeout(initMap, 50);
+  arWire();
   positionRegionPill();
   positionMyTabsPill();
 }

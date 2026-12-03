@@ -106,7 +106,7 @@ const HRAS = ['Gulf of Aden HRA','Indian Ocean HRA','Gulf of Guinea HRA','Southe
 const PORTS = ['Rotterdam','Singapore','Houston','Lagos','Novorossiysk','Fujairah','Santos','Shanghai'];
 const SEAS = ['Black Sea','Red Sea','Baltic Sea','South China Sea','Sea of Azov','Persian Gulf','Mediterranean Sea'];
 const COUNTRY_INCLUDES = ['Border','Internal Waters','Territorial Waters','EEZ','Border, Internal and Territorial Waters'];
-const REGION_LIMIT = 10;
+const REGION_LIMIT = 20;
 const SKYTEK_LIMIT = 50;        // Skytek regions a user can monitor (separate from the custom limit)
 // Skytek regions already monitored (the 12 listed on the Regions page): they start ticked and drawn on the map
 const SKYTEK_MONITORED_IDS = ['red-sea','persian-gulf','hormuz','gulf-of-aden','gulf-of-guinea','black-sea','east-med','venezuela','malacca','south-china','indian-hra','baltic'];
@@ -122,7 +122,8 @@ const REACT_SVG_ATTRS = { 'stroke-width':'strokeWidth','stroke-linecap':'strokeL
 const camelAttrs = (o) => Object.fromEntries(Object.entries(o||{}).map(([k,v]) => [REACT_SVG_ATTRS[k] || k, v]));
 
 function icon(name, size) {
-  const d = window.lucide && window.lucide.icons && window.lucide.icons[name];
+  const FALLBACK = { X:['svg',{fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round',viewBox:'0 0 24 24'},[['path',{d:'M18 6 6 18'}],['path',{d:'m6 6 12 12'}]]] };
+  const d = (window.lucide && window.lucide.icons && window.lucide.icons[name]) || FALLBACK[name];
   if (!d) return null;
   const [tag, attrs, ch] = d;
   return React.createElement(tag, { ...camelAttrs(attrs), width:size||14, height:size||14, key:name },
@@ -306,77 +307,96 @@ function SkytekQuotaCard({ used }) {
   );
 }
 
-function SkytekPicker({ selected, onToggle, onClear, onSetSelected }) {
-  const [q, setQ] = useState('');
-  const [kind, setKind] = useState(COVERAGE_TABS[0]);
-  const inKind = SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === kind);
-  const list = inKind.filter(r => !q.trim() || r.name.toLowerCase().includes(q.trim().toLowerCase()));
-  const selIn = k => SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === k && selected.includes(r.id)).length;
-  const countIn = k => SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === k).length;
+/* Skytek Regions tab: same Add flow as the custom-region coverage builder (pick one, + Add, removable chips).
+   Country adds carry the Include options; HRA shows the Joint War Committee note. Capped at SKYTEK_LIMIT. */
+function SkytekPicker({ selected, onSetSelected, details, onSetDetails }) {
+  const [kind, setKind] = useState('Country');
+  const [pick, setPick] = useState({ HRA:'', Port:'', Country:'', Sea:'' });
+  const [includes, setIncludes] = useState(['Border']);
+  const inKind = k => SKYTEK_REGIONS.filter(r => SKYTEK_KIND[r.id] === k);
+  const selIn = k => inKind(k).filter(r => selected.includes(r.id)).length;
+  const countIn = k => inKind(k).length;
   const used = selected.length, full = used >= SKYTEK_LIMIT;
-  /* Select all: acts on the regions shown in this tab (after any search), never past the 50 limit */
-  const [note, setNote] = useState('');
-  const allRef = useRef(null);
-  const listSel = list.filter(r => selected.includes(r.id)).length;
-  const allOn = list.length > 0 && listSel === list.length;
-  const someOn = listSel > 0 && !allOn;
-  const canAdd = SKYTEK_LIMIT - used;
-  useEffect(() => { if (allRef.current) allRef.current.indeterminate = someOn; });   /* every render: a click resets it natively */
-  useEffect(() => { setNote(''); }, [kind, q]);
-  const toggleAll = () => {
-    if (allOn) {
-      const ids = list.map(r => r.id);
-      onSetSelected(selected.filter(id => !ids.includes(id)));
-      setNote('');
-      return;
-    }
-    const missing = list.filter(r => !selected.includes(r.id)).map(r => r.id);
-    const add = missing.slice(0, Math.max(0, canAdd));
-    onSetSelected([...selected, ...add]);
-    setNote(add.length < missing.length
-      ? `Only ${add.length} of ${missing.length} added: the limit is ${SKYTEK_LIMIT} Skytek regions.`
-      : '');
+  const options = inKind(kind).filter(r => !selected.includes(r.id));
+  const value = pick[kind];
+  const match = options.find(r => r.name.toLowerCase() === value.trim().toLowerCase());
+  const canAdd = !!match && !full && (kind !== 'Country' || includes.length > 0);
+  const setVal = v => setPick(p => ({ ...p, [kind]: v }));
+  const toggleInclude = v => setIncludes(s => s.includes(v) ? s.filter(x => x !== v) : [...s, v]);
+  const add = () => {
+    if (!canAdd) return;
+    onSetSelected([...selected, match.id]);
+    if (kind === 'Country') onSetDetails({ ...details, [match.id]: COUNTRY_INCLUDES.filter(v => includes.includes(v)).join(', ') });
+    setVal('');
   };
-  const allDisabled = !list.length || (!allOn && canAdd <= 0);
+  const remove = id => { onSetSelected(selected.filter(x => x !== id)); const d = { ...details }; delete d[id]; onSetDetails(d); };
+  const added = selected.map(id => SKYTEK_REGIONS.find(r => r.id === id)).filter(r => r && SKYTEK_KIND[r.id] === kind);
+  const listId = 'cnr-skytek-' + kind.toLowerCase();
   return (
     <>
       <SkytekQuotaCard used={used} />
-      <div className="relative">
-        <span style={{position:'absolute',left:'9px',top:'50%',transform:'translateY(-50%)',color:'#6b7280',display:'flex',pointerEvents:'none'}}>{icon('Search',14)}</span>
-        <input className="cnr-input" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search regions" style={{paddingLeft:'28px'}} />
-      </div>
       <div className="rounded-lg border border-ink-200 overflow-hidden">
         <div className="px-3 py-3 border-b border-ink-200 bg-ink-50 flex items-center gap-2 flex-wrap">
           <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200" role="tablist" aria-label="Skytek region type">
             {COVERAGE_TABS.map(t => (
               <button key={t} role="tab" aria-selected={kind===t} className={'cnr-tab' + (kind===t?' active':'')} onClick={()=>setKind(t)}>
-                {t}<span className="cnr-tab-n" aria-label={selIn(t) ? `${selIn(t)} of ${countIn(t)} selected` : `${countIn(t)} regions`}>{selIn(t) ? `${selIn(t)}/${countIn(t)}` : countIn(t)}</span>
+                {t}<span className="cnr-tab-n" aria-label={`${selIn(t)} of ${countIn(t)} added`}>{selIn(t)}/{countIn(t)}</span>
               </button>
             ))}
           </div>
         </div>
-        <div className="px-3 py-2 bg-ink-50 border-b border-ink-200 flex items-center gap-2">
-          <label className="flex items-center gap-2" style={{cursor:allDisabled?'not-allowed':'pointer',opacity:allDisabled?.55:1}}
-                 title={!allOn && canAdd <= 0 && list.length ? 'Skytek region limit of ' + SKYTEK_LIMIT + ' reached' : undefined}>
-            <input ref={allRef} type="checkbox" checked={allOn} disabled={allDisabled} onChange={toggleAll}
-                   aria-label={(allOn ? 'Deselect all ' : 'Select all ') + list.length + ' ' + kind + ' regions' + (q.trim() ? ' matching your search' : '')}
-                   style={{width:'15px',height:'15px',accentColor:'var(--brand-600,#2563eb)',flexShrink:0,cursor:'inherit'}} />
-            <span className="text-xs font-bold uppercase tracking-wide text-ink-500">{allOn ? 'Deselect all' : 'Select all'} · {list.length} region{list.length===1?'':'s'}</span>
-          </label>
-          {selected.length ? <button onClick={onClear} className="ml-auto text-xs font-semibold text-ink-500" style={{border:0,background:'transparent',cursor:'pointer'}}>Clear {selected.length} selected</button> : null}
-        </div>
-        <div aria-live="polite">{note ? <div className="px-3 py-2 text-xs font-semibold border-b" style={{color:'#b91c1c',background:'#fef2f2',borderColor:'#fecaca'}}>{note}</div> : null}</div>
-        <div className="flex flex-col divide-y divide-ink-100 overflow-y-auto scroll-thin" style={{maxHeight:'560px'}}>
-          {list.map(r => {
-            const on = selected.includes(r.id);
-            return (
-              <label key={r.id} className="flex items-center gap-2 px-3 py-2" style={{background:on?'var(--brand-50,#eff6ff)':'#fff',cursor:(full&&!on)?'not-allowed':'pointer',opacity:(full&&!on)?.55:1}}>
-                <input type="checkbox" checked={on} disabled={full&&!on} onChange={()=>onToggle(r.id)} style={{width:'15px',height:'15px',accentColor:'var(--brand-600,#2563eb)',flexShrink:0,cursor:'inherit'}} />
-                <span className="text-sm font-semibold text-ink-900 truncate">{r.name}</span>
-              </label>
-            );
-          })}
-          {!list.length ? <div className="px-3 py-6 text-center text-xs text-ink-500">{q.trim() ? 'No regions match your search.' : `No Skytek ${kind} regions yet.`}</div> : null}
+        <div className="p-3 flex flex-col gap-3">
+          {kind === 'Country' ? (
+            <>
+              <Field label="Add Country:">
+                <input className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} onKeyDown={e=>{ if (e.key==='Enter') add(); }}
+                       placeholder="Search countries" list={listId} disabled={full} />
+                <datalist id={listId}>{options.map(r=><option key={r.id} value={r.name} />)}</datalist>
+              </Field>
+              <div>
+                <div className="cnr-label mb-1">Include:</div>
+                <div className="flex flex-col">
+                  {COUNTRY_INCLUDES.map(v => (
+                    <label key={v} className="cnr-check"><input type="checkbox" checked={includes.includes(v)} onChange={()=>toggleInclude(v)} />{v}</label>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <Field label={`Add ${kind}:`}>
+              <select className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} disabled={full}>
+                <option value="">{options.length ? `Select ${kind.toLowerCase()}…` : `All ${kind} regions added`}</option>
+                {options.map(r=><option key={r.id} value={r.name}>{r.name}</option>)}
+              </select>
+            </Field>
+          )}
+          {kind === 'HRA' ? (
+            <div className="text-xs text-ink-600" style={{lineHeight:'18px'}}>
+              <p>All predefined High Risk Areas (HRA) are in accordance with the latest Joint War Committee's listing which can be found at:{' '}
+                <a href={JWC_LISTING.url} target="_blank" rel="noopener noreferrer" className="font-semibold" style={{color:'var(--brand-700,#0f6aa0)',textDecoration:'underline',wordBreak:'break-all'}}>{JWC_LISTING.url}<span className="sr-only"> (opens in a new tab)</span></a>
+              </p>
+              <p className="mt-1">Date {JWC_LISTING.date}: <span className="font-semibold text-ink-900">{JWC_LISTING.ref}</span></p>
+            </div>
+          ) : null}
+          <div className="flex items-center gap-2 flex-wrap">
+            <button className="cnr-btn cnr-btn-primary" onClick={add} disabled={!canAdd} style={!canAdd?{opacity:.45,cursor:'not-allowed'}:null}
+                    title={full ? 'Skytek region limit of ' + SKYTEK_LIMIT + ' reached' : undefined}>{icon('Plus',14)}Add</button>
+            <span className="text-xs text-ink-500" aria-live="polite">
+              {full ? 'Limit of ' + SKYTEK_LIMIT + ' reached. Remove a region to add another.'
+                    : added.length ? added.length + ' ' + kind + ' region' + (added.length>1?'s':'') + ' added' : null}
+            </span>
+            {added.length ? <button onClick={()=>onSetSelected(selected.filter(id => SKYTEK_KIND[id] !== kind))} className="ml-auto text-xs font-semibold text-ink-500" style={{border:0,background:'transparent',cursor:'pointer'}}>Remove all {kind}</button> : null}
+          </div>
+          {added.length ? (
+            <div className="flex flex-wrap gap-1 pt-2 border-t border-ink-100 overflow-y-auto scroll-thin" style={{maxHeight:'280px'}}>
+              {added.map(r => (
+                <span key={r.id} className="cnr-chip" title={details[r.id] ? 'Include: ' + details[r.id] : r.name}>
+                  <span className="text-xs font-bold uppercase tracking-wide text-brand-400">{kind}</span>{r.name}
+                  <button onClick={()=>remove(r.id)} aria-label={'Remove '+r.name}>{icon('X',12)}</button>
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </>
@@ -559,8 +579,8 @@ function AddRegion() {
   const [added, setAdded] = useState([]);
   const [cardTab, setCardTab] = useState('Skytek Regions');
   const [skytekSel, setSkytekSel] = useState(SKYTEK_MONITORED_IDS);
+  const [skytekDetails, setSkytekDetails] = useState({});   // Country regions: which waters are included
   const skytekTab = cardTab === 'Skytek Regions';
-  const toggleSkytek = (id) => setSkytekSel(s => s.includes(id) ? s.filter(x => x !== id) : [...s, id]);
   const selectedRegions = SKYTEK_REGIONS.filter(r => skytekSel.includes(r.id));
   const saveSkytek = () => { if (skytekSel.length) window.location.href = 'Regions.html'; };
   const [mapType, setMapType] = useState('street');
@@ -612,7 +632,7 @@ function AddRegion() {
           {/* Form column */}
           <div className="p-4 flex flex-col gap-3 border-r border-ink-100">
           {cardTab === 'Skytek Regions' ? (
-            <SkytekPicker selected={skytekSel} onToggle={toggleSkytek} onClear={()=>setSkytekSel([])} onSetSelected={setSkytekSel} />
+            <SkytekPicker selected={skytekSel} onSetSelected={setSkytekSel} details={skytekDetails} onSetDetails={setSkytekDetails} />
           ) : (<>
           <QuotaCard used={3} />
           {/* Reserved for later: near-limit (blue) and at-limit (red) states */}
@@ -699,7 +719,7 @@ function AddRegion() {
           </div>
 
           {/* Map column */}
-          <div className="cnr-map-wrap relative" style={{minHeight: skytekTab ? '780px' : '560px'}}>
+          <div className="cnr-map-wrap relative" style={{minHeight:'560px'}}>
             <RegionMap mapType={mapType} tool={tool} shapes={shapes} onAddShape={addShape} onEraseShape={eraseShape} onDone={()=>setTool(null)} apiRef={mapCb} overlays={skytekTab ? selectedRegions : null} />
             {skytekTab ? null : (
             <div className="absolute flex flex-col gap-2" style={{top:'88px',left:'12px',zIndex:400}}>
@@ -730,7 +750,7 @@ function AddRegion() {
               </div>
             </div>
             {skytekTab && !selectedRegions.length ? (
-              <div className="absolute left-1/2 -translate-x-1/2 px-3 py-2 rounded-full bg-ink-900/85 text-white text-[12px] font-medium whitespace-nowrap" style={{bottom:'14px',zIndex:400}}>Select regions to preview them on the map</div>
+              <div className="absolute left-1/2 -translate-x-1/2 px-3 py-2 rounded-full bg-ink-900/85 text-white text-[12px] font-medium whitespace-nowrap" style={{bottom:'14px',zIndex:400}}>Add regions to preview them on the map</div>
             ) : null}
             {shapes.length ? (
               <div className="absolute flex flex-col gap-1 items-end" style={{top:'12px',right:'56px',zIndex:400}}>
