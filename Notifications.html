@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Notifications — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#111827;overflow:hidden}
+  .nt-card{margin:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .nt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #e5e7eb}
+  .nt-title{font-family:Exo,Inter,sans-serif;font-size:18px;font-weight:600;color:#111827}
+  .nt-sub{font-size:13px;color:#4b5563;margin-top:2px}
+  .nt-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 16px;border-bottom:1px solid #e5e7eb}
+  .nt-f{display:flex;flex-direction:column;gap:4px}
+  .nt-f > label,.nt-f > .nt-lbl{font-size:12px;font-weight:600;color:#374151}
+  .nt-input{height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;font-size:13px;color:#111827;background:#fff;font-variant-numeric:tabular-nums}
+  .nt-input:focus{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .nt-search{position:relative;flex:1 1 240px;max-width:360px}
+  .nt-search svg{position:absolute;left:10px;bottom:10px;width:16px;height:16px;color:#6b7280;pointer-events:none}
+  .nt-search .nt-input{width:100%;padding-left:34px}
+  .nt-dates{display:flex;align-items:center;gap:6px;color:#4b5563}
+  .nt-types{display:flex;flex-wrap:wrap;gap:6px}
+  .nt-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer}
+  .nt-chip:hover{background:#f9fafb}
+  .nt-chip[aria-pressed="true"]{background:#eff8fd;border-color:#1a92d1;color:#0f6aa0}
+  .nt-chip:focus-visible,.nt-btn:focus-visible,.nt-sort:focus-visible,.nt-page:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-chip .nt-ico{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .nt-chip .nt-ico svg{width:13px;height:13px}
+  .nt-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer}
+  .nt-btn:hover{background:#f9fafb}
+  .nt-btn[disabled]{opacity:.5;cursor:default}
+  .nt-btn svg{width:14px;height:14px}
+  .nt-twrap{overflow-x:auto}
+  .nt-table{width:100%;border-collapse:collapse;font-size:13px}
+  .nt-table th{background:#f9fafb;text-align:left;font-weight:600;color:#374151;border-bottom:1px solid #e5e7eb;padding:0;white-space:nowrap}
+  .nt-table th.nt-nosort{padding:10px 12px}
+  .nt-sort{display:flex;align-items:center;gap:6px;width:100%;padding:10px 12px;border:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-align:left}
+  .nt-sort .nt-si{font-size:10px;color:#9ca3af}
+  .nt-sort .nt-si.is-on{color:#0f6aa0}
+  .nt-table td{padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#111827;vertical-align:top}
+  .nt-table tbody tr:nth-child(even){background:#fafafa}
+  .nt-table tbody tr:hover{background:#f3f4f6}
+  .nt-when{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nt-type{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-type .nt-ico{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .nt-type .nt-ico svg{width:14px;height:14px}
+  .nt-link{color:#0f6aa0;font-weight:500;text-decoration:none}
+  .nt-link:hover{text-decoration:underline}
+  .nt-empty{padding:32px 12px;text-align:center;color:#4b5563}
+  .nt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 16px;font-size:13px;color:#374151;border-top:1px solid #e5e7eb}
+  .nt-per{display:inline-flex;align-items:center;gap:8px}
+  .nt-pages{display:flex;align-items:center;gap:6px;margin:0 auto}
+  .nt-page{min-width:34px;height:34px;padding:0 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#0f6aa0;cursor:pointer;font-variant-numeric:tabular-nums}
+  .nt-page:hover{background:#eff8fd}
+  .nt-page[aria-current="page"]{background:#1a92d1;border-color:#1a92d1;color:#fff}
+  .nt-page[disabled]{opacity:.4;cursor:default}
+  .nt-page svg{width:14px;height:14px;vertical-align:middle}
+  .nt-gap{color:#6b7280;padding:0 2px}
+  .nt-count{margin-left:auto}
+  .nt-flip{transform:rotate(180deg)}
+  /* type tones (DS status ramps) */
+  .t-count{background:#FEE2E2;color:#B91C1C} .t-aggr{background:#FEF3C7;color:#B45309} .t-entry{background:#eff8fd;color:#0f6aa0} .t-exit{background:#F3F4F6;color:#374151}
+  @media (max-width:767px){
+    .nt-card{margin:12px}
+    .nt-search{max-width:none}
+    .nt-table thead{display:none}
+    .nt-table,.nt-table tbody,.nt-table tr,.nt-table td{display:block;width:100%}
+    .nt-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
+    .nt-table td{border:0;padding:5px 12px}
+    .nt-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4b5563;margin-bottom:2px}
+    .nt-pages{margin:0}
+    .nt-count{margin-left:0}
+  }
+  html[data-theme="dark"] .nt-card{background:#161f2e;border-color:#2a374d}
+  html[data-theme="dark"] .nt-head,html[data-theme="dark"] .nt-bar,html[data-theme="dark"] .nt-foot{border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-title,html[data-theme="dark"] .nt-table td{color:#e7ecf4}
+  html[data-theme="dark"] .nt-sub,html[data-theme="dark"] .nt-f > label,html[data-theme="dark"] .nt-f > .nt-lbl{color:#9ca3af}
+  html[data-theme="dark"] .nt-input,html[data-theme="dark"] .nt-chip,html[data-theme="dark"] .nt-btn,html[data-theme="dark"] .nt-page{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-chip[aria-pressed="true"]{background:#15233c;border-color:#8ec5fd;color:#8ec5fd}
+  html[data-theme="dark"] .nt-page[aria-current="page"]{background:#1a92d1;color:#fff}
+  html[data-theme="dark"] .nt-table th{background:#1e293b;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-table td{border-color:#1e293b}
+  html[data-theme="dark"] .nt-table tbody tr:nth-child(even){background:#131c2a}
+  html[data-theme="dark"] .nt-table tbody tr:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-link{color:#8ec5fd}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+<div id="app" class="h-screen w-full flex overflow-hidden"></div>
+<script>
+window.PAGE = { id:'notifications', title:'Notifications', crumb:'All notifications' };   // not in the side navigation, so no item is highlighted
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "comfortable",
+  "accent": "sky",
+  "sidebarExpanded": false,
+  "showSparklines": true
+}/*EDITMODE-END*/;
+</script>
+<script src="shared/lucide-local.js?v=3"></script>
+<script src="shared/chrome.js?v=53"></script>
+<script>
+/* All notifications: Asset Count Threshold, Region Aggregation Threshold, Entry Alert, Exit Alert.
+   Sample data (last 30 days); filter by date range and type, search, sort, page. */
+const SC = window.sharedChrome;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function icon(name) {
+  const d = window.lucide && lucide.icons && lucide.icons[name]; if (!d) return '';
+  const [tag, attrs, kids] = d;
+  return `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')} aria-hidden="true">${kids.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('')}</${tag}>`;
+}
+const TYPES = {
+  count: { label:'Asset Count Threshold',        icon:'Boxes',      cls:'t-count' },
+  aggr:  { label:'Region Aggregation Threshold', icon:'BarChart3',  cls:'t-aggr' },
+  entry: { label:'Entry Alert',                  icon:'ArrowRight', cls:'t-entry' },
+  exit:  { label:'Exit Alert',                   icon:'ArrowLeft',  cls:'t-exit' },
+};
+const REGIONS = ['Singapore','Strait of Hormuz','Black Sea West','Northern Gulf','Bosphorus Approach','Gulf of Mexico','English Channel','Suez Canal','Malacca Strait','Rotterdam Approaches','Red Sea South','Gulf of Guinea'];
+const VESSELS = ['V PROSPERITY','HE PING HAI','YM TRUST','OCEAN ROYAL','MSC AEBIN','MSC NIKOLETA II','Gas Horizon','DINASTY','MINOAN DIGNITY','GAS HUSKY','CHEM HELEN','CONTSHIP ACE','MARAN HELIOS','STAR KAMILA','ZURICH','AZALEA','MENTOR','EPIC BEATA','NORD STAR','OCEAN PRIDE','ARYA','BLUEFISH','VIRTUOUS STRIKER','MINERVA ASTRA'];
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const pad = n => String(n).padStart(2, '0');
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const DATA = (() => {   // ~500 notifications over the last 30 days, newest first
+  const R = rng(20261204), out = [], now = new Date(); now.setSeconds(0, 0);
+  let t = now.getTime();
+  for (let i = 0; i < 500; i++) {
+    t -= Math.floor(R() * 160 + 10) * 60000;
+    const x = R(), type = x < .42 ? 'exit' : x < .80 ? 'entry' : x < .91 ? 'count' : 'aggr';
+    const region = REGIONS[Math.floor(R() * REGIONS.length)], vessel = VESSELS[Math.floor(R() * VESSELS.length)];
+    const thr = [50, 100, 150, 200, 250][Math.floor(R() * 5)], bn = [1, 1.5, 2, 3, 5][Math.floor(R() * 5)];
+    const d = new Date(t);
+    out.push({ id:i, ts:t, when:`${isoDay(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`, day:isoDay(d), type, region, vessel,
+      count: thr + 1 + Math.floor(R() * 30), thr, value:(bn * (1.02 + R() * .3)).toFixed(2), bn });
+  }
+  return out;
+})();
+const regionLink = r => `<a class="nt-link" href="MarineRegionDetails.html">${esc(r)}</a>`;
+const vesselLink = v => `<a class="nt-link" href="VesselDetails.html">${esc(v)}</a>`;
+function message(n) {
+  if (n.type === 'entry') return `Vessel ${vesselLink(n.vessel)} entered region ${regionLink(n.region)}`;
+  if (n.type === 'exit')  return `Vessel ${vesselLink(n.vessel)} exited region ${regionLink(n.region)}`;
+  if (n.type === 'count') return `Region ${regionLink(n.region)} has ${n.count} assets, above your threshold of ${n.thr}`;
+  return `Region ${regionLink(n.region)} aggregated exposure is $${n.value}bn, above your $${n.bn}bn threshold`;
+}
+const plain = n => message(n).replace(/<[^>]+>/g, '');
+
+const today = isoDay(new Date());
+const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + k); return isoDay(d); };
+const DEF = () => ({ from:addDays(today, -6), to:today, types:new Set(), q:'', sort:{ k:'when', dir:-1 }, page:1, per:10 });
+const st = DEF();
+
+function rows() {
+  const q = st.q.trim().toLowerCase();
+  const r = DATA.filter(n => (!st.from || n.day >= st.from) && (!st.to || n.day <= st.to) && (!st.types.size || st.types.has(n.type)) && (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
+  const key = { when:n => n.ts, type:n => TYPES[n.type].label, msg:n => plain(n).toLowerCase() }[st.sort.k];
+  return r.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.ts - a.ts) * st.sort.dir; });
+}
+function pageList(p, n) {   // 1 … 4 5 [6] 7 8 … 50
+  if (n <= 7) return Array.from({ length:n }, (_, i) => i + 1);
+  const s = new Set([1, n, p - 1, p, p + 1]); if (p <= 3) [2, 3, 4].forEach(x => s.add(x)); if (p >= n - 2) [n - 1, n - 2, n - 3].forEach(x => s.add(x));
+  const a = [...s].filter(x => x >= 1 && x <= n).sort((x, y) => x - y), out = [];
+  a.forEach((x, i) => { if (i && x - a[i - 1] > 1) out.push('…'); out.push(x); });
+  return out;
+}
+function Filters() {
+  const any = st.types.size || st.q || st.from !== DEF().from || st.to !== DEF().to;
+  return `
+    <div class="nt-f nt-search"><label for="nt-q">Search</label>${icon('Search')}<input type="search" id="nt-q" class="nt-input" placeholder="Vessel or region" value="${esc(st.q)}"></div>
+    <fieldset class="nt-f" style="border:0"><legend class="nt-lbl" style="font-size:12px;font-weight:600;color:#374151;margin-bottom:4px">Date range</legend>
+      <div class="nt-dates"><label class="sr-only" for="nt-from">From</label><input type="date" id="nt-from" class="nt-input" value="${st.from}" max="${today}">
+      <span aria-hidden="true">–</span><label class="sr-only" for="nt-to">To</label><input type="date" id="nt-to" class="nt-input" value="${st.to}" max="${today}"></div></fieldset>
+    <div class="nt-f"><span class="nt-lbl" id="nt-types-lbl">Notification type</span>
+      <div class="nt-types" role="group" aria-labelledby="nt-types-lbl">
+        ${Object.entries(TYPES).map(([k, t]) => `<button type="button" class="nt-chip" data-type="${k}" aria-pressed="${st.types.has(k)}"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</button>`).join('')}
+      </div></div>
+    <button type="button" class="nt-btn" id="nt-reset" ${any ? '' : 'disabled'}>${icon('Undo')}Reset filters</button>`;
+}
+function Table() {
+  const all = rows(), pages = Math.max(1, Math.ceil(all.length / st.per));
+  st.page = Math.min(st.page, pages);
+  const view = all.slice((st.page - 1) * st.per, st.page * st.per);
+  const th = (k, label) => { const on = st.sort.k === k;
+    return `<th scope="col" aria-sort="${on ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="nt-sort" data-sort="${k}">${label}<span class="nt-si${on ? ' is-on' : ''}" aria-hidden="true">${on ? (st.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
+  return `<table class="nt-table">
+    <caption class="sr-only">Notifications, ${all.length} results</caption>
+    <thead><tr>${th('when', 'Created')}${th('type', 'Type')}${th('msg', 'Notification')}</tr></thead>
+    <tbody>${view.length ? view.map(n => { const t = TYPES[n.type];
+      return `<tr><td data-label="Created" class="nt-when">${n.when}</td>
+        <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
+        <td data-label="Notification">${message(n)}</td></tr>`; }).join('')
+      : `<tr><td colspan="3" class="nt-empty">No notifications match these filters. Try a wider date range or another type.</td></tr>`}</tbody></table>`;
+}
+function Foot() {
+  const total = rows().length, pages = Math.max(1, Math.ceil(total / st.per)), p = st.page;
+  const from = total ? (p - 1) * st.per + 1 : 0, to = Math.min(total, p * st.per);
+  return `<label class="nt-per">Show <select id="nt-per" class="nt-input">${[10, 25, 50, 100].map(n => `<option ${n === st.per ? 'selected' : ''}>${n}</option>`).join('')}</select> entries</label>
+    <nav class="nt-pages" aria-label="Pages">
+      <button type="button" class="nt-page" data-page="${p - 1}" aria-label="Previous page" ${p <= 1 ? 'disabled' : ''}>${icon('ChevronRight').replace('<svg', '<svg class="nt-flip"')}</button>
+      ${pageList(p, pages).map(x => x === '…' ? '<span class="nt-gap" aria-hidden="true">…</span>' : `<button type="button" class="nt-page" data-page="${x}" ${x === p ? 'aria-current="page"' : ''} aria-label="Page ${x}">${x}</button>`).join('')}
+      <button type="button" class="nt-page" data-page="${p + 1}" aria-label="Next page" ${p >= pages ? 'disabled' : ''}>${icon('ChevronRight')}</button>
+    </nav>
+    <span class="nt-count" role="status">Showing ${from} to ${to} of ${total} entries</span>`;
+}
+function paint(parts, focusSel) {
+  if (parts.includes('filters')) document.getElementById('nt-bar').innerHTML = Filters();
+  document.getElementById('nt-twrap').innerHTML = Table();
+  document.getElementById('nt-foot').innerHTML = Foot();
+  wire(parts.includes('filters'));
+  if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus(); }
+}
+function wire(all) {
+  const $ = id => document.getElementById(id);
+  if (all) {
+    $('nt-q').oninput = e => { st.q = e.target.value; st.page = 1; paint([]); $('nt-reset').disabled = false; };
+    const dates = () => { st.from = $('nt-from').value; st.to = $('nt-to').value; if (st.from && st.to && st.from > st.to) [st.from, st.to] = [st.to, st.from]; st.page = 1; paint(['filters']); };
+    $('nt-from').onchange = () => { dates(); $('nt-from').focus(); };
+    $('nt-to').onchange = () => { dates(); $('nt-to').focus(); };
+    document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { const k = b.dataset.type; st.types.has(k) ? st.types.delete(k) : st.types.add(k); st.page = 1; paint(['filters'], `[data-type="${k}"]`); });
+    $('nt-reset').onclick = () => { const d = DEF(); Object.assign(st, d, { per:st.per }); paint(['filters'], '#nt-q'); };
+  }
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
+  document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { st.page = +b.dataset.page; paint([], `[data-page][aria-current="page"]`); document.getElementById('nt-card').scrollIntoView({ block:'start' }); });
+  $('nt-per').onchange = e => { st.per = +e.target.value; st.page = 1; paint([], '#nt-per'); };
+}
+window.render = function () {
+  document.getElementById('app').innerHTML = `
+    ${SC.Sidebar()}
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      ${SC.Topbar()}
+      <main id="main" class="flex-1 min-h-0 overflow-y-auto bg-gray-100">
+        <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
+          <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1>
+            <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div></div>
+          <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
+          <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
+          <div class="nt-foot" id="nt-foot"></div>
+        </section>
+      </main>
+    </div>
+    ${SC.TweaksPanel()}`;
+  SC.wireChrome();
+  paint(['filters']);
+};
+window.render();
+</script>
+</body>
+</html>
