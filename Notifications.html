@@ -406,7 +406,7 @@ function sevCell(n) {
 const today = isoDay(new Date());
 const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + k); return isoDay(d); };
 const ALL_TYPES = () => new Set(Object.keys(TYPES));
-const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), regions:new Set(), vessels:new Set(), vq:'', q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
+const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), regions:new Set(), vessels:new Set(), vq:'', q:'', sort:{ k:'when', dir:-1 }, page:1, per:10 });
 const st = Object.assign(DEF(), { open:null });
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dShort = iso => `${iso.slice(8)} ${MON[+iso.slice(5, 7) - 1]}`;
