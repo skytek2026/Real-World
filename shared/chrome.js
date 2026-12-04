@@ -191,7 +191,7 @@ const LUCIDE_NAMES = {
   menu:'Menu', grid:'LayoutGrid', shield:'ShieldCheck',
   building:'Building', building2Nav:'Warehouse', gem:'Gem', news:'Newspaper',
   plane:'Plane', bolt:'Zap', briefcase:'Briefcase', doc:'FileText',
-  globe:'Globe', wave:'Waves', chart:'BarChart3', book:'BookOpen', earth:'Earth', landplot:'LandPlot', mapPinNav:'MapPin',
+  globe:'Globe', wave:'Waves', chart:'BarChart3', book:'BookOpen', earth:'Earth', landplot:'LandPlot', mapPinNav:'MapPin', mapPinned:'MapPinned',
   anchor:'Anchor', cloud:'Cloud', ship:'Ship', building2:'Building2',
   plane2:'Plane', bolt2:'Zap', bell:'Bell', help:'HelpCircle',
   anchor2:'Anchor', pin:'MapPin', cloudrain:'CloudRain', cloudicon:'Cloud',
@@ -240,6 +240,7 @@ const NAV = [
   { id:'assets',     label:'Assets',          icon:'gem',          href:'AssetsSearch.html' },
   { id:'ports',      label:'Ports',           icon:'anchor',       href:'Ports.html' },
   { id:'weather',    label:'Weather',         icon:'cloud',        href:'Weather.html' },
+  { id:'gsin',       label:'GSIN Tool',       icon:'mapPinned',    href:'GSINTool.html' },
   { id:'news',       label:'News',            icon:'news',         href:'News.html' },
 ];
 

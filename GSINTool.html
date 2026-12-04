@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GSIN Tool — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#111827;overflow:hidden}
+  .gs-empty{max-width:480px;margin:0 auto;text-align:center;padding:48px 24px}
+  .gs-ico{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#eff8fd;color:#0f6aa0}
+  .gs-ico svg{width:28px;height:28px}
+  .gs-title{font-family:Exo,Inter,sans-serif;font-size:24px;font-weight:600;color:#111827}
+  .gs-copy{margin-top:8px;font-size:14px;line-height:22px;color:#4b5563}
+  html[data-theme="dark"] .gs-title{color:#e7ecf4}
+  html[data-theme="dark"] .gs-copy{color:#9ca3af}
+  html[data-theme="dark"] .gs-ico{background:#15233c;color:#8ec5fd}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+<div id="app" class="h-screen w-full flex overflow-hidden"></div>
+<script>
+window.PAGE = { id:'gsin', title:'GSIN Tool', crumb:'Overview' };
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "comfortable",
+  "accent": "sky",
+  "sidebarExpanded": false,
+  "showSparklines": true
+}/*EDITMODE-END*/;
+</script>
+<script src="shared/lucide-local.js?v=2"></script>
+<script src="shared/chrome.js?v=47"></script>
+<script>
+/* GSIN Tool: placeholder until the content is defined. */
+const SC = window.sharedChrome;
+window.render = function () {
+  document.getElementById('app').innerHTML = `
+    ${SC.Sidebar()}
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      ${SC.Topbar()}
+      <main id="main" class="flex-1 min-h-0 overflow-y-auto flex items-center justify-center bg-gray-100">
+        <section class="gs-empty" aria-labelledby="gs-title">
+          <div class="gs-ico" aria-hidden="true">${SC.I.mapPinned}</div>
+          <h1 id="gs-title" class="gs-title">GSIN Tool</h1>
+          <p class="gs-copy">This page is being designed. Its content will be added soon.</p>
+        </section>
+      </main>
+    </div>
+    ${SC.TweaksPanel()}`;
+  SC.wireChrome();
+};
+window.render();
+</script>
+</body>
+</html>
