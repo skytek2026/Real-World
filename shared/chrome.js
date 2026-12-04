@@ -201,7 +201,7 @@ const LUCIDE_NAMES = {
   compass:'Compass', maximize:'Maximize2', minimize:'Minimize2', alertTri:'AlertTriangle', lifeBuoy:'LifeBuoy',
   radio:'RadioTower', check:'Check', cargo:'Container', tag:'Tag',
   clipboard:'Clipboard', users:'Users', leaf:'Leaf', fileText:'FileText', clock:'Clock',
-  office:'Building2', upload:'Upload', network:'Network',
+  office:'Building2', upload:'Upload', network:'Network', boxes:'Boxes', arrowRight:'ArrowRight', arrowLeft:'ArrowLeft',
 };
 const LUCIDE_SIZES = {
   ship:'h-10 w-10', building2:'h-10 w-10', plane2:'h-10 w-10', bolt2:'h-10 w-10',
@@ -260,11 +260,12 @@ const PROFILE_LINKS = [
   { label:'News',          href:'News.html',          icon: SVG_NEWS },
 ];
 
+/* Notification types: Asset Count Threshold, Region Aggregation Threshold, Entry Alert, Exit Alert (sample items) */
 const NOTIFS = [
-  { t:'Hurricane Advisory', sub:'Cat 3 system approaching Gulf — 38 assets in cone', time:'12m', tone:'rose' },
-  { t:'Policy Renewal',     sub:'MV Orion hull & machinery renews in 6 days',         time:'1h', tone:'amber' },
-  { t:'New Report Ready',   sub:'Q1 Aviation Exposure — 48 pages',                    time:'3h', tone:'brand' },
-  { t:'Port Closure',       sub:'Rotterdam — Terminal C closed through 04/24',        time:'1d', tone:'ink' },
+  { t:'Asset Count Threshold',        sub:'Strait of Hormuz — 52 assets in the region, above your threshold of 50', time:'12m', tone:'rose',  icon:'boxes' },
+  { t:'Region Aggregation Threshold', sub:'Black Sea West — aggregated exposure $1.28bn, above your $1.2bn threshold', time:'1h', tone:'amber', icon:'chart' },
+  { t:'Entry Alert',                  sub:'MINOAN DIGNITY entered Northern Gulf',                                       time:'3h', tone:'brand', icon:'arrowRight' },
+  { t:'Exit Alert',                   sub:'GAS HUSKY left Black Sea West',                                              time:'1d', tone:'ink',   icon:'arrowLeft' },
 ];
 
 function toneClasses(tone) {
@@ -360,7 +361,7 @@ function Topbar() {
         ${NOTIFS.map(n => {
           const t = toneClasses(n.tone);
           return `<div class="flex items-start gap-3 p-3 hover:bg-ink-50 cursor-pointer">
-            <div class="mt-0.5 h-8 w-8 rounded-lg ${t.bg} ${t.text} flex items-center justify-center shrink-0">${I.bell}</div>
+            <div class="mt-0.5 h-8 w-8 rounded-lg ${t.bg} ${t.text} flex items-center justify-center shrink-0" aria-hidden="true">${I[n.icon || 'bell']}</div>
             <div class="min-w-0 flex-1">
               <div class="text-sm font-medium text-ink-900 truncate">${n.t}</div>
               <div class="text-xs text-ink-500 mt-0.5 line-clamp-2">${n.sub}</div>
