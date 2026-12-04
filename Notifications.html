@@ -191,10 +191,6 @@
   .nt-toastbtn{background:none;border:0;padding:0;margin-left:6px;font:inherit;color:#8ec5fd;font-weight:600;text-decoration:underline;cursor:pointer}
   .nt-genbtn svg{width:16px;height:16px}
   .nt-rp{display:flex;flex-direction:column;gap:20px}
-  .nt-rppre{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:#eff8fd;border:1px solid #b8ddf5;font-size:13px;color:#0f3b5c}
-  .nt-rppre svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:#0f6aa0}
-  .nt-rppre span{flex:1}
-  .nt-rppre .nt-link{white-space:nowrap}
   .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
   .nt-rpcol{display:flex;flex-direction:column;gap:20px;min-width:0}
   .nt-rpcol + .nt-rpcol{padding-left:28px;border-left:1px solid #e5e7eb;margin-left:-1px}
@@ -257,7 +253,6 @@
   html[data-theme="dark"] .nt-sev.is-med{background:#3a2a0c;border-color:#78350f;color:#fcd34d}
   html[data-theme="dark"] .nt-sev.is-low{background:#1e293b;border-color:#334155;color:#cbd5e1}
   html[data-theme="dark"] .nt-table .nt-dayrow th{background:#0f1726;color:#cbd5e1;border-color:#2a374d}
-  html[data-theme="dark"] .nt-rppre{background:#15233c;border-color:#1f5fc7;color:#e7ecf4}
   html[data-theme="dark"] .nt-stitle{color:#e7ecf4}
   html[data-theme="dark"] .nt-tabcount{background:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .t-count{background:#3b1416;color:#fca5a5} html[data-theme="dark"] .t-aggr{background:#3a2a0c;color:#fcd34d} html[data-theme="dark"] .t-entry{background:#15233c;color:#8ec5fd} html[data-theme="dark"] .t-exit{background:#1e293b;color:#cbd5e1}
@@ -726,9 +721,7 @@ function rpBody() {
   const err = k => e[k] ? `<p class="nt-err" id="rp-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
   const period = weekly ? rangeLabel(weekStart(), rp.day) : new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
   const seg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
-  const pf = rp.prefill && rp.prefill.changed ? `<div class="nt-rppre" role="note">${icon('Info')}<span>Started from the filters on the Notifications page${rp.prefill.notes.length ? '; ' + rp.prefill.notes.join('; ') : ''}.</span><button type="button" class="nt-link" id="rp-defaults">Start over</button></div>` : '';
   return `<div class="nt-rp">
-    ${pf}
     <div class="nt-rpcols">
       <fieldset class="nt-rpf nt-rpcol"><legend class="nt-rph">Period</legend>
         ${seg('rp-kind', rp.kind, [['daily', 'Daily report'], ['weekly', 'Weekly report']], 'Report type')}
@@ -793,7 +786,6 @@ function rpWire(body) {
     rp.focus = next; rp.view = next.slice(0, 7); rpPaint(`[data-rpday="${next}"]`);
   };
   body.querySelectorAll('[data-rpalert]').forEach(i => i.onchange = () => { const k = i.dataset.rpalert; i.checked ? rp.alerts.add(k) : rp.alerts.delete(k); delete rp.errors.alerts; rpPaint(`[data-rpalert="${k}"]`); });
-  const df = body.querySelector('#rp-defaults'); if (df) df.onclick = () => { rpDefaults(); rpPaint('[name="rp-kind"]:checked'); };
   const aa = body.querySelector('#rp-allalerts'); if (aa) aa.onclick = () => { rp.alerts = rp.alerts.size === ALL_TYPES().size ? new Set() : ALL_TYPES(); delete rp.errors.alerts; rpPaint('#rp-allalerts'); };
   body.querySelectorAll('[name="rp-scope"]').forEach(r => r.onchange = () => { rp.scope = r.value; rp.q = ''; delete rp.errors.scope; rpPaint(`[name="rp-scope"][value="${r.value}"]`); });
   const set = rp.scope === 'vessels' ? rp.vessels : rp.regions;
@@ -905,23 +897,7 @@ function paintSaved(focusSel) {
   });
   if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus(); }
 }
-/* The dialog starts from the page's current filters */
-function rpFromFilters() {
-  const span = Math.round((new Date(st.to + 'T12:00:00') - new Date(st.from + 'T12:00:00')) / 864e5) + 1;
-  Object.assign(rp, {
-    kind: span === 1 ? 'daily' : 'weekly', day: st.to,
-    alerts: st.types.size ? new Set(st.types) : ALL_TYPES(),
-    scope: st.regions.size ? 'regions' : st.vessels.size ? 'vessels' : 'all',
-    regions: new Set(st.regions), vessels: new Set(st.vessels),
-  });
-  const notes = [];
-  if (span !== 1 && span !== 7) notes.push(`your ${span}-day date range was changed to the 7 days ending ${dShort(st.to)}`);
-  if (st.regions.size && st.vessels.size) notes.push('the vessel filter was left out because a report covers regions or vessels, not both');
-  rp.prefill = { notes, changed: span !== 7 || st.to !== today || st.types.size !== Object.keys(TYPES).length || st.regions.size || st.vessels.size };
-}
-function rpDefaults() { Object.assign(rp, { kind:'daily', day:today, alerts:ALL_TYPES(), scope:'all', regions:new Set(), vessels:new Set(), prefill:null, errors:{}, focus:today, view:today.slice(0, 7) }); }
 function openReport() {
-  rpFromFilters();
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
   rpModal = RWModal.open({
     size:'lg', title:'Generate notification report', subtitle:'An Excel file downloads when the report is ready.',
