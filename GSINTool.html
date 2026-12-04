@@ -185,6 +185,26 @@
   .gs-interp.is-on{background:#fff;box-shadow:0 0 0 3px rgba(26,146,209,.5)}
   html[data-theme="dark"] .gs-cloud{color:#9ca3af}
   html[data-theme="dark"] .gs-prod.is-on{background:#15233c}
+  /* Vessel product view */
+  .gs-opt-sep{border-top:1px solid #e5e7eb;border-radius:0;margin-top:4px;padding-top:10px}
+  .gs-table tr.is-target{box-shadow:inset 3px 0 0 #0f2f4f}
+  .gs-locate.is-target{color:#0f2f4f;background:#e0e7ef;border-radius:50%}
+  .gs-cand{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#0f6aa0;cursor:pointer;padding:2px 4px;border-radius:6px}
+  .gs-cand:hover{background:#eff8fd}
+  .gs-cand:focus-visible{outline:none;box-shadow:0 0 0 2px #1a92d1}
+  .gs-cand svg{width:14px;height:14px}
+  .gs-pop .leaflet-popup-content-wrapper{padding:0;border-radius:12px;overflow:hidden}
+  .gs-pop .leaflet-popup-content{margin:0;font-family:'Inter',sans-serif;width:280px !important}
+  .gs-pop-head{background:#0f2f4f;color:#fff;font-weight:600;font-size:14px;padding:10px 36px 10px 14px}
+  .gs-pop .leaflet-popup-close-button{color:#fff !important;top:6px !important;right:8px !important;font-size:20px !important}
+  .gs-pop-body{padding:4px 14px}
+  .gs-pop-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#111827}
+  .gs-pop-row span:first-child{font-weight:600;color:#374151}
+  .gs-pop-foot{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 14px 12px}
+  .gs-ghost{height:32px;padding:0 14px;border:1px solid #1a92d1;border-radius:8px;background:#fff;color:#0f6aa0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .gs-ghost:hover{background:#eff8fd}
+  .gs-ext{color:#0f6aa0;margin-left:auto}
+  .gs-ext svg{width:16px;height:16px}
   @media (max-width:767px){
     #main.gs-has-results #gs-card{height:70vh}
     .gs-results{margin:12px}
@@ -232,7 +252,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="shared/lucide-local.js?v=2"></script>
+<script src="shared/lucide-local.js?v=3"></script>
 <script src="shared/chrome.js?v=47"></script>
 <script src="shared/map-chrome.js?v=4"></script>
 <script>
@@ -262,7 +282,7 @@ const ANALYSES = {
     { id:'r9', name:'Mentor 20 21 Sept',                created:'21 Sep 2026', bounds:[[35.4, 22.8], [37.6, 25.4]] },
   ],
   vessels: [
-    { id:'v0', name:'MINOAN DIGNITY', imo:'IMO 9441893', created:'21 Sep 2026', pos:[30.15, 48.98] },
+    { id:'v0', name:'MINOAN DIGNITY', imo:'IMO 9294484', mmsi:'636016405', flag:'Liberia', type:'Bulk Carrier', length:695, width:40, created:'21 Sep 2026', pos:[30.15, 48.98] },
     { id:'v1', name:'Gas Husky',   imo:'IMO 9334818', created:'1 Dec 2026',  pos:[25.4, 57.1] },
     { id:'v2', name:'Contship Ace', imo:'IMO 9295206', created:'30 Oct 2026', pos:[1.6, 104.0] },
     { id:'v3', name:'Mentor',      imo:'IMO 9131541', created:'21 Sep 2026', pos:[36.5, 24.1] },
@@ -437,9 +457,9 @@ function setTiles(key) {
 function drawShapes() {
   regionLayer.clearLayers(); vesselLayer.clearLayers(); detailLayer.clearLayers(); productLayer.clearLayers();
   const vv = state.vdetail && ANALYSES.vessels.find(a => a.id === state.vdetail);
-  if (vv) { drawVessel(vv); detailLayer.addTo(map); productLayer.remove(); regionLayer.remove(); vesselLayer.remove(); return; }
+  if (vv) { if (state.product) { drawProduct(); productLayer.addTo(map); } else productLayer.remove(); drawVessel(vv); detailLayer.addTo(map); regionLayer.remove(); vesselLayer.remove(); return; }
   const r = state.detail && ANALYSES.regions.find(a => a.id === state.detail);
-  if (r && state.product) { drawProduct(r); productLayer.addTo(map); detailLayer.remove(); regionLayer.remove(); vesselLayer.remove(); return; }
+  if (r && state.product) { drawProduct(); productLayer.addTo(map); detailLayer.remove(); regionLayer.remove(); vesselLayer.remove(); return; }
   productLayer.remove();
   if (r) {   // one analysis open: only its area of interest and product footprints
     const d = detailOf(r);
@@ -487,6 +507,7 @@ function select(id) {
 }
 function pickProduct(id) {
   if (state.product === id) return;
+  closeTargetPopup();
   state.product = id; resetResults();
   const r = ANALYSES.regions.find(a => a.id === state.detail), f = frameOf(r, id);
   showResults(true);
@@ -495,7 +516,9 @@ function pickProduct(id) {
   const radio = document.querySelector(`input[name="gs-product"][value="${CSS.escape(id)}"]`); if (radio) radio.focus();
   announce(`Product ${id} selected. ${detectionsOf(id).length} detections listed below the map.`);
 }
+function closeTargetPopup() { if (targetPopup && map) map.closePopup(targetPopup); }
 function backToList() {
+  closeTargetPopup();
   const r = ANALYSES.regions.find(a => a.id === state.detail), v = ANALYSES.vessels.find(a => a.id === state.vdetail);
   state.detail = null; state.product = null; state.vdetail = null; state.vprod = null; showResults(false);
   drawShapes(); paintPanel(); syncLayersMenu();
@@ -519,12 +542,13 @@ function toggleLayer(which) {
 }
 const LAYER_KEYS = { vfootprints:'showVFoot', track:'showTrack', interp:'showInterp', regions:'showRegions', vessels:'showVessels', aoi:'showAoi', footprints:'showFootprints', eo:'showEo', matched:'show_matched', ais:'show_ais', large:'show_large', small:'show_small' };
 function syncLayersMenu() {
-  const mode = state.vdetail ? 'vdetail' : state.product ? 'product' : state.detail ? 'detail' : 'list';
+  const mode = state.vdetail ? (state.product ? 'vproduct' : 'vdetail') : state.product ? 'product' : state.detail ? 'detail' : 'list';
   document.querySelectorAll('[data-layer]').forEach(i => {
     i.checked = state[LAYER_KEYS[i.dataset.layer]];
-    i.closest('.gs-opt').hidden = i.closest('.gs-opt').dataset.mode !== mode;
+    i.closest('.gs-opt').hidden = !i.closest('.gs-opt').dataset.mode.split(' ').includes(mode);
   });
-  const fb = document.getElementById('gs-filter-btn'); if (fb) fb.hidden = mode !== 'product';
+  const fb = document.getElementById('gs-filter-btn'); if (fb) fb.hidden = mode !== 'product' && mode !== 'vproduct';
+  const zb = document.getElementById('gs-zoomv-btn'); if (zb) zb.hidden = mode !== 'vproduct';
 }
 
 /* Draw a region: drag a rectangle on the map */
@@ -603,18 +627,50 @@ const NAME_B = ['PEARL','EXPRESS','SPIRIT','PRIDE','NAVIGATOR','TRADER','HORIZON
 const FLAGS = ['Turkey','Liberia','Panama','Marshall Islands','Malta','Russia','Bulgaria','Romania','Greece','Cameroon','Comoros','Palau','Saint Kitts and Nevis','Ukraine','Georgia'];
 const TYPES = ['Tanker','Bulk Carrier','General Cargo','Container Ship','Yacht','Fishing','Tug','Passenger','Other Vessel'];
 const _det = {};
+function productFrame(pid) {   // region products: 'DE56' …; vessel products: 'V:<vessel id>:<pass>'
+  if (pid.startsWith('V:')) { const v = ANALYSES.vessels.find(a => a.id === pid.split(':')[1]); return { poly: vdetailOf(v).tile }; }
+  return frameOf(ANALYSES.regions.find(a => a.id === state.detail), pid);
+}
+/* MINOAN DIGNITY product rows shown in the reference screenshot */
+const V0_ROWS = [
+  ['DELRUBA','ais',null,'9305207','422041100',30.45,49.04,'Sanctioned','Iran (Islamic Republic of)','Bulk Carrier',225,32],
+  ['ESALAT','ais',null,'9884643','422119500',29.92,49.68,'Ok','Iran (Islamic Republic of)','Other Vessel',53,6],
+  ['GHIAM5','ais',null,'2430056','422577000',30.42,49.08,'Ok','Iran (Islamic Republic of)','Other Vessel',16,4],
+  ['JAVID','ais',null,'9427720','422856000',29.85,49.28,'Ok','Iran (Islamic Republic of)','Other Vessel',32,12],
+  ['KARBALA','ais',null,'8304488','422250000',29.94,49.18,'Ok','Iran (Islamic Republic of)','Other Vessel',30,8],
+  ['KIAZAND','matched',73,'9465758','422040600',30.44,49.05,'Sanctioned','Iran (Islamic Republic of)','Bulk Carrier',200,26],
+  ['MAHA YAYA','ais',null,'9525613','419001768',30.43,49.06,'Ok','India','Bulk Carrier',235,32],
+  ['MAKRAN 2','ais',null,'9857884','422453300',30.41,49.00,'Ok','Iran (Islamic Republic of)','Other Vessel',53,75],
+  ['Mehr','ais',null,'6418508','422243000',30.06,49.00,'Ok','Iran (Islamic Republic of)','Other Vessel',22,4],
+  ['Opal2','ais',null,'1074539','677047100',29.84,50.17,'Ok','United Republic of Tanzania','Other Vessel',36,0],
+  ['RASHID 1','ais',null,'9040699','422252000',29.93,49.19,'Ok','Iran (Islamic Republic of)','Other Vessel',33,8],
+  ['Saboor 2','ais',null,'9507635','422752000',30.44,49.05,'Ok','Iran (Islamic Republic of)','Other Vessel',30,12],
+  ['STAR KAMILA','ais',null,'9285043','538002227',30.44,49.05,'Ok','Marshall Islands','Bulk Carrier',229,32],
+  ['SULLUK','ais',null,'9747845','341333000',30.47,49.19,'Ok','Saint Kitts and Nevis','Other Vessel',31,11],
+  ['TABOUK','ais',null,'8128406','422255000',30.42,49.08,'Ok','Iran (Islamic Republic of)','Other Vessel',28,8],
+  ['ZURICH','matched',98,'9668893','538010077',30.43,49.06,'Ok','Marshall Islands','Bulk Carrier',229,32],
+  [null,'large',null,null,null,29.85,49.23,null,null,null,177,29],
+  [null,'large',null,null,null,30.25,48.94,null,null,null,173,28],
+];
+const GULF_FLAGS = ['Iran (Islamic Republic of)','Iran (Islamic Republic of)','Iran (Islamic Republic of)','Iraq','Kuwait','Panama','Marshall Islands','Liberia','India','United Arab Emirates'];
 function detectionsOf(pid) {
   if (_det[pid]) return _det[pid];
-  const r = ANALYSES.regions.find(a => a.id === state.detail), f = frameOf(r, pid), R = rng(hash(pid));
+  const f = productFrame(pid), R = rng(hash(pid)), vessel = pid.startsWith('V:') && ANALYSES.vessels.find(a => a.id === pid.split(':')[1]);
   const pick = a => a[Math.floor(R() * a.length)], int = (a, b) => a + Math.floor(R() * (b - a + 1));
   const [TL, TR, BR, BL] = f.poly;
   const inFrame = () => { const u = .2 + .78 * R(), v = .04 + .92 * R();   // bias away from the western (land) edge
     const top = [TL[0] + (TR[0] - TL[0]) * u, TL[1] + (TR[1] - TL[1]) * u], bot = [BL[0] + (BR[0] - BL[0]) * u, BL[1] + (BR[1] - BL[1]) * u];
     return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; };
   const out = [];
-  if (pid === 'DE56') DE56_ROWS.forEach(([name, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width]) =>
-    out.push({ name, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width, candidates:null }));
-  const total = pid === 'DE56' ? 145 : int(70, 150);
+  const fixed = pid === 'DE56' ? DE56_ROWS : pid.startsWith('V:v0:') ? V0_ROWS : [];
+  fixed.forEach(([name, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width], k) =>
+    out.push({ name, det: name ? null : `D-${String(900 + k)}`, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width, candidates: name ? null : int(20, 120) }));
+  if (vessel) {   // the analysed vessel itself, at its interpolated position for this pass
+    const d = vdetailOf(vessel), ll = d.interp[+pid.split(':')[2]];
+    out.push({ name:vessel.name, status:'ais', conf:null, imo:vessel.imo.replace('IMO ', ''), mmsi:vessel.mmsi || String(int(200000000, 679999999)), lat:ll[0], lng:ll[1], compliance:'Ok',
+      flag:vessel.flag || pick(FLAGS), type:vessel.type || 'Bulk Carrier', length:vessel.length || int(150, 250), width:vessel.width || int(25, 40), candidates:null, target:true });
+  }
+  const total = pid === 'DE56' ? 145 : pid.startsWith('V:v0:') ? 116 : int(70, 150), flags = vessel ? GULF_FLAGS : FLAGS;
   let n = 0, labels = pid === 'DE56' ? LABEL_NAMES.slice() : [];
   while (out.length < total) {
     n++;
@@ -622,19 +678,19 @@ function detectionsOf(pid) {
     const [lat, lng] = inFrame();
     if (status === 'large' || status === 'small') {
       const length = status === 'large' ? int(80, 290) : int(12, 60);
-      out.push({ name:null, det:`D-${String(1000 + n).slice(1)}`, status, conf:null, imo:null, mmsi:null, lat, lng, compliance:null, flag:null, type:null, length, width:Math.max(4, Math.round(length / int(5, 7))), candidates:int(0, 3) });
+      out.push({ name:null, det:`D-${String(1000 + n).slice(1)}`, status, conf:null, imo:null, mmsi:null, lat, lng, compliance:null, flag:null, type:null, length, width:Math.max(4, Math.round(length / int(5, 7))), candidates:int(0, 120) });
     } else {
       const type = pick(TYPES), length = type === 'Yacht' || type === 'Tug' || type === 'Fishing' ? int(18, 60) : int(80, 290);
       const name = labels.length ? labels.shift() : `${pick(NAME_A)} ${pick(NAME_B)}${R() < .35 ? ' ' + int(1, 9) : ''}`;
       out.push({ name, status, conf: status === 'matched' ? int(70, 100) : null, imo:String(int(8000000, 9989999)), mmsi:String(int(200000000, 679999999)),
-        lat, lng, compliance: R() < .07 ? 'Sanctioned' : 'Ok', flag:pick(FLAGS), type, length, width:Math.max(5, Math.round(length / int(5, 7))), candidates:null });
+        lat, lng, compliance: R() < .07 ? 'Sanctioned' : 'Ok', flag:pick(flags), type, length, width:Math.max(5, Math.round(length / int(5, 7))), candidates:null });
     }
   }
   out.forEach((d, i) => d.i = i);
   return (_det[pid] = out);
 }
 const fmtLat = v => `${Math.abs(v).toFixed(2)}${v >= 0 ? 'N' : 'S'}`, fmtLng = v => `${Math.abs(v).toFixed(2)}${v >= 0 ? 'E' : 'W'}`;
-const displayName = d => d.name || `Detection ${d.det}`;
+const displayName = d => d.name || `Unnamed detection ${d.det}`;
 
 /* Earth Observation image: a SAR-like speckle texture clipped to the product footprint */
 let _eoUrl = null;
@@ -655,8 +711,8 @@ function ensureEoPattern(svg) {
   const im = document.createElementNS(NS, 'image'); im.setAttribute('href', eoTexture()); im.setAttribute('width', '256'); im.setAttribute('height', '256');
   pat.appendChild(im); defs.appendChild(pat);
 }
-function drawProduct(r) {
-  const f = frameOf(r, state.product);
+function drawProduct() {
+  const f = productFrame(state.product);
   if (state.showEo) {
     const eo = L.polygon(f.poly, { color:'#6d28d9', weight:1, opacity:.5, fillColor:'#8aa6ec', fillOpacity:.6, interactive:false }).addTo(productLayer);
     const svg = eo._path && eo._path.ownerSVGElement; ensureEoPattern(svg);
@@ -673,7 +729,27 @@ function drawProduct(r) {
       .on('click', () => showRow(d)).addTo(productLayer);
     if (d.name && (big || LABEL_NAMES.includes(d.name) || (state.product !== 'DE56' && d.length >= 250)))   /* all names from zoom 10; a few key vessels below that */ m.bindTooltip(esc(d.name), { permanent:true, direction:'right', offset:[8, 0], className:'gs-det-label' });
     if (state.res.flash === d.i) m.setStyle({ weight:4, radius:10 });
+    if (d.target) { m.setStyle({ weight:3.5, radius:9 }); m.off('click').on('click', () => { openTargetPopup(); showRow(d); }); }
   });
+}
+let targetPopup = null;   // independent of the markers, so it survives redraws on zoom
+function openTargetPopup() {
+  const d = state.product && detectionsOf(state.product).find(x => x.target); if (!d) return;
+  if (!targetPopup) targetPopup = L.popup({ className:'gs-pop', maxWidth:300, minWidth:280, autoPanPadding:[40, 40], offset:[0, -6] });
+  targetPopup.setLatLng([d.lat, d.lng]).setContent(TargetPopup(d)).openOn(map);
+  const el = targetPopup.getElement(), z = el && el.querySelector('[data-zoom-target]');
+  if (z) z.onclick = () => map.flyTo([d.lat, d.lng], 15, { duration:.6 });
+}
+function TargetPopup(d) {
+  const row = (k, v) => `<div class="gs-pop-row"><span>${k}</span><span>${v}</span></div>`;
+  return `<div class="gs-pop-head">${DET[d.status].label}</div>
+    <div class="gs-pop-body">
+      ${row('Name', esc(d.name))}${row('MMSI', esc(d.mmsi))}${row('IMO', esc(d.imo))}
+      ${row('Compliance', `<span class="gs-comp"><span class="gs-dot" style="background:${d.compliance === 'Ok' ? '#16A34A' : '#DC2626'}" aria-hidden="true"></span>${esc(d.compliance)}</span>`)}
+      ${row('Type', esc(d.type))}${row('Length', d.length + 'm')}${row('Width', d.width + 'm')}
+    </div>
+    <div class="gs-pop-foot"><button type="button" class="gs-ghost" data-zoom-target>Zoom To Vessel</button>
+      <a class="gs-x gs-ext" href="VesselDetails.html" aria-label="Open ${esc(d.name)} in Vessel Details" title="Open in Vessel Details">${icon('ExternalLink')}</a></div>`;
 }
 
 /* ── Detections table ── */
@@ -753,21 +829,21 @@ function TableHTML() {
   return `<table class="gs-table">
     <thead><tr>${COLS.map(th).join('')}<th scope="col">Locate</th></tr></thead>
     <tbody>${view.length ? view.map(d => { const t = DET[d.status];
-      return `<tr data-row="${d.i}"${state.res.flash === d.i ? ' class="is-flash"' : ''}>
-        <td data-label="Name">${d.name ? `<a class="gs-link" href="VesselDetails.html">${esc(d.name)}</a>` : `<span class="gs-muted">${esc(displayName(d))}</span>`}</td>
+      return `<tr data-row="${d.i}" class="${state.res.flash === d.i ? 'is-flash' : ''}${d.target ? ' is-target' : ''}">
+        <td data-label="Name">${d.name ? `<a class="gs-link" href="VesselDetails.html">${esc(d.name)}</a>` : `<span class="gs-muted" aria-hidden="true">–</span><span class="sr-only">${esc(displayName(d))}</span>`}</td>
         <td data-label="Matching Status"><span class="gs-status"><span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span>${t.label}</span></td>
         <td data-label="Matching Confidence" class="gs-num">${d.conf == null ? dash : d.conf + '%'}</td>
         <td data-label="IMO" class="gs-num">${d.imo || dash}</td>
         <td data-label="MMSI" class="gs-num">${d.mmsi || dash}</td>
         <td data-label="Lat" class="gs-num">${fmtLat(d.lat)}</td>
         <td data-label="Long" class="gs-num">${fmtLng(d.lng)}</td>
-        <td data-label="Compliance">${d.compliance ? `<span class="gs-comp"><span class="gs-dot" style="background:${d.compliance === 'Ok' ? '#16A34A' : '#DC2626'}" aria-hidden="true"></span>${d.compliance}</span>` : dash}</td>
+        <td data-label="Compliance">${d.compliance ? `<span class="gs-comp"><span class="gs-dot" style="background:${d.compliance === 'Ok' ? '#16A34A' : '#DC2626'}" aria-hidden="true"></span>${d.compliance}</span>` : 'N/A'}</td>
         <td data-label="Flag">${d.flag ? esc(d.flag) : dash}</td>
         <td data-label="Type">${d.type ? esc(d.type) : dash}</td>
         <td data-label="Length" class="gs-num">${d.length}m</td>
         <td data-label="Width" class="gs-num">${d.width}m</td>
-        <td data-label="Candidates" class="gs-num">${d.candidates == null ? dash : d.candidates}</td>
-        <td data-label="Locate"><button type="button" class="gs-x gs-locate" data-locate="${d.i}" aria-label="Locate ${esc(displayName(d))} on the map" title="Locate on the map">${icon('Target')}</button></td>
+        <td data-label="Candidates" class="gs-num">${d.candidates == null ? dash : `<button type="button" class="gs-cand" data-cand="${d.i}" aria-label="${d.candidates} candidate vessels for ${esc(displayName(d))}">${icon('Plus')}${d.candidates}</button>`}</td>
+        <td data-label="Locate"><button type="button" class="gs-x gs-locate${d.target ? ' is-target' : ''}" data-locate="${d.i}" aria-label="Locate ${esc(displayName(d))} on the map${d.target ? ' (the analysed vessel)' : ''}" title="Locate on the map">${icon('Target')}</button></td>
       </tr>`; }).join('') : `<tr><td colspan="${COLS.length + 1}" class="gs-empty">No detections match these filters.</td></tr>`}</tbody>
   </table>`;
 }
@@ -809,6 +885,7 @@ function wireResults(partial) {
     refreshResults([]); document.querySelector(`[data-sort="${k}"]`).focus();
   });
   document.querySelectorAll('[data-locate]').forEach(b => b.onclick = () => locate(+b.dataset.locate));
+  document.querySelectorAll('[data-cand]').forEach(b => b.onclick = () => announce(`Candidate list for ${displayName(detectionsOf(state.product)[+b.dataset.cand])} will be defined later.`));
   $('gs-per').onchange = e => { state.res.per = +e.target.value; state.res.page = 1; refreshResults([]); $('gs-per').focus(); };
   $('gs-prev').onclick = () => { state.res.page--; refreshResults([]); ($('gs-prev').disabled ? $('gs-next') : $('gs-prev')).focus(); };
   $('gs-next').onclick = () => { state.res.page++; refreshResults([]); ($('gs-next').disabled ? $('gs-prev') : $('gs-next')).focus(); };
@@ -834,7 +911,7 @@ function showRow(d) {   // a detection clicked on the map: open its row in the t
 
 /* ══ Vessel analysis: products along the vessel's track, its AIS track and interpolated positions ══ */
 const VPRESET = {   // v0 matches the reference screenshot (northern Gulf, Khor Musa approach)
-  v0: { range:'2026-07-07 – 2026-07-20', createdTs:'2026-09-21 15:57:08 UTC', tile:[[30.72, 48.85], [30.72, 49.95], [29.73, 49.95], [29.73, 48.85]],
+  v0: { range:'2026-07-07 – 2026-07-20', createdTs:'2026-09-21 15:57:08 UTC', tile:[[30.72, 48.70], [30.72, 49.95], [29.73, 49.95], [29.73, 48.70]],
         passes:[ { when:'2026-07-07 (07:23)', sensor:'Electro-Optical', id:'T39RUP', cloud:5 }, { when:'2026-07-10 (07:16)', sensor:'Electro-Optical', id:'T39RUP', cloud:6 },
                  { when:'2026-07-15 (07:16)', sensor:'Electro-Optical', id:'T39RUP', cloud:7 }, { when:'2026-07-17 (07:23)', sensor:'Electro-Optical', id:'T39RUP', cloud:4 } ],
         track:[ [30.43, 48.92, '07 Jul 05:10'], [30.41, 48.90, '07 Jul 06:40'], [30.39, 48.89, '07 Jul 07:30'], [30.28, 48.86, '09 Jul 22:15'], [30.12, 48.82, '10 Jul 03:50'],
@@ -891,14 +968,10 @@ function VesselBody(v) {
 function drawVessel(v) {
   const d = vdetailOf(v), sel = state.vprod;
   if (state.showVFoot) {
-    d.passes.forEach((p, i) => { if (sel != null && i !== sel) return;   // once a product is picked, show just its footprint
+    if (sel == null) d.passes.forEach((p, i) => {   // once a product is picked, its image (product view) replaces the footprints
       const c = SENSOR_COL(p.sensor);
       L.polygon(d.tile, { color:c, weight: sel === i ? 3 : 1.5, fillColor:c, fillOpacity: sel === i ? .1 : .08, interactive: sel == null })
         .bindTooltip(`Product ${esc(p.id)} · ${esc(p.when)}`, { sticky:true }).on('click', () => pickVesselProduct(i)).addTo(detailLayer); });
-    if (sel != null && state.showEo) {
-      const eo = L.polygon(d.tile, { stroke:false, fillColor:'#7fb38f', fillOpacity:.45, interactive:false }).addTo(detailLayer);
-      ensureEoPattern(eo._path && eo._path.ownerSVGElement); if (eo._path) eo._path.setAttribute('fill', 'url(#gs-eo)');
-    }
   }
   if (state.showTrack) {
     L.polyline(d.track.map(t => t.ll), { color:COL.track, weight:1.5, opacity:.6, dashArray:'3 4', interactive:false }).addTo(detailLayer);
@@ -915,11 +988,18 @@ function drawVessel(v) {
 function pickVesselProduct(i) {
   if (state.vprod === i) return;
   const v = ANALYSES.vessels.find(a => a.id === state.vdetail), d = vdetailOf(v), p = d.passes[i];
-  state.vprod = i;
+  state.vprod = i; state.product = `V:${v.id}:${i}`; resetResults();
+  showResults(true);
   drawShapes(); paintPanel(); syncLayersMenu();
-  map.flyToBounds(L.latLngBounds(d.tile), Object.assign(panelPad(), { maxZoom:10, duration:.8 }));
+  zoomToVessel(true);
   const radio = document.querySelector(`input[name="gs-vproduct"][value="${i}"]`); if (radio) radio.focus();
-  announce(`Product ${p.id} from ${p.when} selected. The vessel's interpolated position at that time is marked on the map.`);
+  announce(`Product ${p.id} from ${p.when} selected. ${detectionsOf(state.product).length} detections listed below the map; ${v.name} is shown at its interpolated position.`);
+}
+function zoomToVessel(openPopup) {
+  const t = state.product && detectionsOf(state.product).find(d => d.target); if (!t) return;
+  const z = 13, c = map.unproject(map.project([t.lat, t.lng], z).subtract([0, 150]), z);   // vessel sits low enough for its pop-up to fit above it
+  map.flyTo(c, z, { duration:.8 });
+  if (openPopup) map.once('moveend', () => setTimeout(openTargetPopup, 50));
 }
 
 /* Screen-reader announcements */
@@ -970,14 +1050,15 @@ function Stage() {
           <label class="gs-opt" data-mode="detail" hidden><input type="checkbox" data-layer="aoi" checked>Area of interest<span class="gs-sw" style="border-color:${COL.aoi}" aria-hidden="true"></span></label>
           <label class="gs-opt" data-mode="detail" hidden><input type="checkbox" data-layer="footprints" checked>Product footprints<span class="gs-sw" style="border-color:${COL.foot}" title="Synthetic Aperture Radar" aria-hidden="true"></span><span class="gs-sw gs-sw2" style="border-color:${COL.pick}" title="Electro-Optical" aria-hidden="true"></span></label>
           <label class="gs-opt" data-mode="vdetail" hidden><input type="checkbox" data-layer="vfootprints" checked>Product footprints<span class="gs-sw" style="border-color:${COL.foot}" title="Synthetic Aperture Radar" aria-hidden="true"></span><span class="gs-sw gs-sw2" style="border-color:${COL.pick}" title="Electro-Optical" aria-hidden="true"></span></label>
-          <label class="gs-opt" data-mode="vdetail" hidden><input type="checkbox" data-layer="track" checked>AIS track of the vessel<span class="gs-dotsw" style="background:${COL.track}" aria-hidden="true"></span></label>
-          <label class="gs-opt" data-mode="vdetail" hidden><input type="checkbox" data-layer="interp" checked>Vessel’s interpolated position<span class="gs-possw" aria-hidden="true">${icon('Target')}</span></label>
-          <label class="gs-opt" data-mode="product" hidden><input type="checkbox" data-layer="eo" checked>Earth Observation</label>
-          ${Object.entries(DET).map(([k, t]) => `<label class="gs-opt" data-mode="product" hidden><input type="checkbox" data-layer="${k}" checked>${t.layer}<span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span></label>`).join('')}
+          <label class="gs-opt" data-mode="product vproduct" hidden><input type="checkbox" data-layer="eo" checked>Earth Observation</label>
+          ${Object.entries(DET).map(([k, t]) => `<label class="gs-opt" data-mode="product vproduct" hidden><input type="checkbox" data-layer="${k}" checked>${t.layer}<span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span></label>`).join('')}
+          <label class="gs-opt gs-opt-sep" data-mode="vdetail vproduct" hidden><input type="checkbox" data-layer="track" checked>AIS track of the vessel<span class="gs-dotsw" style="background:${COL.track}" aria-hidden="true"></span></label>
+          <label class="gs-opt" data-mode="vdetail vproduct" hidden><input type="checkbox" data-layer="interp" checked>Vessel’s interpolated position<span class="gs-possw" aria-hidden="true">${icon('Target')}</span></label>
         </div>
       </div>
     </div>
-    <div class="gs-right gs-right-2"><button type="button" class="gs-btn" id="gs-filter-btn" aria-label="Filter detections" title="Filter detections" hidden>${icon('Filter')}</button></div>
+    <div class="gs-right gs-right-2"><button type="button" class="gs-btn" id="gs-filter-btn" aria-label="Filter detections" title="Filter detections" hidden>${icon('Filter')}</button>
+      <button type="button" class="gs-btn" id="gs-zoomv-btn" aria-label="Zoom to the analysed vessel" title="Zoom to vessel" hidden>${icon('Target')}</button></div>
     <div class="gs-hint" id="gs-hint" role="status" hidden>Drag on the map to draw a region · Esc to cancel</div>
     <div class="gs-coords" id="gs-coords" aria-hidden="true"></div>
     <div class="mc-live" id="gs-live" aria-live="polite"></div>
@@ -1010,6 +1091,7 @@ function wireStage() {
 
   document.querySelectorAll('[data-tiles]').forEach(o => o.onclick = () => { setTiles(o.dataset.tiles); closeMenus(); $('gs-tiles-btn').focus(); });
   document.querySelectorAll('[data-layer]').forEach(i => i.onchange = () => toggleLayer(i.dataset.layer));
+  $('gs-zoomv-btn').onclick = () => zoomToVessel(true);
   $('gs-filter-btn').onclick = () => { const q = $('gs-rq'); if (q) { document.getElementById('gs-results').scrollIntoView({ behavior:'smooth', block:'start' }); q.focus({ preventScroll:true }); } };
   const card = $('gs-card');
   const fsBtn = $('gs-fs-btn');
