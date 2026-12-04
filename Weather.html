@@ -170,7 +170,7 @@ function openStormDetails(id) {
 /* ── Storm data ───────────────────────────────────────────────────────────── */
 const SYSTEMS = [
   {
-    id:1, name:'TC Hidaya', type:'Tropical Cyclone', cat:'Category 2', status:'Ongoing',
+    id:1, name:'TC Hidaya', type:'Tropical Cyclone', cat:'Category 2', status:'Ongoing', severity:'High',
     lat:-17.2, lng:57.4, wind:110, pressure:978, movement:'SE at 12 km/h',
     color:'#ea580c', glow:'rgba(239,68,68,.35)', radius:17,
     updated:'2025-07-04 18:00 UTC',
@@ -183,27 +183,27 @@ const SYSTEMS = [
     ],
   },
   {
-    id:2, name:'TC Ialy', type:'Tropical Depression', cat:'Depression', status:'Ongoing',
+    id:2, name:'TC Ialy', type:'Tropical Depression', cat:'Depression', status:'Ongoing', severity:'Medium',
     lat:-15.3, lng:56.2, wind:55, pressure:997, movement:'S at 6 km/h',
     color:'#d97706', glow:'rgba(249,115,22,.3)', radius:10, track:[],
   },
   {
-    id:3, name:'Disturbance 95S', type:'Tropical Disturbance', cat:'Disturbance', status:'Ongoing',
+    id:3, name:'Disturbance 95S', type:'Tropical Disturbance', cat:'Disturbance', status:'Ongoing', severity:'Low',
     lat:10.1, lng:52.3, wind:30, pressure:1008, movement:'NW at 8 km/h',
     color:'#d97706', glow:'rgba(249,115,22,.25)', radius:8, track:[],
   },
   {
-    id:4, name:'Ex-TC Javen', type:'Extratropical Cyclone', cat:'Extratropical', status:'Ongoing',
+    id:4, name:'Ex-TC Javen', type:'Extratropical Cyclone', cat:'Extratropical', status:'Ongoing', severity:'Medium',
     lat:-22.5, lng:113.5, wind:75, pressure:988, movement:'SW at 18 km/h',
     color:'#eab308', glow:'rgba(234,179,8,.35)', radius:12, track:[],
   },
   {
-    id:5, name:'Disturbance 96S', type:'Tropical Disturbance', cat:'Disturbance', status:'Ongoing',
+    id:5, name:'Disturbance 96S', type:'Tropical Disturbance', cat:'Disturbance', status:'Ongoing', severity:'Low',
     lat:-15.9, lng:56.9, wind:20, pressure:1010, movement:'SE at 10 km/h',
     color:'#1a92d1', glow:'rgba(59,130,246,.3)', radius:8, track:[],
   },
   {
-    id:6, name:'Hurricane Milena', type:'Hurricane', cat:'Category 3', status:'Ongoing',
+    id:6, name:'Hurricane Milena', type:'Hurricane', cat:'Category 3', status:'Ongoing', severity:'High',
     lat:27.4, lng:-82.3, wind:120, pressure:958, movement:'NNE at 15 km/h',
     color:'#ea580c', glow:'rgba(239,68,68,.35)', radius:18,
     updated:'2025-07-04 18:00 UTC',
@@ -215,7 +215,7 @@ const SYSTEMS = [
     ],
   },
   {
-    id:7, name:'Typhoon Renji', type:'Typhoon', cat:'Category 4', status:'Ongoing',
+    id:7, name:'Typhoon Renji', type:'Typhoon', cat:'Category 4', status:'Ongoing', severity:'Critical',
     lat:33.9, lng:137.3, wind:140, pressure:944, movement:'NE at 22 km/h',
     color:'#dc2626', glow:'rgba(220,38,38,.4)', radius:19,
     updated:'2025-07-04 18:00 UTC',
@@ -417,6 +417,16 @@ function MapView() {
   </div>`;
 }
 
+/* Severity uses the design system's risk-level scale (Low / Medium / High / Critical) and status badges. */
+const SEVERITY = {
+  Low:      { bg:'#DCFCE7', fg:'#15803D', dot:'#16A34A' },
+  Medium:   { bg:'#FEF3C7', fg:'#B45309', dot:'#D97706' },
+  High:     { bg:'#FEE2E2', fg:'#B91C1C', dot:'#DC2626' },
+  Critical: { bg:'#FEE2E2', fg:'#991B1B', dot:'#991B1B' },
+};
+const sevBadge = v => { const c = SEVERITY[v] || SEVERITY.Low;
+  return `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:${c.bg};color:${c.fg};white-space:nowrap"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:${c.dot}"></span>${v}</span>`; };
+
 function ListView() {
   return `
   <div class="flex-1 overflow-y-auto scroll-thin">
@@ -426,9 +436,7 @@ function ListView() {
           <th>System</th>
           <th>Type</th>
           <th>Category</th>
-          <th>Max Winds</th>
-          <th>Pressure</th>
-          <th>Movement</th>
+          <th>Severity</th>
           <th>Status</th>
         </tr>
       </thead>
@@ -442,9 +450,7 @@ function ListView() {
           </td>
           <td>${s.type}</td>
           <td style="font-weight:600;color:${s.color}">${s.cat}</td>
-          <td style="font-variant-numeric:tabular-nums;font-weight:500">${s.wind} km/h</td>
-          <td style="font-variant-numeric:tabular-nums">${s.pressure} hPa</td>
-          <td>${s.movement}</td>
+          <td>${sevBadge(s.severity)}</td>
           <td><span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c">Ongoing</span></td>
         </tr>`).join('')}
       </tbody>
@@ -464,9 +470,7 @@ function ListView() {
         <dl class="wx-kv">
           <div><dt>Type</dt><dd>${s.type}</dd></div>
           <div><dt>Category</dt><dd style="font-weight:600;color:${s.color}">${s.cat}</dd></div>
-          <div><dt>Max Winds</dt><dd style="font-variant-numeric:tabular-nums;font-weight:500">${s.wind} km/h</dd></div>
-          <div><dt>Pressure</dt><dd style="font-variant-numeric:tabular-nums">${s.pressure} hPa</dd></div>
-          <div class="wx-kv-wide"><dt>Movement</dt><dd>${s.movement}</dd></div>
+          <div><dt>Severity</dt><dd>${sevBadge(s.severity)}</dd></div>
         </dl>
       </article>`).join('')}
     </div>
