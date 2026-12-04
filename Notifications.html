@@ -66,6 +66,79 @@
   .nt-flip{transform:rotate(180deg)}
   /* type tones (DS status ramps) */
   .t-count{background:#FEE2E2;color:#B91C1C} .t-aggr{background:#FEF3C7;color:#B45309} .t-entry{background:#eff8fd;color:#0f6aa0} .t-exit{background:#F3F4F6;color:#374151}
+
+  /* Notification type dropdown */
+  .nt-dd{position:relative}
+  .nt-ddbtn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:220px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;color:#111827;cursor:pointer}
+  .nt-ddbtn svg{width:16px;height:16px;color:#4b5563;flex-shrink:0}
+  .nt-ddbtn:focus-visible,.nt-drbtn:focus-visible{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .nt-ddpop{position:absolute;left:0;top:calc(100% + 6px);z-index:50;min-width:280px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:6px}
+  .nt-ddpop[hidden]{display:none}
+  .nt-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:#111827;cursor:pointer}
+  .nt-opt:hover{background:#f3f4f6}
+  .nt-opt input{width:16px;height:16px;accent-color:#1485c5}
+  .nt-opt .nt-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .nt-opt .nt-ico svg{width:13px;height:13px}
+  .nt-opt-all{border-bottom:1px solid #e5e7eb;border-radius:8px 8px 0 0;margin-bottom:4px;font-weight:600}
+  /* Date range picker (Skytek DS: trigger + presets + two months) */
+  .nt-dr{position:relative}
+  .nt-drbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;color:#111827;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nt-drbtn svg{width:16px;height:16px;color:#0f6aa0}
+  .nt-drpop{position:absolute;left:0;top:calc(100% + 6px);z-index:50}
+  .nt-drpop[hidden]{display:none}
+  .ds-date-range-wrap{display:flex;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 30px -8px rgba(15,23,42,.25);overflow:hidden}
+  .ds-date-presets{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-right:1px solid #f3f4f6;min-width:140px}
+  .ds-date-preset{text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 12px;font:inherit;font-size:12.5px;color:#374151;cursor:pointer}
+  .ds-date-preset:hover{background:#f3f4f6;color:#111827}
+  .ds-date-preset.is-active{background:#eff8fd;color:#0f6aa0;font-weight:600}
+  .nt-drcal{display:flex;flex-direction:column}
+  .nt-months{display:flex}
+  .ds-datepicker{padding:12px;font-size:12.5px}
+  .ds-datepicker-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;min-height:28px}
+  .ds-datepicker-month{font-weight:600;color:#111827}
+  .ds-datepicker-nav button{width:24px;height:24px;display:inline-grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:6px;color:#374151;cursor:pointer}
+  .ds-datepicker-nav button:hover:not(:disabled){background:#f3f4f6;color:#111827}
+  .ds-datepicker-nav button:disabled{opacity:.35;cursor:default}
+  .ds-datepicker-nav svg{width:14px;height:14px}
+  .ds-datepicker-grid{display:grid;grid-template-columns:repeat(7,32px);gap:2px 0}
+  .ds-datepicker-grid .dow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;text-align:center;padding:4px 0}
+  .ds-datepicker-cell{position:relative;width:32px;height:32px;display:inline-grid;place-items:center;font:inherit;font-size:12.5px;background:transparent;border:0;border-radius:6px;color:#111827;cursor:pointer;font-variant-numeric:tabular-nums}
+  .ds-datepicker-cell:hover:not(:disabled){background:#f3f4f6}
+  .ds-datepicker-cell:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1a92d1}
+  .ds-datepicker-cell.is-other-month{visibility:hidden}
+  .ds-datepicker-cell.is-today{font-weight:700}
+  .ds-datepicker-cell.is-today::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#1485c5}
+  .ds-datepicker-cell.is-in-range{background:#eff8fd;color:#0f6aa0;border-radius:0}
+  .ds-datepicker-cell.is-range-start,.ds-datepicker-cell.is-range-end{background:#1a92d1;color:#fff;font-weight:600}
+  .ds-datepicker-cell.is-range-start{border-radius:6px 0 0 6px}
+  .ds-datepicker-cell.is-range-end{border-radius:0 6px 6px 0}
+  .ds-datepicker-cell.is-range-start.is-range-end{border-radius:6px}
+  .ds-datepicker-cell.is-range-start::after,.ds-datepicker-cell.is-range-end::after{background:#fff}
+  .ds-datepicker-cell:disabled{color:#9ca3af;cursor:not-allowed}
+  .ds-datepicker-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid #f3f4f6}
+  .nt-wire{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;color:#4b5563}
+  .nt-dract{display:flex;gap:8px}
+  .nt-primary{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:0;border-radius:8px;background:#1a92d1;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .nt-primary:hover{background:#1485c5}
+  .nt-primary[disabled]{opacity:.5;cursor:default}
+  .nt-btn-sm{height:32px}
+  .ds-pagination-wrap{border-top:1px solid #e5e7eb}
+  .nt-mnext{display:none}   /* phones show one month, so its own next-month arrow */
+  @media (max-width:767px){
+    .ds-date-range-wrap{flex-direction:column}
+    .ds-date-presets{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #f3f4f6}
+    .nt-months > :nth-child(2){display:none}
+    .nt-mnext{display:inline-flex}
+    .nt-drpop{position:fixed;left:12px;right:12px;top:auto}
+    .nt-ddbtn{min-width:0;width:100%}
+  }
+  html[data-theme="dark"] .nt-ddbtn,html[data-theme="dark"] .nt-drbtn{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-ddpop,html[data-theme="dark"] .ds-date-range-wrap{background:#161f2e;border-color:#2a374d}
+  html[data-theme="dark"] .nt-opt,html[data-theme="dark"] .ds-datepicker-month,html[data-theme="dark"] .ds-datepicker-cell{color:#e7ecf4}
+  html[data-theme="dark"] .nt-opt:hover,html[data-theme="dark"] .ds-date-preset:hover,html[data-theme="dark"] .ds-datepicker-cell:hover:not(:disabled){background:#1e293b}
+  html[data-theme="dark"] .ds-date-preset{color:#9ca3af}
+  html[data-theme="dark"] .ds-date-preset.is-active,html[data-theme="dark"] .ds-datepicker-cell.is-in-range{background:#15233c;color:#8ec5fd}
+  html[data-theme="dark"] .ds-date-presets,html[data-theme="dark"] .ds-datepicker-foot{border-color:#2a374d}
   @media (max-width:767px){
     .nt-card{margin:12px}
     .nt-search{max-width:none}
@@ -102,6 +175,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "showSparklines": true
 }/*EDITMODE-END*/;
 </script>
+<link rel="stylesheet" href="shared/pagination.css" />
+<script src="shared/pagination.js"></script>
 <script src="shared/lucide-local.js?v=3"></script>
 <script src="shared/chrome.js?v=53"></script>
 <script>
@@ -151,33 +226,109 @@ const plain = n => message(n).replace(/<[^>]+>/g, '');
 
 const today = isoDay(new Date());
 const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + k); return isoDay(d); };
-const DEF = () => ({ from:addDays(today, -6), to:today, types:new Set(), q:'', sort:{ k:'when', dir:-1 }, page:1, per:10 });
-const st = DEF();
+const ALL_TYPES = () => new Set(Object.keys(TYPES));
+const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
+const st = Object.assign(DEF(), { open:null });
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dShort = iso => `${iso.slice(8)} ${MON[+iso.slice(5, 7) - 1]}`;
+/* DS date-range display: start drops its year when both dates share it; both stay complete */
+const rangeLabel = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${dShort(a)} → ${dShort(b)} ${b.slice(0, 4)}` : `${dShort(a)} ${a.slice(0, 4)} → ${dShort(b)} ${b.slice(0, 4)}`;
+const PRESETS = [
+  ['today', 'Today', () => [today, today]],
+  ['7d', 'Last 7 days', () => [addDays(today, -6), today]],
+  ['30d', 'Last 30 days', () => [addDays(today, -29), today]],
+  ['month', 'This month', () => [today.slice(0, 8) + '01', today]],
+  ['90d', 'Last 90 days', () => [addDays(today, -89), today]],
+];
 
 function rows() {
   const q = st.q.trim().toLowerCase();
-  const r = DATA.filter(n => (!st.from || n.day >= st.from) && (!st.to || n.day <= st.to) && (!st.types.size || st.types.has(n.type)) && (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
+  const r = DATA.filter(n => n.day >= st.from && n.day <= st.to && st.types.has(n.type) && (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
   const key = { when:n => n.ts, type:n => TYPES[n.type].label, msg:n => plain(n).toLowerCase() }[st.sort.k];
   return r.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.ts - a.ts) * st.sort.dir; });
 }
-function pageList(p, n) {   // 1 … 4 5 [6] 7 8 … 50
-  if (n <= 7) return Array.from({ length:n }, (_, i) => i + 1);
-  const s = new Set([1, n, p - 1, p, p + 1]); if (p <= 3) [2, 3, 4].forEach(x => s.add(x)); if (p >= n - 2) [n - 1, n - 2, n - 3].forEach(x => s.add(x));
-  const a = [...s].filter(x => x >= 1 && x <= n).sort((x, y) => x - y), out = [];
-  a.forEach((x, i) => { if (i && x - a[i - 1] > 1) out.push('…'); out.push(x); });
-  return out;
+
+/* ── Type dropdown ── */
+function typeLabel() {
+  const n = st.types.size, all = Object.keys(TYPES).length;
+  return n === all ? 'All types' : n === 0 ? 'No types selected' : n === 1 ? TYPES[[...st.types][0]].label : `${n} of ${all} types`;
 }
+function TypeDropdown() {
+  const all = st.types.size === Object.keys(TYPES).length, open = st.open === 'types';
+  return `<div class="nt-f nt-dd"><span class="nt-lbl" id="nt-types-lbl">Notification type</span>
+    <button type="button" class="nt-ddbtn" id="nt-types-btn" aria-haspopup="true" aria-expanded="${open}" aria-controls="nt-types-pop" aria-labelledby="nt-types-lbl nt-types-btn">
+      <span>${typeLabel()}</span>${icon('ChevronDown')}</button>
+    <div class="nt-ddpop" id="nt-types-pop" role="group" aria-labelledby="nt-types-lbl" ${open ? '' : 'hidden'}>
+      <label class="nt-opt nt-opt-all"><input type="checkbox" id="nt-types-all" ${all ? 'checked' : ''}>All types</label>
+      ${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-type="${k}" ${st.types.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}
+    </div></div>`;
+}
+
+/* ── Date range picker (DS) ── */
+const cal = { start:null, end:null, view:null, focus:null, preset:null };   // draft while the picker is open
+const monthAdd = (ym, k) => { let [y, m] = ym.split('-').map(Number); m += k; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${String(m).padStart(2, '0')}`; };
+function Month(ym, first, last) {
+  const [y, m] = ym.split('-').map(Number), startDow = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+  const name = new Date(y, m - 1, 1).toLocaleString('en-GB', { month:'long', year:'numeric' });
+  const end = cal.end || cal.hover || cal.start;
+  const lo = cal.start && end ? (cal.start < end ? cal.start : end) : cal.start, hi = cal.start && end ? (cal.start < end ? end : cal.start) : cal.start;
+  let cells = '';
+  for (let i = 0; i < startDow; i++) cells += '<span class="ds-datepicker-cell is-other-month" aria-hidden="true"></span>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${ym}-${String(d).padStart(2, '0')}`, dis = iso > today;
+    const cls = ['ds-datepicker-cell', iso === today ? 'is-today' : '', lo && iso === lo ? 'is-range-start' : '', hi && iso === hi ? 'is-range-end' : '', lo && hi && iso > lo && iso < hi ? 'is-in-range' : ''].join(' ');
+    const sel = (lo && iso >= lo && hi && iso <= hi) || iso === cal.start;
+    cells += `<button type="button" class="${cls}" data-day="${iso}" tabindex="${iso === cal.focus ? 0 : -1}" ${dis ? 'disabled title="No data after today"' : ''} aria-pressed="${!!sel}" aria-label="${new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}${iso === today ? ', today' : ''}">${d}</button>`;
+  }
+  return `<div class="ds-datepicker" role="group" aria-label="${name}">
+    <div class="ds-datepicker-head">
+      ${first ? `<span class="ds-datepicker-nav"><button type="button" data-nav="-1" aria-label="Previous month">${icon('ChevronRight').replace('<svg', '<svg class="nt-flip"')}</button></span>` : '<span></span>'}
+      <span class="ds-datepicker-month">${name}</span>
+      ${last ? `<span class="ds-datepicker-nav"><button type="button" data-nav="1" aria-label="Next month" ${monthAdd(ym, 1) > today.slice(0, 7) ? 'disabled' : ''}>${icon('ChevronRight')}</button></span>`
+        : `<span class="ds-datepicker-nav nt-mnext"><button type="button" data-nav="1" aria-label="Next month" ${monthAdd(ym, 1) > today.slice(0, 7) ? 'disabled' : ''}>${icon('ChevronRight')}</button></span>`}
+    </div>
+    <div class="ds-datepicker-grid">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(d => `<span class="dow" aria-hidden="true">${d}</span>`).join('')}${cells}</div></div>`;
+}
+function DateRange() {
+  const open = st.open === 'dates';
+  let pop = '';
+  if (open) {
+    const a = cal.view, b = monthAdd(cal.view, 1);
+    const lo = cal.start && cal.end ? (cal.start < cal.end ? cal.start : cal.end) : cal.start, hi = cal.start && cal.end ? (cal.start < cal.end ? cal.end : cal.start) : null;
+    pop = `<div class="nt-drpop" id="nt-dr-pop" role="dialog" aria-modal="false" aria-label="Choose a date range">
+      <div class="ds-date-range-wrap">
+        <div class="ds-date-presets" role="group" aria-label="Presets">${PRESETS.map(([k, l]) => `<button type="button" class="ds-date-preset${cal.preset === k ? ' is-active' : ''}" data-preset="${k}">${l}</button>`).join('')}</div>
+        <div class="nt-drcal">
+          <div class="nt-months">${Month(a, true, false)}${Month(b, false, true)}</div>
+          <div class="ds-datepicker-foot">
+            <span class="nt-wire" aria-live="polite">${lo ? `${lo}T00:00Z → ${(hi || lo)}T23:59Z` : 'Pick a start date'}${lo && !hi ? ' · pick an end date' : ''}</span>
+            <span class="nt-dract"><button type="button" class="nt-btn nt-btn-sm" id="nt-dr-cancel">Cancel</button><button type="button" class="nt-primary" id="nt-dr-apply" ${lo ? '' : 'disabled'}>Apply</button></span>
+          </div>
+        </div>
+      </div></div>`;
+  }
+  return `<div class="nt-f nt-dr"><span class="nt-lbl" id="nt-dr-lbl">Date range</span>
+    <button type="button" class="nt-drbtn" id="nt-dr-btn" aria-haspopup="dialog" aria-expanded="${open}" aria-labelledby="nt-dr-lbl nt-dr-btn">${icon('Calendar')}<span>${rangeLabel(st.from, st.to)}</span></button>${pop}</div>`;
+}
+function openDates() {
+  Object.assign(cal, { start:st.from, end:st.to, hover:null, preset:st.preset, view:monthAdd(st.from.slice(0, 7), st.from.slice(0, 7) === today.slice(0, 7) ? -1 : 0), focus:st.from });
+  if (cal.view < monthAdd(st.from.slice(0, 7), -1)) cal.view = st.from.slice(0, 7);
+  st.open = 'dates'; paintFilters(`[data-day="${cal.focus}"]`);
+}
+function commitDates(from, to, preset) {
+  if (to < from) [from, to] = [to, from];
+  st.from = from; st.to = to; st.preset = preset || null; st.page = 1; st.open = null;
+  paint(['filters'], '#nt-dr-btn');
+  document.getElementById('nt-live').textContent = `Showing ${rangeLabel(from, to)}`;
+}
+
+/* ── Render ── */
 function Filters() {
-  const any = st.types.size || st.q || st.from !== DEF().from || st.to !== DEF().to;
+  const d = DEF(), any = st.q || st.from !== d.from || st.to !== d.to || st.types.size !== d.types.size;
   return `
     <div class="nt-f nt-search"><label for="nt-q">Search</label>${icon('Search')}<input type="search" id="nt-q" class="nt-input" placeholder="Vessel or region" value="${esc(st.q)}"></div>
-    <fieldset class="nt-f" style="border:0"><legend class="nt-lbl" style="font-size:12px;font-weight:600;color:#374151;margin-bottom:4px">Date range</legend>
-      <div class="nt-dates"><label class="sr-only" for="nt-from">From</label><input type="date" id="nt-from" class="nt-input" value="${st.from}" max="${today}">
-      <span aria-hidden="true">–</span><label class="sr-only" for="nt-to">To</label><input type="date" id="nt-to" class="nt-input" value="${st.to}" max="${today}"></div></fieldset>
-    <div class="nt-f"><span class="nt-lbl" id="nt-types-lbl">Notification type</span>
-      <div class="nt-types" role="group" aria-labelledby="nt-types-lbl">
-        ${Object.entries(TYPES).map(([k, t]) => `<button type="button" class="nt-chip" data-type="${k}" aria-pressed="${st.types.has(k)}"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</button>`).join('')}
-      </div></div>
+    ${DateRange()}
+    ${TypeDropdown()}
     <button type="button" class="nt-btn" id="nt-reset" ${any ? '' : 'disabled'}>${icon('Undo')}Reset filters</button>`;
 }
 function Table() {
@@ -193,40 +344,74 @@ function Table() {
       return `<tr><td data-label="Created" class="nt-when">${n.when}</td>
         <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
         <td data-label="Notification">${message(n)}</td></tr>`; }).join('')
-      : `<tr><td colspan="3" class="nt-empty">No notifications match these filters. Try a wider date range or another type.</td></tr>`}</tbody></table>`;
+      : `<tr><td colspan="3" class="nt-empty">${st.types.size ? 'No notifications match these filters. Try a wider date range or another type.' : 'Select at least one notification type.'}</td></tr>`}</tbody></table>`;
 }
 function Foot() {
-  const total = rows().length, pages = Math.max(1, Math.ceil(total / st.per)), p = st.page;
-  const from = total ? (p - 1) * st.per + 1 : 0, to = Math.min(total, p * st.per);
-  return `<label class="nt-per">Show <select id="nt-per" class="nt-input">${[10, 25, 50, 100].map(n => `<option ${n === st.per ? 'selected' : ''}>${n}</option>`).join('')}</select> entries</label>
-    <nav class="nt-pages" aria-label="Pages">
-      <button type="button" class="nt-page" data-page="${p - 1}" aria-label="Previous page" ${p <= 1 ? 'disabled' : ''}>${icon('ChevronRight').replace('<svg', '<svg class="nt-flip"')}</button>
-      ${pageList(p, pages).map(x => x === '…' ? '<span class="nt-gap" aria-hidden="true">…</span>' : `<button type="button" class="nt-page" data-page="${x}" ${x === p ? 'aria-current="page"' : ''} aria-label="Page ${x}">${x}</button>`).join('')}
-      <button type="button" class="nt-page" data-page="${p + 1}" aria-label="Next page" ${p >= pages ? 'disabled' : ''}>${icon('ChevronRight')}</button>
-    </nav>
-    <span class="nt-count" role="status">Showing ${from} to ${to} of ${total} entries</span>`;
+  const total = rows().length, pages = Math.max(1, Math.ceil(total / st.per));
+  return window.dsPagination({ page:st.page, totalPages:pages, totalItems:total, perPage:st.per, perPageOptions:[10, 25, 50, 100], label:'notifications' });
 }
-function paint(parts, focusSel) {
-  if (parts.includes('filters')) document.getElementById('nt-bar').innerHTML = Filters();
-  document.getElementById('nt-twrap').innerHTML = Table();
-  document.getElementById('nt-foot').innerHTML = Foot();
-  wire(parts.includes('filters'));
+function paintFilters(focusSel) {
+  document.getElementById('nt-bar').innerHTML = Filters(); wireFilters();
   if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus(); }
 }
-function wire(all) {
-  const $ = id => document.getElementById(id);
-  if (all) {
-    $('nt-q').oninput = e => { st.q = e.target.value; st.page = 1; paint([]); $('nt-reset').disabled = false; };
-    const dates = () => { st.from = $('nt-from').value; st.to = $('nt-to').value; if (st.from && st.to && st.from > st.to) [st.from, st.to] = [st.to, st.from]; st.page = 1; paint(['filters']); };
-    $('nt-from').onchange = () => { dates(); $('nt-from').focus(); };
-    $('nt-to').onchange = () => { dates(); $('nt-to').focus(); };
-    document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { const k = b.dataset.type; st.types.has(k) ? st.types.delete(k) : st.types.add(k); st.page = 1; paint(['filters'], `[data-type="${k}"]`); });
-    $('nt-reset').onclick = () => { const d = DEF(); Object.assign(st, d, { per:st.per }); paint(['filters'], '#nt-q'); };
-  }
-  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
-  document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { st.page = +b.dataset.page; paint([], `[data-page][aria-current="page"]`); document.getElementById('nt-card').scrollIntoView({ block:'start' }); });
-  $('nt-per').onchange = e => { st.per = +e.target.value; st.page = 1; paint([], '#nt-per'); };
+function paint(parts, focusSel) {
+  if (parts.includes('filters')) { document.getElementById('nt-bar').innerHTML = Filters(); wireFilters(); }
+  document.getElementById('nt-twrap').innerHTML = Table();
+  document.getElementById('nt-foot').innerHTML = Foot();
+  wireTable();
+  if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus(); }
 }
+function wireFilters() {
+  const $ = id => document.getElementById(id);
+  $('nt-q').oninput = e => { st.q = e.target.value; st.page = 1; paint([]); $('nt-reset').disabled = false; };
+  $('nt-reset').onclick = () => { Object.assign(st, DEF(), { per:st.per, open:null }); paint(['filters'], '#nt-q'); };
+  /* type dropdown */
+  $('nt-types-btn').onclick = e => { e.stopPropagation(); if (st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } else { st.open = 'types'; paintFilters('#nt-types-all'); } };
+  const pop = $('nt-types-pop'); if (pop) pop.onclick = e => e.stopPropagation();
+  const all = $('nt-types-all'); if (all) all.onchange = () => { st.types = all.checked ? ALL_TYPES() : new Set(); st.page = 1; paint(['filters'], '#nt-types-all'); };
+  document.querySelectorAll('[data-type]').forEach(i => i.onchange = () => { const k = i.dataset.type; i.checked ? st.types.add(k) : st.types.delete(k); st.page = 1; paint(['filters'], `[data-type="${k}"]`); });
+  /* date range */
+  $('nt-dr-btn').onclick = e => { e.stopPropagation(); if (st.open === 'dates') { st.open = null; paintFilters('#nt-dr-btn'); } else openDates(); };
+  const dp = $('nt-dr-pop'); if (!dp) return;
+  dp.onclick = e => e.stopPropagation();
+  dp.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { const p = PRESETS.find(x => x[0] === b.dataset.preset), [f, t] = p[2](); commitDates(f, t, p[0]); });
+  dp.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { cal.view = monthAdd(cal.view, +b.dataset.nav); paintFilters(`[data-nav="${b.dataset.nav}"]`); });
+  dp.querySelectorAll('[data-day]').forEach(c => {
+    c.onclick = () => pickDay(c.dataset.day);
+    c.onmouseenter = () => { if (cal.start && !cal.end) { cal.hover = c.dataset.day; dp.querySelectorAll('[data-day]').forEach(x => { const d = x.dataset.day, lo = cal.start < cal.hover ? cal.start : cal.hover, hi = cal.start < cal.hover ? cal.hover : cal.start;
+      x.classList.toggle('is-in-range', d > lo && d < hi); x.classList.toggle('is-range-start', d === lo); x.classList.toggle('is-range-end', d === hi); }); } };
+  });
+  $('nt-dr-cancel').onclick = () => { st.open = null; paintFilters('#nt-dr-btn'); };
+  $('nt-dr-apply').onclick = () => cal.start && commitDates(cal.start, cal.end || cal.start, null);
+  dp.onkeydown = e => {   // DS keyboard: arrows by day, PgUp/PgDn by month, Home/End week, Enter commits, Esc closes
+    const cell = e.target.closest && e.target.closest('[data-day]');
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); st.open = null; paintFilters('#nt-dr-btn'); return; }
+    if (!cell) return;
+    const step = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7 }[e.key];
+    let next = null;
+    if (step) next = addDays(cell.dataset.day, step);
+    else if (e.key === 'PageUp' || e.key === 'PageDown') { const d = new Date(cell.dataset.day + 'T12:00:00'); d.setMonth(d.getMonth() + (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1)); next = isoDay(d); }
+    else if (e.key === 'Home' || e.key === 'End') { const d = new Date(cell.dataset.day + 'T12:00:00'), dow = (d.getDay() + 6) % 7; next = addDays(cell.dataset.day, e.key === 'Home' ? -dow : 6 - dow); }
+    if (!next) return;
+    e.preventDefault(); if (next > today) next = today;
+    cal.focus = next;
+    const ym = next.slice(0, 7); if (ym < cal.view) cal.view = ym; else if (ym > monthAdd(cal.view, 1)) cal.view = monthAdd(ym, -1);
+    paintFilters(`[data-day="${next}"]`);
+  };
+}
+function pickDay(iso) {
+  if (!cal.start || cal.end) { cal.start = iso; cal.end = null; cal.preset = null; cal.focus = iso; paintFilters(`[data-day="${iso}"]`); return; }
+  commitDates(cal.start, iso, null);   // second click completes the range
+}
+function wireTable() {
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
+  window.dsWirePagination(document.querySelector('#nt-foot .ds-pagination-wrap'), {
+    onPage: p => { st.page = p; paint([], '#nt-foot .ds-page-btn.is-active'); document.getElementById('nt-card').scrollIntoView({ block:'start' }); },
+    onPerPage: n => { st.per = n; st.page = 1; paint([], '#nt-foot [data-perpage]'); },
+  });
+}
+document.addEventListener('click', () => { if (st.open) { const was = st.open; st.open = null; paintFilters(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } });
 window.render = function () {
   document.getElementById('app').innerHTML = `
     ${SC.Sidebar()}
@@ -238,7 +423,8 @@ window.render = function () {
             <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
-          <div class="nt-foot" id="nt-foot"></div>
+          <div id="nt-foot"></div>
+          <div class="sr-only" id="nt-live" aria-live="polite"></div>
         </section>
       </main>
     </div>
