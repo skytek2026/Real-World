@@ -6,26 +6,102 @@
 <title>GSIN Tool — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#111827;overflow:hidden}
-  .gs-empty{max-width:480px;margin:0 auto;text-align:center;padding:48px 24px}
-  .gs-ico{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#eff8fd;color:#0f6aa0}
-  .gs-ico svg{width:28px;height:28px}
-  .gs-title{font-family:Exo,Inter,sans-serif;font-size:24px;font-weight:600;color:#111827}
-  .gs-copy{margin-top:8px;font-size:14px;line-height:22px;color:#4b5563}
-  html[data-theme="dark"] .gs-title{color:#e7ecf4}
-  html[data-theme="dark"] .gs-copy{color:#9ca3af}
-  html[data-theme="dark"] .gs-ico{background:#15233c;color:#8ec5fd}
+  #gs-wrap{position:relative;flex:1;min-height:0;background:#e5e7eb}
+  #gs-map{position:absolute;inset:0}
+  .leaflet-container{font-family:'Inter',sans-serif;background:#dbe4ea}
+
+  /* Map buttons (same as the other dashboard maps) */
+  .gs-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer}
+  .gs-btn:hover{background:#f3f4f6}
+  .gs-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-btn[aria-pressed="true"]{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
+  .gs-btn svg{width:16px;height:16px}
+  .gs-group{display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05);background:#fff}
+  .gs-group .gs-btn{border:0;border-radius:0;box-shadow:none}
+  .gs-group .gs-btn + .gs-btn{border-top:1px solid #e5e7eb}
+  .gs-left{position:absolute;top:12px;left:12px;z-index:500;display:flex;flex-direction:column;gap:8px}
+  .gs-right{position:absolute;top:12px;right:12px;z-index:500;display:flex;flex-direction:column;gap:8px}
+
+  /* Map type / layers menus */
+  .gs-menu{position:absolute;right:40px;top:0;min-width:200px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:8px;z-index:600}
+  .gs-menu[hidden]{display:none}
+  .gs-menu h3{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4b5563;padding:4px 8px 6px}
+  .gs-opt{display:flex;align-items:center;gap:8px;width:100%;padding:8px;border:0;background:none;border-radius:8px;font:inherit;font-size:13px;color:#374151;cursor:pointer;text-align:left}
+  .gs-opt:hover{background:#f3f4f6}
+  .gs-opt input{width:16px;height:16px;accent-color:#1485c5}
+  .gs-opt .gs-check{margin-left:auto;color:#1485c5;opacity:0}
+  .gs-opt[aria-checked="true"] .gs-check{opacity:1}
+
+  /* My Analyses panel */
+  .gs-panel{position:absolute;top:12px;left:56px;z-index:500;width:320px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);overflow:hidden}
+  .gs-panel[hidden]{display:none}
+  .gs-phead{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 16px;border-bottom:1px solid #e5e7eb}
+  .gs-ptitle{font-family:Exo,Inter,sans-serif;font-size:16px;font-weight:600;color:#111827}
+  .gs-x{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:0;background:none;border-radius:6px;color:#4b5563;cursor:pointer}
+  .gs-x:hover{background:#f3f4f6;color:#111827}
+  .gs-tabs{display:flex;gap:4px;margin:12px 16px 0;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px}
+  .gs-tab{flex:1;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:0;border-radius:9999px;background:transparent;color:#4b5563;cursor:pointer}
+  .gs-tab:hover{color:#111827}
+  .gs-tab[aria-selected="true"]{background:#1a92d1;color:#fff}
+  .gs-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-search{position:relative;margin:12px 16px 8px}
+  .gs-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#6b7280;pointer-events:none}
+  .gs-search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;font-size:13px;color:#111827;background:#fff}
+  .gs-search input:focus{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .gs-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px}
+  .gs-item{display:flex;align-items:center;gap:8px;width:100%;padding:10px 8px;border:0;border-bottom:1px solid #f3f4f6;background:none;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+  .gs-item:hover{background:#f9fafb}
+  .gs-item:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1a92d1}
+  .gs-item[aria-current="true"]{background:#eff8fd}
+  .gs-item-main{flex:1;min-width:0}
+  .gs-item-name{display:block;font-size:13px;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gs-item-meta{display:block;margin-top:2px;font-size:12px;color:#4b5563}
+  .gs-item svg{width:16px;height:16px;color:#0f6aa0;flex-shrink:0}
+  .gs-empty{padding:24px 8px;text-align:center;font-size:13px;color:#4b5563}
+  .gs-pfoot{padding:12px 16px;border-top:1px solid #e5e7eb;display:flex;justify-content:center}
+  .gs-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:#1a92d1;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .gs-cta:hover{background:#1485c5}
+  .gs-cta:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-cta svg{width:16px;height:16px}
+
+  /* Draw hint, coordinates */
+  .gs-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:600;background:#111827;color:#fff;font-size:13px;font-weight:500;padding:8px 14px;border-radius:9999px;box-shadow:0 8px 24px -4px rgba(15,23,42,.3)}
+  .gs-hint[hidden]{display:none}
+  .gs-coords{position:absolute;right:12px;bottom:24px;z-index:500;font-size:11px;font-variant-numeric:tabular-nums;color:#374151;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px}
+  .gs-drawing #gs-map{cursor:crosshair}
+  .leaflet-control-scale{margin-left:12px !important;margin-bottom:12px !important}
+
+  /* Region and vessel shapes */
+  .gs-vessel{width:28px;height:28px;border-radius:50%;background:#1a92d1;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.35);display:flex;align-items:center;justify-content:center;color:#fff}
+  .gs-vessel svg{width:16px;height:16px}
+
+  @media (max-width:767px){
+    .gs-panel{left:56px;right:56px;width:auto;max-height:60%}
+  }
+
+  html[data-theme="dark"] .gs-btn,html[data-theme="dark"] .gs-group,html[data-theme="dark"] .gs-panel,html[data-theme="dark"] .gs-menu{background:#161f2e;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .gs-group .gs-btn + .gs-btn,html[data-theme="dark"] .gs-phead,html[data-theme="dark"] .gs-pfoot{border-color:#2a374d}
+  html[data-theme="dark"] .gs-btn:hover,html[data-theme="dark"] .gs-opt:hover,html[data-theme="dark"] .gs-item:hover,html[data-theme="dark"] .gs-x:hover{background:#1e293b}
+  html[data-theme="dark"] .gs-ptitle,html[data-theme="dark"] .gs-item-name{color:#e7ecf4}
+  html[data-theme="dark"] .gs-item-meta,html[data-theme="dark"] .gs-opt,html[data-theme="dark"] .gs-x,html[data-theme="dark"] .gs-empty,html[data-theme="dark"] .gs-menu h3{color:#9ca3af}
+  html[data-theme="dark"] .gs-item{border-color:#1e293b}
+  html[data-theme="dark"] .gs-item[aria-current="true"]{background:#15233c}
+  html[data-theme="dark"] .gs-tabs{background:#0b1220;border-color:#2a374d}
+  html[data-theme="dark"] .gs-search input{background:#0b1220;color:#e7ecf4}
+  html[data-theme="dark"] .gs-coords{background:rgba(22,31,46,.85);color:#e7ecf4}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
 <div id="app" class="h-screen w-full flex overflow-hidden"></div>
 <script>
-window.PAGE = { id:'gsin', title:'GSIN Tool', crumb:'Overview' };
+window.PAGE = { id:'gsin', title:'GSIN Tool', crumb:'My Analyses' };
 window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "density": "comfortable",
   "accent": "sky",
@@ -33,26 +109,287 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "showSparklines": true
 }/*EDITMODE-END*/;
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="shared/lucide-local.js?v=2"></script>
 <script src="shared/chrome.js?v=47"></script>
+<script src="shared/map-chrome.js?v=4"></script>
 <script>
-/* GSIN Tool: placeholder until the content is defined. */
+/* GSIN Tool — initial content (to be refined): a full-page map with the user's saved
+   region and vessel analyses. Sample data only. */
 const SC = window.sharedChrome;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function icon(name, cls) {
+  const d = window.lucide && lucide.icons && lucide.icons[name];
+  if (!d) return '';
+  const [tag, attrs, kids] = d;
+  const a = Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ');
+  return `<${tag} ${a} aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${kids.map(([t, ka]) => `<${t} ${Object.entries(ka).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('')}</${tag}>`;
+}
+
+/* ── Sample analyses ── bounds: [[south, west], [north, east]] */
+const ANALYSES = {
+  regions: [
+    { id:'r1', name:'Gas Husky 2026 1130 pm _ 1201pm', created:'1 Dec 2026', bounds:[[24.2, 56.0], [26.8, 58.4]] },
+    { id:'r2', name:'Gas Husky 20261130',               created:'30 Nov 2026', bounds:[[23.6, 57.2], [26.0, 60.1]] },
+    { id:'r3', name:'Gas Husky 20261129',               created:'29 Nov 2026', bounds:[[21.8, 59.0], [24.6, 62.2]] },
+    { id:'r4', name:'Gas Husky Nov 27',                 created:'27 Nov 2026', bounds:[[18.5, 60.5], [21.9, 64.0]] },
+    { id:'r5', name:'Gas Husky 25 15:51 SAR',           created:'25 Nov 2026', bounds:[[12.0, 43.0], [14.4, 46.0]] },
+    { id:'r6', name:'Gas husky 25 Nov',                 created:'25 Nov 2026', bounds:[[13.2, 42.1], [16.0, 44.2]] },
+    { id:'r7', name:'Gas Husky Nov 24',                 created:'24 Nov 2026', bounds:[[19.0, 37.6], [22.4, 40.0]] },
+    { id:'r8', name:'Contship 30 Oct SAR',              created:'30 Oct 2026', bounds:[[1.0, 103.4], [2.2, 104.6]] },
+    { id:'r9', name:'Mentor 20 21 Sept',                created:'21 Sep 2026', bounds:[[35.4, 22.8], [37.6, 25.4]] },
+  ],
+  vessels: [
+    { id:'v1', name:'Gas Husky',   imo:'IMO 9334818', created:'1 Dec 2026',  pos:[25.4, 57.1] },
+    { id:'v2', name:'Contship Ace', imo:'IMO 9295206', created:'30 Oct 2026', pos:[1.6, 104.0] },
+    { id:'v3', name:'Mentor',      imo:'IMO 9131541', created:'21 Sep 2026', pos:[36.5, 24.1] },
+  ],
+};
+
+const TILES = {
+  light:     { label:'Light',     url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+  street:    { label:'Street',    url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
+  satellite: { label:'Satellite', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' },
+  dark:      { label:'Dark',      url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+};
+
+const state = { tab:'regions', query:'', selected:null, panel:true, tiles:'light', showRegions:true, showVessels:true, drawing:false, fs:false };
+let map, tile, regionLayer, vesselLayer, mc;
+
+/* ── Panel ── */
+function listItems() {
+  const q = state.query.trim().toLowerCase();
+  const items = ANALYSES[state.tab].filter(a => !q || a.name.toLowerCase().includes(q));
+  if (!items.length) return `<p class="gs-empty">No ${state.tab === 'regions' ? 'region' : 'vessel'} analyses match “${esc(state.query)}”.</p>`;
+  return items.map(a => `
+    <button type="button" class="gs-item" data-id="${a.id}" ${state.selected === a.id ? 'aria-current="true"' : ''}>
+      <span class="gs-item-main"><span class="gs-item-name">${esc(a.name)}</span><span class="gs-item-meta">${a.imo ? esc(a.imo) + ' · ' : ''}Created ${esc(a.created)}</span></span>
+      ${icon('ArrowRight')}
+    </button>`).join('');
+}
+function Panel() {
+  const r = state.tab === 'regions';
+  return `
+  <section class="gs-panel" id="gs-panel" aria-labelledby="gs-ptitle" ${state.panel ? '' : 'hidden'}>
+    <div class="gs-phead">
+      <h2 class="gs-ptitle" id="gs-ptitle">My Analyses</h2>
+      <button type="button" class="gs-x" id="gs-close" aria-label="Hide My Analyses" title="Hide">${icon('Minus')}</button>
+    </div>
+    <div class="gs-tabs" role="tablist" aria-label="Analysis type">
+      <button type="button" class="gs-tab" role="tab" id="gs-tab-regions" aria-controls="gs-list" aria-selected="${r}" data-tab="regions">Regions</button>
+      <button type="button" class="gs-tab" role="tab" id="gs-tab-vessels" aria-controls="gs-list" aria-selected="${!r}" data-tab="vessels">Vessels</button>
+    </div>
+    <div class="gs-search">${icon('Search')}<input type="search" id="gs-q" placeholder="Search ${r ? 'region' : 'vessel'} analysis" aria-label="Search ${r ? 'region' : 'vessel'} analysis" value="${esc(state.query)}"></div>
+    <div class="gs-list scroll-thin" id="gs-list" role="tabpanel" aria-labelledby="gs-tab-${state.tab}">${listItems()}</div>
+    <div class="gs-pfoot"><button type="button" class="gs-cta" id="gs-create">${icon('Plus')}Create ${r ? 'Region' : 'Vessel'} Analysis</button></div>
+  </section>`;
+}
+function paintPanel() {
+  const old = document.getElementById('gs-panel');
+  const focusId = document.activeElement && document.activeElement.id;
+  old.outerHTML = Panel();
+  wirePanel();
+  if (focusId && document.getElementById(focusId)) { const el = document.getElementById(focusId); el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); }
+  document.getElementById('gs-panel-btn').setAttribute('aria-pressed', String(state.panel));
+}
+function wirePanel() {
+  const p = document.getElementById('gs-panel');
+  p.querySelectorAll('.gs-tab').forEach(t => t.addEventListener('click', () => { state.tab = t.dataset.tab; state.query = ''; paintPanel(); }));
+  p.querySelector('#gs-q').addEventListener('input', e => { state.query = e.target.value; document.getElementById('gs-list').innerHTML = listItems(); wireItems(); });
+  p.querySelector('#gs-close').addEventListener('click', () => { state.panel = false; paintPanel(); document.getElementById('gs-panel-btn').focus(); });
+  p.querySelector('#gs-create').addEventListener('click', () => state.tab === 'regions' ? startDraw() : announce('Vessel analysis set-up will be defined later.'));
+  wireItems();
+}
+function wireItems() {
+  document.querySelectorAll('#gs-list .gs-item').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
+}
+
+/* ── Map ── */
+function setTiles(key) {
+  state.tiles = key;
+  if (tile) map.removeLayer(tile);
+  tile = L.tileLayer(TILES[key].url, { maxZoom:18, attribution:'Tiles © Esri' }).addTo(map);
+  tile.bringToBack();
+  document.querySelectorAll('[data-tiles]').forEach(o => o.setAttribute('aria-checked', String(o.dataset.tiles === key)));
+}
+function drawShapes() {
+  regionLayer.clearLayers(); vesselLayer.clearLayers();
+  ANALYSES.regions.forEach(a => {
+    const on = state.selected === a.id;
+    L.rectangle(a.bounds, { color: on ? '#0f6aa0' : '#1a92d1', weight: on ? 3 : 1.5, fillColor:'#1a92d1', fillOpacity: on ? .22 : .08, dashArray: on ? null : '4 4' })
+      .bindTooltip(esc(a.name), { direction:'top', sticky:true })
+      .on('click', () => select(a.id)).addTo(regionLayer);
+  });
+  ANALYSES.vessels.forEach(a => {
+    L.marker(a.pos, { icon: L.divIcon({ className:'', html:`<div class="gs-vessel">${icon('Ship')}</div>`, iconSize:[28,28], iconAnchor:[14,14] }), keyboard:false })
+      .bindTooltip(esc(a.name), { direction:'top', offset:[0,-14] })
+      .on('click', () => select(a.id)).addTo(vesselLayer);
+  });
+  regionLayer[state.showRegions ? 'addTo' : 'remove'](map);
+  vesselLayer[state.showVessels ? 'addTo' : 'remove'](map);
+}
+function select(id) {
+  state.selected = id;
+  const r = ANALYSES.regions.find(a => a.id === id), v = ANALYSES.vessels.find(a => a.id === id);
+  if (r) { state.tab = 'regions'; if (!state.showRegions) toggleLayer('regions'); map.flyToBounds(r.bounds, { paddingTopLeft:[state.panel && innerWidth > 767 ? 400 : 60, 60], paddingBottomRight:[60, 60], maxZoom:8, duration:.8 });   /* keep the region clear of the panel */ }
+  if (v) { state.tab = 'vessels'; if (!state.showVessels) toggleLayer('vessels'); map.flyTo(v.pos, 7, { duration:.8 }); }
+  drawShapes(); paintPanel();
+  announce(`${(r || v).name} shown on the map`);
+}
+function toggleLayer(which) {
+  if (which === 'regions') state.showRegions = !state.showRegions; else state.showVessels = !state.showVessels;
+  drawShapes();
+  document.querySelectorAll('[data-layer]').forEach(i => i.checked = i.dataset.layer === 'regions' ? state.showRegions : state.showVessels);
+}
+
+/* Draw a region: drag a rectangle on the map */
+let drawStart = null, drawRect = null;
+function startDraw() {
+  state.drawing = true;
+  document.getElementById('gs-wrap').classList.add('gs-drawing');
+  document.getElementById('gs-hint').hidden = false;
+  document.getElementById('gs-draw-btn').setAttribute('aria-pressed', 'true');
+  map.dragging.disable(); map.boxZoom.disable();
+  announce('Drag on the map to draw a region. Press Escape to cancel.');
+}
+function stopDraw() {
+  state.drawing = false; drawStart = null;
+  if (drawRect) { map.removeLayer(drawRect); drawRect = null; }
+  document.getElementById('gs-wrap').classList.remove('gs-drawing');
+  document.getElementById('gs-hint').hidden = true;
+  document.getElementById('gs-draw-btn').setAttribute('aria-pressed', 'false');
+  map.dragging.enable(); map.boxZoom.enable();
+}
+function wireDraw() {
+  map.on('mousedown', e => { if (!state.drawing) return; drawStart = e.latlng; drawRect = L.rectangle([e.latlng, e.latlng], { color:'#0f6aa0', weight:2, fillOpacity:.15 }).addTo(map); });
+  map.on('mousemove', e => {
+    if (state.drawing && drawStart && drawRect) drawRect.setBounds([drawStart, e.latlng]);
+  });
+  map.on('mouseup', e => {
+    if (!state.drawing || !drawStart) return;
+    const b = L.latLngBounds(drawStart, e.latlng);
+    stopDraw();
+    if (Math.abs(b.getNorth() - b.getSouth()) < .05 || Math.abs(b.getEast() - b.getWest()) < .05) return;
+    const now = new Date();
+    const name = `Region analysis ${now.toLocaleDateString('en-GB', { day:'numeric', month:'short' })} ${now.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' })}`;
+    const id = 'r' + Date.now();
+    ANALYSES.regions.unshift({ id, name, created: now.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }), bounds:[[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]] });
+    state.tab = 'regions'; state.query = ''; state.panel = true;
+    select(id);
+  });
+}
+
+/* Screen-reader announcements */
+function announce(msg) { const l = document.getElementById('gs-live'); if (l) { l.textContent = ''; setTimeout(() => l.textContent = msg, 30); } }
+
+function initMap() {
+  map = L.map('gs-map', { center:[25, 20], zoom:3, minZoom:2, zoomControl:false, worldCopyJump:true });
+  regionLayer = L.layerGroup(); vesselLayer = L.layerGroup();
+  setTiles('light');
+  L.control.scale({ position:'bottomleft', imperial:false, maxWidth:120 }).addTo(map);
+  const co = document.getElementById('gs-coords');
+  map.on('mousemove', e => { const { lat, lng } = e.latlng.wrap(); co.textContent = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lng).toFixed(2)}°${lng >= 0 ? 'E' : 'W'}`; });
+  drawShapes(); wireDraw();
+}
+
+function Stage() {
+  return `
+  <div id="gs-wrap" class="mc-stage">
+    <div id="gs-map" class="mc-map" aria-label="GSIN map" role="region"></div>
+    <div class="gs-left">
+      <button type="button" class="gs-btn" id="gs-fs-btn" aria-label="Enter full screen" title="Full screen">${icon('Maximize2')}</button>
+      <div class="gs-group">
+        <button type="button" class="gs-btn" id="gs-zin" aria-label="Zoom in" title="Zoom in">${icon('Plus')}</button>
+        <button type="button" class="gs-btn" id="gs-zout" aria-label="Zoom out" title="Zoom out">${icon('Minus')}</button>
+      </div>
+      <div class="gs-group">
+        <button type="button" class="gs-btn" id="gs-draw-btn" aria-pressed="false" aria-label="Draw a region" title="Draw a region">${icon('Square')}</button>
+        <button type="button" class="gs-btn" id="gs-vessels-btn" aria-label="Vessel analyses" title="Vessel analyses">${icon('Ship')}</button>
+        <button type="button" class="gs-btn" id="gs-panel-btn" aria-pressed="${state.panel}" aria-controls="gs-panel" aria-label="My Analyses" title="My Analyses">${icon('Folder')}</button>
+      </div>
+    </div>
+    ${Panel()}
+    <div class="gs-right">
+      <div style="position:relative">
+        <button type="button" class="gs-btn" id="gs-tiles-btn" aria-haspopup="true" aria-expanded="false" aria-controls="gs-tiles-menu" aria-label="Map type" title="Map type">${icon('Map')}</button>
+        <div class="gs-menu" id="gs-tiles-menu" role="menu" aria-label="Map type" hidden>
+          <h3>Map type</h3>
+          ${Object.entries(TILES).map(([k, t]) => `<button type="button" class="gs-opt" role="menuitemradio" aria-checked="${k === state.tiles}" data-tiles="${k}">${t.label}<span class="gs-check">${icon('Check')}</span></button>`).join('')}
+        </div>
+      </div>
+      <div style="position:relative">
+        <button type="button" class="gs-btn" id="gs-layers-btn" aria-haspopup="true" aria-expanded="false" aria-controls="gs-layers-menu" aria-label="Layers" title="Layers">${icon('Layers')}</button>
+        <div class="gs-menu" id="gs-layers-menu" aria-label="Layers" hidden>
+          <h3>Layers</h3>
+          <label class="gs-opt"><input type="checkbox" data-layer="regions" ${state.showRegions ? 'checked' : ''}>Region analyses</label>
+          <label class="gs-opt"><input type="checkbox" data-layer="vessels" ${state.showVessels ? 'checked' : ''}>Vessel analyses</label>
+        </div>
+      </div>
+    </div>
+    <div class="gs-hint" id="gs-hint" role="status" hidden>Drag on the map to draw a region · Esc to cancel</div>
+    <div class="gs-coords" id="gs-coords" aria-hidden="true"></div>
+    <div class="mc-live" id="gs-live" aria-live="polite"></div>
+  </div>`;
+}
+
+function menus() { return ['gs-tiles-menu', 'gs-layers-menu'].map(id => document.getElementById(id)); }
+function closeMenus() { menus().forEach(m => { m.hidden = true; document.querySelector(`[aria-controls="${m.id}"]`).setAttribute('aria-expanded', 'false'); }); }
+function wireStage() {
+  const $ = id => document.getElementById(id);
+  $('gs-zin').onclick = () => map.zoomIn();
+  $('gs-zout').onclick = () => map.zoomOut();
+  $('gs-draw-btn').onclick = () => state.drawing ? stopDraw() : startDraw();
+  $('gs-vessels-btn').onclick = () => { state.tab = 'vessels'; state.query = ''; state.panel = true; paintPanel(); };
+  $('gs-panel-btn').onclick = () => { state.panel = !state.panel; paintPanel(); };
+  [['gs-tiles-btn', 'gs-tiles-menu'], ['gs-layers-btn', 'gs-layers-menu']].forEach(([b, m]) => {
+    $(b).onclick = e => { e.stopPropagation(); const open = $(m).hidden; closeMenus(); $(m).hidden = !open; $(b).setAttribute('aria-expanded', String(open)); };
+    $(m).addEventListener('click', e => e.stopPropagation());
+  });
+  if (!window.__gsDocWired) {   // render() can run again (theme, sidebar); wire document listeners once
+    window.__gsDocWired = true;
+    document.addEventListener('click', () => closeMenus());
+  document.querySelectorAll('[data-tiles]').forEach(o => o.onclick = () => { setTiles(o.dataset.tiles); closeMenus(); $('gs-tiles-btn').focus(); });
+  document.querySelectorAll('[data-layer]').forEach(i => i.onchange = () => toggleLayer(i.dataset.layer));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (state.drawing) { stopDraw(); announce('Drawing cancelled'); e.stopPropagation(); }
+    else if (menus().some(m => !m.hidden)) { closeMenus(); }
+  }, true);
+  }
+
+  const card = $('gs-card');
+  const fsBtn = $('gs-fs-btn');
+  fsBtn.onclick = () => {
+    state.fs = !state.fs;
+    card.classList.toggle('mc-fs', state.fs);
+    fsBtn.innerHTML = icon(state.fs ? 'Minimize2' : 'Maximize2');
+    fsBtn.setAttribute('aria-label', state.fs ? 'Exit full screen' : 'Enter full screen');
+    mc && mc.onFullscreen(state.fs);
+    setTimeout(() => map.invalidateSize(), 150);
+  };
+  mc = window.MapChrome ? MapChrome.attach({
+    key:'gsin', card, stage: $('gs-wrap'), fsClass:'mc-fs', mapEl: $('gs-map'),
+    isOpen: () => state.drawing || menus().some(m => !m.hidden),
+    closeOpen: () => { if (state.drawing) stopDraw(); closeMenus(); },
+    exitFullscreen: () => fsBtn.click(),
+  }) : null;
+}
+
 window.render = function () {
   document.getElementById('app').innerHTML = `
     ${SC.Sidebar()}
     <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
       ${SC.Topbar()}
-      <main id="main" class="flex-1 min-h-0 overflow-y-auto flex items-center justify-center bg-gray-100">
-        <section class="gs-empty" aria-labelledby="gs-title">
-          <div class="gs-ico" aria-hidden="true">${SC.I.mapPinned}</div>
-          <h1 id="gs-title" class="gs-title">GSIN Tool</h1>
-          <p class="gs-copy">This page is being designed. Its content will be added soon.</p>
-        </section>
+      <main id="main" class="flex-1 min-h-0 flex flex-col">
+        <h1 class="sr-only">GSIN Tool</h1>
+        <div id="gs-card" class="mc-card flex-1 min-h-0 flex flex-col">${Stage()}</div>
       </main>
     </div>
     ${SC.TweaksPanel()}`;
   SC.wireChrome();
+  if (map) { map.remove(); map = null; tile = null; }
+  state.drawing = false;
+  wirePanel(); initMap(); wireStage();
 };
 window.render();
 </script>
