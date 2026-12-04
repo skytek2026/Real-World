@@ -355,7 +355,6 @@ function Topbar() {
     <div id="notif-pop" class="hidden fixed top-14 right-2 sm:right-16 left-2 sm:left-auto sm:w-[360px] max-w-[360px] sm:max-w-none mx-auto sm:mx-0 bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden pop-enter" style="z-index:9999">
       <div class="flex items-center justify-between px-4 py-3 border-b border-ink-100">
         <div class="text-sm font-semibold text-ink-900">Notifications</div>
-        <button class="text-xs text-brand-700 hover:underline">Mark all read</button>
       </div>
       <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100">
         ${NOTIFS.map(n => {
