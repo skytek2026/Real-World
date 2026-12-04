@@ -85,24 +85,6 @@
   .nt-ddlist{max-height:240px;overflow-y:auto}
   .nt-ddfoot{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;border-top:1px solid #f3f4f6;font-size:12px}
   .nt-link:disabled{color:#9ca3af;cursor:default;text-decoration:none}
-  /* Type chips with counts + combine repeats */
-  .nt-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid #e5e7eb}
-  .nt-chips{display:flex;flex-wrap:wrap;gap:6px}
-  .nt-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border:1px solid #e5e7eb;border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer;white-space:nowrap}
-  .nt-chip:hover{border-color:#cbd5e1;color:#111827}
-  .nt-chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
-  .nt-chip .nt-ico{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;margin-left:-4px}
-  .nt-chip .nt-ico svg{width:12px;height:12px}
-  .nt-chip.is-on{border-color:#1a92d1;background:#eff8fd;color:#0f3b5c}
-  .nt-chipn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:9999px;background:#f3f4f6;color:#374151;font-size:12px;font-variant-numeric:tabular-nums}
-  .nt-chip.is-on .nt-chipn{background:#1a92d1;color:#fff}
-  .nt-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#374151;cursor:pointer;user-select:none}
-  .nt-switch input{position:absolute;opacity:0;width:1px;height:1px}
-  .nt-switch-ui{position:relative;width:34px;height:20px;border-radius:9999px;background:#cbd5e1;transition:background 160ms}
-  .nt-switch-ui::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform 160ms}
-  .nt-switch input:checked + .nt-switch-ui{background:#1a92d1}
-  .nt-switch input:checked + .nt-switch-ui::after{transform:translateX(14px)}
-  .nt-switch input:focus-visible + .nt-switch-ui{box-shadow:0 0 0 3px rgba(26,146,209,.35)}
   /* Structured table */
   .nt-ntable td{vertical-align:middle}
   .nt-val{display:block;font-weight:600;font-variant-numeric:tabular-nums}
@@ -115,15 +97,6 @@
   .nt-sev + .nt-thr{margin-top:2px}
   .nt-table .nt-dayrow th{background:#f3f4f6;padding:7px 12px;text-align:left;font-size:12px;font-weight:700;color:#374151;letter-spacing:.02em;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
   .nt-daycount{margin-left:8px;font-weight:600;color:#6b7280}
-  .nt-rep{display:inline-flex;align-items:center;gap:2px;margin-left:8px;height:22px;padding:0 4px 0 7px;border:1px solid #b8ddf5;border-radius:9999px;background:#eff8fd;color:#0f6aa0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle}
-  .nt-rep svg{width:12px;height:12px;transition:transform 160ms}
-  .nt-rep[aria-expanded="true"] svg{transform:rotate(180deg)}
-  .nt-rep:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
-  .nt-table tbody tr.is-open{background:#f9fafb}
-  .nt-table tbody tr.nt-subrow{background:#f9fafb}
-  .nt-subrow td{font-size:12.5px;color:#374151;padding-top:6px;padding-bottom:6px}
-  .nt-subrow td:first-child{padding-left:28px;border-left:3px solid #b8ddf5}
-  .nt-subtxt{color:#4b5563}
   .nt-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:#111827;cursor:pointer}
   .nt-opt:hover{background:#f3f4f6}
   .nt-opt input{width:16px;height:16px;accent-color:#1485c5}
@@ -179,7 +152,7 @@
   .nt-genbtn{height:36px;gap:6px}
   .nt-headacts{display:flex;align-items:center;gap:8px}
   .nt-tabsrow{padding:12px 16px 0}
-  #nt-bar[hidden],#nt-strip[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
+  #nt-bar[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
   #nt-saved{border-top:1px solid #e5e7eb;margin-top:12px}
   .nt-tabcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:9999px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:700;transition:background 140ms,color 140ms}
   .nt-segbtn.is-on .nt-tabcount{background:rgba(255,255,255,.25);color:#fff}
@@ -277,13 +250,6 @@
   html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
   html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
   html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{color:#e7ecf4}
-  html[data-theme="dark"] .nt-strip{border-color:#2a374d}
-  html[data-theme="dark"] .nt-chip{background:#0b1220;border-color:#2a374d;color:#cbd5e1}
-  html[data-theme="dark"] .nt-chip.is-on{background:#15233c;border-color:#1f5fc7;color:#e7ecf4}
-  html[data-theme="dark"] .nt-chipn{background:#1e293b;color:#cbd5e1}
-  html[data-theme="dark"] .nt-chip.is-on .nt-chipn{background:#1a92d1;color:#fff}
-  html[data-theme="dark"] .nt-switch{color:#cbd5e1}
-  html[data-theme="dark"] .nt-switch-ui{background:#334155}
   html[data-theme="dark"] .nt-ddbtn.is-set{background:#15233c;border-color:#1f5fc7}
   html[data-theme="dark"] .nt-ddfoot{border-color:#2a374d}
   html[data-theme="dark"] .nt-thr{color:#9ca3af}
@@ -291,10 +257,6 @@
   html[data-theme="dark"] .nt-sev.is-med{background:#3a2a0c;border-color:#78350f;color:#fcd34d}
   html[data-theme="dark"] .nt-sev.is-low{background:#1e293b;border-color:#334155;color:#cbd5e1}
   html[data-theme="dark"] .nt-table .nt-dayrow th{background:#0f1726;color:#cbd5e1;border-color:#2a374d}
-  html[data-theme="dark"] .nt-rep{background:#15233c;border-color:#1f5fc7;color:#8ec5fd}
-  html[data-theme="dark"] .nt-table tbody tr.is-open,html[data-theme="dark"] .nt-table tbody tr.nt-subrow{background:#131c2a}
-  html[data-theme="dark"] .nt-subrow td,html[data-theme="dark"] .nt-subtxt{color:#cbd5e1}
-  html[data-theme="dark"] .nt-subrow td:first-child{border-left-color:#1f5fc7}
   html[data-theme="dark"] .nt-rppre{background:#15233c;border-color:#1f5fc7;color:#e7ecf4}
   html[data-theme="dark"] .nt-stitle{color:#e7ecf4}
   html[data-theme="dark"] .nt-tabcount{background:#2a374d;color:#e7ecf4}
@@ -338,13 +300,10 @@
     .nt-card{margin:12px}
     .nt-search{max-width:none}
     .nt-table thead{display:none}
-    .nt-strip{flex-direction:column;align-items:stretch}
     .nt-table td.nt-na{display:none}
-    .nt-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
     .nt-table tr.nt-dayrow{border:0;margin:14px 12px 0;padding:0;background:transparent !important}
     .nt-table tr.nt-dayrow th{display:block;background:transparent;border:0;padding:0 2px;position:static}
-    .nt-subrow td:first-child{padding-left:12px;border-left:0}
-    .nt-ddpop-pick{width:auto;left:0;right:0}
+      .nt-ddpop-pick{width:auto;left:0;right:0}
     .nt-stable td.nt-num,.nt-stable td.nt-actcol{text-align:left;width:100%}
     .nt-table,.nt-table tbody,.nt-table tr,.nt-table td{display:block;width:100%}
     .nt-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
@@ -358,7 +317,6 @@
   html[data-theme="dark"] .nt-title,html[data-theme="dark"] .nt-table td{color:#e7ecf4}
   html[data-theme="dark"] .nt-sub,html[data-theme="dark"] .nt-f > label,html[data-theme="dark"] .nt-f > .nt-lbl{color:#9ca3af}
   html[data-theme="dark"] .nt-input,html[data-theme="dark"] .nt-chip,html[data-theme="dark"] .nt-btn,html[data-theme="dark"] .nt-page{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
-  html[data-theme="dark"] .nt-chip[aria-pressed="true"]{background:#15233c;border-color:#8ec5fd;color:#8ec5fd}
   html[data-theme="dark"] .nt-page[aria-current="page"]{background:#1a92d1;color:#fff}
   html[data-theme="dark"] .nt-table th{background:#1e293b;color:#e7ecf4;border-color:#2a374d}
   html[data-theme="dark"] .nt-table td{border-color:#1e293b}
@@ -453,8 +411,8 @@ function sevCell(n) {
 const today = isoDay(new Date());
 const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + k); return isoDay(d); };
 const ALL_TYPES = () => new Set(Object.keys(TYPES));
-const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), regions:new Set(), vessels:new Set(), vq:'', combine:true, q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
-const st = Object.assign(DEF(), { open:null, expanded:new Set() });
+const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), regions:new Set(), vessels:new Set(), vq:'', q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
+const st = Object.assign(DEF(), { open:null });
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dShort = iso => `${iso.slice(8)} ${MON[+iso.slice(5, 7) - 1]}`;
 /* DS date-range display: start drops its year when both dates share it; both stay complete */
@@ -475,15 +433,9 @@ function baseRows() {
     (!st.vessels.size || (isMove(n) && st.vessels.has(n.vessel))) &&
     (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
 }
-/* Rows after all filters; repeats (same alert, same region/vessel, same day) are combined when st.combine is on */
+/* Rows after all filters */
 function rows() {
-  let r = baseRows().filter(n => st.types.has(n.type)).sort((a, b) => b.ts - a.ts);
-  if (st.combine) {
-    const m = new Map();
-    r.forEach(n => { const k = [n.day, n.type, n.region, isMove(n) ? n.vessel : ''].join('|');
-      if (m.has(k)) m.get(k).items.push(n); else m.set(k, Object.assign({}, n, { key:k, items:[n] })); });
-    r = [...m.values()].map(g => { if (g.items.length > 1) { const worst = g.items.reduce((w, x) => overPct(x) > overPct(w) ? x : w, g.items[0]); if (!isMove(g)) Object.assign(g, { count:worst.count, thr:worst.thr, value:worst.value, bn:worst.bn }); } return g; });
-  } else r = r.map(n => Object.assign({}, n, { key:'n' + n.id, items:[n] }));
+  const r = baseRows().filter(n => st.types.has(n.type));
   const key = { when:n => n.ts, type:n => TYPES[n.type].label, region:n => n.region, vessel:n => isMove(n) ? n.vessel : '~', sev:n => overPct(n) }[st.sort.k];
   return r.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.ts - a.ts) * st.sort.dir; });
 }
@@ -589,17 +541,6 @@ function Filters() {
     ${PickDropdown('vessels', 'Vessel', VESSELS.slice().sort((a, b) => a.localeCompare(b)), st.vessels, 'Any vessel', 'vessels', true, 'Choosing a vessel shows its entry and exit alerts.')}
     <button type="button" class="nt-btn" id="nt-reset" ${any ? '' : 'disabled'}>${icon('Undo')}Reset filters</button>`;
 }
-/* Count per type for the other filters; each chip toggles that type */
-function Strip() {
-  const base = baseRows(), total = base.length;
-  const allOn = st.types.size === Object.keys(TYPES).length;
-  const chip = (k, t) => { const n = base.filter(x => x.type === k).length, on = !allOn && st.types.has(k);
-    return `<button type="button" class="nt-chip${on ? ' is-on' : ''}" data-chip="${k}" aria-pressed="${on}"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}<span class="nt-chipn">${n}</span></button>`; };
-  return `<div class="nt-chips" role="group" aria-label="Show alert types">
-      <button type="button" class="nt-chip${st.types.size === Object.keys(TYPES).length ? ' is-on' : ''}" data-chip="all" aria-pressed="${st.types.size === Object.keys(TYPES).length}">All<span class="nt-chipn">${total}</span></button>
-      ${Object.entries(TYPES).map(([k, t]) => chip(k, t)).join('')}</div>
-    <label class="nt-switch"><input type="checkbox" id="nt-combine" ${st.combine ? 'checked' : ''}><span class="nt-switch-ui" aria-hidden="true"></span>Combine repeats</label>`;
-}
 const dayHead = iso => { const lbl = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
   return iso === today ? `Today · ${lbl}` : iso === addDays(today, -1) ? `Yesterday · ${lbl}` : lbl; };
 function Table() {
@@ -612,19 +553,17 @@ function Table() {
   view.forEach(n => {
     if (byDay && n.day !== last) { last = n.day; const cnt = view.filter(x => x.day === n.day).length;
       out += `<tr class="nt-dayrow"><th scope="rowgroup" colspan="6">${dayHead(n.day)}<span class="nt-daycount">${cnt}</span></th></tr>`; }
-    const t = TYPES[n.type], many = n.items.length > 1, open = many && st.expanded.has(n.key);
-    const times = many ? `${n.items[n.items.length - 1].when.slice(11)}–${n.items[0].when.slice(11)}` : '';
-    out += `<tr class="${open ? 'is-open' : ''}">
-      <td data-label="Triggered" class="nt-when">${byDay ? n.when.slice(11) : n.when}${many ? `<button type="button" class="nt-rep" data-expand="${esc(n.key)}" aria-expanded="${open}" aria-label="${n.items.length} alerts between ${times}. ${open ? 'Hide' : 'Show'} each one">×${n.items.length}${icon('ChevronDown')}</button>` : ''}</td>
+    const t = TYPES[n.type];
+    out += `<tr>
+      <td data-label="Triggered" class="nt-when">${byDay ? n.when.slice(11) : n.when}</td>
       <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
       <td data-label="Region">${regionLink(n.region)}</td>
       <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? vesselLink(n.vessel) : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
       <td data-label="Value"${isMove(n) ? ' class="nt-na"' : ''}>${valueCell(n)}</td>
       <td data-label="Over threshold"${isMove(n) ? ' class="nt-na"' : ''}>${sevCell(n)}</td></tr>`;
-    if (open) out += n.items.map(x => `<tr class="nt-subrow"><td data-label="Triggered" class="nt-when">${x.when.slice(11)}</td><td colspan="3" class="nt-subtxt">${plain(x)}</td><td data-label="Value">${valueCell(x)}</td><td data-label="Over threshold">${sevCell(x)}</td></tr>`).join('');
   });
   return `<table class="nt-table nt-ntable">
-    <caption class="sr-only">Notifications, ${all.length} ${st.combine ? 'rows with repeats combined' : 'results'}</caption>
+    <caption class="sr-only">Notifications, ${all.length} results</caption>
     <thead><tr>${th('when', 'Triggered')}${th('type', 'Type')}${th('region', 'Region')}${th('vessel', 'Vessel')}<th scope="col" class="nt-nosort">Value</th>${th('sev', 'Over threshold')}</tr></thead>
     <tbody>${out || `<tr><td colspan="6" class="nt-empty">${st.types.size ? 'No notifications match these filters. Try a wider date range, another region or vessel, or another type.' : 'Select at least one notification type.'}</td></tr>`}</tbody></table>`;
 }
@@ -638,7 +577,6 @@ function paintFilters(focusSel) {
 }
 function paint(parts, focusSel) {
   if (parts.includes('filters')) { document.getElementById('nt-bar').innerHTML = Filters(); wireFilters(); }
-  document.getElementById('nt-strip').innerHTML = Strip();
   document.getElementById('nt-twrap').innerHTML = Table();
   document.getElementById('nt-foot').innerHTML = Foot();
   wireTable();
@@ -647,7 +585,7 @@ function paint(parts, focusSel) {
 function wireFilters() {
   const $ = id => document.getElementById(id);
   $('nt-q').oninput = e => { st.q = e.target.value; st.page = 1; paint([]); $('nt-reset').disabled = false; };
-  $('nt-reset').onclick = () => { Object.assign(st, DEF(), { per:st.per, open:null, combine:st.combine }); paint(['filters'], '#nt-q'); };
+  $('nt-reset').onclick = () => { Object.assign(st, DEF(), { per:st.per, open:null }); paint(['filters'], '#nt-q'); };
   /* type dropdown */
   $('nt-types-btn').onclick = e => { e.stopPropagation(); if (st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } else { st.open = 'types'; paintFilters('#nt-types-all'); } };
   const pop = $('nt-types-pop'); if (pop) pop.onclick = e => e.stopPropagation();
@@ -697,13 +635,6 @@ function pickDay(iso) {
   commitDates(cal.start, iso, null);   // second click completes the range
 }
 function wireTable() {
-  document.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const k = b.dataset.chip;
-    if (k === 'all') st.types = ALL_TYPES();
-    else if (st.types.size === Object.keys(TYPES).length) st.types = new Set([k]);       // from "All", a chip shows just that type
-    else { st.types.has(k) ? st.types.delete(k) : st.types.add(k); if (!st.types.size) st.types = ALL_TYPES(); }
-    st.page = 1; paint(['filters'], `[data-chip="${k}"]`); });
-  const cb = document.getElementById('nt-combine'); if (cb) cb.onchange = () => { st.combine = cb.checked; st.page = 1; st.expanded.clear(); paint([], '#nt-combine'); };
-  document.querySelectorAll('[data-expand]').forEach(b => b.onclick = () => { const k = b.dataset.expand; st.expanded.has(k) ? st.expanded.delete(k) : st.expanded.add(k); paint([], `[data-expand="${CSS.escape(k)}"]`); });
   document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' || k === 'sev' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
   window.dsWirePagination(document.querySelector('#nt-foot .ds-pagination-wrap'), {
     onPage: p => { st.page = p; paint([], '#nt-foot .ds-page-btn.is-active'); document.getElementById('nt-card').scrollIntoView({ block:'start' }); },
@@ -929,7 +860,7 @@ function paintTabs(focus) {
 function setView(v, fromTab) {
   ntView = v;
   try { history.replaceState(null, '', v === 'saved' ? '#saved-reports' : location.pathname + location.search); } catch (e) {}
-  ['nt-bar', 'nt-strip', 'nt-twrap', 'nt-foot'].forEach(id => document.getElementById(id).hidden = v === 'saved');
+  ['nt-bar', 'nt-twrap', 'nt-foot'].forEach(id => document.getElementById(id).hidden = v === 'saved');
   document.getElementById('nt-saved').hidden = v !== 'saved';
   if (v === 'saved') paintSaved();
   paintTabs(fromTab);
@@ -1016,7 +947,6 @@ window.render = function () {
             <div class="nt-headacts"><button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
           <div class="nt-tabsrow" id="nt-tabs"></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
-          <div class="nt-strip" id="nt-strip"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>
           <div class="nt-twrap scroll-thin" id="nt-saved" hidden></div>
