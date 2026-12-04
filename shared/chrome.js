@@ -241,7 +241,6 @@ const NAV = [
   { id:'ports',      label:'Ports',           icon:'anchor',       href:'Ports.html' },
   { id:'weather',    label:'Weather',         icon:'cloud',        href:'Weather.html' },
   { id:'gsin',       label:'GSIN Tool',       icon:'mapPinned',    href:'GSINTool.html' },
-  { id:'news',       label:'News',            icon:'news',         href:'News.html' },
 ];
 
 // Inline SVGs for profile-menu leading icons (14×14, stroke=currentColor)
