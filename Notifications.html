@@ -74,6 +74,56 @@
   .nt-ddbtn:focus-visible,.nt-drbtn:focus-visible{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
   .nt-ddpop{position:absolute;left:0;top:calc(100% + 6px);z-index:50;min-width:280px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:6px}
   .nt-ddpop[hidden]{display:none}
+  /* Filters: region / vessel pickers */
+  .nt-ddbtn{min-width:180px}
+  .nt-ddbtn > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+  .nt-ddbtn.is-set{border-color:#1a92d1;background:#eff8fd}
+  .nt-ddpop-pick{width:280px;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .nt-ddsearch{max-width:none;flex:none}
+  .nt-ddsearch svg{bottom:10px}
+  .nt-ddhelp{margin:0 4px}
+  .nt-ddlist{max-height:240px;overflow-y:auto}
+  .nt-ddfoot{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;border-top:1px solid #f3f4f6;font-size:12px}
+  .nt-link:disabled{color:#9ca3af;cursor:default;text-decoration:none}
+  /* Type chips with counts + combine repeats */
+  .nt-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid #e5e7eb}
+  .nt-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .nt-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border:1px solid #e5e7eb;border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer;white-space:nowrap}
+  .nt-chip:hover{border-color:#cbd5e1;color:#111827}
+  .nt-chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-chip .nt-ico{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;margin-left:-4px}
+  .nt-chip .nt-ico svg{width:12px;height:12px}
+  .nt-chip.is-on{border-color:#1a92d1;background:#eff8fd;color:#0f3b5c}
+  .nt-chipn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:9999px;background:#f3f4f6;color:#374151;font-size:12px;font-variant-numeric:tabular-nums}
+  .nt-chip.is-on .nt-chipn{background:#1a92d1;color:#fff}
+  .nt-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#374151;cursor:pointer;user-select:none}
+  .nt-switch input{position:absolute;opacity:0;width:1px;height:1px}
+  .nt-switch-ui{position:relative;width:34px;height:20px;border-radius:9999px;background:#cbd5e1;transition:background 160ms}
+  .nt-switch-ui::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform 160ms}
+  .nt-switch input:checked + .nt-switch-ui{background:#1a92d1}
+  .nt-switch input:checked + .nt-switch-ui::after{transform:translateX(14px)}
+  .nt-switch input:focus-visible + .nt-switch-ui{box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  /* Structured table */
+  .nt-ntable td{vertical-align:middle}
+  .nt-val{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+  .nt-thr{display:block;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+  .nt-sev{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid}
+  .nt-sevdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .nt-sev.is-high{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+  .nt-sev.is-med{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+  .nt-sev.is-low{background:#F9FAFB;border-color:#E5E7EB;color:#374151}
+  .nt-sev + .nt-thr{margin-top:2px}
+  .nt-table .nt-dayrow th{background:#f3f4f6;padding:7px 12px;text-align:left;font-size:12px;font-weight:700;color:#374151;letter-spacing:.02em;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+  .nt-daycount{margin-left:8px;font-weight:600;color:#6b7280}
+  .nt-rep{display:inline-flex;align-items:center;gap:2px;margin-left:8px;height:22px;padding:0 4px 0 7px;border:1px solid #b8ddf5;border-radius:9999px;background:#eff8fd;color:#0f6aa0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle}
+  .nt-rep svg{width:12px;height:12px;transition:transform 160ms}
+  .nt-rep[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .nt-rep:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-table tbody tr.is-open{background:#f9fafb}
+  .nt-table tbody tr.nt-subrow{background:#f9fafb}
+  .nt-subrow td{font-size:12.5px;color:#374151;padding-top:6px;padding-bottom:6px}
+  .nt-subrow td:first-child{padding-left:28px;border-left:3px solid #b8ddf5}
+  .nt-subtxt{color:#4b5563}
   .nt-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:#111827;cursor:pointer}
   .nt-opt:hover{background:#f3f4f6}
   .nt-opt input{width:16px;height:16px;accent-color:#1485c5}
@@ -129,7 +179,7 @@
   .nt-genbtn{height:36px;gap:6px}
   .nt-headacts{display:flex;align-items:center;gap:8px}
   .nt-tabsrow{padding:12px 16px 0}
-  #nt-bar[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
+  #nt-bar[hidden],#nt-strip[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
   #nt-saved{border-top:1px solid #e5e7eb;margin-top:12px}
   .nt-tabcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:9999px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:700;transition:background 140ms,color 140ms}
   .nt-segbtn.is-on .nt-tabcount{background:rgba(255,255,255,.25);color:#fff}
@@ -138,7 +188,10 @@
   .nt-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid}
   .nt-badge.is-daily{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
   .nt-badge.is-weekly{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
-  .nt-sfile{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:12px;color:#374151;overflow-wrap:anywhere}
+  .nt-srept{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-stitle{font-weight:600;color:#111827}
+  .nt-badge{min-width:24px;justify-content:center;padding:0 6px}
+  .nt-sfile{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:11.5px;color:#6b7280;overflow-wrap:anywhere}
   .nt-nowrap{white-space:nowrap}
   .nt-sicons{display:inline-flex;gap:4px}
   .nt-sicons .nt-ico{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center}
@@ -165,6 +218,10 @@
   .nt-toastbtn{background:none;border:0;padding:0;margin-left:6px;font:inherit;color:#8ec5fd;font-weight:600;text-decoration:underline;cursor:pointer}
   .nt-genbtn svg{width:16px;height:16px}
   .nt-rp{display:flex;flex-direction:column;gap:20px}
+  .nt-rppre{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:#eff8fd;border:1px solid #b8ddf5;font-size:13px;color:#0f3b5c}
+  .nt-rppre svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:#0f6aa0}
+  .nt-rppre span{flex:1}
+  .nt-rppre .nt-link{white-space:nowrap}
   .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
   .nt-rpcol{display:flex;flex-direction:column;gap:20px;min-width:0}
   .nt-rpcol + .nt-rpcol{padding-left:28px;border-left:1px solid #e5e7eb;margin-left:-1px}
@@ -220,6 +277,26 @@
   html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
   html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
   html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{color:#e7ecf4}
+  html[data-theme="dark"] .nt-strip{border-color:#2a374d}
+  html[data-theme="dark"] .nt-chip{background:#0b1220;border-color:#2a374d;color:#cbd5e1}
+  html[data-theme="dark"] .nt-chip.is-on{background:#15233c;border-color:#1f5fc7;color:#e7ecf4}
+  html[data-theme="dark"] .nt-chipn{background:#1e293b;color:#cbd5e1}
+  html[data-theme="dark"] .nt-chip.is-on .nt-chipn{background:#1a92d1;color:#fff}
+  html[data-theme="dark"] .nt-switch{color:#cbd5e1}
+  html[data-theme="dark"] .nt-switch-ui{background:#334155}
+  html[data-theme="dark"] .nt-ddbtn.is-set{background:#15233c;border-color:#1f5fc7}
+  html[data-theme="dark"] .nt-ddfoot{border-color:#2a374d}
+  html[data-theme="dark"] .nt-thr{color:#9ca3af}
+  html[data-theme="dark"] .nt-sev.is-high{background:#3b1416;border-color:#7f1d1d;color:#fca5a5}
+  html[data-theme="dark"] .nt-sev.is-med{background:#3a2a0c;border-color:#78350f;color:#fcd34d}
+  html[data-theme="dark"] .nt-sev.is-low{background:#1e293b;border-color:#334155;color:#cbd5e1}
+  html[data-theme="dark"] .nt-table .nt-dayrow th{background:#0f1726;color:#cbd5e1;border-color:#2a374d}
+  html[data-theme="dark"] .nt-rep{background:#15233c;border-color:#1f5fc7;color:#8ec5fd}
+  html[data-theme="dark"] .nt-table tbody tr.is-open,html[data-theme="dark"] .nt-table tbody tr.nt-subrow{background:#131c2a}
+  html[data-theme="dark"] .nt-subrow td,html[data-theme="dark"] .nt-subtxt{color:#cbd5e1}
+  html[data-theme="dark"] .nt-subrow td:first-child{border-left-color:#1f5fc7}
+  html[data-theme="dark"] .nt-rppre{background:#15233c;border-color:#1f5fc7;color:#e7ecf4}
+  html[data-theme="dark"] .nt-stitle{color:#e7ecf4}
   html[data-theme="dark"] .nt-tabcount{background:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .t-count{background:#3b1416;color:#fca5a5} html[data-theme="dark"] .t-aggr{background:#3a2a0c;color:#fcd34d} html[data-theme="dark"] .t-entry{background:#15233c;color:#8ec5fd} html[data-theme="dark"] .t-exit{background:#1e293b;color:#cbd5e1}
   html[data-theme="dark"] .nt-sfile,html[data-theme="dark"] .nt-sscope{color:#cbd5e1}
@@ -261,6 +338,13 @@
     .nt-card{margin:12px}
     .nt-search{max-width:none}
     .nt-table thead{display:none}
+    .nt-strip{flex-direction:column;align-items:stretch}
+    .nt-table td.nt-na{display:none}
+    .nt-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    .nt-table tr.nt-dayrow{border:0;margin:14px 12px 0;padding:0;background:transparent !important}
+    .nt-table tr.nt-dayrow th{display:block;background:transparent;border:0;padding:0 2px;position:static}
+    .nt-subrow td:first-child{padding-left:12px;border-left:0}
+    .nt-ddpop-pick{width:auto;left:0;right:0}
     .nt-stable td.nt-num,.nt-stable td.nt-actcol{text-align:left;width:100%}
     .nt-table,.nt-table tbody,.nt-table tr,.nt-table td{display:block;width:100%}
     .nt-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
@@ -327,9 +411,13 @@ const DATA = (() => {   // ~500 notifications over the last 30 days, newest firs
   let t = now.getTime();
   for (let i = 0; i < 500; i++) {
     t -= Math.floor(R() * 160 + 10) * 60000;
-    const x = R(), type = x < .42 ? 'exit' : x < .80 ? 'entry' : x < .91 ? 'count' : 'aggr';
-    const region = REGIONS[Math.floor(R() * REGIONS.length)], vessel = VESSELS[Math.floor(R() * VESSELS.length)];
-    const thr = [50, 100, 150, 200, 250][Math.floor(R() * 5)], bn = [1, 1.5, 2, 3, 5][Math.floor(R() * 5)];
+    const x = R(); let type = x < .42 ? 'exit' : x < .80 ? 'entry' : x < .91 ? 'count' : 'aggr';
+    let region = REGIONS[Math.floor(R() * REGIONS.length)], vessel = VESSELS[Math.floor(R() * VESSELS.length)];
+    let thr = [50, 100, 150, 200, 250][Math.floor(R() * 5)], bn = [1, 1.5, 2, 3, 5][Math.floor(R() * 5)];
+    /* realistic repeats: vessels hovering on a region boundary, and thresholds re-triggering */
+    const prev = out[out.length - 1], echo = R();
+    if (prev && (prev.type === 'entry' || prev.type === 'exit') && echo < .3) { type = prev.type === 'entry' ? 'exit' : 'entry'; region = prev.region; vessel = prev.vessel; }
+    else if (prev && (prev.type === 'count' || prev.type === 'aggr') && echo < .45) { type = prev.type; region = prev.region; thr = prev.thr; bn = prev.bn; }
     const d = new Date(t);
     out.push({ id:i, ts:t, when:`${isoDay(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`, day:isoDay(d), type, region, vessel,
       count: thr + 1 + Math.floor(R() * 30), thr, value:(bn * (1.02 + R() * .3)).toFixed(2), bn });
@@ -345,12 +433,28 @@ function message(n) {
   return `Region ${regionLink(n.region)} aggregated exposure is $${n.value}bn, above your $${n.bn}bn threshold`;
 }
 const plain = n => message(n).replace(/<[^>]+>/g, '');
+/* Severity: how far a threshold alert is over its limit. Entry/exit alerts have none. */
+const isMove = n => n.type === 'entry' || n.type === 'exit';
+const overPct = n => n.type === 'count' ? (n.count - n.thr) / n.thr : n.type === 'aggr' ? (+n.value - n.bn) / n.bn : -1;
+const SEV = [['high', 'High', .25], ['med', 'Medium', .10], ['low', 'Low', 0]];
+const sevOf = n => isMove(n) ? null : SEV.find(x => overPct(n) >= x[2]);
+const money = v => `$${(+v).toFixed(2).replace(/\.?0+$/, '')}bn`;
+function valueCell(n) {
+  if (n.type === 'count') return `<span class="nt-val">${n.count} assets</span><span class="nt-thr">Threshold ${n.thr}</span>`;
+  if (n.type === 'aggr') return `<span class="nt-val">${money(n.value)}</span><span class="nt-thr">Threshold ${money(n.bn)}</span>`;
+  return '<span class="nt-thr" aria-label="Not applicable">—</span>';
+}
+function sevCell(n) {
+  const s = sevOf(n); if (!s) return '<span class="nt-thr" aria-label="Not applicable">—</span>';
+  const pct = Math.round(overPct(n) * 100), extra = n.type === 'aggr' ? ` · +${money(+n.value - n.bn)}` : ` · +${n.count - n.thr}`;
+  return `<span class="nt-sev is-${s[0]}"><span class="nt-sevdot" aria-hidden="true"></span>+${pct}%</span><span class="nt-thr">${s[1]}${extra}</span>`;
+}
 
 const today = isoDay(new Date());
 const addDays = (iso, k) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + k); return isoDay(d); };
 const ALL_TYPES = () => new Set(Object.keys(TYPES));
-const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
-const st = Object.assign(DEF(), { open:null });
+const DEF = () => ({ from:addDays(today, -6), to:today, preset:'7d', types:ALL_TYPES(), regions:new Set(), vessels:new Set(), vq:'', combine:true, q:'', sort:{ k:'when', dir:-1 }, page:1, per:25 });
+const st = Object.assign(DEF(), { open:null, expanded:new Set() });
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dShort = iso => `${iso.slice(8)} ${MON[+iso.slice(5, 7) - 1]}`;
 /* DS date-range display: start drops its year when both dates share it; both stay complete */
@@ -363,10 +467,24 @@ const PRESETS = [
   ['90d', 'Last 90 days', () => [addDays(today, -89), today]],
 ];
 
-function rows() {
+/* Filters other than type (the type chips show counts for these) */
+function baseRows() {
   const q = st.q.trim().toLowerCase();
-  const r = DATA.filter(n => n.day >= st.from && n.day <= st.to && st.types.has(n.type) && (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
-  const key = { when:n => n.ts, type:n => TYPES[n.type].label, msg:n => plain(n).toLowerCase() }[st.sort.k];
+  return DATA.filter(n => n.day >= st.from && n.day <= st.to &&
+    (!st.regions.size || st.regions.has(n.region)) &&
+    (!st.vessels.size || (isMove(n) && st.vessels.has(n.vessel))) &&
+    (!q || plain(n).toLowerCase().includes(q) || TYPES[n.type].label.toLowerCase().includes(q)));
+}
+/* Rows after all filters; repeats (same alert, same region/vessel, same day) are combined when st.combine is on */
+function rows() {
+  let r = baseRows().filter(n => st.types.has(n.type)).sort((a, b) => b.ts - a.ts);
+  if (st.combine) {
+    const m = new Map();
+    r.forEach(n => { const k = [n.day, n.type, n.region, isMove(n) ? n.vessel : ''].join('|');
+      if (m.has(k)) m.get(k).items.push(n); else m.set(k, Object.assign({}, n, { key:k, items:[n] })); });
+    r = [...m.values()].map(g => { if (g.items.length > 1) { const worst = g.items.reduce((w, x) => overPct(x) > overPct(w) ? x : w, g.items[0]); if (!isMove(g)) Object.assign(g, { count:worst.count, thr:worst.thr, value:worst.value, bn:worst.bn }); } return g; });
+  } else r = r.map(n => Object.assign({}, n, { key:'n' + n.id, items:[n] }));
+  const key = { when:n => n.ts, type:n => TYPES[n.type].label, region:n => n.region, vessel:n => isMove(n) ? n.vessel : '~', sev:n => overPct(n) }[st.sort.k];
   return r.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.ts - a.ts) * st.sort.dir; });
 }
 
@@ -383,6 +501,22 @@ function TypeDropdown() {
     <div class="nt-ddpop" id="nt-types-pop" role="group" aria-labelledby="nt-types-lbl" ${open ? '' : 'hidden'}>
       <label class="nt-opt nt-opt-all"><input type="checkbox" id="nt-types-all" ${all ? 'checked' : ''}>All types</label>
       ${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-type="${k}" ${st.types.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}
+    </div></div>`;
+}
+
+/* ── Region / vessel dropdowns (empty selection = any) ── */
+function PickDropdown(key, label, items, set, anyLabel, noun, search, help) {
+  const open = st.open === key, n = set.size;
+  const text = !n ? anyLabel : n === 1 ? [...set][0] : `${n} ${noun}`;
+  const q = search ? st.vq.trim().toLowerCase() : '', shown = items.filter(x => !q || x.toLowerCase().includes(q));
+  return `<div class="nt-f nt-dd"><span class="nt-lbl" id="nt-${key}-lbl">${label}</span>
+    <button type="button" class="nt-ddbtn${n ? ' is-set' : ''}" id="nt-${key}-btn" aria-haspopup="true" aria-expanded="${open}" aria-controls="nt-${key}-pop" aria-labelledby="nt-${key}-lbl nt-${key}-btn">
+      <span>${esc(text)}</span>${icon('ChevronDown')}</button>
+    <div class="nt-ddpop nt-ddpop-pick" id="nt-${key}-pop" role="group" aria-labelledby="nt-${key}-lbl" ${open ? '' : 'hidden'}>
+      ${search ? `<div class="nt-search nt-ddsearch">${icon('Search')}<input type="search" class="nt-input" id="nt-${key}-q" placeholder="Search ${noun}" aria-label="Search ${noun}" value="${esc(st.vq)}"></div>` : ''}
+      ${help ? `<p class="nt-help nt-ddhelp">${help}</p>` : ''}
+      <div class="nt-ddlist scroll-thin">${shown.length ? shown.map(x => `<label class="nt-opt"><input type="checkbox" data-pick="${key}" value="${esc(x)}" ${set.has(x) ? 'checked' : ''}>${esc(x)}</label>`).join('') : `<p class="nt-help" style="padding:8px">No ${noun} match “${esc(st.vq)}”.</p>`}</div>
+      <div class="nt-ddfoot"><span class="nt-muted">${n ? `${n} selected` : anyLabel}</span><button type="button" class="nt-link" data-pickclear="${key}" ${n ? '' : 'disabled'}>Clear</button></div>
     </div></div>`;
 }
 
@@ -446,27 +580,53 @@ function commitDates(from, to, preset) {
 
 /* ── Render ── */
 function Filters() {
-  const d = DEF(), any = st.q || st.from !== d.from || st.to !== d.to || st.types.size !== d.types.size;
+  const d = DEF(), any = st.q || st.from !== d.from || st.to !== d.to || st.types.size !== d.types.size || st.regions.size || st.vessels.size;
   return `
     <div class="nt-f nt-search"><label for="nt-q">Search</label>${icon('Search')}<input type="search" id="nt-q" class="nt-input" placeholder="Vessel or region" value="${esc(st.q)}"></div>
     ${DateRange()}
     ${TypeDropdown()}
+    ${PickDropdown('regions', 'Region', REGIONS.slice().sort(), st.regions, 'Any region', 'regions', false)}
+    ${PickDropdown('vessels', 'Vessel', VESSELS.slice().sort((a, b) => a.localeCompare(b)), st.vessels, 'Any vessel', 'vessels', true, 'Choosing a vessel shows its entry and exit alerts.')}
     <button type="button" class="nt-btn" id="nt-reset" ${any ? '' : 'disabled'}>${icon('Undo')}Reset filters</button>`;
 }
+/* Count per type for the other filters; each chip toggles that type */
+function Strip() {
+  const base = baseRows(), total = base.length;
+  const allOn = st.types.size === Object.keys(TYPES).length;
+  const chip = (k, t) => { const n = base.filter(x => x.type === k).length, on = !allOn && st.types.has(k);
+    return `<button type="button" class="nt-chip${on ? ' is-on' : ''}" data-chip="${k}" aria-pressed="${on}"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}<span class="nt-chipn">${n}</span></button>`; };
+  return `<div class="nt-chips" role="group" aria-label="Show alert types">
+      <button type="button" class="nt-chip${st.types.size === Object.keys(TYPES).length ? ' is-on' : ''}" data-chip="all" aria-pressed="${st.types.size === Object.keys(TYPES).length}">All<span class="nt-chipn">${total}</span></button>
+      ${Object.entries(TYPES).map(([k, t]) => chip(k, t)).join('')}</div>
+    <label class="nt-switch"><input type="checkbox" id="nt-combine" ${st.combine ? 'checked' : ''}><span class="nt-switch-ui" aria-hidden="true"></span>Combine repeats</label>`;
+}
+const dayHead = iso => { const lbl = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+  return iso === today ? `Today · ${lbl}` : iso === addDays(today, -1) ? `Yesterday · ${lbl}` : lbl; };
 function Table() {
   const all = rows(), pages = Math.max(1, Math.ceil(all.length / st.per));
   st.page = Math.min(st.page, pages);
-  const view = all.slice((st.page - 1) * st.per, st.page * st.per);
-  const th = (k, label) => { const on = st.sort.k === k;
-    return `<th scope="col" aria-sort="${on ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="nt-sort" data-sort="${k}">${label}<span class="nt-si${on ? ' is-on' : ''}" aria-hidden="true">${on ? (st.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
-  return `<table class="nt-table">
-    <caption class="sr-only">Notifications, ${all.length} results</caption>
-    <thead><tr>${th('when', 'Created')}${th('type', 'Type')}${th('msg', 'Notification')}</tr></thead>
-    <tbody>${view.length ? view.map(n => { const t = TYPES[n.type];
-      return `<tr><td data-label="Created" class="nt-when">${n.when}</td>
-        <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
-        <td data-label="Notification">${message(n)}</td></tr>`; }).join('')
-      : `<tr><td colspan="3" class="nt-empty">${st.types.size ? 'No notifications match these filters. Try a wider date range or another type.' : 'Select at least one notification type.'}</td></tr>`}</tbody></table>`;
+  const view = all.slice((st.page - 1) * st.per, st.page * st.per), byDay = st.sort.k === 'when';
+  const th = (k, label, cls) => { const on = st.sort.k === k;
+    return `<th scope="col" class="${cls || ''}" aria-sort="${on ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="nt-sort" data-sort="${k}">${label}<span class="nt-si${on ? ' is-on' : ''}" aria-hidden="true">${on ? (st.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
+  let last = null, out = '';
+  view.forEach(n => {
+    if (byDay && n.day !== last) { last = n.day; const cnt = view.filter(x => x.day === n.day).length;
+      out += `<tr class="nt-dayrow"><th scope="rowgroup" colspan="6">${dayHead(n.day)}<span class="nt-daycount">${cnt}</span></th></tr>`; }
+    const t = TYPES[n.type], many = n.items.length > 1, open = many && st.expanded.has(n.key);
+    const times = many ? `${n.items[n.items.length - 1].when.slice(11)}–${n.items[0].when.slice(11)}` : '';
+    out += `<tr class="${open ? 'is-open' : ''}">
+      <td data-label="Triggered" class="nt-when">${byDay ? n.when.slice(11) : n.when}${many ? `<button type="button" class="nt-rep" data-expand="${esc(n.key)}" aria-expanded="${open}" aria-label="${n.items.length} alerts between ${times}. ${open ? 'Hide' : 'Show'} each one">×${n.items.length}${icon('ChevronDown')}</button>` : ''}</td>
+      <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
+      <td data-label="Region">${regionLink(n.region)}</td>
+      <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? vesselLink(n.vessel) : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
+      <td data-label="Value"${isMove(n) ? ' class="nt-na"' : ''}>${valueCell(n)}</td>
+      <td data-label="Over threshold"${isMove(n) ? ' class="nt-na"' : ''}>${sevCell(n)}</td></tr>`;
+    if (open) out += n.items.map(x => `<tr class="nt-subrow"><td data-label="Triggered" class="nt-when">${x.when.slice(11)}</td><td colspan="3" class="nt-subtxt">${plain(x)}</td><td data-label="Value">${valueCell(x)}</td><td data-label="Over threshold">${sevCell(x)}</td></tr>`).join('');
+  });
+  return `<table class="nt-table nt-ntable">
+    <caption class="sr-only">Notifications, ${all.length} ${st.combine ? 'rows with repeats combined' : 'results'}</caption>
+    <thead><tr>${th('when', 'Triggered')}${th('type', 'Type')}${th('region', 'Region')}${th('vessel', 'Vessel')}<th scope="col" class="nt-nosort">Value</th>${th('sev', 'Over threshold')}</tr></thead>
+    <tbody>${out || `<tr><td colspan="6" class="nt-empty">${st.types.size ? 'No notifications match these filters. Try a wider date range, another region or vessel, or another type.' : 'Select at least one notification type.'}</td></tr>`}</tbody></table>`;
 }
 function Foot() {
   const total = rows().length, pages = Math.max(1, Math.ceil(total / st.per));
@@ -478,6 +638,7 @@ function paintFilters(focusSel) {
 }
 function paint(parts, focusSel) {
   if (parts.includes('filters')) { document.getElementById('nt-bar').innerHTML = Filters(); wireFilters(); }
+  document.getElementById('nt-strip').innerHTML = Strip();
   document.getElementById('nt-twrap').innerHTML = Table();
   document.getElementById('nt-foot').innerHTML = Foot();
   wireTable();
@@ -486,12 +647,22 @@ function paint(parts, focusSel) {
 function wireFilters() {
   const $ = id => document.getElementById(id);
   $('nt-q').oninput = e => { st.q = e.target.value; st.page = 1; paint([]); $('nt-reset').disabled = false; };
-  $('nt-reset').onclick = () => { Object.assign(st, DEF(), { per:st.per, open:null }); paint(['filters'], '#nt-q'); };
+  $('nt-reset').onclick = () => { Object.assign(st, DEF(), { per:st.per, open:null, combine:st.combine }); paint(['filters'], '#nt-q'); };
   /* type dropdown */
   $('nt-types-btn').onclick = e => { e.stopPropagation(); if (st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } else { st.open = 'types'; paintFilters('#nt-types-all'); } };
   const pop = $('nt-types-pop'); if (pop) pop.onclick = e => e.stopPropagation();
   const all = $('nt-types-all'); if (all) all.onchange = () => { st.types = all.checked ? ALL_TYPES() : new Set(); st.page = 1; paint(['filters'], '#nt-types-all'); };
   document.querySelectorAll('[data-type]').forEach(i => i.onchange = () => { const k = i.dataset.type; i.checked ? st.types.add(k) : st.types.delete(k); st.page = 1; paint(['filters'], `[data-type="${k}"]`); });
+  /* region / vessel dropdowns */
+  ['regions', 'vessels'].forEach(k => {
+    const set = st[k];
+    $(`nt-${k}-btn`).onclick = e => { e.stopPropagation(); if (st.open === k) { st.open = null; paintFilters(`#nt-${k}-btn`); } else { st.open = k; st.vq = ''; paintFilters(k === 'vessels' ? '#nt-vessels-q' : '#nt-regions-pop input'); } };
+    const pp = $(`nt-${k}-pop`); if (!pp) return;
+    pp.onclick = e => e.stopPropagation();
+    pp.querySelectorAll('[data-pick]').forEach(i => i.onchange = () => { i.checked ? set.add(i.value) : set.delete(i.value); st.page = 1; paint(['filters'], `[data-pick="${k}"][value="${CSS.escape(i.value)}"]`); });
+    pp.querySelector('[data-pickclear]').onclick = () => { set.clear(); st.page = 1; paint(['filters'], `#nt-${k}-btn`); };
+    const q = $(`nt-${k}-q`); if (q) q.oninput = () => { st.vq = q.value; const pos = q.selectionStart; paintFilters(`#nt-${k}-q`); const n = $(`nt-${k}-q`); n.setSelectionRange(pos, pos); };
+  });
   /* date range */
   $('nt-dr-btn').onclick = e => { e.stopPropagation(); if (st.open === 'dates') { st.open = null; paintFilters('#nt-dr-btn'); } else openDates(); };
   const dp = $('nt-dr-pop'); if (!dp) return;
@@ -526,14 +697,21 @@ function pickDay(iso) {
   commitDates(cal.start, iso, null);   // second click completes the range
 }
 function wireTable() {
-  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
+  document.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { const k = b.dataset.chip;
+    if (k === 'all') st.types = ALL_TYPES();
+    else if (st.types.size === Object.keys(TYPES).length) st.types = new Set([k]);       // from "All", a chip shows just that type
+    else { st.types.has(k) ? st.types.delete(k) : st.types.add(k); if (!st.types.size) st.types = ALL_TYPES(); }
+    st.page = 1; paint(['filters'], `[data-chip="${k}"]`); });
+  const cb = document.getElementById('nt-combine'); if (cb) cb.onchange = () => { st.combine = cb.checked; st.page = 1; st.expanded.clear(); paint([], '#nt-combine'); };
+  document.querySelectorAll('[data-expand]').forEach(b => b.onclick = () => { const k = b.dataset.expand; st.expanded.has(k) ? st.expanded.delete(k) : st.expanded.add(k); paint([], `[data-expand="${CSS.escape(k)}"]`); });
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' || k === 'sev' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
   window.dsWirePagination(document.querySelector('#nt-foot .ds-pagination-wrap'), {
     onPage: p => { st.page = p; paint([], '#nt-foot .ds-page-btn.is-active'); document.getElementById('nt-card').scrollIntoView({ block:'start' }); },
     onPerPage: n => { st.per = n; st.page = 1; paint([], '#nt-foot [data-perpage]'); },
   });
 }
 document.addEventListener('click', () => { if (st.open) { const was = st.open; st.open = null; paintFilters(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ['types', 'regions', 'vessels'].includes(st.open)) { const k = st.open; st.open = null; paintFilters(`#nt-${k}-btn`); } });
 /* ══ Generate notification report (Excel) ══ */
 const XLSX_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 function loadXlsx() {
@@ -553,6 +731,12 @@ const rpParams = () => ({ kind:rp.kind, from:weekStart(), to:rp.day, alerts:[...
 function rpRows() { return rowsFor(rpParams()); }
 const fileFor = P => `RealWorld-Notifications-${P.kind === 'daily' ? `Daily-${P.to}` : `Weekly-${P.from}-to-${P.to}`}.xlsx`;
 const periodFor = P => P.kind === 'daily' ? new Date(P.to + 'T12:00:00').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(P.from, P.to);
+const shortPeriod = P => { if (P.kind === 'daily') return periodFor(P);
+  const [a, b] = [P.from, P.to]; return a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)}–${+b.slice(8)} ${MON[+b.slice(5, 7) - 1]} ${b.slice(0, 4)}` : `${dShort(a)} – ${dShort(b)} ${b.slice(0, 4)}`; };
+const scopeShort = P => { const l = P.scope === 'vessels' ? P.vessels : P.scope === 'regions' ? P.regions : null;
+  if (!l || !l.length) return 'All vessels and regions';
+  return l.length === 1 ? l[0] : `${l[0]} + ${l.length - 1} ${P.scope === 'vessels' ? (l.length === 2 ? 'vessel' : 'vessels') : (l.length === 2 ? 'region' : 'regions')}`; };
+const titleFor = P => `${P.kind === 'daily' ? 'Daily' : 'Weekly'} · ${scopeShort(P)} · ${shortPeriod(P)}`;
 const scopeFor = P => P.scope === 'all' ? 'All vessels and regions' : P.scope === 'vessels' ? 'Vessels: ' + P.vessels.join(', ') : 'Regions: ' + P.regions.join(', ');
 function buildWorkbook(X, P, created, by) {
   const list = rowsFor(P);
@@ -611,7 +795,9 @@ function rpBody() {
   const err = k => e[k] ? `<p class="nt-err" id="rp-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
   const period = weekly ? rangeLabel(weekStart(), rp.day) : new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
   const seg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+  const pf = rp.prefill && rp.prefill.changed ? `<div class="nt-rppre" role="note">${icon('Info')}<span>Started from the filters on the Notifications page${rp.prefill.notes.length ? '; ' + rp.prefill.notes.join('; ') : ''}.</span><button type="button" class="nt-link" id="rp-defaults">Start over</button></div>` : '';
   return `<div class="nt-rp">
+    ${pf}
     <div class="nt-rpcols">
       <fieldset class="nt-rpf nt-rpcol"><legend class="nt-rph">Period</legend>
         ${seg('rp-kind', rp.kind, [['daily', 'Daily report'], ['weekly', 'Weekly report']], 'Report type')}
@@ -676,6 +862,7 @@ function rpWire(body) {
     rp.focus = next; rp.view = next.slice(0, 7); rpPaint(`[data-rpday="${next}"]`);
   };
   body.querySelectorAll('[data-rpalert]').forEach(i => i.onchange = () => { const k = i.dataset.rpalert; i.checked ? rp.alerts.add(k) : rp.alerts.delete(k); delete rp.errors.alerts; rpPaint(`[data-rpalert="${k}"]`); });
+  const df = body.querySelector('#rp-defaults'); if (df) df.onclick = () => { rpDefaults(); rpPaint('[name="rp-kind"]:checked'); };
   const aa = body.querySelector('#rp-allalerts'); if (aa) aa.onclick = () => { rp.alerts = rp.alerts.size === ALL_TYPES().size ? new Set() : ALL_TYPES(); delete rp.errors.alerts; rpPaint('#rp-allalerts'); };
   body.querySelectorAll('[name="rp-scope"]').forEach(r => r.onchange = () => { rp.scope = r.value; rp.q = ''; delete rp.errors.scope; rpPaint(`[name="rp-scope"][value="${r.value}"]`); });
   const set = rp.scope === 'vessels' ? rp.vessels : rp.regions;
@@ -703,7 +890,7 @@ async function rpGenerate(btn) {
     rpModal && rpModal.close();
     if (ntView === 'saved') paintSaved();
     paintTabs();
-    toast(`${file} downloaded and saved`, { label:'View saved reports', onClick:() => setView('saved') });
+    toast(`${titleFor(P)} downloaded and saved`, { label:'View saved reports', onClick:() => setView('saved') });
   } catch (err) {
     btn.disabled = false; btn.textContent = label;
     rp.errors.gen = 'The report couldn’t be generated. Check your connection and try again.'; rpPaint(); document.getElementById('nt-live').textContent = rp.errors.gen;
@@ -742,7 +929,7 @@ function paintTabs(focus) {
 function setView(v, fromTab) {
   ntView = v;
   try { history.replaceState(null, '', v === 'saved' ? '#saved-reports' : location.pathname + location.search); } catch (e) {}
-  ['nt-bar', 'nt-twrap', 'nt-foot'].forEach(id => document.getElementById(id).hidden = v === 'saved');
+  ['nt-bar', 'nt-strip', 'nt-twrap', 'nt-foot'].forEach(id => document.getElementById(id).hidden = v === 'saved');
   document.getElementById('nt-saved').hidden = v !== 'saved';
   if (v === 'saved') paintSaved();
   paintTabs(fromTab);
@@ -756,17 +943,16 @@ function Saved() {
   const alertIcons = P => `<span class="nt-sicons">${Object.keys(TYPES).filter(k => P.alerts.includes(k)).map(k => `<span class="nt-ico ${TYPES[k].cls}" title="${TYPES[k].label}">${icon(TYPES[k].icon)}<span class="sr-only">${TYPES[k].label}</span></span>`).join('')}</span>`;
   return `<table class="nt-table nt-stable">
     <caption class="sr-only">Saved notification reports, ${list.length}</caption>
-    <thead><tr><th scope="col" class="nt-nosort">Report</th><th scope="col" class="nt-nosort">Period</th><th scope="col" class="nt-nosort">Alerts</th><th scope="col" class="nt-nosort">Vessels and regions</th><th scope="col" class="nt-nosort nt-num">Notifications</th><th scope="col" class="nt-nosort">Created</th><th scope="col" class="nt-nosort nt-actcol"><span class="sr-only">Actions</span></th></tr></thead>
+    <thead><tr><th scope="col" class="nt-nosort">Report</th><th scope="col" class="nt-nosort">Alerts</th><th scope="col" class="nt-nosort">Vessels and regions</th><th scope="col" class="nt-nosort nt-num">Notifications</th><th scope="col" class="nt-nosort">Created</th><th scope="col" class="nt-nosort nt-actcol"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>${list.map(r => `<tr>
-      <td data-label="Report"><div class="nt-srep"><span class="nt-badge ${r.kind === 'daily' ? 'is-daily' : 'is-weekly'}">${r.kind === 'daily' ? 'Daily' : 'Weekly'}</span><span class="nt-sfile">${esc(r.file)}</span></div></td>
-      <td data-label="Period" class="nt-nowrap">${periodFor(r)}</td>
+      <td data-label="Report"><div class="nt-srep"><span class="nt-srept"><span class="nt-stitle">${esc(titleFor(r))}</span><span class="nt-sfile">${esc(r.file)}</span></span></div></td>
       <td data-label="Alerts">${alertIcons(r)}</td>
       <td data-label="Vessels and regions" class="nt-sscope">${esc(r.scope === 'all' ? 'All vessels and regions' : (r.scope === 'vessels' ? r.vessels : r.regions).join(', '))}</td>
       <td data-label="Notifications" class="nt-num">${r.count}</td>
       <td data-label="Created" class="nt-when">${r.created}<span class="nt-by">${esc(r.by || ME)}</span></td>
       <td data-label="Actions" class="nt-actcol"><div class="nt-acts">
-        <button type="button" class="nt-iconbtn" data-sdl="${r.id}" title="Download Excel" aria-label="Download ${esc(r.file)}">${icon('Download')}</button>
-        <button type="button" class="nt-iconbtn" data-sdel="${r.id}" title="Delete report" aria-label="Delete ${esc(r.file)}">${icon('Trash2')}</button></div></td>
+        <button type="button" class="nt-iconbtn" data-sdl="${r.id}" title="Download Excel" aria-label="Download ${esc(titleFor(r))}">${icon('Download')}</button>
+        <button type="button" class="nt-iconbtn" data-sdel="${r.id}" title="Delete report" aria-label="Delete ${esc(titleFor(r))}">${icon('Trash2')}</button></div></td>
     </tr>`).join('')}</tbody></table>`;
 }
 function paintSaved(focusSel) {
@@ -780,7 +966,7 @@ function paintSaved(focusSel) {
   });
   el.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => {
     const r = NotifReports.get(b.dataset.sdel); if (!r) return;
-    const ok = await RWModal.confirm({ title:'Delete saved report?', message:`${r.file} will be removed from Saved reports. This can’t be undone, but you can generate the report again.`, confirmLabel:'Delete report', danger:true });
+    const ok = await RWModal.confirm({ title:'Delete saved report?', message:`${titleFor(r)} will be removed from Saved reports. This can’t be undone, but you can generate the report again.`, confirmLabel:'Delete report', danger:true });
     if (!ok) return;
     NotifReports.remove(r.id); paintSaved(); paintTabs(); toast('Report deleted');
     document.getElementById('nt-live').textContent = `${r.file} deleted.`;
@@ -788,7 +974,23 @@ function paintSaved(focusSel) {
   });
   if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus(); }
 }
+/* The dialog starts from the page's current filters */
+function rpFromFilters() {
+  const span = Math.round((new Date(st.to + 'T12:00:00') - new Date(st.from + 'T12:00:00')) / 864e5) + 1;
+  Object.assign(rp, {
+    kind: span === 1 ? 'daily' : 'weekly', day: st.to,
+    alerts: st.types.size ? new Set(st.types) : ALL_TYPES(),
+    scope: st.regions.size ? 'regions' : st.vessels.size ? 'vessels' : 'all',
+    regions: new Set(st.regions), vessels: new Set(st.vessels),
+  });
+  const notes = [];
+  if (span !== 1 && span !== 7) notes.push(`your ${span}-day date range was changed to the 7 days ending ${dShort(st.to)}`);
+  if (st.regions.size && st.vessels.size) notes.push('the vessel filter was left out because a report covers regions or vessels, not both');
+  rp.prefill = { notes, changed: span !== 7 || st.to !== today || st.types.size !== Object.keys(TYPES).length || st.regions.size || st.vessels.size };
+}
+function rpDefaults() { Object.assign(rp, { kind:'daily', day:today, alerts:ALL_TYPES(), scope:'all', regions:new Set(), vessels:new Set(), prefill:null, errors:{}, focus:today, view:today.slice(0, 7) }); }
 function openReport() {
+  rpFromFilters();
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
   rpModal = RWModal.open({
     size:'lg', title:'Generate notification report', subtitle:'An Excel file downloads when the report is ready.',
@@ -814,6 +1016,7 @@ window.render = function () {
             <div class="nt-headacts"><button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
           <div class="nt-tabsrow" id="nt-tabs"></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
+          <div class="nt-strip" id="nt-strip"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>
           <div class="nt-twrap scroll-thin" id="nt-saved" hidden></div>
