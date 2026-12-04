@@ -20,7 +20,7 @@
   /* Map buttons (same as the other dashboard maps) */
   .gs-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer}
   .gs-btn:hover{background:#f3f4f6}
-  .gs-btn[hidden]{display:none}
+  .gs-btn[hidden],.gs-group[hidden]{display:none}
   .gs-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
   .gs-btn[aria-pressed="true"]{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
   .gs-btn svg{width:16px;height:16px}
@@ -238,6 +238,22 @@
   html[data-theme="dark"] .gs-input{background:#0b1220;color:#e7ecf4}
   html[data-theme="dark"] .gs-help{color:#9ca3af}
   html[data-theme="dark"] .gs-err,html[data-theme="dark"] .gs-req{color:#fca5a5}
+  /* Vessel search (combobox) */
+  .gs-combo{position:relative}
+  .gs-combo .gs-input{padding-right:32px}
+  .gs-combo-ico{position:absolute;right:10px;top:10px;color:#4b5563;pointer-events:none}
+  .gs-combo-ico svg{width:16px;height:16px}
+  .gs-vlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:240px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:4px;list-style:none}
+  .gs-vlist[hidden]{display:none}
+  .gs-vlist li{padding:6px 8px;border-radius:6px;cursor:pointer}
+  .gs-vlist li:hover,.gs-vlist li.is-active{background:#eff8fd}
+  .gs-vlist li[aria-selected="true"]{box-shadow:inset 3px 0 0 #1a92d1}
+  .gs-vname{display:block;font-size:13px;font-weight:600;color:#111827}
+  .gs-vmeta{display:block;font-size:12px;color:#4b5563}
+  .gs-vnone{font-size:13px;color:#4b5563;cursor:default !important}
+  html[data-theme="dark"] .gs-vlist{background:#161f2e;border-color:#2a374d}
+  html[data-theme="dark"] .gs-vname{color:#e7ecf4}
+  html[data-theme="dark"] .gs-vlist li:hover,html[data-theme="dark"] .gs-vlist li.is-active{background:#15233c}
   @media (max-width:767px){
     #main.gs-has-results #gs-card{height:70vh}
     .gs-results{margin:12px}
@@ -444,8 +460,8 @@ function Panel() {
   const r = state.detail && ANALYSES.regions.find(a => a.id === state.detail), v = state.vdetail && ANALYSES.vessels.find(a => a.id === state.vdetail);
   return `
   <section class="gs-panel${state.collapsed ? ' is-collapsed' : ''}" id="gs-panel" aria-labelledby="gs-ptitle" ${state.panel ? '' : 'hidden'}>
-    ${state.create ? Head(true, 'Create Region Analysis') : Head(!!(r || v))}
-    <div class="gs-pbody" id="gs-pbody" ${state.collapsed ? 'hidden' : ''}>${state.create ? CreateBody() : v ? VesselBody(v) : r ? DetailBody(r) : ListBody()}</div>
+    ${state.create ? Head(true, state.create.kind === 'vessel' ? 'Create Vessel Analysis' : 'Create Region Analysis') : Head(!!(r || v))}
+    <div class="gs-pbody" id="gs-pbody" ${state.collapsed ? 'hidden' : ''}>${state.create ? (state.create.kind === 'vessel' ? VesselCreateBody() : CreateBody()) : v ? VesselBody(v) : r ? DetailBody(r) : ListBody()}</div>
   </section>`;
 }
 function paintPanel(focusId) {
@@ -465,7 +481,7 @@ function wirePanel() {
   if (state.create) wireCreate();
   p.querySelectorAll('.gs-tab').forEach(t => t.addEventListener('click', () => { state.tab = t.dataset.tab; state.query = ''; paintPanel(); }));
   if ($('#gs-q')) $('#gs-q').addEventListener('input', e => { state.query = e.target.value; document.getElementById('gs-list').innerHTML = listItems(); wireItems(); });
-  if ($('#gs-create')) $('#gs-create').addEventListener('click', () => state.tab === 'regions' ? openCreate() : announce('Vessel analysis set-up will be defined later.'));
+  if ($('#gs-create')) $('#gs-create').addEventListener('click', () => state.tab === 'regions' ? openCreate() : openCreateVessel());
   p.querySelectorAll('.gs-pass-head').forEach(h => h.addEventListener('click', () => {
     const key = (state.vdetail || state.detail) + h.dataset.pass; state.openPasses[key] = state.openPasses[key] === false; paintPanel();
     p.ownerDocument.querySelector(`.gs-pass-head[data-pass="${h.dataset.pass}"]`).focus();
@@ -601,11 +617,12 @@ const TOOL_HINT = {
 let createLayer, drawTmp = null, drawStart = null, polyPts = [], moveFrom = null;
 
 function openCreate(tool) {
+  if (state.create && state.create.kind === 'vessel') { state.create = null; }
   if (!state.create) {
     closeTargetPopup(); closeMenus();
     state.detail = null; state.vdetail = null; state.product = null; state.vprod = null; showResults(false);
     const to = isoToday();
-    state.create = { name:'', from:isoAdd(to, -7), to, cloud:30, area:null, products:[], sel:new Set(), tool:null, errors:{} };
+    state.create = { kind:'region', name:'', from:isoAdd(to, -7), to, cloud:30, area:null, products:[], sel:new Set(), tool:null, errors:{} };
     state.panel = true; state.collapsed = false; state.tab = 'regions';
     drawShapes(); paintPanel('gs-cname'); syncCreateTools(); syncLayersMenu();
     announce('Create Region Analysis. Enter a name and a date range, then draw the area on the map.');
@@ -619,8 +636,9 @@ function closeCreate(focusCreate) {
 }
 function syncCreateTools() {
   const c = state.create, g = document.getElementById('gs-ctools'); if (!g) return;
-  g.hidden = !c;
+  g.hidden = !c || c.kind === 'vessel';
   document.getElementById('gs-draw-btn').setAttribute('aria-pressed', String(!!c && c.tool === 'rect'));
+  document.getElementById('gs-vessels-btn').setAttribute('aria-pressed', String(!!c && c.kind === 'vessel'));
   g.querySelectorAll('[data-tool]').forEach(b => {
     const t = b.dataset.tool;
     if (t !== 'erase') b.setAttribute('aria-pressed', String(!!c && c.tool === t));
@@ -707,9 +725,11 @@ function CreateProducts() {
   const msg = e.area || e.products;
   const errHTML = msg ? `<p class="gs-err" id="gs-cprod-err">${icon('CircleAlert')}${esc(msg)}</p>` : '';
   let body;
-  if (!c.area) body = `<p class="gs-help">Select an area on the map to load the list of products.</p>
+  if (c.kind === 'vessel' && !(c.vessel && c.from && c.to)) body = `<p class="gs-help">Choose a vessel and a date range to load the list of products.</p>`;
+  else if (c.kind === 'vessel' && c.from > c.to) body = `<p class="gs-help">The start date must be on or before the end date.</p>`;
+  else if (c.kind !== 'vessel' && !c.area) body = `<p class="gs-help">Select an area on the map to load the list of products.</p>
       <div class="gs-cdraw"><button type="button" class="gs-ghost" data-ctool="rect">${icon('Square')}Draw a rectangle</button><button type="button" class="gs-ghost" data-ctool="poly">${icon('Pentagon')}Draw a polygon</button></div>`;
-  else if (!c.products.length) body = `<p class="gs-help">No products match ${fmtDay(c.from)} – ${fmtDay(c.to)} with up to ${c.cloud}% cloud. Widen the date range or raise the cloud limit.</p>`;
+  else if (!c.products.length) body = `<p class="gs-help">No products ${c.kind === 'vessel' ? 'cover the track for' : 'match'} ${fmtDay(c.from)} – ${fmtDay(c.to)} with up to ${c.cloud}% cloud. Widen the date range or raise the cloud limit.</p>`;
   else {
     const all = c.products.every(p => c.sel.has(p.key));
     body = `<label class="gs-opt gs-all"><input type="checkbox" id="gs-call" ${all ? 'checked' : ''}>Select all <span class="gs-muted">(${c.sel.size} of ${c.products.length} selected)</span></label>
@@ -736,14 +756,16 @@ function wireCreate(productsOnly) {
     const k = i.dataset.pkey; paintCreateProducts(); const again = document.querySelector(`[data-pkey="${k}"]`); if (again) again.focus();
   });
   if (productsOnly) return;
-  $('gs-cform').onsubmit = ev => { ev.preventDefault(); saveCreate(); };
+  const V = c.kind === 'vessel', reload = () => V ? loadVesselProducts() : loadProducts(), save = () => V ? saveVesselCreate() : saveCreate();
+  if (V) wireVesselCombo();
+  $('gs-cform').onsubmit = ev => { ev.preventDefault(); save(); };
   $('gs-cname').oninput = ev => { c.name = ev.target.value;
     if (c.errors.name && c.name.trim()) { delete c.errors.name; const x = $('gs-cname-err'); if (x) x.remove(); ev.target.removeAttribute('aria-invalid'); ev.target.removeAttribute('aria-describedby'); } };
-  const dates = () => { c.from = $('gs-cfrom').value; c.to = $('gs-cto').value; delete c.errors.dates; loadProducts(); paintCreateProducts(); };
+  const dates = () => { c.from = $('gs-cfrom').value; c.to = $('gs-cto').value; delete c.errors.dates; reload(); paintCreateProducts(); };
   $('gs-cfrom').onchange = dates; $('gs-cto').onchange = dates;
   $('gs-ccloud').oninput = ev => { c.cloud = +ev.target.value; $('gs-ccloud-out').textContent = c.cloud + '%'; ev.target.setAttribute('aria-valuetext', c.cloud + '%'); };
-  $('gs-ccloud').onchange = () => { loadProducts(); paintCreateProducts(); };
-  $('gs-csave').onclick = saveCreate;
+  $('gs-ccloud').onchange = () => { reload(); paintCreateProducts(); };
+  $('gs-csave').onclick = save;
 }
 function saveCreate() {
   const c = state.create, e = c.errors = {};
@@ -776,12 +798,195 @@ function saveCreate() {
   announce(`${name} saved. Processing has started for ${picked.length} product${picked.length === 1 ? '' : 's'}.`);
 }
 
+/* ══ Create Vessel Analysis ══ */
+/* Vessel catalogue for the search (sample; last known positions) */
+const VESSEL_DB = [
+  ['MINOAN DIGNITY','9294484','636016405','Liberia','Bulk Carrier',30.06,48.85],
+  ['GAS HUSKY','9334818','538003211','Marshall Islands','LPG Tanker',42.30,29.10],
+  ['CONTSHIP ACE','9295206','305411000','Antigua and Barbuda','Container Ship',1.60,104.00],
+  ['MENTOR','9131541','636092134','Liberia','Bulk Carrier',36.50,24.10],
+  ['AITOLOS','9611101','511363000','Palau','General Cargo',41.86,28.00],
+  ['ARYA','9667435','636023373','Liberia','Bulk Carrier',42.49,27.54],
+  ['AZALEA','9236640','273275070','Russia','Tanker',41.40,29.41],
+  ['BLUE','9236353','613414602','Cameroon','Tanker',41.64,28.64],
+  ['BRIONT','9252955','631010179','Cameroon','Tanker',41.79,28.89],
+  ['CHEM HELEN','9340116','636013337','Liberia','Tanker',41.37,29.37],
+  ['DELRUBA','9305207','422041100','Iran (Islamic Republic of)','Bulk Carrier',30.45,49.04],
+  ['KIAZAND','9465758','422040600','Iran (Islamic Republic of)','Bulk Carrier',30.44,49.05],
+  ['STAR KAMILA','9285043','538002227','Marshall Islands','Bulk Carrier',30.44,49.05],
+  ['ZURICH','9668893','538010077','Marshall Islands','Bulk Carrier',30.43,49.06],
+  ['MAHA YAYA','9525613','419001768','India','Bulk Carrier',30.43,49.06],
+  ['MARAN HELIOS','9719886','241398000','Greece','Tanker',41.32,30.20],
+  ['MINERVA ASTRA','9411256','241112000','Greece','Tanker',41.55,30.05],
+  ['VIRTUOUS STRIKER','9400526','538004912','Marshall Islands','Bulk Carrier',41.50,29.30],
+  ['EPIC BEATA','9785512','563087400','Singapore','LPG Tanker',41.92,28.70],
+  ['YENISEI','9333412','273312890','Russia','Tanker',41.70,29.60],
+  ['NORD STAR','9512467','219018765','Denmark','Tanker',55.60,12.80],
+  ['OCEAN PRIDE','9701254','372004781','Panama','Container Ship',25.20,55.10],
+].map(([name, imo, mmsi, flag, type, lat, lng]) => ({ name, imo, mmsi, flag, type, pos:[lat, lng] }));
+
+function openCreateVessel() {
+  if (state.create && state.create.kind === 'vessel') return;
+  if (state.create) { setTool(null); state.create = null; }
+  closeTargetPopup(); closeMenus();
+  state.detail = null; state.vdetail = null; state.product = null; state.vprod = null; showResults(false);
+  state.create = { kind:'vessel', name:'', vessel:null, vq:'', from:'', to:'', cloud:30, products:[], sel:new Set(), track:null, errors:{}, tool:null, open:false, active:-1 };
+  state.panel = true; state.collapsed = false; state.tab = 'vessels';
+  drawShapes(); paintPanel('gs-cname'); syncCreateTools(); syncLayersMenu();
+  announce('Create Vessel Analysis. Enter a name, choose a vessel and a date range.');
+}
+function vesselMatches(q) {
+  q = (q || '').trim().toLowerCase();
+  return VESSEL_DB.filter(v => !q || v.name.toLowerCase().includes(q) || v.imo.includes(q) || v.mmsi.includes(q)).slice(0, 8);
+}
+function VesselCreateBody() {
+  const c = state.create, e = c.errors;
+  const err = (k, id) => e[k] ? `<p class="gs-err" id="${id}">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
+  return `
+    <form class="gs-detail gs-form scroll-thin" id="gs-cform" novalidate>
+      <div class="gs-field">
+        <label for="gs-cname">Name <span class="gs-req" aria-hidden="true">*</span></label>
+        <input type="text" id="gs-cname" class="gs-input" value="${esc(c.name)}" placeholder="Name" autocomplete="off" aria-required="true" ${e.name ? 'aria-invalid="true" aria-describedby="gs-cname-err"' : ''}>
+        ${err('name', 'gs-cname-err')}
+      </div>
+      <div class="gs-field">
+        <label for="gs-cvessel" id="gs-cvessel-lbl">Vessel <span class="gs-req" aria-hidden="true">*</span></label>
+        <div class="gs-combo">
+          <input type="text" id="gs-cvessel" class="gs-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gs-vlist" aria-required="true"
+            placeholder="Click to search for a vessel" autocomplete="off" value="${esc(c.vessel ? `${c.vessel.name} (IMO ${c.vessel.imo})` : c.vq)}"
+            aria-describedby="gs-cvessel-help${e.vessel ? ' gs-cvessel-err' : ''}" ${e.vessel ? 'aria-invalid="true"' : ''}>
+          <span class="gs-combo-ico" aria-hidden="true">${icon('ChevronDown')}</span>
+          <ul class="gs-vlist scroll-thin" id="gs-vlist" role="listbox" aria-labelledby="gs-cvessel-lbl" hidden></ul>
+        </div>
+        <p class="gs-help" id="gs-cvessel-help">Search by name, IMO or MMSI.</p>
+        ${err('vessel', 'gs-cvessel-err')}
+      </div>
+      <fieldset class="gs-field" ${e.dates ? 'aria-describedby="gs-cdates-err"' : ''}>
+        <legend>Date range <span class="gs-req" aria-hidden="true">*</span></legend>
+        <div class="gs-dates">
+          <label class="sr-only" for="gs-cfrom">Start date</label>
+          <input type="date" id="gs-cfrom" class="gs-input" value="${c.from}" max="${isoToday()}" aria-required="true" ${e.dates ? 'aria-invalid="true"' : ''}>
+          <span aria-hidden="true">–</span>
+          <label class="sr-only" for="gs-cto">End date</label>
+          <input type="date" id="gs-cto" class="gs-input" value="${c.to}" max="${isoToday()}" aria-required="true" ${e.dates ? 'aria-invalid="true"' : ''}>
+        </div>
+        ${err('dates', 'gs-cdates-err')}
+      </fieldset>
+      <div class="gs-field">
+        <label for="gs-ccloud">Max. cloud coverage <span class="gs-req" aria-hidden="true">*</span></label>
+        <div class="gs-range">
+          <input type="range" id="gs-ccloud" min="0" max="100" step="5" value="${c.cloud}" aria-valuetext="${c.cloud}%" aria-describedby="gs-ccloud-help">
+          <span class="gs-cloud">${icon('Cloud')}<output for="gs-ccloud" id="gs-ccloud-out">${c.cloud}%</output></span>
+        </div>
+        <p class="gs-help" id="gs-ccloud-help">Applies to optical products. Radar products see through cloud and are always listed.</p>
+      </div>
+      <fieldset class="gs-field" id="gs-cprod" ${e.products ? 'aria-describedby="gs-cprod-err"' : ''}>${CreateProducts()}</fieldset>
+    </form>
+    <div class="gs-pfoot"><button type="button" class="gs-cta" id="gs-csave">${icon('Play')}Save and Process</button></div>`;
+}
+function paintVesselList() {
+  const c = state.create, ul = document.getElementById('gs-vlist'), inp = document.getElementById('gs-cvessel'); if (!ul) return;
+  const opts = vesselMatches(c.vessel ? '' : c.vq);
+  ul.hidden = !c.open; inp.setAttribute('aria-expanded', String(c.open));
+  ul.innerHTML = opts.length ? opts.map((v, i) => `<li role="option" id="gs-vopt-${i}" data-v="${VESSEL_DB.indexOf(v)}" class="${i === c.active ? 'is-active' : ''}" aria-selected="${c.vessel === v}">
+      <span class="gs-vname">${esc(v.name)}</span><span class="gs-vmeta">IMO ${v.imo} · ${esc(v.flag)} · ${esc(v.type)}</span></li>`).join('')
+    : `<li class="gs-vnone" role="option" aria-disabled="true">No vessels match “${esc(c.vq)}”</li>`;
+  if (c.active >= 0 && opts.length) inp.setAttribute('aria-activedescendant', `gs-vopt-${c.active}`); else inp.removeAttribute('aria-activedescendant');
+  ul.querySelectorAll('[data-v]').forEach(li => li.onmousedown = ev => { ev.preventDefault(); chooseVessel(VESSEL_DB[+li.dataset.v]); });
+}
+function chooseVessel(v) {
+  const c = state.create; c.vessel = v; c.vq = ''; c.open = false; c.active = -1; delete c.errors.vessel;
+  if (!c.name.trim()) { c.name = `${v.name} ${new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short' })}`; delete c.errors.name; }
+  if (!c.from || !c.to) { c.to = isoToday(); c.from = isoAdd(c.to, -14); delete c.errors.dates; }
+  delete c.errors.products;
+  loadVesselProducts(); c.justChose = true; paintPanel('gs-cvessel');
+  if (c.track) map.flyToBounds(L.latLngBounds(c.track.map(t => t.ll)), Object.assign(panelPad(), { maxZoom:9, duration:.8 }));
+  announce(`${v.name} selected. ${c.products.length} products found along its track.`);
+}
+function wireVesselCombo() {
+  const c = state.create, inp = document.getElementById('gs-cvessel'); if (!inp) return;
+  const opts = () => vesselMatches(c.vessel ? '' : c.vq);
+  inp.onfocus = () => { if (c.justChose) { c.justChose = false; return; } c.open = true; paintVesselList(); };
+  inp.onclick = () => { c.open = true; paintVesselList(); };
+  inp.onblur = () => setTimeout(() => { if (state.create) { c.open = false; c.active = -1; paintVesselList(); } }, 120);
+  inp.oninput = () => { c.vessel = null; c.vq = inp.value; c.open = true; c.active = opts().length ? 0 : -1; c.products = []; c.track = null; paintVesselList(); paintCreateProducts(); };
+  inp.onkeydown = ev => {
+    const n = opts().length;
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); c.open = true; c.active = Math.min(n - 1, c.active + 1); paintVesselList(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); c.active = Math.max(0, c.active - 1); paintVesselList(); }
+    else if (ev.key === 'Enter') { if (c.open && c.active >= 0 && n) { ev.preventDefault(); chooseVessel(opts()[c.active]); } }
+    else if (ev.key === 'Escape' && c.open) { ev.stopPropagation(); c.open = false; c.active = -1; paintVesselList(); }
+  };
+}
+/* Track over the date range and the products whose footprints cover it */
+function loadVesselProducts() {
+  const c = state.create;
+  if (!c.vessel || !c.from || !c.to || c.from > c.to) { c.products = []; c.track = null; drawCreate(); return; }
+  const R = rng(hash(c.vessel.imo + c.from + c.to)), [la, ln] = c.vessel.pos;
+  const days = Math.max(1, Math.round((Date.parse(c.to) - Date.parse(c.from)) / 864e5));
+  const n = Math.min(14, Math.max(6, days));
+  const head = R() * Math.PI * 2;
+  let p = [la - Math.sin(head) * .4, ln - Math.cos(head) * .4];
+  c.track = Array.from({ length:n }, (_, i) => { p = [p[0] + Math.sin(head) * .8 / n + (R() - .5) * .03, p[1] + Math.cos(head) * .8 / n + (R() - .5) * .03];
+    const d = isoAdd(c.from, Math.round(i * days / (n - 1))); return { ll:p.slice(), t:`${d.slice(8)} ${new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month:'short', timeZone:'UTC' })} ${String(Math.floor(R() * 24)).padStart(2, '0')}:${String(Math.floor(R() * 60)).padStart(2, '0')}`, day:d }; });
+  const tile = 'T' + String(Math.floor((ln + 180) / 6) + 1).padStart(2, '0') + 'RUP';
+  const prev = c.sel, had = c.products.length > 0, all = [];
+  for (let d = c.from, i = 0; d <= c.to; d = isoAdd(d, 1), i++) {
+    const a = R(), b = R();
+    if (i % 3 === 1) all.push({ key:`S1-${d}`, day:d, time:`0${3 + Math.floor(a * 3)}:${String(Math.floor(b * 60)).padStart(2, '0')}`, sensor:'Synthetic Aperture Radar', id:(hash(c.vessel.imo + d) >>> 0).toString(16).toUpperCase().slice(0, 4), cloud:null });
+    if (b < .4) all.push({ key:`S2-${d}`, day:d, time:`07:${String(10 + Math.floor(a * 20)).padStart(2, '0')}`, sensor:'Electro-Optical', id:tile, cloud:Math.floor(R() * 90) });
+  }
+  c.products = all.filter(x => x.cloud == null || x.cloud <= c.cloud);
+  c.sel = new Set(c.products.filter(x => !had || prev.has(x.key)).map(x => x.key));
+  drawCreate();
+}
+function saveVesselCreate() {
+  const c = state.create, e = c.errors = {};
+  if (!c.name.trim()) e.name = 'Enter a name for this analysis.';
+  if (!c.vessel) e.vessel = c.vq ? 'Choose a vessel from the list.' : 'Choose a vessel.';
+  if (!c.from || !c.to) e.dates = 'Enter a start and an end date.';
+  else if (c.from > c.to) e.dates = 'The start date must be on or before the end date.';
+  else if (c.to > isoToday()) e.dates = 'The end date can’t be in the future.';
+  if (c.vessel && c.from && c.to && !e.dates && !c.sel.size) e.products = c.products.length ? 'Select at least one product.' : 'No products are available. Widen the date range or raise the cloud limit.';
+  const order = [['name', 'gs-cname'], ['vessel', 'gs-cvessel'], ['dates', 'gs-cfrom'], ['products', 'gs-cprod']];
+  const bad = order.filter(([k]) => e[k]);
+  if (bad.length) {
+    paintPanel();
+    const first = document.getElementById(bad[0][1]);
+    if (first) { if (first.tagName === 'FIELDSET') { const t = first.querySelector('button, input'); (t || first).focus(); } else first.focus(); }
+    announce(`${bad.length} ${bad.length === 1 ? 'problem' : 'problems'} to fix: ${bad.map(([k]) => e[k]).join(' ')}`);
+    return;
+  }
+  const now = new Date(), id = 'v' + Date.now(), v = c.vessel, picked = c.products.filter(x => c.sel.has(x.key));
+  const lats = c.track.map(t => t.ll[0]), lngs = c.track.map(t => t.ll[1]), pad = .25;
+  const [s, w, n, ea] = [Math.min(...lats) - pad, Math.min(...lngs) - pad, Math.max(...lats) + pad, Math.max(...lngs) + pad];
+  const nearest = day => c.track.reduce((best, t) => Math.abs(Date.parse(t.day) - Date.parse(day)) < Math.abs(Date.parse(best.day) - Date.parse(day)) ? t : best, c.track[0]).ll;
+  ANALYSES.vessels.unshift({ id, name:c.name.trim(), vesselName:v.name, imo:'IMO ' + v.imo, mmsi:v.mmsi, flag:v.flag, type:v.type, processing:true,
+    created: now.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }), pos:c.track[c.track.length - 1].ll,
+    pending:{ range:`${c.from} – ${c.to}`, createdTs: now.toISOString().slice(0, 19).replace('T', ' ') + ' UTC', tile:[[n, w], [n, ea], [s, ea], [s, w]],
+      passes: picked.map(x => ({ when:`${x.day} (${x.time})`, sensor:x.sensor, id:x.id, cloud:x.cloud })),
+      track: c.track.map(t => [t.ll[0], t.ll[1], t.t]), interp: picked.map(x => nearest(x.day)) } });
+  const name = c.name.trim();
+  state.create = null; syncCreateTools(); state.query = '';
+  select(id);
+  announce(`${name} saved. Processing has started for ${picked.length} product${picked.length === 1 ? '' : 's'}.`);
+}
+
 /* Map drawing */
 function drawCreate() {
   if (!createLayer) return;
   createLayer.clearLayers();
   const c = state.create; if (!c) { createLayer.remove(); return; }
   createLayer.addTo(map);
+  if (c.kind === 'vessel') {
+    if (!c.track) return;
+    L.polyline(c.track.map(t => t.ll), { color:COL.track, weight:1.5, opacity:.7, dashArray:'3 4', interactive:false }).addTo(createLayer);
+    c.track.forEach(t => L.circleMarker(t.ll, { radius:5, color:'#14532d', weight:1.5, fillColor:COL.track, fillOpacity:1 }).bindTooltip(`AIS position · ${esc(t.t)}`, { direction:'top', offset:[0, -4] }).addTo(createLayer));
+    const last = c.track[c.track.length - 1].ll;
+    L.marker(last, { keyboard:false, icon:L.divIcon({ className:'', html:`<div class="gs-vessel">${icon('Ship')}</div>`, iconSize:[28, 28], iconAnchor:[14, 14] }) })
+      .bindTooltip(esc(c.vessel.name), { direction:'right', offset:[14, 0], permanent:true, className:'gs-det-label' }).addTo(createLayer);
+    return;
+  }
   if (c.area) {
     const poly = L.polygon(c.area, { color:COL.aoi, weight:2.5, fillColor:COL.aoi, fillOpacity:.18, dashArray: c.tool === 'move' ? '6 4' : null, className: c.tool === 'move' ? 'gs-movable' : '' }).addTo(createLayer);
     if (c.tool === 'edit') c.area.forEach((p, i) => {
@@ -913,7 +1118,7 @@ function detectionsOf(pid) {
     out.push({ name, det: name ? null : `D-${String(900 + k)}`, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width, candidates: name ? null : int(20, 120) }));
   if (vessel) {   // the analysed vessel itself, at its interpolated position for this pass
     const d = vdetailOf(vessel), ll = d.interp[+pid.split(':')[2]];
-    out.push({ name:vessel.name, status:'ais', conf:null, imo:vessel.imo.replace('IMO ', ''), mmsi:vessel.mmsi || String(int(200000000, 679999999)), lat:ll[0], lng:ll[1], compliance:'Ok',
+    out.push({ name:vessel.vesselName || vessel.name, status:'ais', conf:null, imo:vessel.imo.replace('IMO ', ''), mmsi:vessel.mmsi || String(int(200000000, 679999999)), lat:ll[0], lng:ll[1], compliance:'Ok',
       flag:vessel.flag || pick(FLAGS), type:vessel.type || 'Bulk Carrier', length:vessel.length || int(150, 250), width:vessel.width || int(25, 40), candidates:null, target:true });
   }
   const total = pid === 'DE56' ? 145 : pid.startsWith('V:v0:') ? 116 : int(70, 150), flags = vessel ? GULF_FLAGS : FLAGS;
@@ -1166,7 +1371,7 @@ const VPRESET = {   // v0 matches the reference screenshot (northern Gulf, Khor 
 };
 function vdetailOf(v) {
   if (v.detail) return v.detail;
-  let d = VPRESET[v.id];
+  let d = VPRESET[v.id] || v.pending;
   if (!d) {   // generated: a 1° tile around the vessel, four passes, a short track heading south-east
     const R = rng(hash(v.id)), [la, ln] = v.pos, end = new Date(Date.parse(v.created + ' 12:00 UTC')), day = x => x.toISOString().slice(0, 10);
     const tile = [[la + .5, ln - .55], [la + .5, ln + .55], [la - .5, ln + .55], [la - .5, ln - .55]];
@@ -1203,7 +1408,7 @@ function VesselBody(v) {
     <div class="gs-detail scroll-thin">
       <dl class="gs-dl-list">
         <div><dt>Name</dt><dd>${esc(v.name)}</dd></div>
-        <div><dt>Vessel</dt><dd><a class="gs-link" href="VesselDetails.html">${esc(v.name)}</a></dd></div>
+        <div><dt>Vessel</dt><dd><a class="gs-link" href="VesselDetails.html">${esc(v.vesselName || v.name)}</a></dd></div>
         <div><dt>Date range</dt><dd>${esc(d.range)}</dd></div>
         <div><dt>Created</dt><dd>${esc(d.createdTs)}</dd></div>
       </dl>
@@ -1289,7 +1494,7 @@ function Stage() {
       </div>
       <div class="gs-group">
         <button type="button" class="gs-btn" id="gs-draw-btn" aria-pressed="false" aria-label="Create a region analysis: draw a rectangle" title="Draw a rectangle">${icon('Square')}</button>
-        <button type="button" class="gs-btn" id="gs-vessels-btn" aria-label="Vessel analyses" title="Vessel analyses">${icon('Ship')}</button>
+        <button type="button" class="gs-btn" id="gs-vessels-btn" aria-pressed="false" aria-label="Create a vessel analysis" title="Create a vessel analysis">${icon('Ship')}</button>
         <button type="button" class="gs-btn" id="gs-panel-btn" aria-pressed="${state.panel}" aria-controls="gs-panel" aria-label="My Analyses" title="My Analyses">${icon('Folder')}</button>
       </div>
       <div class="gs-group" id="gs-ctools" role="group" aria-label="Area drawing tools" hidden>
@@ -1340,7 +1545,7 @@ function wireStage() {
   $('gs-zout').onclick = () => map.zoomOut();
   $('gs-draw-btn').onclick = () => openCreate('rect');
   document.querySelectorAll('#gs-ctools [data-tool]').forEach(b => b.onclick = () => b.dataset.tool === 'erase' ? eraseArea() : setTool(b.dataset.tool));
-  $('gs-vessels-btn').onclick = () => { state.tab = 'vessels'; state.query = ''; state.panel = true; paintPanel(); };
+  $('gs-vessels-btn').onclick = () => openCreateVessel();
   $('gs-panel-btn').onclick = () => { state.panel = !state.panel; paintPanel(); };
   [['gs-tiles-btn', 'gs-tiles-menu'], ['gs-layers-btn', 'gs-layers-menu']].forEach(([b, m]) => {
     $(b).onclick = e => { e.stopPropagation(); const open = $(m).hidden; closeMenus(); $(m).hidden = !open; $(b).setAttribute('aria-expanded', String(open)); };
