@@ -123,6 +123,75 @@
   html[data-theme="dark"] .gs-pass-head:hover{background:#1e293b}
   html[data-theme="dark"] .gs-prod.is-on{background:#12291d}
   html[data-theme="dark"] .gs-ghost-danger{background:transparent;border-color:#7f1d1d;color:#fca5a5}
+  /* Product view: detections on the map and the detections table */
+  .gs-right-2{top:96px}
+  .gs-ring{display:inline-block;width:12px;height:12px;border:2.5px solid;border-radius:50%;flex-shrink:0;margin-left:6px;box-sizing:border-box}
+  .gs-status .gs-ring{margin:0 8px 0 0}
+  .gs-det-label{background:none;border:0;box-shadow:none;padding:0;font-size:11px;font-weight:700;color:#111827;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+  .gs-det-label::before{display:none}
+  #main.gs-has-results{overflow-y:auto;display:block}
+  #main.gs-has-results #gs-card{height:clamp(420px,62vh,720px);flex:none}
+  .gs-results{margin:16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .gs-results[hidden]{display:none}
+  .gs-rbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #e5e7eb}
+  .gs-rsearch{margin:0;flex:1 1 260px;max-width:420px}
+  .gs-filters{display:flex;flex-wrap:wrap;gap:8px}
+  .gs-fwrap{position:relative}
+  .gs-fbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer;white-space:nowrap}
+  .gs-fbtn:hover{background:#f9fafb}
+  .gs-fbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-fbtn svg{width:14px;height:14px}
+  .gs-fbtn.is-on{border-color:#1a92d1;background:#eff8fd;color:#0f6aa0}
+  .gs-fbtn[disabled]{opacity:.5;cursor:default}
+  .gs-fcount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:#1a92d1;color:#fff;font-size:11px;font-weight:700}
+  .gs-fpop{position:absolute;top:calc(100% + 6px);left:0;z-index:700;min-width:220px;max-height:300px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:6px}
+  .gs-fpop[hidden]{display:none}
+  .gs-twrap{overflow-x:auto}
+  .gs-table{width:100%;border-collapse:collapse;font-size:13px}
+  .gs-table th{position:sticky;top:0;background:#f9fafb;text-align:left;font-weight:600;color:#374151;border-bottom:1px solid #e5e7eb;padding:0;white-space:nowrap}
+  .gs-sort{display:flex;align-items:center;gap:6px;width:100%;padding:10px 12px;border:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-align:left}
+  .gs-sort:hover{color:#111827}
+  .gs-sort:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1a92d1}
+  .gs-sort-ico{font-size:10px;color:#9ca3af}
+  .gs-sort-ico.is-on{color:#0f6aa0}
+  .gs-table th:last-child{padding:10px 12px}
+  .gs-table td{padding:8px 12px;border-bottom:1px solid #f3f4f6;color:#111827;white-space:nowrap}
+  .gs-table tbody tr:nth-child(even){background:#fafafa}
+  .gs-table tbody tr:hover{background:#f3f4f6}
+  .gs-table tr.is-flash{background:#eff8fd !important;box-shadow:inset 3px 0 0 #1a92d1}
+  .gs-num{font-variant-numeric:tabular-nums}
+  .gs-muted{color:#6b7280}
+  .gs-link{color:#0f6aa0;font-weight:500;text-decoration:none}
+  .gs-link:hover{text-decoration:underline}
+  .gs-status,.gs-comp{display:inline-flex;align-items:center}
+  .gs-dot{width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .gs-locate{color:#0f6aa0}
+  .gs-locate svg{width:16px;height:16px}
+  .gs-tfoot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 16px;font-size:13px;color:#374151;border-top:1px solid #e5e7eb}
+  .gs-per{display:inline-flex;align-items:center;gap:8px}
+  .gs-per select{height:32px;padding:0 8px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;background:#fff;color:#111827}
+  .gs-pager{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+  .gs-pager .gs-btn[disabled]{opacity:.4;cursor:default}
+  .gs-flip{transform:rotate(180deg)}
+  @media (max-width:767px){
+    #main.gs-has-results #gs-card{height:70vh}
+    .gs-results{margin:12px}
+    .gs-table thead{display:none}
+    .gs-table,.gs-table tbody,.gs-table tr,.gs-table td{display:block;width:100%}
+    .gs-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
+    .gs-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 12px;white-space:normal}
+    .gs-table td::before{content:attr(data-label);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4b5563}
+    .gs-pager{margin-left:0}
+  }
+  html[data-theme="dark"] .gs-results,html[data-theme="dark"] .gs-fpop,html[data-theme="dark"] .gs-fbtn,html[data-theme="dark"] .gs-per select{background:#161f2e;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .gs-rbar,html[data-theme="dark"] .gs-tfoot{border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .gs-table th{background:#1e293b;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .gs-table td{color:#e7ecf4;border-color:#1e293b}
+  html[data-theme="dark"] .gs-table tbody tr:nth-child(even){background:#131c2a}
+  html[data-theme="dark"] .gs-table tbody tr:hover{background:#1e293b}
+  html[data-theme="dark"] .gs-table tr.is-flash{background:#15233c !important}
+  html[data-theme="dark"] .gs-link,html[data-theme="dark"] .gs-locate{color:#8ec5fd}
+  html[data-theme="dark"] .gs-det-label{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
   @media (max-width:767px){
     .gs-panel{left:56px;right:56px;width:auto;max-height:60%}
   }
@@ -170,7 +239,7 @@ function icon(name, cls) {
 /* ── Sample analyses ── bounds: [[south, west], [north, east]] */
 const ANALYSES = {
   regions: [
-    { id:'r1', name:'Gas Husky 2026 1130 pm _ 1201pm', created:'1 Dec 2026', bounds:[[24.2, 56.0], [26.8, 58.4]] },
+    { id:'r1', name:'Gas Husky 2026 1130 pm _ 1201pm', created:'1 Dec 2026', bounds:[[42.1, 28.6], [43.0, 29.9]] },
     { id:'r2', name:'Gas Husky 20261130',               created:'30 Nov 2026', bounds:[[23.6, 57.2], [26.0, 60.1]] },
     { id:'r3', name:'Gas Husky 20261129',               created:'29 Nov 2026', bounds:[[21.8, 59.0], [24.6, 62.2]] },
     { id:'r4', name:'Gas Husky Nov 27',                 created:'27 Nov 2026', bounds:[[18.5, 60.5], [21.9, 64.0]] },
@@ -194,8 +263,8 @@ const TILES = {
   dark:      { label:'Dark',      url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
 };
 
-const state = { tab:'regions', query:'', selected:null, detail:null, product:null, openPasses:{}, collapsed:false, panel:true, tiles:'light', showRegions:true, showVessels:true, showAoi:true, showFootprints:true, drawing:false, fs:false };
-let map, tile, regionLayer, vesselLayer, detailLayer, mc;
+const state = { tab:'regions', query:'', selected:null, detail:null, product:null, openPasses:{}, collapsed:false, panel:true, tiles:'light', showRegions:true, showVessels:true, showAoi:true, showFootprints:true, showEo:true, show_matched:true, show_ais:true, show_large:true, show_small:true, drawing:false, fs:false };
+let map, tile, regionLayer, vesselLayer, detailLayer, productLayer, mc;
 const COL = { aoi:'#1a92d1', foot:'#9333EA', pick:'#16A34A' };   // brand-500 · chart cat-4 · success-600
 
 /* ── Region analysis detail (sample products) ──────────────────────────────── */
@@ -204,6 +273,13 @@ const PRESET = {   // r1 matches the reference screenshot
         passes:[ { when:'2026-11-30 (15:59)', sensor:'Synthetic Aperture Radar', ids:['DE56','3FA7'] },
                  { when:'2026-12-01 (15:50)', sensor:'Synthetic Aperture Radar', ids:['2930','5BF6'] } ] },
 };
+/* r1 footprints traced from the reference screenshots (DE56 = the frame off Istanbul) */
+(() => {
+  const P = [[42.46, 27.18], [42.84, 30.21], [41.34, 30.53], [40.95, 27.51]];
+  const up = [P[0][0] - P[3][0], P[0][1] - P[3][1]], east = [P[1][0] - P[0][0], P[1][1] - P[0][1]];
+  const mv = (dy, dx) => P.map(([a, b]) => [a + dy, b + dx]);
+  PRESET.r1.frames = { DE56:P, '3FA7':mv(up[0], up[1]), '2930':mv(east[0] * .75, east[1] * .75), '5BF6':mv(east[0] * .75 + up[0], east[1] * .75 + up[1]) };
+})();
 function hash(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 function detailOf(r) {
   if (r.detail) return r.detail;
@@ -225,7 +301,7 @@ function detailOf(r) {
   d.passes.forEach((p, c) => {
     p.frames = p.ids.map((id, j) => {
       const x0 = (c - cols / 2) * S * .8, y0 = (p.ids.length / 2 - j - 1) * S;
-      return { id, poly:[pt(x0, y0), pt(x0 + S, y0), pt(x0 + S, y0 + S), pt(x0, y0 + S)] };
+      return { id, poly: (d.frames && d.frames[id]) || [pt(x0, y0 + S), pt(x0 + S, y0 + S), pt(x0 + S, y0), pt(x0, y0)] };   // TL, TR, BR, BL
     });
   });
   return (r.detail = d);
@@ -344,8 +420,10 @@ function setTiles(key) {
   document.querySelectorAll('[data-tiles]').forEach(o => o.setAttribute('aria-checked', String(o.dataset.tiles === key)));
 }
 function drawShapes() {
-  regionLayer.clearLayers(); vesselLayer.clearLayers(); detailLayer.clearLayers();
+  regionLayer.clearLayers(); vesselLayer.clearLayers(); detailLayer.clearLayers(); productLayer.clearLayers();
   const r = state.detail && ANALYSES.regions.find(a => a.id === state.detail);
+  if (r && state.product) { drawProduct(r); productLayer.addTo(map); detailLayer.remove(); regionLayer.remove(); vesselLayer.remove(); return; }
+  productLayer.remove();
   if (r) {   // one analysis open: only its area of interest and product footprints
     const d = detailOf(r);
     if (state.showFootprints) d.passes.forEach(p => p.frames.forEach(f => {
@@ -376,7 +454,7 @@ function select(id) {
   state.selected = id;
   const r = ANALYSES.regions.find(a => a.id === id), v = ANALYSES.vessels.find(a => a.id === id);
   if (r) {   // open the region analysis
-    state.tab = 'regions'; state.detail = id; state.product = null; state.panel = true; state.collapsed = false;
+    state.tab = 'regions'; state.detail = id; state.product = null; state.panel = true; state.collapsed = false; showResults(false);
     const d = detailOf(r), pts = [r.bounds[0], r.bounds[1]].concat(...d.passes.map(p => p.frames.flatMap(f => f.poly)));
     map.flyToBounds(L.latLngBounds(pts), Object.assign(panelPad(), { maxZoom:8, duration:.8 }));
   }
@@ -385,13 +463,18 @@ function select(id) {
   announce(r ? `${r.name} opened. ${detailOf(r).passes.reduce((n, p) => n + p.ids.length, 0)} products.` : `${v.name} shown on the map`);
 }
 function pickProduct(id) {
-  state.product = id; drawShapes(); paintPanel();
+  if (state.product === id) return;
+  state.product = id; resetResults();
+  const r = ANALYSES.regions.find(a => a.id === state.detail), f = frameOf(r, id);
+  showResults(true);
+  drawShapes(); paintPanel(); syncLayersMenu();
+  map.flyToBounds(L.latLngBounds(f.poly), Object.assign(panelPad(), { maxZoom:10, duration:.8 }));
   const radio = document.querySelector(`input[name="gs-product"][value="${CSS.escape(id)}"]`); if (radio) radio.focus();
-  announce(`Product ${id} selected`);
+  announce(`Product ${id} selected. ${detectionsOf(id).length} detections listed below the map.`);
 }
 function backToList() {
   const r = ANALYSES.regions.find(a => a.id === state.detail);
-  state.detail = null; state.product = null;
+  state.detail = null; state.product = null; showResults(false);
   drawShapes(); paintPanel(); syncLayersMenu();
   if (r) map.flyToBounds(r.bounds, Object.assign(panelPad(), { maxZoom:6, duration:.6 }));
   const item = document.querySelector(`#gs-list .gs-item[data-id="${state.selected}"]`);
@@ -400,22 +483,24 @@ function backToList() {
 function deleteAnalysis() {
   const i = ANALYSES.regions.findIndex(a => a.id === state.detail), name = ANALYSES.regions[i].name;
   ANALYSES.regions.splice(i, 1);
-  state.detail = null; state.selected = null; state.product = null;
+  state.detail = null; state.selected = null; state.product = null; showResults(false);
   drawShapes(); paintPanel(); syncLayersMenu();
   document.getElementById('gs-q').focus();
   announce(`${name} deleted`);
 }
 function toggleLayer(which) {
-  const k = { regions:'showRegions', vessels:'showVessels', aoi:'showAoi', footprints:'showFootprints' }[which];
+  const k = LAYER_KEYS[which];
   state[k] = !state[k];
   drawShapes(); syncLayersMenu();
 }
+const LAYER_KEYS = { regions:'showRegions', vessels:'showVessels', aoi:'showAoi', footprints:'showFootprints', eo:'showEo', matched:'show_matched', ais:'show_ais', large:'show_large', small:'show_small' };
 function syncLayersMenu() {
-  const det = !!state.detail;
+  const mode = state.product ? 'product' : state.detail ? 'detail' : 'list';
   document.querySelectorAll('[data-layer]').forEach(i => {
-    i.checked = state[{ regions:'showRegions', vessels:'showVessels', aoi:'showAoi', footprints:'showFootprints' }[i.dataset.layer]];
-    i.closest('.gs-opt').hidden = det !== (i.dataset.layer === 'aoi' || i.dataset.layer === 'footprints');
+    i.checked = state[LAYER_KEYS[i.dataset.layer]];
+    i.closest('.gs-opt').hidden = i.closest('.gs-opt').dataset.mode !== mode;
   });
+  const fb = document.getElementById('gs-filter-btn'); if (fb) fb.hidden = mode !== 'product';
 }
 
 /* Draw a region: drag a rectangle on the map */
@@ -455,12 +540,280 @@ function wireDraw() {
   });
 }
 
+/* ══ Product view: Earth Observation image, vessel detections and the detections table ══ */
+const DET = {   // detection classes, in the Layers menu order
+  ais:     { label:'Unmatched AIS',             layer:'Unmatched AIS',             color:'#EA580C' },
+  large:   { label:'Large Unmatched Detection', layer:'Large Unmatched detections', color:'#DC2626' },
+  small:   { label:'Small Unmatched Detection', layer:'Small Unmatched detections', color:'#CA8A04' },
+  matched: { label:'Matched Detection',         layer:'Matched detections',         color:'#16A34A' },
+};
+function frameOf(r, id) { for (const p of detailOf(r).passes) for (const f of p.frames) if (f.id === id) return f; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* Rows shown in the reference screenshot (product DE56); the rest are generated. */
+const DE56_ROWS = [
+  ['AITOLOS','matched',99,'9611101','511363000',41.86,28.00,'Ok','Palau','General Cargo',137,16],
+  ['ALATEPE','ais',null,'9104873','271044357',42.45,27.54,'Ok','Turkey','Tanker',116,16],
+  ['ALINA','matched',99,'8027901','620881000',41.88,28.02,'Ok','Comoros','General Cargo',94,15],
+  ['Alya Beren','matched',96,'8802466','341623002',41.27,29.03,'Ok','Saint Kitts and Nevis','General Cargo',76,13],
+  ['Angeliki Light','matched',100,'9941867','538012873',41.33,29.02,'Ok','Marshall Islands','Tanker',270,46],
+  ['Aqualibrium','ais',null,'1005318','271045949',41.15,29.04,'Ok','Cayman Islands','Yacht',40,9],
+  ['Archelaos','ais',null,'1025502','538012582',41.33,30.56,'Ok','Marshall Islands','Tanker',274,48],
+  ['ARYA','matched',99,'9667435','636023373',42.49,27.54,'Ok','Liberia','Bulk Carrier',200,32],
+  ['ASIA','ais',null,'9905318','636021343',42.46,28.26,'Ok','Liberia','Tanker',274,50],
+  ['Azalea','matched',100,'9236640','273275070',41.40,29.41,'Sanctioned','Russia','Tanker',183,32],
+  ['AZIZLER-I','ais',null,'8732843','271072176',41.21,29.10,'Ok','Turkey','Other Vessel',38,9],
+  ['Beyaz Marti','ais',null,'9730622','271043875',41.15,29.04,'Ok','Turkey','Yacht',42,10],
+  ['Beyden 5','ais',null,'8360573','271044242',41.18,29.08,'Ok','Turkey','Yacht',24,7],
+  ['BH XIBAIPO','ais',null,'9875630','538008922',42.48,27.47,'Ok','Marshall Islands','Bulk Carrier',200,32],
+  ['BLUE','matched',95,'9236353','613414602',41.64,28.64,'Sanctioned','Cameroon','Tanker',274,50],
+  ['BLUEFISH','matched',99,'9506552','374367000',41.88,28.01,'Ok','Panama','General Cargo',90,16],
+  ['BRIONT','matched',77,'9252955','631010179',41.79,28.89,'Sanctioned','Cameroon','Tanker',228,32],
+  ['Celik Efendi','matched',81,'8550427','271072953',41.89,28.03,'Ok','Turkey','Other Vessel',24,8],
+  ['CHEM HELEN','matched',100,'9340116','636013337',41.37,29.37,'Ok','Liberia','Tanker',183,27],
+  ['CSS Mila','ais',null,'1078664','538011531',40.96,27.54,'Ok','Marshall Islands','General Cargo',142,18],
+];
+const LABEL_NAMES = ['KHANIK CHEREVKO','KAIROS','ILAN','FATIH','GELOR','FEVZIOGULLARI 5555','MOCHA','OSAR','EPIC BEATA','YENISEI','SAMAR','HORAE','MAKALU','VIRTUOUS STRIKER','MINERVA ASTRA','MARAN HELIOS','ERGUN KARDESLER BALIKCILIK 2','T.GONUL','TURK YILDIZI 1'];
+const NAME_A = ['SEA','NORD','KARADENIZ','GOLDEN','OCEAN','CAPE','BLUE','STAR','ANATOLIAN','EURO','PONTUS','AEGEAN','LADY','SILVER','POLAR','RED','DELTA','BOSPHORUS'];
+const NAME_B = ['PEARL','EXPRESS','SPIRIT','PRIDE','NAVIGATOR','TRADER','HORIZON','WAVE','CARRIER','VOYAGER','ATLAS','GLORY','HARMONY','FORTUNE','BREEZE'];
+const FLAGS = ['Turkey','Liberia','Panama','Marshall Islands','Malta','Russia','Bulgaria','Romania','Greece','Cameroon','Comoros','Palau','Saint Kitts and Nevis','Ukraine','Georgia'];
+const TYPES = ['Tanker','Bulk Carrier','General Cargo','Container Ship','Yacht','Fishing','Tug','Passenger','Other Vessel'];
+const _det = {};
+function detectionsOf(pid) {
+  if (_det[pid]) return _det[pid];
+  const r = ANALYSES.regions.find(a => a.id === state.detail), f = frameOf(r, pid), R = rng(hash(pid));
+  const pick = a => a[Math.floor(R() * a.length)], int = (a, b) => a + Math.floor(R() * (b - a + 1));
+  const [TL, TR, BR, BL] = f.poly;
+  const inFrame = () => { const u = .2 + .78 * R(), v = .04 + .92 * R();   // bias away from the western (land) edge
+    const top = [TL[0] + (TR[0] - TL[0]) * u, TL[1] + (TR[1] - TL[1]) * u], bot = [BL[0] + (BR[0] - BL[0]) * u, BL[1] + (BR[1] - BL[1]) * u];
+    return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; };
+  const out = [];
+  if (pid === 'DE56') DE56_ROWS.forEach(([name, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width]) =>
+    out.push({ name, status, conf, imo, mmsi, lat, lng, compliance, flag, type, length, width, candidates:null }));
+  const total = pid === 'DE56' ? 145 : int(70, 150);
+  let n = 0, labels = pid === 'DE56' ? LABEL_NAMES.slice() : [];
+  while (out.length < total) {
+    n++;
+    const x = R(), status = x < .44 ? 'matched' : x < .72 ? 'ais' : x < .86 ? 'large' : 'small';
+    const [lat, lng] = inFrame();
+    if (status === 'large' || status === 'small') {
+      const length = status === 'large' ? int(80, 290) : int(12, 60);
+      out.push({ name:null, det:`D-${String(1000 + n).slice(1)}`, status, conf:null, imo:null, mmsi:null, lat, lng, compliance:null, flag:null, type:null, length, width:Math.max(4, Math.round(length / int(5, 7))), candidates:int(0, 3) });
+    } else {
+      const type = pick(TYPES), length = type === 'Yacht' || type === 'Tug' || type === 'Fishing' ? int(18, 60) : int(80, 290);
+      const name = labels.length ? labels.shift() : `${pick(NAME_A)} ${pick(NAME_B)}${R() < .35 ? ' ' + int(1, 9) : ''}`;
+      out.push({ name, status, conf: status === 'matched' ? int(70, 100) : null, imo:String(int(8000000, 9989999)), mmsi:String(int(200000000, 679999999)),
+        lat, lng, compliance: R() < .07 ? 'Sanctioned' : 'Ok', flag:pick(FLAGS), type, length, width:Math.max(5, Math.round(length / int(5, 7))), candidates:null });
+    }
+  }
+  out.forEach((d, i) => d.i = i);
+  return (_det[pid] = out);
+}
+const fmtLat = v => `${Math.abs(v).toFixed(2)}${v >= 0 ? 'N' : 'S'}`, fmtLng = v => `${Math.abs(v).toFixed(2)}${v >= 0 ? 'E' : 'W'}`;
+const displayName = d => d.name || `Detection ${d.det}`;
+
+/* Earth Observation image: a SAR-like speckle texture clipped to the product footprint */
+let _eoUrl = null;
+function eoTexture() {
+  if (_eoUrl) return _eoUrl;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), img = g.createImageData(256, 256), R = rng(7);
+  for (let i = 0; i < img.data.length; i += 4) { const n = (R() - .5) * 60; img.data[i] = 132 + n; img.data[i + 1] = 160 + n; img.data[i + 2] = 236 + n * .5; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  return (_eoUrl = c.toDataURL());
+}
+function ensureEoPattern(svg) {
+  if (!svg || svg.querySelector('#gs-eo')) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  let defs = svg.querySelector('defs'); if (!defs) { defs = document.createElementNS(NS, 'defs'); svg.insertBefore(defs, svg.firstChild); }
+  const pat = document.createElementNS(NS, 'pattern');
+  pat.setAttribute('id', 'gs-eo'); pat.setAttribute('patternUnits', 'userSpaceOnUse'); pat.setAttribute('width', '256'); pat.setAttribute('height', '256');
+  const im = document.createElementNS(NS, 'image'); im.setAttribute('href', eoTexture()); im.setAttribute('width', '256'); im.setAttribute('height', '256');
+  pat.appendChild(im); defs.appendChild(pat);
+}
+function drawProduct(r) {
+  const f = frameOf(r, state.product);
+  if (state.showEo) {
+    const eo = L.polygon(f.poly, { color:'#6d28d9', weight:1, opacity:.5, fillColor:'#8aa6ec', fillOpacity:.6, interactive:false }).addTo(productLayer);
+    const svg = eo._path && eo._path.ownerSVGElement; ensureEoPattern(svg);
+    if (eo._path) eo._path.setAttribute('fill', 'url(#gs-eo)');
+  } else {
+    L.polygon(f.poly, { color:COL.pick, weight:2, fill:false, interactive:false }).addTo(productLayer);
+  }
+  const big = map.getZoom() >= 10;
+  filteredRows().forEach(d => {
+    if (!state['show_' + d.status]) return;
+    const t = DET[d.status];
+    const m = L.circleMarker([d.lat, d.lng], { radius:7, color:t.color, weight:2.5, fill:true, fillOpacity:0, className:'gs-det' })
+      .bindTooltip(`${esc(displayName(d))} · ${t.label}`, { direction:'top', offset:[0, -6] })
+      .on('click', () => showRow(d)).addTo(productLayer);
+    if (d.name && (big || LABEL_NAMES.includes(d.name) || (state.product !== 'DE56' && d.length >= 250)))   /* all names from zoom 10; a few key vessels below that */ m.bindTooltip(esc(d.name), { permanent:true, direction:'right', offset:[8, 0], className:'gs-det-label' });
+    if (state.res.flash === d.i) m.setStyle({ weight:4, radius:10 });
+  });
+}
+
+/* ── Detections table ── */
+const COLS = [
+  { k:'name',  label:'Name',                 get:d => displayName(d).toLowerCase() },
+  { k:'status',label:'Matching Status',      get:d => DET[d.status].label },
+  { k:'conf',  label:'Matching Confidence',  get:d => d.conf == null ? -1 : d.conf, num:true },
+  { k:'imo',   label:'IMO',                  get:d => d.imo || '' },
+  { k:'mmsi',  label:'MMSI',                 get:d => d.mmsi || '' },
+  { k:'lat',   label:'Lat',                  get:d => d.lat, num:true },
+  { k:'lng',   label:'Long',                 get:d => d.lng, num:true },
+  { k:'compliance', label:'Compliance',      get:d => d.compliance || '' },
+  { k:'flag',  label:'Flag',                 get:d => d.flag || '' },
+  { k:'type',  label:'Type',                 get:d => d.type || '' },
+  { k:'length',label:'Length',               get:d => d.length, num:true },
+  { k:'width', label:'Width',                get:d => d.width, num:true },
+  { k:'candidates', label:'Candidates',      get:d => d.candidates == null ? -1 : d.candidates, num:true },
+];
+const band = (v, cuts, labels) => { for (let i = 0; i < cuts.length; i++) if (v < cuts[i]) return labels[i]; return labels[labels.length - 1]; };
+const FILTERS = [
+  { k:'status', label:'Matching Status', get:d => DET[d.status].label, opts:() => ['Matched Detection','Unmatched AIS','Large Unmatched Detection','Small Unmatched Detection'] },
+  { k:'conf', label:'Matching Confidence', get:d => d.conf == null ? 'Not matched' : band(d.conf, [75, 90], ['Below 75%','75–89%','90–100%']), opts:() => ['90–100%','75–89%','Below 75%','Not matched'] },
+  { k:'compliance', label:'Compliance', get:d => d.compliance || 'Unknown', opts:() => ['Ok','Sanctioned','Unknown'] },
+  { k:'flag', label:'Flag', get:d => d.flag || 'Unknown', opts:rows => [...new Set(rows.map(d => d.flag || 'Unknown'))].sort() },
+  { k:'type', label:'Type', get:d => d.type || 'Unknown', opts:rows => [...new Set(rows.map(d => d.type || 'Unknown'))].sort() },
+  { k:'length', label:'Length', get:d => band(d.length, [50, 150, 250], ['Under 50 m','50–149 m','150–249 m','250 m and over']), opts:() => ['Under 50 m','50–149 m','150–249 m','250 m and over'] },
+  { k:'width', label:'Width', get:d => band(d.width, [10, 20, 40], ['Under 10 m','10–19 m','20–39 m','40 m and over']), opts:() => ['Under 10 m','10–19 m','20–39 m','40 m and over'] },
+];
+state.res = { q:'', f:{}, sort:{ k:'name', dir:1 }, page:1, per:25, open:null, flash:null };
+function resetResults() { state.res = { q:'', f:{}, sort:{ k:'name', dir:1 }, page:1, per:state.res.per, open:null, flash:null }; }
+function filteredRows() {
+  if (!state.product) return [];
+  const q = state.res.q.trim().toLowerCase();
+  return detectionsOf(state.product).filter(d =>
+    (!q || [d.name, d.det, d.imo, d.mmsi].some(v => v && String(v).toLowerCase().includes(q))) &&
+    FILTERS.every(F => !(state.res.f[F.k] && state.res.f[F.k].size) || state.res.f[F.k].has(F.get(d))));
+}
+function sortedRows() {
+  const c = COLS.find(x => x.k === state.res.sort.k), dir = state.res.sort.dir;
+  return filteredRows().sort((a, b) => { const x = c.get(a), y = c.get(b); return (x < y ? -1 : x > y ? 1 : a.i - b.i) * dir; });
+}
+function showResults(on) {
+  const sec = document.getElementById('gs-results'), main = document.getElementById('main');
+  if (!sec) return;
+  sec.hidden = !on; main.classList.toggle('gs-has-results', on);
+  if (on) { sec.innerHTML = ResultsHTML(); wireResults(); }
+  else sec.innerHTML = '';
+  setTimeout(() => map && map.invalidateSize(), 60);
+}
+function ResultsHTML() {
+  return `
+    <h2 class="sr-only" id="gs-res-title">Detections in product ${esc(state.product)}</h2>
+    <div class="gs-rbar">
+      <div class="gs-search gs-rsearch">${icon('Search')}<input type="search" id="gs-rq" placeholder="Search by name, IMO or MMSI" aria-label="Search detections by name, IMO or MMSI" value="${esc(state.res.q)}"></div>
+      <div class="gs-filters" id="gs-filters" role="group" aria-label="Filters">${FilterBar()}</div>
+    </div>
+    <div class="gs-twrap scroll-thin" id="gs-twrap">${TableHTML()}</div>
+    <div class="gs-tfoot" id="gs-tfoot">${FootHTML()}</div>`;
+}
+function FilterBar() {
+  const rows = detectionsOf(state.product), any = Object.values(state.res.f).some(s => s.size);
+  return `<button type="button" class="gs-fbtn gs-reset" id="gs-reset" ${any || state.res.q ? '' : 'disabled'}>${icon('Undo')}Reset Filters</button>` +
+    FILTERS.map(F => { const n = state.res.f[F.k] ? state.res.f[F.k].size : 0, open = state.res.open === F.k;
+      return `<div class="gs-fwrap">
+        <button type="button" class="gs-fbtn${n ? ' is-on' : ''}" data-fbtn="${F.k}" aria-haspopup="true" aria-expanded="${open}" aria-controls="gs-fpop-${F.k}">${F.label}${n ? ` <span class="gs-fcount" aria-label="${n} selected">${n}</span>` : ''}${icon('ChevronDown')}</button>
+        <div class="gs-fpop" id="gs-fpop-${F.k}" role="group" aria-label="${F.label}" ${open ? '' : 'hidden'}>
+          ${F.opts(rows).map(o => `<label class="gs-opt"><input type="checkbox" data-f="${F.k}" value="${esc(o)}" ${state.res.f[F.k] && state.res.f[F.k].has(o) ? 'checked' : ''}>${esc(o)}</label>`).join('')}
+        </div></div>`; }).join('');
+}
+function TableHTML() {
+  const rows = sortedRows(), pages = Math.max(1, Math.ceil(rows.length / state.res.per));
+  state.res.page = Math.min(state.res.page, pages);
+  const view = rows.slice((state.res.page - 1) * state.res.per, state.res.page * state.res.per);
+  const th = c => { const on = state.res.sort.k === c.k;
+    return `<th scope="col" aria-sort="${on ? (state.res.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="gs-sort" data-sort="${c.k}">${c.label}<span class="gs-sort-ico${on ? ' is-on' : ''}" aria-hidden="true">${on ? (state.res.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
+  const dash = '<span class="gs-muted">–</span>';
+  return `<table class="gs-table">
+    <thead><tr>${COLS.map(th).join('')}<th scope="col">Locate</th></tr></thead>
+    <tbody>${view.length ? view.map(d => { const t = DET[d.status];
+      return `<tr data-row="${d.i}"${state.res.flash === d.i ? ' class="is-flash"' : ''}>
+        <td data-label="Name">${d.name ? `<a class="gs-link" href="VesselDetails.html">${esc(d.name)}</a>` : `<span class="gs-muted">${esc(displayName(d))}</span>`}</td>
+        <td data-label="Matching Status"><span class="gs-status"><span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span>${t.label}</span></td>
+        <td data-label="Matching Confidence" class="gs-num">${d.conf == null ? dash : d.conf + '%'}</td>
+        <td data-label="IMO" class="gs-num">${d.imo || dash}</td>
+        <td data-label="MMSI" class="gs-num">${d.mmsi || dash}</td>
+        <td data-label="Lat" class="gs-num">${fmtLat(d.lat)}</td>
+        <td data-label="Long" class="gs-num">${fmtLng(d.lng)}</td>
+        <td data-label="Compliance">${d.compliance ? `<span class="gs-comp"><span class="gs-dot" style="background:${d.compliance === 'Ok' ? '#16A34A' : '#DC2626'}" aria-hidden="true"></span>${d.compliance}</span>` : dash}</td>
+        <td data-label="Flag">${d.flag ? esc(d.flag) : dash}</td>
+        <td data-label="Type">${d.type ? esc(d.type) : dash}</td>
+        <td data-label="Length" class="gs-num">${d.length}m</td>
+        <td data-label="Width" class="gs-num">${d.width}m</td>
+        <td data-label="Candidates" class="gs-num">${d.candidates == null ? dash : d.candidates}</td>
+        <td data-label="Locate"><button type="button" class="gs-x gs-locate" data-locate="${d.i}" aria-label="Locate ${esc(displayName(d))} on the map" title="Locate on the map">${icon('Target')}</button></td>
+      </tr>`; }).join('') : `<tr><td colspan="${COLS.length + 1}" class="gs-empty">No detections match these filters.</td></tr>`}</tbody>
+  </table>`;
+}
+function FootHTML() {
+  const total = filteredRows().length, pages = Math.max(1, Math.ceil(total / state.res.per)), p = state.res.page;
+  const from = total ? (p - 1) * state.res.per + 1 : 0, to = Math.min(total, p * state.res.per);
+  return `<span class="gs-count" role="status">${total} result${total === 1 ? '' : 's'} (${from}–${to} shown)</span>
+    <label class="gs-per">Items per page <select id="gs-per">${[10, 25, 50, 100].map(n => `<option ${n === state.res.per ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <span class="gs-pager"><span>Page ${p} of ${pages}</span>
+      <button type="button" class="gs-btn" id="gs-prev" aria-label="Previous page" ${p <= 1 ? 'disabled' : ''}>${icon('ChevronRight', 'gs-flip')}</button>
+      <button type="button" class="gs-btn" id="gs-next" aria-label="Next page" ${p >= pages ? 'disabled' : ''}>${icon('ChevronRight')}</button></span>`;
+}
+function refreshResults(parts) {
+  if (parts.includes('filters')) { document.getElementById('gs-filters').innerHTML = FilterBar(); }
+  document.getElementById('gs-twrap').innerHTML = TableHTML();
+  document.getElementById('gs-tfoot').innerHTML = FootHTML();
+  wireResults(true);
+  drawShapes();
+}
+function closeFilter() { if (!state.res.open) return; state.res.open = null; const f = document.getElementById('gs-filters'); if (f) { f.innerHTML = FilterBar(); wireResults(true); } }
+function wireResults(partial) {
+  const $ = id => document.getElementById(id);
+  if (!partial) $('gs-rq').addEventListener('input', e => { state.res.q = e.target.value; state.res.page = 1; refreshResults(['filters']); });
+  $('gs-reset').onclick = () => { state.res.f = {}; state.res.q = ''; state.res.page = 1; $('gs-rq').value = ''; refreshResults(['filters']); $('gs-rq').focus(); announce('Filters reset'); };
+  document.querySelectorAll('[data-fbtn]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); const k = b.dataset.fbtn; state.res.open = state.res.open === k ? null : k;
+    $('gs-filters').innerHTML = FilterBar(); wireResults(true);
+    const first = document.querySelector(`#gs-fpop-${k} input`); (first || document.querySelector(`[data-fbtn="${k}"]`)).focus();
+  });
+  document.querySelectorAll('.gs-fpop').forEach(p => p.onclick = e => e.stopPropagation());
+  document.querySelectorAll('[data-f]').forEach(i => i.onchange = () => {
+    const set = state.res.f[i.dataset.f] || (state.res.f[i.dataset.f] = new Set());
+    i.checked ? set.add(i.value) : set.delete(i.value); state.res.page = 1;
+    const k = i.dataset.f, v = i.value; refreshResults(['filters']);
+    const again = [...document.querySelectorAll(`[data-f="${k}"]`)].find(x => x.value === v); if (again) again.focus();
+  });
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
+    const k = b.dataset.sort; state.res.sort = { k, dir: state.res.sort.k === k ? -state.res.sort.dir : 1 }; state.res.page = 1;
+    refreshResults([]); document.querySelector(`[data-sort="${k}"]`).focus();
+  });
+  document.querySelectorAll('[data-locate]').forEach(b => b.onclick = () => locate(+b.dataset.locate));
+  $('gs-per').onchange = e => { state.res.per = +e.target.value; state.res.page = 1; refreshResults([]); $('gs-per').focus(); };
+  $('gs-prev').onclick = () => { state.res.page--; refreshResults([]); ($('gs-prev').disabled ? $('gs-next') : $('gs-prev')).focus(); };
+  $('gs-next').onclick = () => { state.res.page++; refreshResults([]); ($('gs-next').disabled ? $('gs-prev') : $('gs-next')).focus(); };
+}
+function locate(i) {
+  const d = detectionsOf(state.product)[i];
+  state.res.flash = i;
+  if (!state['show_' + d.status]) toggleLayer(d.status);
+  document.getElementById('main').scrollTo({ top:0, behavior:'smooth' });
+  map.flyTo([d.lat, d.lng], Math.max(map.getZoom(), 11), { duration:.8 });
+  drawShapes();
+  announce(`${displayName(d)} located on the map`);
+}
+function showRow(d) {   // a detection clicked on the map: open its row in the table
+  const rows = sortedRows(), at = rows.findIndex(x => x.i === d.i);
+  if (at < 0) return;
+  state.res.page = Math.floor(at / state.res.per) + 1; state.res.flash = d.i;
+  refreshResults([]);
+  const tr = document.querySelector(`tr[data-row="${d.i}"]`); if (tr) tr.scrollIntoView({ behavior:'smooth', block:'center' });
+  announce(`${displayName(d)}: ${DET[d.status].label}`);
+}
+
 /* Screen-reader announcements */
 function announce(msg) { const l = document.getElementById('gs-live'); if (l) { l.textContent = ''; setTimeout(() => l.textContent = msg, 30); } }
 
 function initMap() {
   map = L.map('gs-map', { center:[25, 20], zoom:3, minZoom:2, zoomControl:false, worldCopyJump:true });
-  regionLayer = L.layerGroup(); vesselLayer = L.layerGroup(); detailLayer = L.layerGroup();
+  regionLayer = L.layerGroup(); vesselLayer = L.layerGroup(); detailLayer = L.layerGroup(); productLayer = L.layerGroup();
+  map.on('zoomend', () => { if (state.product) drawShapes(); });
   setTiles('light');
   L.control.scale({ position:'bottomleft', imperial:false, maxWidth:120 }).addTo(map);
   const co = document.getElementById('gs-coords');
@@ -497,13 +850,16 @@ function Stage() {
         <button type="button" class="gs-btn" id="gs-layers-btn" aria-haspopup="true" aria-expanded="false" aria-controls="gs-layers-menu" aria-label="Layers" title="Layers">${icon('Layers')}</button>
         <div class="gs-menu" id="gs-layers-menu" aria-label="Layers" hidden>
           <h3>Layers</h3>
-          <label class="gs-opt"><input type="checkbox" data-layer="regions" checked>Region analyses</label>
-          <label class="gs-opt"><input type="checkbox" data-layer="vessels" checked>Vessel analyses</label>
-          <label class="gs-opt" hidden><input type="checkbox" data-layer="aoi" checked>Area of interest<span class="gs-sw" style="border-color:${COL.aoi}" aria-hidden="true"></span></label>
-          <label class="gs-opt" hidden><input type="checkbox" data-layer="footprints" checked>Product footprints<span class="gs-sw" style="border-color:${COL.foot}" aria-hidden="true"></span><span class="gs-sw gs-sw2" style="border-color:${COL.pick}" aria-hidden="true" title="Selected product"></span></label>
+          <label class="gs-opt" data-mode="list"><input type="checkbox" data-layer="regions" checked>Region analyses</label>
+          <label class="gs-opt" data-mode="list"><input type="checkbox" data-layer="vessels" checked>Vessel analyses</label>
+          <label class="gs-opt" data-mode="detail" hidden><input type="checkbox" data-layer="aoi" checked>Area of interest<span class="gs-sw" style="border-color:${COL.aoi}" aria-hidden="true"></span></label>
+          <label class="gs-opt" data-mode="detail" hidden><input type="checkbox" data-layer="footprints" checked>Product footprints<span class="gs-sw" style="border-color:${COL.foot}" aria-hidden="true"></span><span class="gs-sw gs-sw2" style="border-color:${COL.pick}" aria-hidden="true" title="Selected product"></span></label>
+          <label class="gs-opt" data-mode="product" hidden><input type="checkbox" data-layer="eo" checked>Earth Observation</label>
+          ${Object.entries(DET).map(([k, t]) => `<label class="gs-opt" data-mode="product" hidden><input type="checkbox" data-layer="${k}" checked>${t.layer}<span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span></label>`).join('')}
         </div>
       </div>
     </div>
+    <div class="gs-right gs-right-2"><button type="button" class="gs-btn" id="gs-filter-btn" aria-label="Filter detections" title="Filter detections" hidden>${icon('Filter')}</button></div>
     <div class="gs-hint" id="gs-hint" role="status" hidden>Drag on the map to draw a region · Esc to cancel</div>
     <div class="gs-coords" id="gs-coords" aria-hidden="true"></div>
     <div class="mc-live" id="gs-live" aria-live="polite"></div>
@@ -525,16 +881,18 @@ function wireStage() {
   });
   if (!window.__gsDocWired) {   // render() can run again (theme, sidebar); wire document listeners once
     window.__gsDocWired = true;
-    document.addEventListener('click', () => closeMenus());
-  document.querySelectorAll('[data-tiles]').forEach(o => o.onclick = () => { setTiles(o.dataset.tiles); closeMenus(); $('gs-tiles-btn').focus(); });
-  document.querySelectorAll('[data-layer]').forEach(i => i.onchange = () => toggleLayer(i.dataset.layer));
+    document.addEventListener('click', () => { closeMenus(); closeFilter(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (state.drawing) { stopDraw(); announce('Drawing cancelled'); e.stopPropagation(); }
     else if (menus().some(m => !m.hidden)) { closeMenus(); }
+    else if (state.res.open) { const k = state.res.open; closeFilter(); const b = document.querySelector(`[data-fbtn="${k}"]`); if (b) b.focus(); e.stopPropagation(); }
   }, true);
   }
 
+  document.querySelectorAll('[data-tiles]').forEach(o => o.onclick = () => { setTiles(o.dataset.tiles); closeMenus(); $('gs-tiles-btn').focus(); });
+  document.querySelectorAll('[data-layer]').forEach(i => i.onchange = () => toggleLayer(i.dataset.layer));
+  $('gs-filter-btn').onclick = () => { const q = $('gs-rq'); if (q) { document.getElementById('gs-results').scrollIntoView({ behavior:'smooth', block:'start' }); q.focus({ preventScroll:true }); } };
   const card = $('gs-card');
   const fsBtn = $('gs-fs-btn');
   fsBtn.onclick = () => {
@@ -561,6 +919,7 @@ window.render = function () {
       <main id="main" class="flex-1 min-h-0 flex flex-col">
         <h1 class="sr-only">GSIN Tool</h1>
         <div id="gs-card" class="mc-card flex-1 min-h-0 flex flex-col">${Stage()}</div>
+        <section id="gs-results" class="gs-results" aria-labelledby="gs-res-title" hidden></section>
       </main>
     </div>
     ${SC.TweaksPanel()}`;
@@ -568,6 +927,7 @@ window.render = function () {
   if (map) { map.remove(); map = null; tile = null; }
   state.drawing = false;
   wirePanel(); initMap(); wireStage();
+  if (state.product) showResults(true);
 };
 window.render();
 </script>
