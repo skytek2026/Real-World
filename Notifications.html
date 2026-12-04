@@ -128,11 +128,41 @@
   /* Generate report */
   .nt-genbtn{height:36px;gap:6px}
   .nt-headacts{display:flex;align-items:center;gap:8px}
+  .nt-tabsrow{padding:12px 16px 0}
+  #nt-bar[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
+  #nt-saved{border-top:1px solid #e5e7eb;margin-top:12px}
+  .nt-tabcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:9999px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:700;transition:background 140ms,color 140ms}
+  .nt-segbtn.is-on .nt-tabcount{background:rgba(255,255,255,.25);color:#fff}
+  .nt-stable td{vertical-align:middle}
+  .nt-srep{display:flex;align-items:center;gap:8px;min-width:0}
+  .nt-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid}
+  .nt-badge.is-daily{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
+  .nt-badge.is-weekly{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
+  .nt-sfile{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:12px;color:#374151;overflow-wrap:anywhere}
+  .nt-nowrap{white-space:nowrap}
+  .nt-sicons{display:inline-flex;gap:4px}
+  .nt-sicons .nt-ico{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center}
+  .nt-sicons .nt-ico svg{width:13px;height:13px}
+  .nt-sscope{max-width:260px;color:#374151}
+  .nt-num{text-align:right;font-variant-numeric:tabular-nums}
+  .nt-table th.nt-num{text-align:right}
+  .nt-by{display:block;font-family:var(--font-sans,Inter,sans-serif);font-size:12px;color:#6b7280;margin-top:2px}
+  .nt-actcol{width:1%;white-space:nowrap;text-align:right}
+  .nt-acts{display:inline-flex;gap:4px}
+  .nt-iconbtn{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#374151;cursor:pointer}
+  .nt-iconbtn:hover{background:#f3f4f6;border-color:#d1d5db}
+  .nt-iconbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-iconbtn svg{width:15px;height:15px}
+  .nt-iconbtn[data-sdel]:hover{color:#B91C1C;border-color:#fecaca;background:#fef2f2}
+  .nt-sempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center}
+  .nt-sempty > svg{width:28px;height:28px;color:#9ca3af}
+  .nt-sempty-t{font-family:var(--font-display,"Exo",sans-serif);font-weight:600;font-size:15px;color:#111827;margin:0}
+  .nt-sempty .nt-genbtn{margin-top:6px}
   .nt-secbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font-size:13px;font-weight:600;text-decoration:none}
   .nt-secbtn:hover{background:#f3f4f6}
   .nt-secbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
   .nt-secbtn svg{width:16px;height:16px;color:#4b5563}
-  .nt-toast a{color:#8ec5fd;font-weight:600;margin-left:6px;text-decoration:underline}
+  .nt-toastbtn{background:none;border:0;padding:0;margin-left:6px;font:inherit;color:#8ec5fd;font-weight:600;text-decoration:underline;cursor:pointer}
   .nt-genbtn svg{width:16px;height:16px}
   .nt-rp{display:flex;flex-direction:column;gap:20px}
   .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
@@ -190,6 +220,16 @@
   html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
   html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
   html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{color:#e7ecf4}
+  html[data-theme="dark"] .nt-tabcount{background:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .t-count{background:#3b1416;color:#fca5a5} html[data-theme="dark"] .t-aggr{background:#3a2a0c;color:#fcd34d} html[data-theme="dark"] .t-entry{background:#15233c;color:#8ec5fd} html[data-theme="dark"] .t-exit{background:#1e293b;color:#cbd5e1}
+  html[data-theme="dark"] .nt-sfile,html[data-theme="dark"] .nt-sscope{color:#cbd5e1}
+  html[data-theme="dark"] .nt-badge.is-daily{background:#15233c;border-color:#1f5fc7;color:#8ec5fd}
+  html[data-theme="dark"] .nt-badge.is-weekly{background:#241a3d;border-color:#5b21b6;color:#c4b5fd}
+  html[data-theme="dark"] .nt-iconbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-iconbtn:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-iconbtn[data-sdel]:hover{background:#3b1416;border-color:#7f1d1d;color:#fca5a5}
+  html[data-theme="dark"] .nt-sempty-t{color:#e7ecf4}
+  html[data-theme="dark"] #nt-saved{border-color:#2a374d}
   html[data-theme="dark"] .nt-secbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .nt-secbtn:hover{background:#1e293b}
   html[data-theme="dark"] .nt-secbtn svg{color:#9ca3af}
@@ -221,6 +261,7 @@
     .nt-card{margin:12px}
     .nt-search{max-width:none}
     .nt-table thead{display:none}
+    .nt-stable td.nt-num,.nt-stable td.nt-actcol{text-align:left;width:100%}
     .nt-table,.nt-table tbody,.nt-table tr,.nt-table td{display:block;width:100%}
     .nt-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
     .nt-table td{border:0;padding:5px 12px}
@@ -259,7 +300,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/pagination.js"></script>
 <script src="shared/lucide-local.js?v=4"></script>
 <script src="shared/chrome.js?v=54"></script>
-<script src="shared/notif-reports.js?v=1"></script>
+<script src="shared/notif-reports.js?v=2"></script>
 <script>
 /* All notifications: Asset Count Threshold, Region Aggregation Threshold, Entry Alert, Exit Alert.
    Sample data (last 30 days); filter by date range and type, search, sort, page. */
@@ -501,13 +542,43 @@ function loadXlsx() {
 }
 const rp = { kind:'daily', day:today, view:today.slice(0, 7), focus:today, alerts:ALL_TYPES(), scope:'all', vessels:new Set(), regions:new Set(), q:'', errors:{} };
 const weekStart = () => rp.kind === 'weekly' ? addDays(rp.day, -6) : rp.day;   // weekly = the 7 days ending on the chosen day
-function rpRows() {
-  const from = weekStart(), to = rp.day;
-  return DATA.filter(n => n.day >= from && n.day <= to && rp.alerts.has(n.type) &&
-    (rp.scope === 'all' || (rp.scope === 'vessels' ? (n.type === 'entry' || n.type === 'exit') && rp.vessels.has(n.vessel) : rp.regions.has(n.region))))
+/* A report is described by params: {kind, from, to, alerts:[keys], scope, vessels:[], regions:[]} */
+function rowsFor(P) {
+  const al = new Set(P.alerts), vs = new Set(P.vessels || []), rs = new Set(P.regions || []);
+  return DATA.filter(n => n.day >= P.from && n.day <= P.to && al.has(n.type) &&
+    (P.scope === 'all' || (P.scope === 'vessels' ? (n.type === 'entry' || n.type === 'exit') && vs.has(n.vessel) : rs.has(n.region))))
     .sort((a, b) => a.ts - b.ts);
 }
-const rpFile = () => `RealWorld-Notifications-${rp.kind === 'daily' ? `Daily-${rp.day}` : `Weekly-${weekStart()}-to-${rp.day}`}.xlsx`;
+const rpParams = () => ({ kind:rp.kind, from:weekStart(), to:rp.day, alerts:[...rp.alerts], scope:rp.scope, vessels:[...rp.vessels], regions:[...rp.regions] });
+function rpRows() { return rowsFor(rpParams()); }
+const fileFor = P => `RealWorld-Notifications-${P.kind === 'daily' ? `Daily-${P.to}` : `Weekly-${P.from}-to-${P.to}`}.xlsx`;
+const periodFor = P => P.kind === 'daily' ? new Date(P.to + 'T12:00:00').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(P.from, P.to);
+const scopeFor = P => P.scope === 'all' ? 'All vessels and regions' : P.scope === 'vessels' ? 'Vessels: ' + P.vessels.join(', ') : 'Regions: ' + P.regions.join(', ');
+function buildWorkbook(X, P, created, by) {
+  const list = rowsFor(P);
+  const summary = [
+    ['Real World — Notifications report'], [],
+    ['Report', P.kind === 'daily' ? 'Daily' : 'Weekly'],
+    ['Period', P.kind === 'daily' ? P.to : `${P.from} to ${P.to}`],
+    ['Alerts included', P.alerts.map(k => TYPES[k].label).join(', ')],
+    ['Scope', scopeFor(P)],
+    ['Generated', created],
+    ['Generated by', by], [],
+    ['Alert type', 'Notifications'],
+    ...P.alerts.map(k => [TYPES[k].label, list.filter(n => n.type === k).length]),
+    ['Total', list.length],
+  ];
+  const head = ['Created', 'Type', 'Notification', 'Vessel', 'Region', 'Assets', 'Asset threshold', 'Exposure ($bn)', 'Exposure threshold ($bn)'];
+  const body = list.map(n => [n.when, TYPES[n.type].label, plain(n), (n.type === 'entry' || n.type === 'exit') ? n.vessel : '', n.region,
+    n.type === 'count' ? n.count : '', n.type === 'count' ? n.thr : '', n.type === 'aggr' ? +n.value : '', n.type === 'aggr' ? n.bn : '']);
+  const wb = X.utils.book_new();
+  const s1 = X.utils.aoa_to_sheet(summary); s1['!cols'] = [{ wch:22 }, { wch:70 }];
+  const s2 = X.utils.aoa_to_sheet([head, ...body]); s2['!cols'] = [{ wch:17 }, { wch:28 }, { wch:72 }, { wch:20 }, { wch:20 }, { wch:8 }, { wch:15 }, { wch:14 }, { wch:22 }];
+  s2['!autofilter'] = { ref:`A1:I${body.length + 1}` };
+  X.utils.book_append_sheet(wb, s1, 'Summary'); X.utils.book_append_sheet(wb, s2, 'Notifications');
+  return { wb, count:list.length };
+}
+const rpFile = () => fileFor(rpParams());
 function rpMonth() {
   const [y, m] = rp.view.split('-').map(Number), startDow = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
   const name = new Date(y, m - 1, 1).toLocaleString('en-GB', { month:'long', year:'numeric' }), lo = weekStart(), hi = rp.day;
@@ -624,41 +695,15 @@ async function rpGenerate(btn) {
   if (!rpValidate()) { rpPaint(rp.errors.alerts ? '[data-rpalert]' : '[name="rp-scope"]:checked'); document.getElementById('nt-live').textContent = Object.values(rp.errors).join(' '); return; }
   btn.disabled = true; const label = btn.textContent; btn.textContent = 'Generating…';
   try {
-    const X = await loadXlsx(), list = rpRows(), from = weekStart(), to = rp.day, gen = new Date();
-    const scopeText = rp.scope === 'all' ? 'All vessels and regions' : rp.scope === 'vessels' ? 'Vessels: ' + [...rp.vessels].join(', ') : 'Regions: ' + [...rp.regions].join(', ');
-    const summary = [
-      ['Real World — Notifications report'], [],
-      ['Report', rp.kind === 'daily' ? 'Daily' : 'Weekly'],
-      ['Period', rp.kind === 'daily' ? from : `${from} to ${to}`],
-      ['Alerts included', [...rp.alerts].map(k => TYPES[k].label).join(', ')],
-      ['Scope', scopeText],
-      ['Generated', `${isoDay(gen)} ${pad(gen.getHours())}:${pad(gen.getMinutes())}`],
-      ['Generated by', 'Paul Kiernan'], [],
-      ['Alert type', 'Notifications'],
-      ...[...rp.alerts].map(k => [TYPES[k].label, list.filter(n => n.type === k).length]),
-      ['Total', list.length],
-    ];
-    const head = ['Created', 'Type', 'Notification', 'Vessel', 'Region', 'Assets', 'Asset threshold', 'Exposure ($bn)', 'Exposure threshold ($bn)'];
-    const body = list.map(n => [n.when, TYPES[n.type].label, plain(n), (n.type === 'entry' || n.type === 'exit') ? n.vessel : '', n.region,
-      n.type === 'count' ? n.count : '', n.type === 'count' ? n.thr : '', n.type === 'aggr' ? +n.value : '', n.type === 'aggr' ? n.bn : '']);
-    const wb = X.utils.book_new();
-    const s1 = X.utils.aoa_to_sheet(summary); s1['!cols'] = [{ wch:22 }, { wch:70 }];
-    const s2 = X.utils.aoa_to_sheet([head, ...body]); s2['!cols'] = [{ wch:17 }, { wch:28 }, { wch:72 }, { wch:20 }, { wch:20 }, { wch:8 }, { wch:15 }, { wch:14 }, { wch:22 }];
-    s2['!autofilter'] = { ref:`A1:I${body.length + 1}` };
-    X.utils.book_append_sheet(wb, s1, 'Summary'); X.utils.book_append_sheet(wb, s2, 'Notifications');
-    X.writeFile(wb, rpFile());
-    const periodText = rp.kind === 'daily' ? new Date(to + 'T12:00:00').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(from, to);
-    window.NotifReports && NotifReports.add({
-      file: rpFile(), title: `Notification Report — ${rp.kind === 'daily' ? 'Daily' : 'Weekly'}, ${periodText}`,
-      kind: rp.kind, from, to, period: periodText, alerts: [...rp.alerts].map(k => TYPES[k].label),
-      scope: rp.scope === 'all' ? 'All vessels and regions' : rp.scope === 'vessels' ? [...rp.vessels].join(', ') : [...rp.regions].join(', '),
-      scopeKind: rp.scope, count: list.length, by: 'Paul Kiernan',
-      created: `${isoDay(gen)} ${pad(gen.getHours())}:${pad(gen.getMinutes())}`,
-      data: X.write(wb, { bookType:'xlsx', type:'base64' }),
-    });
-    document.getElementById('nt-live').textContent = `${rpFile()} downloaded with ${list.length} notifications and saved to My Reports.`;
+    const X = await loadXlsx(), P = rpParams(), g = new Date(), created = `${isoDay(g)} ${pad(g.getHours())}:${pad(g.getMinutes())}`;
+    const { wb, count } = buildWorkbook(X, P, created, ME), file = fileFor(P);
+    X.writeFile(wb, file);
+    window.NotifReports && NotifReports.add(Object.assign({}, P, { file, count, created, by:ME, data:X.write(wb, { bookType:'xlsx', type:'base64' }) }));
+    document.getElementById('nt-live').textContent = `${file} downloaded with ${count} notifications and saved to Saved reports.`;
     rpModal && rpModal.close();
-    toast(`${rpFile()} downloaded and saved to My Reports`, { href:'Reports.html#notification-reports', label:'View' });
+    if (ntView === 'saved') paintSaved();
+    paintTabs();
+    toast(`${file} downloaded and saved`, { label:'View saved reports', onClick:() => setView('saved') });
   } catch (err) {
     btn.disabled = false; btn.textContent = label;
     rp.errors.gen = 'The report couldn’t be generated. Check your connection and try again.'; rpPaint(); document.getElementById('nt-live').textContent = rp.errors.gen;
@@ -666,8 +711,82 @@ async function rpGenerate(btn) {
 }
 function toast(msg, link) {
   const t = document.createElement('div'); t.className = 'nt-toast'; t.setAttribute('role', 'status');
-  t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>${link ? `<a href="${link.href}">${esc(link.label)}</a>` : ''}`;
+  t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>${link ? `<button type="button" class="nt-toastbtn">${esc(link.label)}</button>` : ''}`;
+  if (link) t.querySelector('button').onclick = () => { t.remove(); link.onClick(); };
   document.body.appendChild(t); setTimeout(() => t.classList.add('is-out'), link ? 6000 : 3200); setTimeout(() => t.remove(), link ? 6400 : 3600);
+}
+/* ── Saved reports (kept on this page) ─────────────────────────────── */
+const ME = 'Paul Kiernan';
+let ntView = location.hash === '#saved-reports' ? 'saved' : 'all';
+const savedList = () => window.NotifReports ? NotifReports.list() : [];
+function seedSaved() {   // sample history so the tab isn't empty the first time
+  if (!window.NotifReports || !NotifReports.seed) return;
+  const mk = (kind, end, scope, extra, at) => { const to = addDays(today, -end), P = Object.assign({ kind, from: kind === 'weekly' ? addDays(to, -6) : to, to, alerts:[...ALL_TYPES()], scope, vessels:[], regions:[] }, extra);
+    return Object.assign(P, { file:fileFor(P), count:rowsFor(P).length, created:`${addDays(to, 1)} ${at}`, by:ME, sample:true }); };
+  NotifReports.seed([
+    mk('daily', 2, 'all', {}, '08:12'),
+    mk('weekly', 4, 'regions', { regions:['Strait of Hormuz', 'Suez Canal', 'Red Sea South'] }, '09:40'),
+    mk('weekly', 11, 'vessels', { alerts:['entry', 'exit'], vessels:['GAS HUSKY', 'Gas Horizon', 'MARAN HELIOS'] }, '07:55'),
+  ]);
+}
+function Tabs() {
+  const n = savedList().length, opt = (k, l) => `<label class="nt-segbtn${ntView === k ? ' is-on' : ''}"><input type="radio" name="nt-view" value="${k}" ${ntView === k ? 'checked' : ''}>${l}</label>`;
+  return `<div class="nt-seg" role="radiogroup" aria-label="View" data-seg="nt-view"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opt('all', 'All notifications')}${opt('saved', `Saved reports<span class="nt-tabcount" aria-label="${n} saved">${n}</span>`)}</div>`;
+}
+function paintTabs(focus) {
+  const el = document.getElementById('nt-tabs'), prev = rpPillState(el);
+  el.innerHTML = Tabs(); rpPlacePills(el, prev);
+  el.querySelectorAll('[name="nt-view"]').forEach(r => r.onchange = () => setView(r.value, true));
+  if (focus) { const r = el.querySelector('[name="nt-view"]:checked'); if (r) r.focus(); }
+}
+function setView(v, fromTab) {
+  ntView = v;
+  try { history.replaceState(null, '', v === 'saved' ? '#saved-reports' : location.pathname + location.search); } catch (e) {}
+  ['nt-bar', 'nt-twrap', 'nt-foot'].forEach(id => document.getElementById(id).hidden = v === 'saved');
+  document.getElementById('nt-saved').hidden = v !== 'saved';
+  if (v === 'saved') paintSaved();
+  paintTabs(fromTab);
+  document.getElementById('nt-live').textContent = v === 'saved' ? `Saved reports, ${savedList().length}` : 'All notifications';
+}
+function Saved() {
+  const list = savedList();
+  if (!list.length) return `<div class="nt-sempty">${icon('FileText')}<p class="nt-sempty-t">No saved reports yet</p>
+    <p class="nt-help">Reports you generate are saved here so you can download them again.</p>
+    <button type="button" class="nt-primary nt-genbtn" data-sgen>${icon('Download')}Generate report</button></div>`;
+  const alertIcons = P => `<span class="nt-sicons">${Object.keys(TYPES).filter(k => P.alerts.includes(k)).map(k => `<span class="nt-ico ${TYPES[k].cls}" title="${TYPES[k].label}">${icon(TYPES[k].icon)}<span class="sr-only">${TYPES[k].label}</span></span>`).join('')}</span>`;
+  return `<table class="nt-table nt-stable">
+    <caption class="sr-only">Saved notification reports, ${list.length}</caption>
+    <thead><tr><th scope="col" class="nt-nosort">Report</th><th scope="col" class="nt-nosort">Period</th><th scope="col" class="nt-nosort">Alerts</th><th scope="col" class="nt-nosort">Vessels and regions</th><th scope="col" class="nt-nosort nt-num">Notifications</th><th scope="col" class="nt-nosort">Created</th><th scope="col" class="nt-nosort nt-actcol"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>${list.map(r => `<tr>
+      <td data-label="Report"><div class="nt-srep"><span class="nt-badge ${r.kind === 'daily' ? 'is-daily' : 'is-weekly'}">${r.kind === 'daily' ? 'Daily' : 'Weekly'}</span><span class="nt-sfile">${esc(r.file)}</span></div></td>
+      <td data-label="Period" class="nt-nowrap">${periodFor(r)}</td>
+      <td data-label="Alerts">${alertIcons(r)}</td>
+      <td data-label="Vessels and regions" class="nt-sscope">${esc(r.scope === 'all' ? 'All vessels and regions' : (r.scope === 'vessels' ? r.vessels : r.regions).join(', '))}</td>
+      <td data-label="Notifications" class="nt-num">${r.count}</td>
+      <td data-label="Created" class="nt-when">${r.created}<span class="nt-by">${esc(r.by || ME)}</span></td>
+      <td data-label="Actions" class="nt-actcol"><div class="nt-acts">
+        <button type="button" class="nt-iconbtn" data-sdl="${r.id}" title="Download Excel" aria-label="Download ${esc(r.file)}">${icon('Download')}</button>
+        <button type="button" class="nt-iconbtn" data-sdel="${r.id}" title="Delete report" aria-label="Delete ${esc(r.file)}">${icon('Trash2')}</button></div></td>
+    </tr>`).join('')}</tbody></table>`;
+}
+function paintSaved(focusSel) {
+  const el = document.getElementById('nt-saved'); el.innerHTML = Saved();
+  const g = el.querySelector('[data-sgen]'); if (g) g.onclick = openReport;
+  el.querySelectorAll('[data-sdl]').forEach(b => b.onclick = async () => {
+    const r = NotifReports.get(b.dataset.sdl); if (!r) return;
+    if (r.data) { NotifReports.download(r.id); }
+    else { b.disabled = true; try { const X = await loadXlsx(); X.writeFile(buildWorkbook(X, r, r.created, r.by || ME).wb, r.file); } finally { b.disabled = false; } }
+    toast(`${r.file} downloaded`);
+  });
+  el.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => {
+    const r = NotifReports.get(b.dataset.sdel); if (!r) return;
+    const ok = await RWModal.confirm({ title:'Delete saved report?', message:`${r.file} will be removed from Saved reports. This can’t be undone, but you can generate the report again.`, confirmLabel:'Delete report', danger:true });
+    if (!ok) return;
+    NotifReports.remove(r.id); paintSaved(); paintTabs(); toast('Report deleted');
+    document.getElementById('nt-live').textContent = `${r.file} deleted.`;
+    const next = document.querySelector('#nt-saved [data-sdl], #nt-saved [data-sgen]'); if (next) next.focus();
+  });
+  if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus(); }
 }
 function openReport() {
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
@@ -692,11 +811,12 @@ window.render = function () {
         <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
           <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1>
             <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div>
-            <div class="nt-headacts"><a class="nt-secbtn" href="Reports.html#notification-reports">${icon('FileText')}Saved reports</a>
-            <button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
+            <div class="nt-headacts"><button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
+          <div class="nt-tabsrow" id="nt-tabs"></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>
+          <div class="nt-twrap scroll-thin" id="nt-saved" hidden></div>
           <div class="sr-only" id="nt-live" aria-live="polite"></div>
         </section>
       </main>
@@ -705,6 +825,8 @@ window.render = function () {
   SC.wireChrome();
   paint(['filters']);
   document.getElementById('nt-gen').onclick = openReport;
+  seedSaved(); setView(ntView);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(document.getElementById('nt-tabs')));
 };
 window.render();
 </script>

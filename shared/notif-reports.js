@@ -1,10 +1,11 @@
 /* Saved notification reports.
-   Notifications.html saves each generated Excel report here; Reports.html lists them under My Reports
-   (type "Notification Report") so they can be downloaded again or deleted.
+   Notifications.html saves each generated Excel report here and lists them in its Saved reports tab,
+   where they can be downloaded again or deleted. Entries keep the report's settings (kind, from, to,
+   alerts, scope, vessels, regions) plus the generated file (base64) when there is one.
    Prototype storage: the browser's localStorage (per user, per browser). The live system should keep
    these server-side against the user. Falls back to memory when storage is unavailable. */
 (function () {
-  const KEY = 'rw.notificationReports.v1', MAX = 25;
+  const KEY = 'rw.notificationReports.v2', MAX = 25;
   let mem = [];
   function read() {
     try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return mem.slice(); }
@@ -21,13 +22,19 @@
     return new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
   window.NotifReports = {
-    /* newest first; entries: {id, file, title, kind, period, alerts[], scope, count, created, by, data(base64)} */
+    /* newest first */
     list: () => read().sort((a, b) => String(b.created).localeCompare(String(a.created))),
     get: id => read().find(r => r.id === id) || null,
     add(r) {
       const entry = Object.assign({ id: 'nr-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }, r);
       write([entry].concat(read()).slice(0, MAX));
       return entry;
+    },
+    /* first visit only: add sample history (entries without a file are rebuilt from their settings) */
+    seed(list) {
+      try { if (localStorage.getItem(KEY + '.seeded')) return; localStorage.setItem(KEY + '.seeded', '1'); } catch (e) { if (mem.length) return; }
+      const now = read();
+      write(now.concat(list.map((r, i) => Object.assign({ id: 'nr-sample-' + i }, r))).slice(0, MAX));
     },
     remove(id) { write(read().filter(r => r.id !== id)); },
     download(id) {
