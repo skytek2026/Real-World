@@ -1002,11 +1002,20 @@ function zoomToVessel(openPopup) {
   if (openPopup) map.once('moveend', () => setTimeout(openTargetPopup, 50));
 }
 
+/* Opening view: the whole world, centred in the space beside the My Analyses panel */
+function fitWorld(animate) {
+  map.invalidateSize({ pan:false });
+  map.fitBounds([[-56, -168], [76, 192]], Object.assign(panelPad(), { animate:!!animate }));
+}
+
 /* Screen-reader announcements */
 function announce(msg) { const l = document.getElementById('gs-live'); if (l) { l.textContent = ''; setTimeout(() => l.textContent = msg, 30); } }
 
 function initMap() {
-  map = L.map('gs-map', { center:[25, 20], zoom:3, minZoom:2, zoomControl:false, worldCopyJump:true });
+  map = L.map('gs-map', { center:[25, 20], zoom:2, minZoom:1.5, zoomSnap:.25, zoomControl:false, worldCopyJump:true });
+  fitWorld(false);
+  /* Keep Leaflet's idea of the map size current (preview device switch, sidebar, results table opening) */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (map) map.invalidateSize({ pan:false }); }); ro.observe(document.getElementById('gs-map')); }
   regionLayer = L.layerGroup(); vesselLayer = L.layerGroup(); detailLayer = L.layerGroup(); productLayer = L.layerGroup();
   map.on('zoomend', () => { if (state.product) drawShapes(); });
   setTiles('light');
