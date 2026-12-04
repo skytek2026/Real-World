@@ -128,23 +128,38 @@
   /* Generate report */
   .nt-genbtn{height:36px;gap:6px}
   .nt-genbtn svg{width:16px;height:16px}
-  .nt-rp{display:flex;flex-direction:column;gap:18px}
-  .nt-rpf{border:0;min-width:0;display:flex;flex-direction:column;gap:8px}
-  .nt-rpf > legend{font-size:13px;font-weight:600;color:#111827;padding:0;margin-bottom:6px}
-  .nt-help{font-size:12px;line-height:18px;color:#4b5563}
-  .nt-muted{font-size:12px;color:#4b5563}
+  .nt-rp{display:flex;flex-direction:column;gap:20px}
+  .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
+  .nt-rpcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .nt-rpcol + .nt-rpcol{padding-left:28px;border-left:1px solid #e5e7eb;margin-left:-1px}
+  .nt-rpf{border:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .nt-rpf.nt-rpcol{gap:12px}
+  .nt-rph{float:left;width:100%;font-family:var(--font-display,"Exo",sans-serif);font-size:14px;font-weight:600;color:#111827;padding:0;margin:0 0 2px}
+  .nt-rph + *{clear:both}
+  .nt-rphead{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:-6px}
+  .nt-link{background:none;border:0;padding:2px 0;font:inherit;font-size:12px;font-weight:600;color:#0f6aa0;cursor:pointer}
+  .nt-link:hover{text-decoration:underline}
+  .nt-link:focus-visible{outline:2px solid #1a92d1;outline-offset:2px;border-radius:3px}
   .nt-seg{display:flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;width:max-content}
-  .nt-segbtn{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:9999px;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer}
+  .nt-rpseg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;border-radius:10px}
+  .nt-segbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:9999px;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer;white-space:nowrap}
+  .nt-rpseg .nt-segbtn{border-radius:7px;padding:0 8px}
+  .nt-segbtn:not(.is-on):hover{color:#111827;background:rgba(255,255,255,.6)}
   .nt-segbtn input{position:absolute;opacity:0;pointer-events:none}
   .nt-segbtn.is-on{background:#1a92d1;color:#fff}
   .nt-segbtn:has(input:focus-visible){box-shadow:0 0 0 3px rgba(26,146,209,.35)}
-  .nt-rpsel{cursor:default}
-  .nt-rpcal{border:1px solid #e5e7eb;border-radius:10px;width:max-content}
-  .nt-rpgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-  .nt-rpscope{display:flex;flex-wrap:wrap;gap:2px 12px}
-  .nt-rpscope .nt-opt input{accent-color:#1485c5}
+  .nt-rpcalwrap{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+  .nt-rpcal{width:100%}
+  .nt-rpcal .ds-datepicker-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .nt-rpcal .ds-datepicker-cell{width:100%}
+  .nt-rpcovers{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid #e5e7eb;background:#f9fafb;font-size:12px}
+  .nt-rpsel{font-weight:600;color:#111827;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nt-help{font-size:12px;line-height:18px;color:#4b5563;margin:0}
+  .nt-rplistbox{border:1px solid #e5e7eb;border-radius:10px;padding:4px}
+  .nt-rplistbox .nt-opt{padding:7px 8px}
   .nt-rppick{border:1px solid #e5e7eb;border-radius:10px;padding:8px}
-  .nt-rppick-top{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+  .nt-rppick-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .nt-rppick-top .nt-muted{font-size:12px;white-space:nowrap}
   .nt-rpsearch{flex:1;max-width:none}
   .nt-rplist{max-height:168px;overflow-y:auto}
   .nt-rpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6}
@@ -153,16 +168,28 @@
   .nt-rpchip:hover{background:#dceffb}
   .nt-err{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:18px;color:#B91C1C;font-weight:500}
   .nt-err svg{width:14px;height:14px;flex-shrink:0;margin-top:2px}
-  .nt-rpsum{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;font-size:13px;color:#111827}
-  .nt-rpsum svg{width:16px;height:16px;color:#0f6aa0;flex-shrink:0;margin-top:2px}
+  .nt-rpsum{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;font-size:13px;color:#111827}
+  .nt-rpsum svg{width:20px;height:20px;color:#16A34A;flex-shrink:0}
+  .nt-rpsum-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-rpsum .nt-wire{font-size:12px;color:#4b5563}
   .nt-rpsum .nt-wire{overflow-wrap:anywhere}
   .nt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#111827;color:#fff;font-size:13px;box-shadow:0 10px 30px -8px rgba(15,23,42,.4);transition:opacity .3s}
   .nt-toast svg{width:16px;height:16px;color:#4ade80}
   .nt-toast.is-out{opacity:0}
-  @media (max-width:767px){ .nt-rpgrid{grid-template-columns:1fr} .nt-head .nt-genbtn{width:100%;justify-content:center} }
-  html[data-theme="dark"] .nt-rpf > legend{color:#e7ecf4}
+  @media (max-width:767px){ .nt-rpcols{grid-template-columns:1fr;gap:20px} .nt-rpcol + .nt-rpcol{padding-left:0;border-left:0;margin-left:0;padding-top:20px;border-top:1px solid #e5e7eb} .nt-head .nt-genbtn{width:100%;justify-content:center} }
+  html[data-theme="dark"] .rw-modal-overlay{--rw-modal-surface:#161f2e;--rw-modal-border:#2a374d;--rw-modal-text:#e7ecf4;--rw-modal-text-muted:#9ca3af;--rw-modal-close-bg:#2a374d;--rw-modal-close-bg-hover:#334155}
+  html[data-theme="dark"] .rw-modal-btn--secondary:hover:not(:disabled){background:#1e293b;border-color:#475569}
+  html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
+  html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
+  html[data-theme="dark"] .nt-rph,html[data-theme="dark"] .nt-rpsel{color:#e7ecf4}
+  html[data-theme="dark"] .nt-rpcol + .nt-rpcol{border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpcalwrap,html[data-theme="dark"] .nt-rplistbox{border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpcovers{background:#15233c;border-color:#2a374d}
+  html[data-theme="dark"] .nt-link{color:#8ec5fd}
+  html[data-theme="dark"] .nt-rpsum .nt-wire{color:#9ca3af}
+  html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{background:#1e293b;color:#e7ecf4}
   html[data-theme="dark"] .nt-seg{background:#0b1220;border-color:#2a374d}
-  html[data-theme="dark"] .nt-rpsum,html[data-theme="dark"] .nt-rppick,html[data-theme="dark"] .nt-rpcal{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-rpsum,html[data-theme="dark"] .nt-rppick{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .nt-help,html[data-theme="dark"] .nt-muted{color:#9ca3af}
   @media (max-width:767px){
     .ds-date-range-wrap{flex-direction:column}
@@ -497,29 +524,37 @@ function rpPicker(list, set, label) {
   </div>`;
 }
 function rpBody() {
-  const e = rp.errors, n = rpRows().length;
+  const e = rp.errors, n = rpRows().length, weekly = rp.kind === 'weekly', allOn = rp.alerts.size === ALL_TYPES().size;
   const err = k => e[k] ? `<p class="nt-err" id="rp-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
-  const period = rp.kind === 'daily' ? new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(weekStart(), rp.day);
+  const period = weekly ? rangeLabel(weekStart(), rp.day) : new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+  const seg = (name, cur, opts, label) => `<div class="nt-seg nt-rpseg" role="radiogroup" aria-label="${label}" style="--n:${opts.length}">${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
   return `<div class="nt-rp">
-    <fieldset class="nt-rpf"><legend>Report type</legend>
-      <div class="nt-seg" role="radiogroup" aria-label="Report type">
-        <label class="nt-segbtn${rp.kind === 'daily' ? ' is-on' : ''}"><input type="radio" name="rp-kind" value="daily" ${rp.kind === 'daily' ? 'checked' : ''}>Daily report</label>
-        <label class="nt-segbtn${rp.kind === 'weekly' ? ' is-on' : ''}"><input type="radio" name="rp-kind" value="weekly" ${rp.kind === 'weekly' ? 'checked' : ''}>Weekly report</label>
-      </div></fieldset>
-    <fieldset class="nt-rpf"><legend>${rp.kind === 'daily' ? 'Day' : 'Week'}</legend>
-      <p class="nt-help">${rp.kind === 'daily' ? 'Pick the day to report on.' : 'Pick the last day of the week. The report covers that day and the 6 days before it.'}</p>
-      <div class="nt-rpdate"><span class="nt-drbtn nt-rpsel" aria-live="polite">${icon('Calendar')}<span>${period}</span></span></div>
-      ${rpMonth()}</fieldset>
-    <fieldset class="nt-rpf" ${e.alerts ? 'aria-describedby="rp-alerts-err"' : ''}><legend>Alerts to include</legend>
-      <div class="nt-rpgrid">${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-rpalert="${k}" ${rp.alerts.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}</div>
-      ${err('alerts')}</fieldset>
-    <fieldset class="nt-rpf" ${e.scope ? 'aria-describedby="rp-scope-err"' : ''}><legend>Vessels and regions</legend>
-      <div class="nt-rpscope">${[['all', 'All vessels and regions'], ['vessels', 'Specific vessels'], ['regions', 'Specific regions']].map(([k, l]) => `<label class="nt-opt"><input type="radio" name="rp-scope" value="${k}" ${rp.scope === k ? 'checked' : ''}>${l}</label>`).join('')}</div>
-      ${rp.scope === 'vessels' ? `<p class="nt-help">Threshold alerts belong to regions, so a vessel report lists entry and exit alerts only.</p>${rpPicker(VESSELS.slice().sort(), rp.vessels, 'vessels')}` : ''}
-      ${rp.scope === 'regions' ? rpPicker(REGIONS.slice().sort(), rp.regions, 'regions') : ''}
-      ${err('scope')}</fieldset>
+    <div class="nt-rpcols">
+      <fieldset class="nt-rpf nt-rpcol"><legend class="nt-rph">Period</legend>
+        ${seg('rp-kind', rp.kind, [['daily', 'Daily report'], ['weekly', 'Weekly report']], 'Report type')}
+        <div class="nt-rpcalwrap">
+          ${rpMonth()}
+          <div class="nt-rpcovers" aria-live="polite"><span class="nt-muted">${weekly ? 'Covers 7 days' : 'Covers 1 day'}</span><span class="nt-rpsel">${period}</span></div>
+        </div>
+        <p class="nt-help">${weekly ? 'Pick the last day. The report covers that day and the 6 days before it.' : 'Pick the day to report on.'}</p>
+      </fieldset>
+      <div class="nt-rpcol">
+        <fieldset class="nt-rpf" ${e.alerts ? 'aria-describedby="rp-alerts-err"' : ''}>
+          <legend class="nt-rph">Alerts</legend>
+          <div class="nt-rphead"><span class="nt-muted">${rp.alerts.size} of ${ALL_TYPES().size} selected</span><button type="button" class="nt-link" id="rp-allalerts">${allOn ? 'Clear all' : 'Select all'}</button></div>
+          <div class="nt-rplistbox">${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-rpalert="${k}" ${rp.alerts.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}</div>
+          ${err('alerts')}</fieldset>
+        <fieldset class="nt-rpf" ${e.scope ? 'aria-describedby="rp-scope-err"' : ''}>
+          <legend class="nt-rph">Vessels and regions</legend>
+          ${seg('rp-scope', rp.scope, [['all', 'All'], ['vessels', 'Vessels'], ['regions', 'Regions']], 'Vessels and regions')}
+          ${rp.scope === 'all' ? '<p class="nt-help">Every vessel and region in your portfolios. Choose Vessels or Regions to narrow the report.</p>' : ''}
+          ${rp.scope === 'vessels' ? `<p class="nt-help">Vessel reports list entry and exit alerts only. Threshold alerts belong to regions.</p>${rpPicker(VESSELS.slice().sort(), rp.vessels, 'vessels')}` : ''}
+          ${rp.scope === 'regions' ? rpPicker(REGIONS.slice().sort(), rp.regions, 'regions') : ''}
+          ${err('scope')}</fieldset>
+      </div>
+    </div>
     ${err('gen')}
-    <div class="nt-rpsum" role="status">${icon('FileText')}<span><strong>${n} notification${n === 1 ? '' : 's'}</strong> will be included · <span class="nt-wire">${rpFile()}</span></span></div>
+    <div class="nt-rpsum" role="status">${icon('FileText')}<span class="nt-rpsum-t"><span><strong>${n} notification${n === 1 ? '' : 's'}</strong> will be included</span><span class="nt-wire">${rpFile()}</span></span></div>
   </div>`;
 }
 let rpModal = null;
@@ -527,7 +562,7 @@ function rpPaint(focusSel) {
   const body = rpModal ? rpModal.query('.rw-modal-body') : null;
   if (!body) return;
   const active = document.activeElement, keep = focusSel || (active && active.id ? '#' + active.id : null), pos = active && active.selectionStart;
-  body.innerHTML = rpBody(); rpWire(body);
+  const top = body.scrollTop; body.innerHTML = rpBody(); rpWire(body); body.scrollTop = top;
   const el = keep && body.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
 }
 function rpWire(body) {
@@ -543,6 +578,7 @@ function rpWire(body) {
     rp.focus = next; rp.view = next.slice(0, 7); rpPaint(`[data-rpday="${next}"]`);
   };
   body.querySelectorAll('[data-rpalert]').forEach(i => i.onchange = () => { const k = i.dataset.rpalert; i.checked ? rp.alerts.add(k) : rp.alerts.delete(k); delete rp.errors.alerts; rpPaint(`[data-rpalert="${k}"]`); });
+  const aa = body.querySelector('#rp-allalerts'); if (aa) aa.onclick = () => { rp.alerts = rp.alerts.size === ALL_TYPES().size ? new Set() : ALL_TYPES(); delete rp.errors.alerts; rpPaint('#rp-allalerts'); };
   body.querySelectorAll('[name="rp-scope"]').forEach(r => r.onchange = () => { rp.scope = r.value; rp.q = ''; delete rp.errors.scope; rpPaint(`[name="rp-scope"][value="${r.value}"]`); });
   const set = rp.scope === 'vessels' ? rp.vessels : rp.regions;
   const q = body.querySelector('#rp-q'); if (q) q.oninput = () => { rp.q = q.value; rpPaint('#rp-q'); };
@@ -599,7 +635,7 @@ function toast(msg) {
 function openReport() {
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
   rpModal = RWModal.open({
-    size:'md', title:'Generate notification report', subtitle:'An Excel file downloads when the report is ready.',
+    size:'lg', title:'Generate notification report', subtitle:'An Excel file downloads when the report is ready.',
     body: rpBody(),
     footer:[
       { label:'Cancel', variant:'secondary', closeOnClick:true },
