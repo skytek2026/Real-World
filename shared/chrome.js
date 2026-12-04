@@ -371,7 +371,7 @@ function Topbar() {
         }).join('')}
       </div>
       <div class="px-4 py-3 border-t border-ink-100 bg-ink-50/60 text-center">
-        <button class="text-xs font-medium text-brand-700 hover:underline">View all activity</button>
+        <button class="text-xs font-medium text-brand-700 hover:underline">View all notifications</button>
       </div>
     </div>
     <div id="user-pop" class="hidden fixed top-14 right-2 w-56 bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden pop-enter" style="z-index:9999">
