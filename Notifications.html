@@ -146,14 +146,16 @@
   .nt-link{background:none;border:0;padding:2px 0;font:inherit;font-size:12px;font-weight:600;color:#0f6aa0;cursor:pointer}
   .nt-link:hover{text-decoration:underline}
   .nt-link:focus-visible{outline:2px solid #1a92d1;outline-offset:2px;border-radius:3px}
-  .nt-seg{display:flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;width:max-content}
-  .nt-rpseg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;border-radius:10px}
-  .nt-segbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:9999px;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer;white-space:nowrap}
-  .nt-rpseg .nt-segbtn{border-radius:7px;padding:0 8px}
-  .nt-segbtn:not(.is-on):hover{color:#111827;background:rgba(255,255,255,.6)}
+  /* DS pill tabs with the sliding pill (same as Reports and other tabbed pages) */
+  .nt-seg{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;width:max-content;max-width:100%}
+  .nt-segbtn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:9999px;font-size:14px;font-weight:600;line-height:20px;color:#6b7280;cursor:pointer;white-space:nowrap;transition:color 140ms ease}
+  .nt-segbtn:hover{color:#111827}
+  .nt-segbtn.is-on{color:#fff}
   .nt-segbtn input{position:absolute;opacity:0;pointer-events:none}
-  .nt-segbtn.is-on{background:#1a92d1;color:#fff}
   .nt-segbtn:has(input:focus-visible){box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-seg .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;background:var(--brand-600,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .nt-seg .ds-tab-pill.is-init{transition:none}
+  @media (prefers-reduced-motion:reduce){ .nt-seg .ds-tab-pill{transition:none} }
   .nt-rpcalwrap{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
   .nt-rpcal{width:100%}
   .nt-rpcal .ds-datepicker-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -187,6 +189,7 @@
   html[data-theme="dark"] .rw-modal-btn--secondary:hover:not(:disabled){background:#1e293b;border-color:#475569}
   html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
   html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
+  html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{color:#e7ecf4}
   html[data-theme="dark"] .nt-secbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .nt-secbtn:hover{background:#1e293b}
   html[data-theme="dark"] .nt-secbtn svg{color:#9ca3af}
@@ -196,7 +199,6 @@
   html[data-theme="dark"] .nt-rpcovers{background:#15233c;border-color:#2a374d}
   html[data-theme="dark"] .nt-link{color:#8ec5fd}
   html[data-theme="dark"] .nt-rpsum .nt-wire{color:#9ca3af}
-  html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{background:#1e293b;color:#e7ecf4}
   html[data-theme="dark"] .nt-seg{background:#0b1220;border-color:#2a374d}
   html[data-theme="dark"] .nt-rpsum,html[data-theme="dark"] .nt-rppick{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
   html[data-theme="dark"] .nt-help,html[data-theme="dark"] .nt-muted{color:#9ca3af}
@@ -537,7 +539,7 @@ function rpBody() {
   const e = rp.errors, n = rpRows().length, weekly = rp.kind === 'weekly', allOn = rp.alerts.size === ALL_TYPES().size;
   const err = k => e[k] ? `<p class="nt-err" id="rp-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
   const period = weekly ? rangeLabel(weekStart(), rp.day) : new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
-  const seg = (name, cur, opts, label) => `<div class="nt-seg nt-rpseg" role="radiogroup" aria-label="${label}" style="--n:${opts.length}">${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+  const seg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
   return `<div class="nt-rp">
     <div class="nt-rpcols">
       <fieldset class="nt-rpf nt-rpcol"><legend class="nt-rph">Period</legend>
@@ -568,11 +570,26 @@ function rpBody() {
   </div>`;
 }
 let rpModal = null;
+/* Sliding pill: remember where each pill was, re-render, then glide from there to the selected tab */
+function rpPillState(body) {
+  const m = {}; body.querySelectorAll('.nt-seg[data-seg]').forEach(g => { const p = g.querySelector('.ds-tab-pill'); m[g.dataset.seg] = { x: p.style.transform, w: p.style.width }; }); return m;
+}
+function rpPlacePills(body, prev) {
+  body.querySelectorAll('.nt-seg[data-seg]').forEach(g => {
+    const p = g.querySelector('.ds-tab-pill'), on = g.querySelector('.nt-segbtn.is-on'); if (!p || !on) return;
+    const to = { x: `translateX(${on.offsetLeft}px)`, w: on.offsetWidth + 'px' }, from = prev && prev[g.dataset.seg];
+    p.classList.add('is-init');
+    if (from && from.w && (from.x !== to.x || from.w !== to.w)) {
+      p.style.transform = from.x; p.style.width = from.w; void p.offsetWidth;
+      p.classList.remove('is-init'); p.style.transform = to.x; p.style.width = to.w;
+    } else { p.style.transform = to.x; p.style.width = to.w; void p.offsetWidth; p.classList.remove('is-init'); }
+  });
+}
 function rpPaint(focusSel) {
   const body = rpModal ? rpModal.query('.rw-modal-body') : null;
   if (!body) return;
   const active = document.activeElement, keep = focusSel || (active && active.id ? '#' + active.id : null), pos = active && active.selectionStart;
-  const top = body.scrollTop; body.innerHTML = rpBody(); rpWire(body); body.scrollTop = top;
+  const top = body.scrollTop, prev = rpPillState(body); body.innerHTML = rpBody(); rpWire(body); body.scrollTop = top; rpPlacePills(body, prev);
   const el = keep && body.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
 }
 function rpWire(body) {
@@ -662,7 +679,7 @@ function openReport() {
       { label:'Generate report', variant:'primary', onClick: m => { rpGenerate(m.query('.rw-modal-btn--primary')); return false; } },
     ],
     initialFocus:'[name="rp-kind"]:checked',
-    onOpen: m => { rpModal = m; rpWire(m.query('.rw-modal-body')); },
+    onOpen: m => { rpModal = m; const b = m.query('.rw-modal-body'); rpWire(b); rpPlacePills(b); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(b)); },
   });
 }
 
