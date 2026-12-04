@@ -382,13 +382,16 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "showSparklines": true
 }/*EDITMODE-END*/;
 </script>
-<script src="shared/lucide-local.js?v=3"></script>
-<script src="shared/chrome.js?v=53"></script>
+<script src="shared/lucide-local.js?v=4"></script>
+<script src="shared/chrome.js?v=54"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script src="shared/report-builder.js?v=13"></script>
 <script src="modals/CreateReportModal.js"></script>
 <script src="shared/report-catalog.js?v=2"></script>
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
+<script src="shared/notif-reports.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -1175,6 +1178,7 @@ const STAR_ICO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentC
 const DEV_TITLES = ['Portfolio Executive Risk Report','Individual Vessel Underwriting Report','Fleet Intelligence Report','Portfolio / Fleet Casualty Report','Regional Exposure & Aggregation Report'];
 const PLUS_ICO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
 const REPORT_TYPE_NAMES = [
+  'Notification Report',
   'Portfolio Exception Report',
   'Portfolio Audit for Sanctions',
   'Portfolio Risk Score Report',
@@ -1203,6 +1207,8 @@ const TONE_BADGE = {
   green: { bg:'#f0fdf4', bd:'#dcfce7', fg:'#15803d' },
 };
 const SAMPLE_TYPE_COLORS = {
+  /* Saved from Notifications (Generate report) */
+  'Notification Report':                            TONE_BADGE.blue,
   /* 1 — Portfolio & Underwriting (violet) */
   'Portfolio Executive Risk Report':                TONE_BADGE.violet,
   'Portfolio Exception Report':                     TONE_BADGE.violet,
@@ -1236,7 +1242,19 @@ const REPORT_GROUPS = [
   { name:'Market Intelligence',                 types:['Global Fleet & Market Intelligence Report','Peer & Prospect Analysis Report'] },
 ];
 let sampleQuery = '';
-let sampleType = 'All';
+let sampleType = (location.hash === '#notification-reports') ? 'Notification Report' : 'All';
+/* Notification reports saved from Notifications.html (shared/notif-reports.js) */
+const NR_ICO = {
+  trash:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  bell:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>',
+};
+function notifReportRows() {
+  return (window.NotifReports ? NotifReports.list() : []).map(r => ({
+    title: r.title, type: 'Notification Report', nr: r.id, updated: r.created,
+    desc: `${r.count} notifications · ${(r.alerts || []).join(', ')} · ${r.scope}`,
+    tags: [r.kind === 'daily' ? 'Daily' : 'Weekly', r.scopeKind === 'all' || !r.scopeKind ? 'All vessels and regions' : (r.scopeKind === 'vessels' ? 'Vessels: ' : 'Regions: ') + r.scope, `${r.count} notification${r.count === 1 ? '' : 's'}`],
+  }));
+}
 let sampleSort = { key:'created', dir:'desc' };
 let sampleView = window.__openComp ? 'comp' : 'list';
 
@@ -1280,7 +1298,8 @@ function wireSampleViewTabs() {
 function sampleTabContent() {
   const q = sampleQuery.trim().toLowerCase();
   const types = ['All'].concat(REPORT_TYPE_NAMES);
-  const rows = SAMPLE_REPORTS
+  const ALL_REPORTS = notifReportRows().concat(SAMPLE_REPORTS);
+  const rows = ALL_REPORTS
     .filter(r => sampleType === 'All' || r.type === sampleType)
     .filter(r => !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.tags.join(' ').toLowerCase().includes(q));
   const starred = r => DEV_TITLES.includes(r.title) ? 0 : 1;
@@ -1300,13 +1319,14 @@ function sampleTabContent() {
   const rowBtn = (icon, label, href) => href ? `
     <a href="${href}" class="fleet-act-btn" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;cursor:pointer;font-family:inherit;text-decoration:none;transition:background .15s,border-color .15s;" title="${label}" aria-label="${label}">${icon}</a>` : `
     <button class="fleet-act-btn" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;" title="${label}" aria-label="${label}">${icon}</button>`;
+  const nrBtn = (icon, label, attr, r) => `<button type="button" class="fleet-act-btn" ${attr}="${r.nr}" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;" title="${label}" aria-label="${label}: ${r.title.replace(/"/g, '&quot;')}">${icon}</button>`;
   const row = (r) => {
     const c = SAMPLE_TYPE_COLORS[r.type] || SAMPLE_TYPE_COLORS['Regional Exposure & Aggregation Report'];
     return `
     <tr class="fleet-row" style="border-bottom:1px solid #f3f4f6;">
       <td class="fleet-cell sample-title-cell" data-label="Report" style="padding:16px 20px;vertical-align:top;">
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">${FLEET_ICONS.doc}<span style="font-size:14px;font-weight:600;color:#111827;white-space:nowrap;">${r.title}</span>${DEV_TITLES.includes(r.title) ? `<span class="sample-star" title="Selected for development" aria-label="Selected for development">${STAR_ICO}</span>` : ''}</div>
+          <div style="display:flex;align-items:center;gap:8px;">${r.nr ? NR_ICO.bell : FLEET_ICONS.doc}<span style="font-size:14px;font-weight:600;color:#111827;white-space:nowrap;">${r.title}</span>${DEV_TITLES.includes(r.title) ? `<span class="sample-star" title="Selected for development" aria-label="Selected for development">${STAR_ICO}</span>` : ''}</div>
           <div style="display:flex;flex-wrap:wrap;gap:4px;">
             ${r.tags.map(t => `<span style="padding:4px 8px;background:#f3f4f6;border-radius:8px;font-size:12px;font-weight:500;color:#4b5563;white-space:nowrap;">${t}</span>`).join('')}
           </div>
@@ -1315,10 +1335,11 @@ function sampleTabContent() {
       <td class="fleet-cell" data-label="Type" style="padding:16px 16px;vertical-align:top;">
         <span style="display:inline-block;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600;background:${c.bg};border:1px solid ${c.bd};color:${c.fg};line-height:1.35;text-wrap:balance;">${r.type}</span>
       </td>
-      <td class="fleet-cell" data-label="Created" style="padding:16px 16px;vertical-align:top;color:#4b5563;white-space:nowrap;">${r.updated}</td>
+      <td class="fleet-cell" data-label="Created" style="padding:16px 16px;vertical-align:top;color:#4b5563;white-space:nowrap;"${r.nr ? ` title="${r.updated}"` : ''}>${String(r.updated).slice(0, 10)}</td>
       <td class="fleet-cell fleet-actions-cell" data-label="Actions" style="padding:16px 20px;vertical-align:top;text-align:right;white-space:nowrap;">
         <div style="display:inline-flex;align-items:center;gap:4px;">${r.status === 'generating'
           ? '<span class="sample-gen"><svg class="sample-gen-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 7.38 16.75"/><path d="M12 6v6l4 2"/><path d="M2.5 8.875a10 10 0 0 0-.5 3"/><path d="M2.83 16a10 10 0 0 0 2.43 3.4"/><path d="M4.636 5.235a10 10 0 0 1 .891-.857"/><path d="M8.644 21.42a10 10 0 0 0 7.631-.38"/></svg>Pending</span>'
+          : r.nr ? nrBtn(FLEET_ICONS.dl, 'Download Excel', 'data-nrdl', r) + nrBtn(NR_ICO.trash, 'Delete report', 'data-nrdel', r)
           : rowBtn(FLEET_ICONS.eye,'Preview',r.href) + rowBtn(FLEET_ICONS.dl,'Download PDF')}</div>
       </td>
     </tr>`;
@@ -1334,7 +1355,7 @@ function sampleTabContent() {
       <select id="sample-type" class="ds-input ds-select" aria-label="Filter by report type" style="width:auto;min-width:210px;flex-shrink:0;">
         ${types.map(t => `<option value="${t}" ${sampleType === t ? 'selected' : ''}>${t === 'All' ? 'All report types' : t}</option>`).join('')}
       </select>
-      <span style="font-size:12px;color:#6b7280;white-space:nowrap;margin-left:auto;">${rows.length} of ${SAMPLE_REPORTS.length}</span>
+      <span style="font-size:12px;color:#6b7280;white-space:nowrap;margin-left:auto;">${rows.length} of ${ALL_REPORTS.length}</span>
     </div>
     <div style="flex:1;overflow:auto;" class="scroll-thin">
       <table class="fleet-table" style="width:100%;border-collapse:collapse;font-size:14px;">
@@ -1345,7 +1366,7 @@ function sampleTabContent() {
           ${sortTh('Created','created')}
           <th style="text-align:right;padding:12px 20px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Actions</th>
         </tr></thead>
-        <tbody>${rows.length ? body : `<tr><td colspan="4" style="padding:48px;text-align:center;color:#6b7280;font-size:14px;">No reports match your search.</td></tr>`}</tbody>
+        <tbody>${rows.length ? body : `<tr><td colspan="4" style="padding:48px;text-align:center;color:#6b7280;font-size:14px;">${sampleType === 'Notification Report' && !q ? 'No notification reports yet. Generate one from <a href="Notifications.html" style="color:var(--brand-600,#2563eb);font-weight:600">Notifications</a> and it will be saved here.' : 'No reports match your search.'}</td></tr>`}</tbody>
       </table>
     </div>
   </div>`;
@@ -1393,6 +1414,17 @@ function wireSampleTab() {
   }; });
   const typeSel = document.getElementById('sample-type');
   if (typeSel) typeSel.onchange = () => { sampleType = typeSel.value; rerenderSampleTab(false); };
+  document.querySelectorAll('[data-nrdl]').forEach(b => { b.onclick = () => {
+    const r = NotifReports.get(b.dataset.nrdl);
+    if (r && NotifReports.download(r.id)) showReportToast(`${r.file} downloaded`);
+  }; });
+  document.querySelectorAll('[data-nrdel]').forEach(b => { b.onclick = async () => {
+    const r = NotifReports.get(b.dataset.nrdel); if (!r) return;
+    const ok = window.RWModal ? await RWModal.confirm({ title:'Delete report?', message:`${r.title} will be removed from My Reports. You can generate it again from Notifications.`, confirmLabel:'Delete report', danger:true }) : true;
+    if (!ok) return;
+    NotifReports.remove(r.id); rerenderSampleTab(false); showReportToast('Report deleted');
+    const s = document.getElementById('sample-search'); if (s) s.focus();
+  }; });
 }
 
 function competitorTabContent() {

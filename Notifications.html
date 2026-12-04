@@ -127,6 +127,12 @@
 
   /* Generate report */
   .nt-genbtn{height:36px;gap:6px}
+  .nt-headacts{display:flex;align-items:center;gap:8px}
+  .nt-secbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font-size:13px;font-weight:600;text-decoration:none}
+  .nt-secbtn:hover{background:#f3f4f6}
+  .nt-secbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-secbtn svg{width:16px;height:16px;color:#4b5563}
+  .nt-toast a{color:#8ec5fd;font-weight:600;margin-left:6px;text-decoration:underline}
   .nt-genbtn svg{width:16px;height:16px}
   .nt-rp{display:flex;flex-direction:column;gap:20px}
   .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
@@ -176,11 +182,14 @@
   .nt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#111827;color:#fff;font-size:13px;box-shadow:0 10px 30px -8px rgba(15,23,42,.4);transition:opacity .3s}
   .nt-toast svg{width:16px;height:16px;color:#4ade80}
   .nt-toast.is-out{opacity:0}
-  @media (max-width:767px){ .nt-rpcols{grid-template-columns:1fr;gap:20px} .nt-rpcol + .nt-rpcol{padding-left:0;border-left:0;margin-left:0;padding-top:20px;border-top:1px solid #e5e7eb} .nt-head .nt-genbtn{width:100%;justify-content:center} }
+  @media (max-width:767px){ .nt-rpcols{grid-template-columns:1fr;gap:20px} .nt-rpcol + .nt-rpcol{padding-left:0;border-left:0;margin-left:0;padding-top:20px;border-top:1px solid #e5e7eb} .nt-headacts{width:100%} .nt-headacts > *{flex:1;justify-content:center} }
   html[data-theme="dark"] .rw-modal-overlay{--rw-modal-surface:#161f2e;--rw-modal-border:#2a374d;--rw-modal-text:#e7ecf4;--rw-modal-text-muted:#9ca3af;--rw-modal-close-bg:#2a374d;--rw-modal-close-bg-hover:#334155}
   html[data-theme="dark"] .rw-modal-btn--secondary:hover:not(:disabled){background:#1e293b;border-color:#475569}
   html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
   html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
+  html[data-theme="dark"] .nt-secbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-secbtn:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-secbtn svg{color:#9ca3af}
   html[data-theme="dark"] .nt-rph,html[data-theme="dark"] .nt-rpsel{color:#e7ecf4}
   html[data-theme="dark"] .nt-rpcol + .nt-rpcol{border-color:#2a374d}
   html[data-theme="dark"] .nt-rpcalwrap,html[data-theme="dark"] .nt-rplistbox{border-color:#2a374d}
@@ -246,8 +255,9 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <link rel="stylesheet" href="components/rw-modal.css" />
 <script src="components/rw-modal.js"></script>
 <script src="shared/pagination.js"></script>
-<script src="shared/lucide-local.js?v=3"></script>
-<script src="shared/chrome.js?v=53"></script>
+<script src="shared/lucide-local.js?v=4"></script>
+<script src="shared/chrome.js?v=54"></script>
+<script src="shared/notif-reports.js?v=1"></script>
 <script>
 /* All notifications: Asset Count Threshold, Region Aggregation Threshold, Entry Alert, Exit Alert.
    Sample data (last 30 days); filter by date range and type, search, sort, page. */
@@ -259,7 +269,7 @@ function icon(name) {
   return `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')} aria-hidden="true">${kids.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('')}</${tag}>`;
 }
 const TYPES = {
-  count: { label:'Asset Count Threshold',        icon:'Boxes',      cls:'t-count' },
+  count: { label:'Asset Count Threshold',        icon:'CirclePile', cls:'t-count' },
   aggr:  { label:'Region Aggregation Threshold', icon:'BarChart3',  cls:'t-aggr' },
   entry: { label:'Entry Alert',                  icon:'ArrowRight', cls:'t-entry' },
   exit:  { label:'Exit Alert',                   icon:'ArrowLeft',  cls:'t-exit' },
@@ -620,17 +630,27 @@ async function rpGenerate(btn) {
     s2['!autofilter'] = { ref:`A1:I${body.length + 1}` };
     X.utils.book_append_sheet(wb, s1, 'Summary'); X.utils.book_append_sheet(wb, s2, 'Notifications');
     X.writeFile(wb, rpFile());
-    document.getElementById('nt-live').textContent = `${rpFile()} downloaded with ${list.length} notifications.`;
+    const periodText = rp.kind === 'daily' ? new Date(to + 'T12:00:00').toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(from, to);
+    window.NotifReports && NotifReports.add({
+      file: rpFile(), title: `Notification Report — ${rp.kind === 'daily' ? 'Daily' : 'Weekly'}, ${periodText}`,
+      kind: rp.kind, from, to, period: periodText, alerts: [...rp.alerts].map(k => TYPES[k].label),
+      scope: rp.scope === 'all' ? 'All vessels and regions' : rp.scope === 'vessels' ? [...rp.vessels].join(', ') : [...rp.regions].join(', '),
+      scopeKind: rp.scope, count: list.length, by: 'Paul Kiernan',
+      created: `${isoDay(gen)} ${pad(gen.getHours())}:${pad(gen.getMinutes())}`,
+      data: X.write(wb, { bookType:'xlsx', type:'base64' }),
+    });
+    document.getElementById('nt-live').textContent = `${rpFile()} downloaded with ${list.length} notifications and saved to My Reports.`;
     rpModal && rpModal.close();
-    toast(`${rpFile()} downloaded`);
+    toast(`${rpFile()} downloaded and saved to My Reports`, { href:'Reports.html#notification-reports', label:'View' });
   } catch (err) {
     btn.disabled = false; btn.textContent = label;
     rp.errors.gen = 'The report couldn’t be generated. Check your connection and try again.'; rpPaint(); document.getElementById('nt-live').textContent = rp.errors.gen;
   }
 }
-function toast(msg) {
-  const t = document.createElement('div'); t.className = 'nt-toast'; t.setAttribute('role', 'status'); t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>`;
-  document.body.appendChild(t); setTimeout(() => t.classList.add('is-out'), 3200); setTimeout(() => t.remove(), 3600);
+function toast(msg, link) {
+  const t = document.createElement('div'); t.className = 'nt-toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>${link ? `<a href="${link.href}">${esc(link.label)}</a>` : ''}`;
+  document.body.appendChild(t); setTimeout(() => t.classList.add('is-out'), link ? 6000 : 3200); setTimeout(() => t.remove(), link ? 6400 : 3600);
 }
 function openReport() {
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
@@ -655,7 +675,8 @@ window.render = function () {
         <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
           <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1>
             <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div>
-            <button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div>
+            <div class="nt-headacts"><a class="nt-secbtn" href="Reports.html#notification-reports">${icon('FileText')}Saved reports</a>
+            <button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>

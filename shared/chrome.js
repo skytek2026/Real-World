@@ -201,7 +201,7 @@ const LUCIDE_NAMES = {
   compass:'Compass', maximize:'Maximize2', minimize:'Minimize2', alertTri:'AlertTriangle', lifeBuoy:'LifeBuoy',
   radio:'RadioTower', check:'Check', cargo:'Container', tag:'Tag',
   clipboard:'Clipboard', users:'Users', leaf:'Leaf', fileText:'FileText', clock:'Clock',
-  office:'Building2', upload:'Upload', network:'Network', boxes:'Boxes', arrowRight:'ArrowRight', arrowLeft:'ArrowLeft',
+  office:'Building2', upload:'Upload', network:'Network', boxes:'Boxes', circlePile:'CirclePile', arrowRight:'ArrowRight', arrowLeft:'ArrowLeft',
 };
 const LUCIDE_SIZES = {
   ship:'h-10 w-10', building2:'h-10 w-10', plane2:'h-10 w-10', bolt2:'h-10 w-10',
@@ -262,11 +262,11 @@ const PROFILE_LINKS = [
 
 /* Notification types: Asset Count Threshold, Region Aggregation Threshold, Entry Alert, Exit Alert (sample items) */
 const NOTIFS = [
-  { t:'Asset Count Threshold',        sub:'Strait of Hormuz — 52 assets in the region, above your threshold of 50', time:'12m', tone:'rose',  icon:'boxes' },
+  { t:'Asset Count Threshold',        sub:'Strait of Hormuz — 52 assets in the region, above your threshold of 50', time:'12m', tone:'rose',  icon:'circlePile' },
   { t:'Region Aggregation Threshold', sub:'Black Sea West — aggregated exposure $1.28bn, above your $1.2bn threshold', time:'1h', tone:'amber', icon:'chart' },
   { t:'Entry Alert',                  sub:'MINOAN DIGNITY entered Northern Gulf',                                       time:'3h', tone:'brand', icon:'arrowRight' },
   { t:'Exit Alert',                   sub:'GAS HUSKY left Black Sea West',                                              time:'1d', tone:'ink',   icon:'arrowLeft' },
-  { t:'Asset Count Threshold',        sub:'Singapore Strait — 214 assets in the region, above your threshold of 200', time:'1d', tone:'rose',  icon:'boxes' },
+  { t:'Asset Count Threshold',        sub:'Singapore Strait — 214 assets in the region, above your threshold of 200', time:'1d', tone:'rose',  icon:'circlePile' },
   { t:'Region Aggregation Threshold', sub:'Gulf of Mexico — aggregated exposure $3.4bn, above your $3bn threshold',    time:'2d', tone:'amber', icon:'chart' },
   { t:'Entry Alert',                  sub:'CHEM HELEN entered Bosphorus Approach',                                      time:'2d', tone:'brand', icon:'arrowRight' },
   { t:'Exit Alert',                   sub:'CONTSHIP ACE left Singapore Strait',                                         time:'3d', tone:'ink',   icon:'arrowLeft' },
