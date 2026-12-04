@@ -124,6 +124,46 @@
   .nt-btn-sm{height:32px}
   .ds-pagination-wrap{border-top:1px solid #e5e7eb}
   .nt-mnext{display:none}   /* phones show one month, so its own next-month arrow */
+
+  /* Generate report */
+  .nt-genbtn{height:36px;gap:6px}
+  .nt-genbtn svg{width:16px;height:16px}
+  .nt-rp{display:flex;flex-direction:column;gap:18px}
+  .nt-rpf{border:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .nt-rpf > legend{font-size:13px;font-weight:600;color:#111827;padding:0;margin-bottom:6px}
+  .nt-help{font-size:12px;line-height:18px;color:#4b5563}
+  .nt-muted{font-size:12px;color:#4b5563}
+  .nt-seg{display:flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;width:max-content}
+  .nt-segbtn{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:9999px;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer}
+  .nt-segbtn input{position:absolute;opacity:0;pointer-events:none}
+  .nt-segbtn.is-on{background:#1a92d1;color:#fff}
+  .nt-segbtn:has(input:focus-visible){box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-rpsel{cursor:default}
+  .nt-rpcal{border:1px solid #e5e7eb;border-radius:10px;width:max-content}
+  .nt-rpgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .nt-rpscope{display:flex;flex-wrap:wrap;gap:2px 12px}
+  .nt-rpscope .nt-opt input{accent-color:#1485c5}
+  .nt-rppick{border:1px solid #e5e7eb;border-radius:10px;padding:8px}
+  .nt-rppick-top{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+  .nt-rpsearch{flex:1;max-width:none}
+  .nt-rplist{max-height:168px;overflow-y:auto}
+  .nt-rpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6}
+  .nt-rpchip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 10px;border:1px solid #b8ddf5;border-radius:9999px;background:#eff8fd;color:#0f6aa0;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .nt-rpchip svg{width:12px;height:12px}
+  .nt-rpchip:hover{background:#dceffb}
+  .nt-err{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:18px;color:#B91C1C;font-weight:500}
+  .nt-err svg{width:14px;height:14px;flex-shrink:0;margin-top:2px}
+  .nt-rpsum{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;font-size:13px;color:#111827}
+  .nt-rpsum svg{width:16px;height:16px;color:#0f6aa0;flex-shrink:0;margin-top:2px}
+  .nt-rpsum .nt-wire{overflow-wrap:anywhere}
+  .nt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#111827;color:#fff;font-size:13px;box-shadow:0 10px 30px -8px rgba(15,23,42,.4);transition:opacity .3s}
+  .nt-toast svg{width:16px;height:16px;color:#4ade80}
+  .nt-toast.is-out{opacity:0}
+  @media (max-width:767px){ .nt-rpgrid{grid-template-columns:1fr} .nt-head .nt-genbtn{width:100%;justify-content:center} }
+  html[data-theme="dark"] .nt-rpf > legend{color:#e7ecf4}
+  html[data-theme="dark"] .nt-seg{background:#0b1220;border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpsum,html[data-theme="dark"] .nt-rppick,html[data-theme="dark"] .nt-rpcal{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-help,html[data-theme="dark"] .nt-muted{color:#9ca3af}
   @media (max-width:767px){
     .ds-date-range-wrap{flex-direction:column}
     .ds-date-presets{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #f3f4f6}
@@ -176,6 +216,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 </script>
 <link rel="stylesheet" href="shared/pagination.css" />
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
 <script src="shared/pagination.js"></script>
 <script src="shared/lucide-local.js?v=3"></script>
 <script src="shared/chrome.js?v=53"></script>
@@ -412,6 +454,162 @@ function wireTable() {
 }
 document.addEventListener('click', () => { if (st.open) { const was = st.open; st.open = null; paintFilters(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.open === 'types') { st.open = null; paintFilters('#nt-types-btn'); } });
+/* ══ Generate notification report (Excel) ══ */
+const XLSX_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((ok, no) => { const s = document.createElement('script'); s.src = XLSX_SRC; s.onload = () => ok(window.XLSX); s.onerror = () => no(new Error('Excel library could not load')); document.head.appendChild(s); });
+}
+const rp = { kind:'daily', day:today, view:today.slice(0, 7), focus:today, alerts:ALL_TYPES(), scope:'all', vessels:new Set(), regions:new Set(), q:'', errors:{} };
+const weekStart = () => rp.kind === 'weekly' ? addDays(rp.day, -6) : rp.day;   // weekly = the 7 days ending on the chosen day
+function rpRows() {
+  const from = weekStart(), to = rp.day;
+  return DATA.filter(n => n.day >= from && n.day <= to && rp.alerts.has(n.type) &&
+    (rp.scope === 'all' || (rp.scope === 'vessels' ? (n.type === 'entry' || n.type === 'exit') && rp.vessels.has(n.vessel) : rp.regions.has(n.region))))
+    .sort((a, b) => a.ts - b.ts);
+}
+const rpFile = () => `RealWorld-Notifications-${rp.kind === 'daily' ? `Daily-${rp.day}` : `Weekly-${weekStart()}-to-${rp.day}`}.xlsx`;
+function rpMonth() {
+  const [y, m] = rp.view.split('-').map(Number), startDow = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+  const name = new Date(y, m - 1, 1).toLocaleString('en-GB', { month:'long', year:'numeric' }), lo = weekStart(), hi = rp.day;
+  let cells = '';
+  for (let i = 0; i < startDow; i++) cells += '<span class="ds-datepicker-cell is-other-month" aria-hidden="true"></span>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${rp.view}-${String(d).padStart(2, '0')}`, dis = iso > today;
+    const cls = ['ds-datepicker-cell', iso === today ? 'is-today' : '', iso === lo ? 'is-range-start' : '', iso === hi ? 'is-range-end' : '', iso > lo && iso < hi ? 'is-in-range' : ''].join(' ');
+    cells += `<button type="button" class="${cls}" data-rpday="${iso}" tabindex="${iso === rp.focus ? 0 : -1}" ${dis ? 'disabled' : ''} aria-pressed="${iso >= lo && iso <= hi}" aria-label="${new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}${iso === today ? ', today' : ''}">${d}</button>`;
+  }
+  return `<div class="ds-datepicker nt-rpcal" role="group" aria-label="${name}">
+    <div class="ds-datepicker-head">
+      <span class="ds-datepicker-nav"><button type="button" data-rpnav="-1" aria-label="Previous month">${icon('ChevronRight').replace('<svg', '<svg class="nt-flip"')}</button></span>
+      <span class="ds-datepicker-month">${name}</span>
+      <span class="ds-datepicker-nav"><button type="button" data-rpnav="1" aria-label="Next month" ${monthAdd(rp.view, 1) > today.slice(0, 7) ? 'disabled' : ''}>${icon('ChevronRight')}</button></span>
+    </div>
+    <div class="ds-datepicker-grid">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(d => `<span class="dow" aria-hidden="true">${d}</span>`).join('')}${cells}</div></div>`;
+}
+function rpPicker(list, set, label) {
+  const q = rp.q.trim().toLowerCase(), opts = list.filter(x => !q || x.toLowerCase().includes(q));
+  return `<div class="nt-rppick">
+    <div class="nt-rppick-top"><div class="nt-search nt-rpsearch">${icon('Search')}<input type="search" id="rp-q" class="nt-input" placeholder="Search ${label}" aria-label="Search ${label}" value="${esc(rp.q)}"></div>
+      <span class="nt-muted" aria-live="polite">${set.size} selected</span></div>
+    <div class="nt-rplist scroll-thin" role="group" aria-label="${label}">${opts.length ? opts.map(x => `<label class="nt-opt"><input type="checkbox" data-rpitem="${esc(x)}" ${set.has(x) ? 'checked' : ''}>${esc(x)}</label>`).join('') : `<p class="nt-muted" style="padding:8px">No ${label} match “${esc(rp.q)}”.</p>`}</div>
+    ${set.size ? `<div class="nt-rpchips">${[...set].map(x => `<button type="button" class="nt-rpchip" data-rpremove="${esc(x)}" aria-label="Remove ${esc(x)}">${esc(x)}${icon('Minus')}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+function rpBody() {
+  const e = rp.errors, n = rpRows().length;
+  const err = k => e[k] ? `<p class="nt-err" id="rp-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
+  const period = rp.kind === 'daily' ? new Date(rp.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'short', year:'numeric' }) : rangeLabel(weekStart(), rp.day);
+  return `<div class="nt-rp">
+    <fieldset class="nt-rpf"><legend>Report type</legend>
+      <div class="nt-seg" role="radiogroup" aria-label="Report type">
+        <label class="nt-segbtn${rp.kind === 'daily' ? ' is-on' : ''}"><input type="radio" name="rp-kind" value="daily" ${rp.kind === 'daily' ? 'checked' : ''}>Daily report</label>
+        <label class="nt-segbtn${rp.kind === 'weekly' ? ' is-on' : ''}"><input type="radio" name="rp-kind" value="weekly" ${rp.kind === 'weekly' ? 'checked' : ''}>Weekly report</label>
+      </div></fieldset>
+    <fieldset class="nt-rpf"><legend>${rp.kind === 'daily' ? 'Day' : 'Week'}</legend>
+      <p class="nt-help">${rp.kind === 'daily' ? 'Pick the day to report on.' : 'Pick the last day of the week. The report covers that day and the 6 days before it.'}</p>
+      <div class="nt-rpdate"><span class="nt-drbtn nt-rpsel" aria-live="polite">${icon('Calendar')}<span>${period}</span></span></div>
+      ${rpMonth()}</fieldset>
+    <fieldset class="nt-rpf" ${e.alerts ? 'aria-describedby="rp-alerts-err"' : ''}><legend>Alerts to include</legend>
+      <div class="nt-rpgrid">${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-rpalert="${k}" ${rp.alerts.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}</div>
+      ${err('alerts')}</fieldset>
+    <fieldset class="nt-rpf" ${e.scope ? 'aria-describedby="rp-scope-err"' : ''}><legend>Vessels and regions</legend>
+      <div class="nt-rpscope">${[['all', 'All vessels and regions'], ['vessels', 'Specific vessels'], ['regions', 'Specific regions']].map(([k, l]) => `<label class="nt-opt"><input type="radio" name="rp-scope" value="${k}" ${rp.scope === k ? 'checked' : ''}>${l}</label>`).join('')}</div>
+      ${rp.scope === 'vessels' ? `<p class="nt-help">Threshold alerts belong to regions, so a vessel report lists entry and exit alerts only.</p>${rpPicker(VESSELS.slice().sort(), rp.vessels, 'vessels')}` : ''}
+      ${rp.scope === 'regions' ? rpPicker(REGIONS.slice().sort(), rp.regions, 'regions') : ''}
+      ${err('scope')}</fieldset>
+    ${err('gen')}
+    <div class="nt-rpsum" role="status">${icon('FileText')}<span><strong>${n} notification${n === 1 ? '' : 's'}</strong> will be included · <span class="nt-wire">${rpFile()}</span></span></div>
+  </div>`;
+}
+let rpModal = null;
+function rpPaint(focusSel) {
+  const body = rpModal ? rpModal.query('.rw-modal-body') : null;
+  if (!body) return;
+  const active = document.activeElement, keep = focusSel || (active && active.id ? '#' + active.id : null), pos = active && active.selectionStart;
+  body.innerHTML = rpBody(); rpWire(body);
+  const el = keep && body.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
+}
+function rpWire(body) {
+  body.querySelectorAll('[name="rp-kind"]').forEach(r => r.onchange = () => { rp.kind = r.value; if (rp.kind === 'weekly' && rp.day > today) rp.day = today; rpPaint(`[name="rp-kind"][value="${r.value}"]`); });
+  body.querySelectorAll('[data-rpnav]').forEach(b => b.onclick = () => { rp.view = monthAdd(rp.view, +b.dataset.rpnav); rpPaint(`[data-rpnav="${b.dataset.rpnav}"]`); });
+  body.querySelectorAll('[data-rpday]').forEach(c => c.onclick = () => { rp.day = c.dataset.rpday; rp.focus = rp.day; rpPaint(`[data-rpday="${rp.day}"]`); });
+  const grid = body.querySelector('.nt-rpcal'); if (grid) grid.onkeydown = e => {
+    const cell = e.target.closest('[data-rpday]'); if (!cell) return;
+    const step = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7 }[e.key]; if (!step && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    if (!step) { cell.click(); return; }
+    let next = addDays(cell.dataset.rpday, step); if (next > today) next = today;
+    rp.focus = next; rp.view = next.slice(0, 7); rpPaint(`[data-rpday="${next}"]`);
+  };
+  body.querySelectorAll('[data-rpalert]').forEach(i => i.onchange = () => { const k = i.dataset.rpalert; i.checked ? rp.alerts.add(k) : rp.alerts.delete(k); delete rp.errors.alerts; rpPaint(`[data-rpalert="${k}"]`); });
+  body.querySelectorAll('[name="rp-scope"]').forEach(r => r.onchange = () => { rp.scope = r.value; rp.q = ''; delete rp.errors.scope; rpPaint(`[name="rp-scope"][value="${r.value}"]`); });
+  const set = rp.scope === 'vessels' ? rp.vessels : rp.regions;
+  const q = body.querySelector('#rp-q'); if (q) q.oninput = () => { rp.q = q.value; rpPaint('#rp-q'); };
+  body.querySelectorAll('[data-rpitem]').forEach(i => i.onchange = () => { const v = i.dataset.rpitem; i.checked ? set.add(v) : set.delete(v); delete rp.errors.scope; rpPaint(`[data-rpitem="${CSS.escape(v)}"]`); });
+  body.querySelectorAll('[data-rpremove]').forEach(b => b.onclick = () => { set.delete(b.dataset.rpremove); rpPaint('#rp-q'); });
+}
+function rpValidate() {
+  const e = rp.errors = {};
+  if (!rp.alerts.size) e.alerts = 'Choose at least one alert type.';
+  if (rp.scope === 'vessels' && !rp.vessels.size) e.scope = 'Choose at least one vessel, or report on all vessels and regions.';
+  if (rp.scope === 'regions' && !rp.regions.size) e.scope = 'Choose at least one region, or report on all vessels and regions.';
+  if (rp.scope === 'vessels' && !rp.alerts.has('entry') && !rp.alerts.has('exit')) e.alerts = 'Vessel reports need Entry Alert or Exit Alert.';
+  return !Object.keys(e).length;
+}
+async function rpGenerate(btn) {
+  if (!rpValidate()) { rpPaint(rp.errors.alerts ? '[data-rpalert]' : '[name="rp-scope"]:checked'); document.getElementById('nt-live').textContent = Object.values(rp.errors).join(' '); return; }
+  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Generating…';
+  try {
+    const X = await loadXlsx(), list = rpRows(), from = weekStart(), to = rp.day, gen = new Date();
+    const scopeText = rp.scope === 'all' ? 'All vessels and regions' : rp.scope === 'vessels' ? 'Vessels: ' + [...rp.vessels].join(', ') : 'Regions: ' + [...rp.regions].join(', ');
+    const summary = [
+      ['Real World — Notifications report'], [],
+      ['Report', rp.kind === 'daily' ? 'Daily' : 'Weekly'],
+      ['Period', rp.kind === 'daily' ? from : `${from} to ${to}`],
+      ['Alerts included', [...rp.alerts].map(k => TYPES[k].label).join(', ')],
+      ['Scope', scopeText],
+      ['Generated', `${isoDay(gen)} ${pad(gen.getHours())}:${pad(gen.getMinutes())}`],
+      ['Generated by', 'Paul Kiernan'], [],
+      ['Alert type', 'Notifications'],
+      ...[...rp.alerts].map(k => [TYPES[k].label, list.filter(n => n.type === k).length]),
+      ['Total', list.length],
+    ];
+    const head = ['Created', 'Type', 'Notification', 'Vessel', 'Region', 'Assets', 'Asset threshold', 'Exposure ($bn)', 'Exposure threshold ($bn)'];
+    const body = list.map(n => [n.when, TYPES[n.type].label, plain(n), (n.type === 'entry' || n.type === 'exit') ? n.vessel : '', n.region,
+      n.type === 'count' ? n.count : '', n.type === 'count' ? n.thr : '', n.type === 'aggr' ? +n.value : '', n.type === 'aggr' ? n.bn : '']);
+    const wb = X.utils.book_new();
+    const s1 = X.utils.aoa_to_sheet(summary); s1['!cols'] = [{ wch:22 }, { wch:70 }];
+    const s2 = X.utils.aoa_to_sheet([head, ...body]); s2['!cols'] = [{ wch:17 }, { wch:28 }, { wch:72 }, { wch:20 }, { wch:20 }, { wch:8 }, { wch:15 }, { wch:14 }, { wch:22 }];
+    s2['!autofilter'] = { ref:`A1:I${body.length + 1}` };
+    X.utils.book_append_sheet(wb, s1, 'Summary'); X.utils.book_append_sheet(wb, s2, 'Notifications');
+    X.writeFile(wb, rpFile());
+    document.getElementById('nt-live').textContent = `${rpFile()} downloaded with ${list.length} notifications.`;
+    rpModal && rpModal.close();
+    toast(`${rpFile()} downloaded`);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = label;
+    rp.errors.gen = 'The report couldn’t be generated. Check your connection and try again.'; rpPaint(); document.getElementById('nt-live').textContent = rp.errors.gen;
+  }
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'nt-toast'; t.setAttribute('role', 'status'); t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>`;
+  document.body.appendChild(t); setTimeout(() => t.classList.add('is-out'), 3200); setTimeout(() => t.remove(), 3600);
+}
+function openReport() {
+  Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
+  rpModal = RWModal.open({
+    size:'md', title:'Generate notification report', subtitle:'An Excel file downloads when the report is ready.',
+    body: rpBody(),
+    footer:[
+      { label:'Cancel', variant:'secondary', closeOnClick:true },
+      { label:'Generate report', variant:'primary', onClick: m => { rpGenerate(m.query('.rw-modal-btn--primary')); return false; } },
+    ],
+    initialFocus:'[name="rp-kind"]:checked',
+    onOpen: m => { rpModal = m; rpWire(m.query('.rw-modal-body')); },
+  });
+}
+
 window.render = function () {
   document.getElementById('app').innerHTML = `
     ${SC.Sidebar()}
@@ -420,7 +618,8 @@ window.render = function () {
       <main id="main" class="flex-1 min-h-0 overflow-y-auto bg-gray-100">
         <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
           <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1>
-            <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div></div>
+            <p class="nt-sub">Asset count and region aggregation thresholds, and vessel entry and exit alerts for your regions.</p></div>
+            <button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>
@@ -431,6 +630,7 @@ window.render = function () {
     ${SC.TweaksPanel()}`;
   SC.wireChrome();
   paint(['filters']);
+  document.getElementById('nt-gen').onclick = openReport;
 };
 window.render();
 </script>
