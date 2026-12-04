@@ -266,6 +266,10 @@ const NOTIFS = [
   { t:'Region Aggregation Threshold', sub:'Black Sea West — aggregated exposure $1.28bn, above your $1.2bn threshold', time:'1h', tone:'amber', icon:'chart' },
   { t:'Entry Alert',                  sub:'MINOAN DIGNITY entered Northern Gulf',                                       time:'3h', tone:'brand', icon:'arrowRight' },
   { t:'Exit Alert',                   sub:'GAS HUSKY left Black Sea West',                                              time:'1d', tone:'ink',   icon:'arrowLeft' },
+  { t:'Asset Count Threshold',        sub:'Singapore Strait — 214 assets in the region, above your threshold of 200', time:'1d', tone:'rose',  icon:'boxes' },
+  { t:'Region Aggregation Threshold', sub:'Gulf of Mexico — aggregated exposure $3.4bn, above your $3bn threshold',    time:'2d', tone:'amber', icon:'chart' },
+  { t:'Entry Alert',                  sub:'CHEM HELEN entered Bosphorus Approach',                                      time:'2d', tone:'brand', icon:'arrowRight' },
+  { t:'Exit Alert',                   sub:'CONTSHIP ACE left Singapore Strait',                                         time:'3d', tone:'ink',   icon:'arrowLeft' },
 ];
 
 function toneClasses(tone) {
