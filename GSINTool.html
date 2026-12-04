@@ -1003,9 +1003,15 @@ function zoomToVessel(openPopup) {
 }
 
 /* Opening view: the whole world, centred in the space beside the My Analyses panel */
+let worldFitPending = false;
 function fitWorld(animate) {
   map.invalidateSize({ pan:false });
-  map.fitBounds([[-56, -168], [76, 192]], Object.assign(panelPad(), { animate:!!animate }));
+  const sz = map.getSize(), pad = panelPad();
+  /* The page can start in a frame with no size yet (e.g. while a preview opens); fitting then gives a
+     nonsense zoom, so wait until the map has a real size (the ResizeObserver below calls back in). */
+  if (sz.x - pad.paddingTopLeft[0] - pad.paddingBottomRight[0] < 120 || sz.y - 120 < 120) { worldFitPending = true; map.setView([25, 20], 2, { animate:false }); return; }
+  worldFitPending = false;
+  map.fitBounds([[-56, -168], [76, 192]], Object.assign(pad, { animate:!!animate }));
 }
 
 /* Screen-reader announcements */
@@ -1015,7 +1021,7 @@ function initMap() {
   map = L.map('gs-map', { center:[25, 20], zoom:2, minZoom:1.5, zoomSnap:.25, zoomControl:false, worldCopyJump:true });
   fitWorld(false);
   /* Keep Leaflet's idea of the map size current (preview device switch, sidebar, results table opening) */
-  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (map) map.invalidateSize({ pan:false }); }); ro.observe(document.getElementById('gs-map')); }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!map) return; if (worldFitPending) fitWorld(false); else map.invalidateSize({ pan:false }); }); ro.observe(document.getElementById('gs-map')); }
   regionLayer = L.layerGroup(); vesselLayer = L.layerGroup(); detailLayer = L.layerGroup(); productLayer = L.layerGroup();
   map.on('zoomend', () => { if (state.product) drawShapes(); });
   setTiles('light');
