@@ -121,6 +121,7 @@
   .ds-date-preset{text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 12px;font:inherit;font-size:12.5px;color:#374151;cursor:pointer}
   .ds-date-preset:hover{background:#f3f4f6;color:#111827}
   .ds-date-preset.is-active{background:#eff8fd;color:#0f6aa0;font-weight:600}
+  .nt-drnote{margin:auto 0 0;padding:10px 12px 2px;font-size:11.5px;line-height:16px;color:#6b7280;max-width:150px}
   .nt-drcal{display:flex;flex-direction:column}
   .nt-months{display:flex}
   .ds-datepicker{padding:12px;font-size:12.5px}
@@ -296,6 +297,7 @@
   html[data-theme="dark"] .nt-opt,html[data-theme="dark"] .ds-datepicker-month,html[data-theme="dark"] .ds-datepicker-cell{color:#e7ecf4}
   html[data-theme="dark"] .nt-opt:hover,html[data-theme="dark"] .ds-date-preset:hover,html[data-theme="dark"] .ds-datepicker-cell:hover:not(:disabled){background:#1e293b}
   html[data-theme="dark"] .ds-date-preset{color:#9ca3af}
+  html[data-theme="dark"] .nt-drnote{color:#9ca3af}
   html[data-theme="dark"] .ds-date-preset.is-active,html[data-theme="dark"] .ds-datepicker-cell.is-in-range{background:#15233c;color:#8ec5fd}
   html[data-theme="dark"] .ds-date-presets,html[data-theme="dark"] .ds-datepicker-foot{border-color:#2a374d}
   @media (max-width:767px){
@@ -423,13 +425,17 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const dShort = iso => `${iso.slice(8)} ${MON[+iso.slice(5, 7) - 1]}`;
 /* DS date-range display: start drops its year when both dates share it; both stay complete */
 const rangeLabel = (a, b) => a.slice(0, 4) === b.slice(0, 4) ? `${dShort(a)} → ${dShort(b)} ${b.slice(0, 4)}` : `${dShort(a)} ${a.slice(0, 4)} → ${dShort(b)} ${b.slice(0, 4)}`;
+const addMonths = (iso, k) => { const d = new Date(iso + 'T12:00:00'), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + k); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return isoDay(d); };
 const PRESETS = [
-  ['today', 'Today', () => [today, today]],
-  ['7d', 'Last 7 days', () => [addDays(today, -6), today]],
-  ['30d', 'Last 30 days', () => [addDays(today, -29), today]],
-  ['month', 'This month', () => [today.slice(0, 8) + '01', today]],
-  ['90d', 'Last 90 days', () => [addDays(today, -89), today]],
+  ['7d', 'Last 7 Days', () => [addDays(today, -6), today]],
+  ['14d', 'Last 14 Days', () => [addDays(today, -13), today]],
+  ['30d', 'Last 30 Days', () => [addDays(today, -29), today]],
+  ['6m', 'Last 6 Months', () => [addDays(addMonths(today, -6), 1), today]],
 ];
+/* Custom ranges can span at most 12 months */
+const MAX_MONTHS = 12;
+const rangeLimits = start => ({ lo: addDays(addMonths(start, -MAX_MONTHS), 1), hi: addDays(addMonths(start, MAX_MONTHS), -1) });
+const clampEnd = (start, end) => { const L = rangeLimits(start); return end < L.lo ? L.lo : end > L.hi ? L.hi : end; };
 
 /* Filters other than type (the type chips show counts for these) */
 function baseRows() {
@@ -489,10 +495,10 @@ function Month(ym, first, last) {
   let cells = '';
   for (let i = 0; i < startDow; i++) cells += '<span class="ds-datepicker-cell is-other-month" aria-hidden="true"></span>';
   for (let d = 1; d <= days; d++) {
-    const iso = `${ym}-${String(d).padStart(2, '0')}`, dis = iso > today;
+    const iso = `${ym}-${String(d).padStart(2, '0')}`, lim = cal.start && !cal.end ? rangeLimits(cal.start) : null, outOfRange = !!lim && (iso < lim.lo || iso > lim.hi), dis = iso > today || outOfRange;
     const cls = ['ds-datepicker-cell', iso === today ? 'is-today' : '', lo && iso === lo ? 'is-range-start' : '', hi && iso === hi ? 'is-range-end' : '', lo && hi && iso > lo && iso < hi ? 'is-in-range' : ''].join(' ');
     const sel = (lo && iso >= lo && hi && iso <= hi) || iso === cal.start;
-    cells += `<button type="button" class="${cls}" data-day="${iso}" tabindex="${iso === cal.focus ? 0 : -1}" ${dis ? 'disabled title="No data after today"' : ''} aria-pressed="${!!sel}" aria-label="${new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}${iso === today ? ', today' : ''}">${d}</button>`;
+    cells += `<button type="button" class="${cls}" data-day="${iso}" tabindex="${iso === cal.focus ? 0 : -1}" ${dis ? `disabled title="${outOfRange ? 'Custom ranges can be up to 12 months' : 'No data after today'}"` : ''} aria-pressed="${!!sel}" aria-label="${new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}${iso === today ? ', today' : ''}">${d}</button>`;
   }
   return `<div class="ds-datepicker" role="group" aria-label="${name}">
     <div class="ds-datepicker-head">
@@ -511,7 +517,9 @@ function DateRange() {
     const lo = cal.start && cal.end ? (cal.start < cal.end ? cal.start : cal.end) : cal.start, hi = cal.start && cal.end ? (cal.start < cal.end ? cal.end : cal.start) : null;
     pop = `<div class="nt-drpop" id="nt-dr-pop" role="dialog" aria-modal="false" aria-label="Choose a date range">
       <div class="ds-date-range-wrap">
-        <div class="ds-date-presets" role="group" aria-label="Presets">${PRESETS.map(([k, l]) => `<button type="button" class="ds-date-preset${cal.preset === k ? ' is-active' : ''}" data-preset="${k}">${l}</button>`).join('')}</div>
+        <div class="ds-date-presets" role="group" aria-label="Presets">${PRESETS.map(([k, l]) => `<button type="button" class="ds-date-preset${cal.preset === k ? ' is-active' : ''}" data-preset="${k}" aria-pressed="${cal.preset === k}">${l}</button>`).join('')}
+          <button type="button" class="ds-date-preset${!PRESETS.some(p => p[0] === cal.preset) ? ' is-active' : ''}" data-custom aria-pressed="${!PRESETS.some(p => p[0] === cal.preset)}">Custom Range</button>
+          <p class="nt-drnote">Custom ranges can cover up to 12 months.</p></div>
         <div class="nt-drcal">
           <div class="nt-months">${Month(a, true, false)}${Month(b, false, true)}</div>
           <div class="ds-datepicker-foot">
@@ -614,6 +622,7 @@ function wireFilters() {
   const dp = $('nt-dr-pop'); if (!dp) return;
   dp.onclick = e => e.stopPropagation();
   dp.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { const p = PRESETS.find(x => x[0] === b.dataset.preset), [f, t] = p[2](); commitDates(f, t, p[0]); });
+  const cu = dp.querySelector('[data-custom]'); if (cu) cu.onclick = () => { Object.assign(cal, { start:null, end:null, hover:null, preset:'custom', focus:today, view:monthAdd(today.slice(0, 7), -1) }); paintFilters(`[data-day="${today}"]`); document.getElementById('nt-live').textContent = 'Custom range: pick a start date, then an end date up to 12 months later.'; };
   dp.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { cal.view = monthAdd(cal.view, +b.dataset.nav); paintFilters(`[data-nav="${b.dataset.nav}"]`); });
   dp.querySelectorAll('[data-day]').forEach(c => {
     c.onclick = () => pickDay(c.dataset.day);
@@ -621,7 +630,7 @@ function wireFilters() {
       x.classList.toggle('is-in-range', d > lo && d < hi); x.classList.toggle('is-range-start', d === lo); x.classList.toggle('is-range-end', d === hi); }); } };
   });
   $('nt-dr-cancel').onclick = () => { st.open = null; paintFilters('#nt-dr-btn'); };
-  $('nt-dr-apply').onclick = () => cal.start && commitDates(cal.start, cal.end || cal.start, null);
+  $('nt-dr-apply').onclick = () => cal.start && commitDates(cal.start, cal.end ? clampEnd(cal.start, cal.end) : cal.start, null);
   dp.onkeydown = e => {   // DS keyboard: arrows by day, PgUp/PgDn by month, Home/End week, Enter commits, Esc closes
     const cell = e.target.closest && e.target.closest('[data-day]');
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); st.open = null; paintFilters('#nt-dr-btn'); return; }
@@ -632,7 +641,7 @@ function wireFilters() {
     else if (e.key === 'PageUp' || e.key === 'PageDown') { const d = new Date(cell.dataset.day + 'T12:00:00'); d.setMonth(d.getMonth() + (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1)); next = isoDay(d); }
     else if (e.key === 'Home' || e.key === 'End') { const d = new Date(cell.dataset.day + 'T12:00:00'), dow = (d.getDay() + 6) % 7; next = addDays(cell.dataset.day, e.key === 'Home' ? -dow : 6 - dow); }
     if (!next) return;
-    e.preventDefault(); if (next > today) next = today;
+    e.preventDefault(); if (next > today) next = today; if (cal.start && !cal.end) next = clampEnd(cal.start, next);
     cal.focus = next;
     const ym = next.slice(0, 7); if (ym < cal.view) cal.view = ym; else if (ym > monthAdd(cal.view, 1)) cal.view = monthAdd(ym, -1);
     paintFilters(`[data-day="${next}"]`);
@@ -640,7 +649,7 @@ function wireFilters() {
 }
 function pickDay(iso) {
   if (!cal.start || cal.end) { cal.start = iso; cal.end = null; cal.preset = null; cal.focus = iso; paintFilters(`[data-day="${iso}"]`); return; }
-  commitDates(cal.start, iso, null);   // second click completes the range
+  commitDates(cal.start, clampEnd(cal.start, iso), null);   // second click completes the range (max 12 months)
 }
 function wireTable() {
   document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' || k === 'sev' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
