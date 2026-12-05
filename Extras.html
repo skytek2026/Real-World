@@ -18,10 +18,15 @@
   .icon-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;flex-shrink:0}
   .edit-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:#4b5563;cursor:pointer;font-family:inherit;transition:background .1s,border-color .1s,color .1s;width:fit-content}
   .edit-btn:hover{background:#f9fafb;border-color:#d1d5db;color:#374151}
-  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:500;display:flex;align-items:center;justify-content:center;animation:fadein 150ms ease}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  .modal-box{background:#fff;border-radius:12px;width:440px;max-width:90vw;box-shadow:0 20px 60px rgba(15,23,42,.2);overflow:hidden;animation:popin 180ms cubic-bezier(.34,1.56,.64,1)}
-  @keyframes popin{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  /* body content of the DS modal (components/rw-modal) */
+  .ex-mbody{display:flex;flex-direction:column;gap:16px}
+  .ex-mdesc{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#6b7280}
+  .ex-mpanel{border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;padding:14px 16px}
+  .ex-mpanel h3{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;margin-bottom:8px}
+  .ex-mpanel p{display:flex;align-items:center;gap:8px;font-size:13px;color:#4b5563}
+  .ex-mpanel svg{flex-shrink:0;color:#9ca3af}
+  html[data-theme="dark"] .ex-mpanel{background:#0b1220;border-color:#2a374d}
+  html[data-theme="dark"] .ex-mpanel p,html[data-theme="dark"] .ex-mdesc{color:#9ca3af}
   .extras-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   @media(max-width:1023px){.extras-grid{grid-template-columns:repeat(2,1fr);}}
   @media(max-width:599px){.extras-grid{grid-template-columns:1fr;}}
@@ -41,6 +46,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
 <script src="shared/chrome.js?v=55"></script>
 <script>
 const SC = window.sharedChrome;
@@ -92,43 +99,23 @@ const EXTRAS = [
 ];
 
 /* ── State ────────────────────────────────────────────────────────────────── */
-let activeModal = null; // id of card being "edited"
 
 const EDIT_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
-const X_SVG    = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 
-/* ── Modal ────────────────────────────────────────────────────────────────── */
-function renderModal() {
-  if (!activeModal) return '';
-  const card = EXTRAS.find(e => e.id === activeModal);
-  if (!card) return '';
-  return `
-  <div class="modal-bg" id="modal-bg">
-    <div class="modal-box">
-      <div style="padding:20px 24px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:12px">
-        <div class="icon-badge" style="background:${card.iconBg};color:${card.iconColor}">${card.icon}</div>
-        <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#111827">${card.title}</div>
-          <div style="font-size:12px;color:#6b7280;margin-top:1px">Configuration settings</div>
-        </div>
-        <button id="modal-close" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:transparent;cursor:pointer;color:#6b7280" onmouseover="this.style.background='#f3f4f6';this.style.color='#374151'" onmouseout="this.style.background='transparent';this.style.color='#9ca3af'">${X_SVG}</button>
-      </div>
-      <div style="padding:20px 24px">
-        <p style="font-size:14px;color:#6b7280;margin-bottom:20px">${card.desc}</p>
-        <div style="background:#f9fafb;border:1px solid #f3f4f6;border-radius:8px;padding:16px;margin-bottom:20px">
-          <div style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Configuration</div>
-          <div style="font-size:14px;color:#6b7280;text-align:center;padding:16px 0">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 1 0-14.14 14.14"/></svg>
-            Settings for this module are managed in the platform admin panel.
-          </div>
-        </div>
-      </div>
-      <div style="padding:0 24px 20px;display:flex;gap:8px">
-        <button id="modal-cancel" style="flex:1;height:36px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:14px;font-weight:500;color:#4b5563;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Close</button>
-        <button style="flex:1;height:36px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">Open Settings</button>
-      </div>
-    </div>
-  </div>`;
+/* ── Modal (Skytek DS · components/rw-modal) ─────────────────────────────── */
+const GEAR_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`;
+function openExtra(card) {
+  RWModal.open({
+    size: 'sm', title: card.title, subtitle: 'Configuration settings',
+    body: `<div class="ex-mbody">
+        <div class="ex-mdesc"><span class="icon-badge" style="background:${card.iconBg};color:${card.iconColor}" aria-hidden="true">${card.icon}</span><p>${card.desc}</p></div>
+        <section class="ex-mpanel" aria-label="Configuration"><h3>Configuration</h3><p>${GEAR_SVG}Settings for this module are managed in the platform admin panel.</p></section>
+      </div>`,
+    footer: [
+      { label: 'Close', variant: 'secondary', closeOnClick: true },
+      { label: 'Open settings', variant: 'primary', onClick: () => { location.href = 'Administration.html'; } },
+    ],
+  });
 }
 
 /* ── Render ───────────────────────────────────────────────────────────────── */
@@ -157,8 +144,7 @@ function renderContent() {
         </div>
       </div>`).join('')}
     </div>
-  </div>
-  ${renderModal()}`;
+  </div>`;
 }
 
 /* ── Wire ─────────────────────────────────────────────────────────────────── */
@@ -171,27 +157,10 @@ function rc() {
 }
 
 function wireExtras() {
-  /* Edit buttons */
+  /* Edit buttons open the DS modal */
   document.querySelectorAll('[data-card-id]').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      activeModal = btn.dataset.cardId;
-      rc();
-    });
+    btn.addEventListener('click', e => { e.stopPropagation(); const card = EXTRAS.find(x => x.id === btn.dataset.cardId); if (card) openExtra(card); });
   });
-
-  /* Modal close */
-  const closeBtn  = document.getElementById('modal-close');
-  const cancelBtn = document.getElementById('modal-cancel');
-  const modalBg   = document.getElementById('modal-bg');
-
-  const closeModal = () => { activeModal = null; rc(); };
-  if (closeBtn)  closeBtn.addEventListener('click',  e => { e.stopPropagation(); closeModal(); });
-  if (cancelBtn) cancelBtn.addEventListener('click', e => { e.stopPropagation(); closeModal(); });
-  if (modalBg)   modalBg.addEventListener('click',   e => { if (e.target === modalBg) closeModal(); });
-
-  const modalBox = modalBg && modalBg.querySelector('.modal-box');
-  if (modalBox) modalBox.addEventListener('click', e => e.stopPropagation());
 }
 
 /* ── Main render ──────────────────────────────────────────────────────────── */
