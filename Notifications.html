@@ -38,11 +38,18 @@
   .nt-btn svg{width:14px;height:14px}
   .nt-twrap{overflow-x:auto}
   .nt-table{width:100%;border-collapse:collapse;font-size:13px}
-  .nt-table th{background:#f9fafb;text-align:left;font-weight:600;color:#374151;border-bottom:1px solid #e5e7eb;padding:0;white-space:nowrap}
-  .nt-table th.nt-nosort{padding:10px 12px}
-  .nt-sort{display:flex;align-items:center;gap:6px;width:100%;padding:10px 12px;border:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-align:left}
-  .nt-sort .nt-si{font-size:10px;color:#9ca3af}
-  .nt-sort .nt-si.is-on{color:#0f6aa0}
+  /* DS .ds-table header: 11px/600 uppercase, letter-spacing .04em, text-muted, slate-050, border-default */
+  .nt-table th{background:#F9FAFB;text-align:left;font-size:11px;font-weight:600;line-height:16px;text-transform:uppercase;letter-spacing:.04em;color:#6B7280;border-bottom:1px solid #E5E7EB;padding:0;white-space:nowrap}
+  .nt-table th.nt-nosort{padding:8px 12px}
+  /* DS .ds-th-sort */
+  .nt-sort{display:inline-flex;align-items:center;gap:4px;width:100%;padding:8px 12px;border:0;background:transparent;font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;cursor:pointer;text-align:left;transition:color 120ms ease,background 120ms ease}
+  .nt-sort:hover{color:#4B5563;background:#F3F4F6}
+  .nt-table th.nt-num .nt-sort{justify-content:flex-end}
+  .nt-sort .nt-si{display:inline-flex;flex-shrink:0;color:#6B7280;opacity:.4;transition:opacity 120ms ease}
+  .nt-sort .nt-si svg{width:12px;height:12px}
+  .nt-sort:hover .nt-si{opacity:.7}
+  .nt-table th[aria-sort="ascending"] .nt-sort,.nt-table th[aria-sort="descending"] .nt-sort{color:#111827}
+  .nt-table th[aria-sort="ascending"] .nt-si,.nt-table th[aria-sort="descending"] .nt-si{opacity:1;color:#1f5fc7}
   .nt-table td{padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#111827;vertical-align:top}
   .nt-table tbody tr:nth-child(even){background:#fafafa}
   .nt-table tbody tr:hover{background:#f3f4f6}
@@ -95,7 +102,7 @@
   .nt-sev.is-med{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
   .nt-sev.is-low{background:#F9FAFB;border-color:#E5E7EB;color:#374151}
   .nt-sev + .nt-thr{margin-top:2px}
-  .nt-table .nt-dayrow th{background:#f3f4f6;padding:7px 12px;text-align:left;font-size:12px;font-weight:700;color:#374151;letter-spacing:.02em;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+  .nt-table .nt-dayrow th{background:#f3f4f6;padding:7px 12px;text-align:left;font-size:12px;font-weight:700;color:#374151;letter-spacing:.02em;text-transform:none;line-height:18px;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
   .nt-daycount{margin-left:8px;font-weight:600;color:#6b7280}
   .nt-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:#111827;cursor:pointer}
   .nt-opt:hover{background:#f3f4f6}
@@ -313,7 +320,11 @@
   html[data-theme="dark"] .nt-sub,html[data-theme="dark"] .nt-f > label,html[data-theme="dark"] .nt-f > .nt-lbl{color:#9ca3af}
   html[data-theme="dark"] .nt-input,html[data-theme="dark"] .nt-chip,html[data-theme="dark"] .nt-btn,html[data-theme="dark"] .nt-page{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
   html[data-theme="dark"] .nt-page[aria-current="page"]{background:#1a92d1;color:#fff}
-  html[data-theme="dark"] .nt-table th{background:#1e293b;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-table th{background:#1e293b;color:#9ca3af;border-color:#2a374d}
+  html[data-theme="dark"] .nt-sort{color:#9ca3af}
+  html[data-theme="dark"] .nt-sort:hover{background:#26324a;color:#cbd5e1}
+  html[data-theme="dark"] .nt-table th[aria-sort="ascending"] .nt-sort,html[data-theme="dark"] .nt-table th[aria-sort="descending"] .nt-sort{color:#e7ecf4}
+  html[data-theme="dark"] .nt-table th[aria-sort="ascending"] .nt-si,html[data-theme="dark"] .nt-table th[aria-sort="descending"] .nt-si{color:#8ec5fd}
   html[data-theme="dark"] .nt-table td{border-color:#1e293b}
   html[data-theme="dark"] .nt-table tbody tr:nth-child(even){background:#131c2a}
   html[data-theme="dark"] .nt-table tbody tr:hover{background:#1e293b}
@@ -538,12 +549,14 @@ function Filters() {
 }
 const dayHead = iso => { const lbl = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
   return iso === today ? `Today · ${lbl}` : iso === addDays(today, -1) ? `Yesterday · ${lbl}` : lbl; };
+/* DS sort indicators (12px Lucide strokes): arrow up / arrow down when active, chevrons up-down otherwise */
+const sortIco = dir => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${dir === 'asc' ? '<path d="m5 12 7-7 7 7M12 19V5"/>' : dir === 'desc' ? '<path d="M12 5v14M5 12l7 7 7-7"/>' : '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>'}</svg>`;
 function Table() {
   const all = rows(), pages = Math.max(1, Math.ceil(all.length / st.per));
   st.page = Math.min(st.page, pages);
   const view = all.slice((st.page - 1) * st.per, st.page * st.per), byDay = st.sort.k === 'when';
   const th = (k, label, cls) => { const on = st.sort.k === k;
-    return `<th scope="col" class="${cls || ''}" aria-sort="${on ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="nt-sort" data-sort="${k}">${label}<span class="nt-si${on ? ' is-on' : ''}" aria-hidden="true">${on ? (st.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
+    return `<th scope="col" class="${cls || ''}" aria-sort="${on ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="nt-sort" data-sort="${k}">${label}<span class="nt-si" aria-hidden="true">${sortIco(on ? (st.sort.dir > 0 ? 'asc' : 'desc') : null)}</span></button></th>`; };
   let last = null, out = '';
   view.forEach(n => {
     if (byDay && n.day !== last) { last = n.day; const cnt = view.filter(x => x.day === n.day).length;
