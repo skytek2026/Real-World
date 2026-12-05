@@ -75,7 +75,7 @@
     m.classList.toggle('is-wide', S.step === 'errors' || S.step === 'review' || S.step === 'conflicts');
     m.innerHTML = `
       <div class="rw-modal-header has-close"><div class="rw-modal-title" id="uap-title">Update All Portfolios</div>
-        <button class="uap-x" data-uap-close aria-label="Close"${S.step === 'validating' || S.step === 'applying' ? ' disabled' : ''}>${I.x}</button></div>
+        <button class="rw-modal-close-btn" data-uap-close aria-label="Close"${S.step === 'validating' || S.step === 'applying' ? ' disabled' : ''}>${I.x}</button></div>
       ${stepper()}
       <div class="rw-modal-body scroll-thin">${BODY[S.step]()}</div>
       <div class="rw-modal-footer">${FOOT[S.step]()}</div>`;

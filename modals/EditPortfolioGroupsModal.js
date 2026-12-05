@@ -80,7 +80,7 @@
 
     root.innerHTML = `
       <div class="rw-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rw-grp-title">
-        <div class="rw-modal" style="max-width:620px;">
+        <div class="rw-modal rw-modal--md">
           <div class="rw-modal-header has-close">
             <div class="rw-modal-title" id="rw-grp-title">Edit Portfolio Group</div>
             <button class="rw-modal-close-btn" data-modal-close aria-label="Close">

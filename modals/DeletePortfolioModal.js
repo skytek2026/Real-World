@@ -30,26 +30,21 @@
 
     root.innerHTML = `
       <div class="rw-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rw-del-title">
-        <div class="rw-modal" style="max-width:640px;">
+        <div class="rw-modal rw-modal--sm">
           <div class="rw-modal-header has-close">
-            <div class="rw-modal-title" id="rw-del-title">Delete Portfolio</div>
+            <div class="rw-modal-title" id="rw-del-title">Delete portfolio?</div>
             <button class="rw-modal-close-btn" data-modal-close aria-label="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
-          <div class="rw-modal-body" style="min-height:140px;">
-            <div style="font-size:14px;color:#374151;">
-              Are you sure you want to delete portfolio: <strong style="color:#111827;">${escapeHtml(name)}</strong>?
-            </div>
+          <div class="rw-modal-body">
+            <p style="margin:0;font-size:14px;line-height:1.55;color:#4b5563;">
+              <strong style="color:#111827;font-weight:600;">${escapeHtml(name)}</strong> will be deleted. This can’t be undone.
+            </p>
           </div>
           <div class="rw-modal-footer">
             <button class="rw-modal-btn rw-modal-btn-cancel" data-modal-cancel>Cancel</button>
-            <button class="rw-modal-btn rw-modal-btn-primary" data-modal-delete>
-              <span style="display:inline-flex;align-items:center;gap:4px;">
-                Delete
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </span>
-            </button>
+            <button class="rw-modal-btn rw-modal-btn-danger" data-modal-delete>Delete portfolio</button>
           </div>
         </div>
       </div>
