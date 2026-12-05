@@ -368,12 +368,17 @@ function SectionMap() {
 }
 
 function SectionDepArr() {
-  const dep = AC.from || { code:'LHR', name:'London Heathrow' };
-  const arr = AC.to   || { code:'DXB', name:'Dubai International' };
+  const norm = a => typeof a === 'string' ? { code:a } : a;
+  const dep = norm(AC.from) || { code:'LHR', name:'London Heathrow' };
+  const arr = norm(AC.to)   || { code:'DXB', name:'Dubai International' };
   const plnIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>`;
   const pinIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-  const NAMES  = { LHR:'London Heathrow', DXB:'Dubai International', JFK:'John F. Kennedy International', LAX:'Los Angeles International', ORD:"Chicago O'Hare", SIN:'Singapore Changi', AMS:'Amsterdam Schiphol', FRA:'Frankfurt Airport', CDG:'Charles de Gaulle', HND:'Tokyo Haneda' };
-  const COUNTRY = { LHR:['gb','United Kingdom'], DXB:['ae','United Arab Emirates'], JFK:['us','United States'], LAX:['us','United States'], ORD:['us','United States'], SIN:['sg','Singapore'], AMS:['nl','Netherlands'], FRA:['de','Germany'], CDG:['fr','France'], HND:['jp','Japan'] };
+  const NAMES  = { LHR:'London Heathrow', DXB:'Dubai International', JFK:'John F. Kennedy International', LAX:'Los Angeles International', ORD:"Chicago O'Hare", SIN:'Singapore Changi', AMS:'Amsterdam Schiphol', FRA:'Frankfurt Airport', CDG:'Charles de Gaulle', HND:'Tokyo Haneda', RUN:'Réunion Roland Garros', TNR:'Antananarivo Ivato', MRU:'Mauritius Sir Seewoosagur Ramgoolam' };
+  /* every airport the aircraft list can open this page with (AviationDashboard, AirportDetails, etc.) */
+  const COUNTRY = { LHR:['gb','United Kingdom'], DXB:['ae','United Arab Emirates'], DOH:['qa','Qatar'], IST:['tr','Türkiye'], JFK:['us','United States'], LAX:['us','United States'], ORD:['us','United States'],
+    SIN:['sg','Singapore'], AMS:['nl','Netherlands'], FRA:['de','Germany'], CDG:['fr','France'], HND:['jp','Japan'], NRT:['jp','Japan'], ADD:['et','Ethiopia'], BKK:['th','Thailand'],
+    CPT:['za','South Africa'], JNB:['za','South Africa'], EZE:['ar','Argentina'], GRU:['br','Brazil'], HEL:['fi','Finland'], HKG:['hk','Hong Kong'], LIS:['pt','Portugal'],
+    PEK:['cn','China'], PVG:['cn','China'], SYD:['au','Australia'], VIE:['at','Austria'], ZRH:['ch','Switzerland'], RUN:['re','Réunion'], TNR:['mg','Madagascar'], MRU:['mu','Mauritius'] };
   const country = ap => { const c = COUNTRY[ap.code] || (ap.country ? [ap.cc || '', ap.country] : null); if (!c) return '';
     return `<div class="flex items-center text-sm text-ink-700 mb-4" style="gap:6px">${c[0] ? `<img src="flags/${c[0]}.svg" alt="" width="18" height="13" class="rounded-sm ring-1 ring-black/10 object-cover" style="width:18px;height:13px" />` : ''}<span>${c[1]}</span></div>`; };
   return `
