@@ -21,37 +21,36 @@
     s.id = 'rw-modal-addport-style';
     s.textContent = `
       .rw-ap-grid { display:grid; grid-template-columns:140px 1fr; gap:8px 16px; align-items:center; padding:4px 0; }
-      .rw-ap-label { font-size:14px; color:#374151; }
+      .rw-ap-label { font-size:13px; font-weight:600; color:#374151; }
       .rw-ap-input,
       .rw-ap-select {
-        width:100%; border:1px solid #d1d5db; border-radius:4px; padding:8px 12px;
-        font:inherit; font-size:14px; color:#111827; background:#fff;
+        width:100%; min-height:36px; border:1px solid #9CA3AF; border-radius:6px; padding:8px 10px;
+        font:inherit; font-size:13px; color:#111827; background:#fff;
         transition:border-color 120ms, box-shadow 120ms;
       }
       .rw-ap-input:focus,
       .rw-ap-select:focus { outline:none; border-color:var(--brand-600,#1485c5); box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
-      .rw-ap-input.with-handle { padding-right:32px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z'/%3E%3C/svg%3E") no-repeat right 9px center; }
       .rw-ap-select {
         appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:32px;
         background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
-        border-radius:9999px;
+        border-radius:6px;
       }
       .rw-ap-check {
         appearance:none; -webkit-appearance:none;
-        width:18px; height:18px; border:1px solid #d1d5db; border-radius:4px; background:#fff;
+        width:16px; height:16px; border:1px solid #9CA3AF; border-radius:3px; background:#fff;
         cursor:pointer; position:relative; flex-shrink:0; transition:background 120ms, border-color 120ms;
       }
       .rw-ap-check:checked { background:var(--brand-500,#1a92d1); border-color:var(--brand-500,#1a92d1); }
       .rw-ap-check:checked::after {
-        content:''; position:absolute; left:5px; top:1px; width:5px; height:10px;
+        content:''; position:absolute; left:4.5px; top:1.5px; width:4px; height:8px;
         border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);
       }
       .rw-ap-multi { position:relative; }
       .rw-ap-multi-trigger {
         width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
-        border:1px solid #d1d5db; border-radius:9999px; background:#fff;
-        padding:8px 12px 8px 16px; font:inherit; font-size:14px; color:#111827; cursor:pointer;
-        transition:border-color 120ms, box-shadow 120ms; min-height:34px;
+        border:1px solid #9CA3AF; border-radius:6px; background:#fff;
+        padding:8px 10px; font:inherit; font-size:13px; color:#111827; cursor:pointer;
+        transition:border-color 120ms, box-shadow 120ms; min-height:36px;
       }
       .rw-ap-multi-trigger:focus { outline:none; border-color:var(--brand-600,#1485c5); box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
       .rw-ap-multi-summary { flex:1; min-width:0; text-align:left; color:#111827; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -63,7 +62,7 @@
       }
       .rw-ap-multi-row {
         display:flex; align-items:center; gap:8px;
-        padding:8px 12px; cursor:pointer; font-size:14px; color:#374151;
+        padding:8px 12px; cursor:pointer; font-size:13px; color:#111827;
       }
       .rw-ap-multi-row:hover { background:#f3f4f6; }
       .rw-ap-twocol { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:20px; }
@@ -117,9 +116,9 @@
 
     root.innerHTML = `
       <div class="rw-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rw-ap-title">
-        <div class="rw-modal" style="max-width:1100px;">
+        <div class="rw-modal rw-modal--xl" style="max-width:1100px;">
           <div class="rw-modal-header has-close">
-            <div class="rw-modal-title" id="rw-ap-title">Add a new Port</div>
+            <div class="rw-modal-title" id="rw-ap-title">Add a new port</div>
             <button class="rw-modal-close-btn" data-modal-close aria-label="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -127,30 +126,30 @@
           <div class="rw-modal-body">
             <div class="rw-ap-twocol">
               <div class="rw-ap-grid">
-              <label class="rw-ap-label" for="ap-name">Name:</label>
-              <input id="ap-name" type="text" class="rw-ap-input with-handle" value="${escapeAttr(init.name)}" />
+              <label class="rw-ap-label" for="ap-name">Name</label>
+              <input id="ap-name" type="text" class="rw-ap-input" value="${escapeAttr(init.name)}" />
 
-              <label class="rw-ap-label" for="ap-locode">LOCODE:</label>
+              <label class="rw-ap-label" for="ap-locode">LOCODE</label>
               <input id="ap-locode" type="text" class="rw-ap-input" value="${escapeAttr(init.locode)}" />
 
-              <label class="rw-ap-label" for="ap-gpid">GlobalPortID:</label>
+              <label class="rw-ap-label" for="ap-gpid">Global Port ID</label>
               <input id="ap-gpid" type="text" class="rw-ap-input" value="${escapeAttr(init.globalPortID)}" />
 
-              <label class="rw-ap-label" for="ap-wpn">WorldPortNumber:</label>
-              <input id="ap-wpn" type="text" class="rw-ap-input with-handle" value="${escapeAttr(init.worldPortNumber)}" />
+              <label class="rw-ap-label" for="ap-wpn">World Port Number</label>
+              <input id="ap-wpn" type="text" class="rw-ap-input" value="${escapeAttr(init.worldPortNumber)}" />
 
-              <label class="rw-ap-label" for="ap-country">Country:</label>
+              <label class="rw-ap-label" for="ap-country">Country</label>
               <select id="ap-country" class="rw-ap-select">
                 ${COUNTRIES.map(c => `<option value="${escapeAttr(c)}" ${c===init.country?'selected':''}>${c || '---------'}</option>`).join('')}
               </select>
 
-              <label class="rw-ap-label" for="ap-lat">Lat:</label>
+              <label class="rw-ap-label" for="ap-lat">Latitude</label>
               <input id="ap-lat" type="text" class="rw-ap-input" value="${escapeAttr(init.lat)}" />
 
-              <label class="rw-ap-label" for="ap-lng">Lng:</label>
+              <label class="rw-ap-label" for="ap-lng">Longitude</label>
               <input id="ap-lng" type="text" class="rw-ap-input" value="${escapeAttr(init.lng)}" />
 
-                <label class="rw-ap-label" for="ap-cargo-trigger">Cargo Type:</label>
+                <label class="rw-ap-label" for="ap-cargo-trigger">Cargo type</label>
                 <div class="rw-ap-multi" id="ap-cargo-wrap">
                   <button type="button" id="ap-cargo-trigger" class="rw-ap-multi-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span id="ap-cargo-summary" class="rw-ap-multi-summary"></span>

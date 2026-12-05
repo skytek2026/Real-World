@@ -11,8 +11,9 @@
     st.id = 'idm-styles';
     st.textContent = `
 .idm .rw-modal-header{align-items:center}
-.idm-x{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:8px;color:#6b7280;cursor:pointer;flex-shrink:0;transition:background 120ms,color 120ms}
-.idm-x:hover{background:#f3f4f6;color:#111827}
+.idm-x{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:#1e293b;border:0;border-radius:50%;color:#fff;cursor:pointer;flex-shrink:0;transition:background 140ms}
+.idm-x svg{width:12px;height:12px}
+.idm-x:hover{background:#111827}
 .idm-x:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
 .idm .rw-modal-body{padding:0;display:flex;flex-direction:column;min-height:0}
 .idm-sec{padding:16px 20px}

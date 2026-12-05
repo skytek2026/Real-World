@@ -25,37 +25,37 @@
     s.id = 'rw-modal-group-style';
     s.textContent = `
       .rw-grp-search {
-        width:100%; border:1px solid #d1d5db; border-radius:4px; padding:8px 12px;
-        font:inherit; font-size:14px; color:#111827; background:#fff;
+        width:100%; min-height:36px; border:1px solid #9CA3AF; border-radius:6px; padding:8px 10px 8px 34px;
+        font:inherit; font-size:13px; color:#111827;
+        background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center;
         transition:border-color 120ms, box-shadow 120ms;
       }
       .rw-grp-search:focus { outline:none; border-color:var(--brand-600,#1485c5); box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
       .rw-grp-list {
         margin-top:8px; max-height:280px; overflow-y:auto;
-        border:1px solid #e5e7eb; border-radius:4px; background:#fff;
+        border:1px solid #e5e7eb; border-radius:8px; background:#fff;
       }
       .rw-grp-list::-webkit-scrollbar { width:6px; }
       .rw-grp-list::-webkit-scrollbar-thumb { background:#1a92d1; border-radius:4px; }
       .rw-grp-row {
         display:flex; align-items:center; gap:8px;
-        padding:12px 12px; border-bottom:1px solid #f3f4f6;
+        padding:10px 12px; border-bottom:1px solid #f3f4f6;
         cursor:pointer; transition:background 100ms;
       }
       .rw-grp-row:last-child { border-bottom:0; }
-      .rw-grp-row:nth-child(even) { background:#f9fafb; }
-      .rw-grp-row:hover { background:#eff6ff; }
+            .rw-grp-row:hover { background:#eff6ff; }   /* DS row hover: brand-050 */
       .rw-grp-row input[type="checkbox"] {
         appearance:none; -webkit-appearance:none;
-        width:18px; height:18px; border:1px solid #d1d5db; border-radius:4px; background:#fff;
+        width:16px; height:16px; border:1px solid #9CA3AF; border-radius:3px; background:#fff;
         cursor:pointer; position:relative; flex-shrink:0;
         transition:background 120ms, border-color 120ms;
       }
       .rw-grp-row input[type="checkbox"]:checked { background:var(--brand-500,#1a92d1); border-color:var(--brand-500,#1a92d1); }
       .rw-grp-row input[type="checkbox"]:checked::after {
-        content:''; position:absolute; left:5px; top:1px; width:5px; height:10px;
+        content:''; position:absolute; left:4.5px; top:1.5px; width:4px; height:8px;
         border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);
       }
-      .rw-grp-row label { font-size:14px; color:var(--brand-700,#0f6aa0); cursor:pointer; flex:1; }
+      .rw-grp-row label { font-size:13px; color:#111827; cursor:pointer; flex:1; }
       .rw-grp-empty   { padding:20px; text-align:center; font-size:14px; color:#6b7280; }
     `;
     document.head.appendChild(s);
@@ -89,11 +89,11 @@
           </div>
           <div class="rw-modal-body">
             <div class="rw-modal-row">
-              <label class="rw-modal-label" for="epg-title"><strong>Group</strong> Title:</label>
+              <label class="rw-modal-label" for="epg-title">Group title</label>
               <input id="epg-title" type="text" class="rw-modal-input" value="${escapeHtml(title)}" />
             </div>
-            <div style="font-size:14px;color:#4b5563;margin:12px 0 4px;">Select Portfolios to add to group:</div>
-            <input id="epg-search" type="text" class="rw-grp-search" placeholder="Search" />
+            <div style="font-size:13px;font-weight:600;color:#374151;margin:12px 0 6px;">Portfolios in this group</div>
+            <input id="epg-search" type="text" class="rw-grp-search" placeholder="Search portfolios" aria-label="Search portfolios" />
             <div class="rw-grp-list" id="epg-list"></div>
           </div>
           <div class="rw-modal-footer">
