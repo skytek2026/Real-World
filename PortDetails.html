@@ -93,18 +93,25 @@
   .leaflet-control-zoom,.leaflet-bar { border:1px solid #e5e7eb !important; box-shadow:0 1px 2px rgba(15,23,42,.05) !important; border-radius:8px !important; overflow:hidden; }
   .leaflet-bar a { background:#fff !important; color:#374151 !important; line-height:30px !important; }
   .leaflet-bar a:hover { background:#f3f4f6 !important; }
-  .leaflet-top.leaflet-left { top:44px !important; }
-  .map-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e5e7eb; border-radius:8px; color:#374151; box-shadow:0 1px 2px rgba(15,23,42,.05); cursor:pointer; }
+  .leaflet-top.leaflet-left { top:38px !important; }   /* DS: zoom sits 4px under the full-screen button (38 + Leaflet 10px margin = 48 = 12 + 32 + 4) */
+  .leaflet-top.leaflet-left .leaflet-control { margin-left:12px !important; }
+  .map-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e5e7eb; border-radius:8px; color:#374151; box-shadow:0 1px 2px rgba(15,23,42,.05); cursor:pointer; transition:background 120ms; }
+  .map-btn svg { width:16px; height:16px; }
   .map-btn:hover { background:#f3f4f6; }
   .map-btn.is-on { background:#eff6ff; border-color:#b8ddf5; color:#1485c5; }
-  .map-btn:focus-visible, .pd-mt-opt:focus-visible { outline:2px solid #1485c5; outline-offset:2px; }
+  .map-btn:focus-visible { outline:2px solid #1485c5; outline-offset:2px; }
+  .pd-mt-opt:focus-visible { outline:0; box-shadow:inset 0 0 0 2px #1a92d1; }
   #pd-map-card.is-fullscreen { min-height:0 !important; }
   .pd-mt-menu { position:absolute; top:0; right:calc(100% + 8px); width:160px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,.12); padding:4px 0; }
   .pd-mt-menu.hidden { display:none; }
-  .pd-mt-opt { width:100%; display:flex; align-items:center; justify-content:space-between; padding:8px 12px; font-size:14px; color:#374151; background:none; border:0; cursor:pointer; text-align:left; }
+  .pd-mt-opt { width:100%; display:flex; align-items:center; justify-content:space-between; padding:8px 12px; font-size:14px; line-height:20px; font-weight:500; color:#374151; background:none; border:0; cursor:pointer; text-align:left; }
   .pd-mt-opt:hover { background:#f9fafb; }
   .pd-mt-opt .pd-mt-chk { color:#1485c5; opacity:0; }
-  .pd-mt-opt[aria-pressed="true"] .pd-mt-chk { opacity:1; }
+  .pd-mt-opt .pd-mt-chk { display:inline-flex; }
+  .pd-mt-opt[aria-checked="true"] { color:#1485c5; font-weight:600; }
+  .pd-mt-opt[aria-checked="true"] .pd-mt-chk { opacity:1; }
+  .pd-live { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  #port-map .leaflet-control-attribution { font-size:10px; }
 
   /* Layout rows — stack to a single column on small screens */
   .pd-row { display: grid; gap: 12px; align-items: stretch; }
@@ -554,18 +561,18 @@ function CardVessels() {
 }
 
 const PD_MAP_TYPES = [
-  { id:'satellite', label:'Satellite',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' },
-  { id:'street',    label:'Street View', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
-  { id:'dark',      label:'Dark Mode',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
-  { id:'light',     label:'Light Mode',  url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+  { id:'satellite', label:'Satellite',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr:'Tiles &copy; Esri', bg:'#0b1e2e' },
+  { id:'street',    label:'Street View', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr:'Tiles &copy; Esri', bg:'#e2e8f0' },
+  { id:'dark',      label:'Dark Mode',   url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr:'Tiles &copy; Esri', bg:'#0b0f1a' },
+  { id:'light',     label:'Light Mode',  url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr:'Tiles &copy; Esri', bg:'#f1f5f9' },
 ];
 let pdMapType = 'satellite', pdLabelsOn = true, pdMapFs = false;
 const PD_ICO = {
-  max: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`,
-  min: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>`,
-  lyr: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
-  tag: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
-  chk: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  max: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`,
+  min: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>`,
+  lyr: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>`,
+  tag: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l8.71 8.71a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>`,
+  chk: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
 };
 function CardMap() {
   return `
@@ -573,12 +580,13 @@ function CardMap() {
     <div class="card-hdr"><span class="card-title">Port Location &amp; Surrounding Area</span></div>
     <div id="pd-map-stage" style="position:relative;flex:1;">
       <div id="port-map"></div>
-      <button type="button" id="pd-map-fs" class="map-btn" style="position:absolute;top:10px;left:10px;z-index:400;" aria-pressed="${pdMapFs}" aria-label="${pdMapFs ? 'Exit full screen' : 'Full screen'}" title="${pdMapFs ? 'Exit full screen' : 'Full screen'}">${pdMapFs ? PD_ICO.min : PD_ICO.max}</button>
-      <div style="position:absolute;top:10px;right:10px;z-index:400;display:flex;flex-direction:column;gap:4px;">
+      <span id="pd-map-live" class="pd-live" aria-live="polite"></span>
+      <button type="button" id="pd-map-fs" class="map-btn" style="position:absolute;top:12px;left:12px;z-index:400;" aria-pressed="${pdMapFs}" aria-label="${pdMapFs ? 'Exit full screen' : 'Full screen'}" title="${pdMapFs ? 'Exit full screen' : 'Full screen'}">${pdMapFs ? PD_ICO.min : PD_ICO.max}</button>
+      <div style="position:absolute;top:12px;right:12px;z-index:400;display:flex;flex-direction:column;gap:4px;">
         <div style="position:relative;">
-          <button type="button" id="pd-map-type-btn" class="map-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pd-map-type-menu" aria-label="Map type" title="Map type">${PD_ICO.lyr}</button>
-          <div id="pd-map-type-menu" class="pd-mt-menu hidden" role="group" aria-label="Map type">
-            ${PD_MAP_TYPES.map(t => `<button type="button" class="pd-mt-opt" data-map-type="${t.id}" aria-pressed="${t.id === pdMapType}"><span>${t.label}</span><span class="pd-mt-chk">${PD_ICO.chk}</span></button>`).join('')}
+          <button type="button" id="pd-map-type-btn" class="map-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="pd-map-type-menu" aria-label="Map type" title="Map type">${PD_ICO.lyr}</button>
+          <div id="pd-map-type-menu" class="pd-mt-menu hidden" role="menu" aria-label="Map type">
+            ${PD_MAP_TYPES.map(t => `<button type="button" class="pd-mt-opt" role="menuitemradio" data-map-type="${t.id}" aria-checked="${t.id === pdMapType}"><span>${t.label}</span><span class="pd-mt-chk">${PD_ICO.chk}</span></button>`).join('')}
           </div>
         </div>
         <button type="button" id="pd-map-labels" class="map-btn${pdLabelsOn ? ' is-on' : ''}" aria-pressed="${pdLabelsOn}" aria-label="Port label" title="${pdLabelsOn ? 'Hide port label' : 'Show port label'}">${PD_ICO.tag}</button>
@@ -695,15 +703,19 @@ let portMap = null;
 let portMapRO = null;
 let pdTile = null, pdLabel = null, pdChrome = null;
 
-function pdSetMapType(type) {
+function pdAnnounce(msg) { const l = document.getElementById('pd-map-live'); if (l) { l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 30); } }
+function pdSetMapType(type, announce) {
   const t = PD_MAP_TYPES.find(x => x.id === type) || PD_MAP_TYPES[0];
+  if (announce && t.id === pdMapType) return;           // DS: choosing the current type just closes the menu
+  if (announce) pdAnnounce(t.label + ' map');
   pdMapType = t.id;
   if (portMap) {
     if (pdTile) portMap.removeLayer(pdTile);
-    pdTile = L.tileLayer(t.url, { attribution:'', maxZoom:19 }).addTo(portMap);
+    pdTile = L.tileLayer(t.url, { attribution:t.attr, maxZoom:19 }).addTo(portMap);
     pdTile.bringToBack();
+    portMap.getContainer().style.background = t.bg;      // DS: gap-fill colour so tiles never flash white
   }
-  document.querySelectorAll('#pd-map-type-menu [data-map-type]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.mapType === pdMapType)));
+  document.querySelectorAll('#pd-map-type-menu [data-map-type]').forEach(o => o.setAttribute('aria-checked', String(o.dataset.mapType === pdMapType)));
 }
 function pdMenuOpen() { const m = document.getElementById('pd-map-type-menu'); return !!m && !m.classList.contains('hidden'); }
 function pdCloseMenu(focusBtn) {
@@ -719,7 +731,9 @@ function pdSetFullscreen(isFs) {
   const lab = isFs ? 'Exit full screen' : 'Full screen';
   btn.innerHTML = isFs ? PD_ICO.min : PD_ICO.max; btn.setAttribute('aria-label', lab); btn.title = lab; btn.setAttribute('aria-pressed', String(isFs));
   if (pdChrome) pdChrome.onFullscreen(isFs);
-  setTimeout(() => portMap && portMap.invalidateSize(), 200);
+  requestAnimationFrame(() => requestAnimationFrame(() => portMap && portMap.invalidateSize()));   // DS: after layout; centre and zoom are kept
+  btn.focus();
+  if (isFs) pdAnnounce('Full screen. Press Esc to exit.');
 }
 function wireMapControls() {
   const card = document.getElementById('pd-map-card'), stage = document.getElementById('pd-map-stage');
@@ -731,10 +745,17 @@ function wireMapControls() {
     e.stopPropagation();
     const open = !pdMenuOpen();
     menu.classList.toggle('hidden', !open); typeBtn.setAttribute('aria-expanded', String(open)); typeBtn.classList.toggle('is-on', open);
-    if (open) (menu.querySelector('[aria-pressed="true"]') || menu.querySelector('button')).focus();
+    if (open) (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus();
   });
   menu.addEventListener('click', e => e.stopPropagation());
-  menu.querySelectorAll('[data-map-type]').forEach(o => o.addEventListener('click', () => { pdSetMapType(o.dataset.mapType); pdCloseMenu(true); }));
+  menu.addEventListener('keydown', e => {                // DS: arrows (wrapping), Home / End, Tab closes
+    const items = [...menu.querySelectorAll('[role="menuitemradio"]')], i = items.indexOf(document.activeElement), n = items.length;
+    const go = j => { e.preventDefault(); items[(j + n) % n].focus(); };
+    if (e.key === 'ArrowDown') go(i + 1); else if (e.key === 'ArrowUp') go(i - 1);
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(n - 1);
+    else if (e.key === 'Tab') pdCloseMenu(false);
+  });
+  menu.querySelectorAll('[data-map-type]').forEach(o => o.addEventListener('click', () => { pdSetMapType(o.dataset.mapType, true); pdCloseMenu(true); }));
   lblBtn.addEventListener('click', () => {
     pdLabelsOn = !pdLabelsOn;
     if (portMap && pdLabel) { if (pdLabelsOn) pdLabel.addTo(portMap); else portMap.removeLayer(pdLabel); }
@@ -778,8 +799,8 @@ function initMap() {
   if (pdLabelsOn) pdLabel.addTo(portMap);
 
   const zin=el.querySelector('.leaflet-control-zoom-in'), zout=el.querySelector('.leaflet-control-zoom-out');
-  if(zin)  zin.innerHTML=`<span style="font-size:20px;line-height:30px;display:block;text-align:center;">+</span>`;
-  if(zout) zout.innerHTML=`<span style="font-size:20px;line-height:30px;display:block;text-align:center;">&minus;</span>`;
+  if(zin)  zin.innerHTML=`<span style="display:flex;align-items:center;justify-content:center;height:100%;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>`;
+  if(zout) zout.innerHTML=`<span style="display:flex;align-items:center;justify-content:center;height:100%;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span>`;
   if (portMapRO) portMapRO.disconnect();
   if (window.ResizeObserver) { portMapRO = new ResizeObserver(() => portMap && portMap.invalidateSize()); portMapRO.observe(el); }
   setTimeout(() => portMap && portMap.invalidateSize(), 250);
