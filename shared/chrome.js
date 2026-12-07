@@ -394,7 +394,7 @@ function Topbar() {
       <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100" role="list" aria-label="Recent notifications">
         ${NOTIFS.map(n => {
           const t = toneClasses(n.tone);
-          return `<div class="flex items-start gap-3 p-3" role="listitem" style="cursor:default">   <!-- read-only preview: no hover, not clickable; "View all notifications" is the only action -->
+          return `<div class="flex items-start gap-3 p-3" role="listitem" style="cursor:text;user-select:text;-webkit-user-select:text">   <!-- read-only preview: no hover, not clickable; "View all notifications" is the only action -->
             <div class="mt-0.5 h-8 w-8 rounded-lg ${t.bg} ${t.text} flex items-center justify-center shrink-0" aria-hidden="true">${I[n.icon || 'bell']}</div>
             <div class="min-w-0 flex-1">
               <div class="text-sm font-medium text-ink-900 truncate">${n.t}</div>
@@ -958,7 +958,22 @@ function wireChrome() {
   if (notifBtn) notifBtn.onclick = (e) => { e.stopPropagation(); closeAll(notifPop); notifPop.classList.toggle('hidden'); };
 
   if (userBtn)  userBtn.onclick  = (e) => { e.stopPropagation(); closeAll(userPop);  userPop.classList.toggle('hidden'); };
-  document.addEventListener('click', () => closeAll());
+  // Clicks inside a popout never close it, and neither does finishing a text selection that started
+  // inside one (the drag can end outside, which fires the click on a common ancestor). So notifications
+  // can be selected and copied; Esc, the bell again or a click elsewhere closes it.
+  let downInPop = false;
+  document.addEventListener('pointerdown', (e) => { downInPop = !!(e.target.closest && e.target.closest('#notif-pop, #user-pop')); }, true);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('#notif-pop, #user-pop')) return;
+    if (downInPop) { downInPop = false; return; }
+    closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = [notifPop, userPop].find(p => p && !p.classList.contains('hidden'));
+    if (!open) return;
+    closeAll(); (open === notifPop ? notifBtn : userBtn)?.focus();
+  });
 
   document.querySelectorAll('[data-tweak-density]').forEach(b => b.onclick = () => {
     TWEAKS.density = b.dataset.tweakDensity; if (window.render) window.render(); applyTweaks(); persistTweaks();
