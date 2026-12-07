@@ -105,6 +105,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
 <script src="shared/map-chrome.js?v=4"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script src="shared/storm-track.js?v=5"></script>
 <script>
 const SC = window.sharedChrome;
@@ -243,7 +244,7 @@ const MAP_TILES = {
 function setMapType(type) {
   if (!wxMap) return;
   if (wxTile) wxMap.removeLayer(wxTile);
-  wxTile = L.tileLayer(MAP_TILES[type], { attribution:'', maxZoom:19 }).addTo(wxMap);
+  wxTile = L.tileLayer(MAP_TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(wxMap);
   wxTile.bringToBack();
   document.querySelectorAll('.map-type-opt').forEach(b => {
     const isOn = b.dataset.mapType === type;

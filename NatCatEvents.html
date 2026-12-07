@@ -98,6 +98,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -145,9 +146,9 @@ function setNatMapType(type) {
   natMapType = type;
   if (!natMap) return;
   if (natTile) natMap.removeLayer(natTile);
-  natTile = L.tileLayer(NAT_TILES[type]||NAT_TILES.satellite, { attribution:'', maxZoom:18 }).addTo(natMap);
+  natTile = L.tileLayer(NAT_TILES[type]||NAT_TILES.satellite, { attribution:'Tiles &copy; Esri', maxZoom:18 }).addTo(natMap);
   natTile.bringToBack();
-  document.querySelectorAll('.map-type-opt').forEach(el => el.style.background = el.dataset.type===type?'#f3f4f6':'');
+  document.querySelectorAll('.map-type-opt').forEach(el => { const c = el.querySelector('[data-check]'); if (c) c.style.opacity = el.dataset.type === type ? '1' : '0'; });
 }
 let ST = { query:'', year:'all', type:'all', selected:null };
 let natMap = null, natTile = null;
@@ -382,10 +383,9 @@ window.render = function() {
             <div style="position:absolute;top:12px;right:12px;z-index:400;display:flex;flex-direction:column;gap:4px">
               <div style="position:relative">
                 <button id="nat-layers-btn" class="map-btn" title="Map Type">${LAYERS_ICO}</button>
-                <div id="nat-layers-menu" style="display:none;position:absolute;top:38px;right:0;width:150px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 12px rgba(15,23,42,.12);overflow:hidden;z-index:9999">
-                  <div style="padding:8px 12px;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #f3f4f6">Map Type</div>
-                  ${[['satellite','Satellite','#111827'],['street','Street','#e8e0d4'],['light','Light','#e8e8e8'],['dark','Dark','#1a1a2e']].map(([k,l,c]) =>
-                    `<div class="map-type-opt" data-type="${k}" style="padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;color:#374151" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background=''"><span style="width:8px;height:8px;border-radius:4px;background:${c};flex-shrink:0"></span>${l}</div>`
+                                <div id="nat-layers-menu" role="menu" aria-label="Map type" style="display:none;position:absolute;top:0;right:calc(100% + 8px);width:160px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 6px 12px -2px rgba(15,23,42,.12), 0 3px 6px -3px rgba(15,23,42,.10);overflow:hidden;padding:4px 0;z-index:9999">
+                  ${[['satellite','Satellite'],['street','Street View'],['dark','Dark Mode'],['light','Light Mode']].map(([k,l]) =>
+                    `<button type="button" class="map-type-opt" data-type="${k}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font:inherit;font-size:14px;line-height:20px;font-weight:500;color:#374151;background:none;border:0;cursor:pointer;text-align:left" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background=''"><span>${l}</span><span data-check style="display:inline-flex;color:#1485c5;opacity:${natMapType===k?1:0}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>`
                   ).join('')}
                 </div>
               </div>

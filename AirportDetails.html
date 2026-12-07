@@ -149,6 +149,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
 <script src="shared/map-chrome.js?v=4"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script>
@@ -768,7 +769,7 @@ const AD_TILES = {
 function setAirportMapType(type) {
   if (!airportMap || !AD_TILES[type]) return;
   if (airportTile) airportMap.removeLayer(airportTile);
-  airportTile = L.tileLayer(AD_TILES[type], { attribution:'', maxZoom:19 }).addTo(airportMap);
+  airportTile = L.tileLayer(AD_TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(airportMap);
   airportTile.bringToBack();
   document.querySelectorAll('#ad-layers-menu .map-type-opt').forEach(b => {
     const isOn  = b.dataset.mapType === type;

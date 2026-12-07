@@ -133,6 +133,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -589,7 +590,7 @@ function setMapType(type) {
   currentMapType = type;
   if (tileLayer) map.removeLayer(tileLayer);
   const t = MAP_TYPES[type];
-  tileLayer = L.tileLayer(t.url, { maxZoom:19, subdomains:t.sub, attribution:'' }).addTo(map);
+  tileLayer = L.tileLayer(t.url, { maxZoom:19, subdomains:t.sub, attribution:'Tiles &copy; Esri' }).addTo(map);
   document.querySelectorAll('[data-map-type]').forEach(b => {
     const chk = b.querySelector('[data-check]'); if (chk) chk.style.opacity = b.dataset.mapType === type ? '1' : '0';
   });
@@ -602,7 +603,7 @@ function initMap() {
     else { map.invalidateSize(); return; }
   }
   const current = [8.5667, 76.8833];   // current position (off SW India)
-  map = L.map(c, { center: current, zoom: 4, zoomControl:true, scrollWheelZoom:true, attributionControl:false });
+  map = L.map(c, { center: current, zoom: 4, zoomControl:true, scrollWheelZoom:true });
   setMapType('satellite');
   const singapore = [1.29, 103.85], rotterdam = [51.95, 4.14];
   // Travelled (solid) Singapore → current

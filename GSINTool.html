@@ -304,6 +304,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="shared/chrome.js?v=56"></script>
 <script src="shared/map-chrome.js?v=4"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 /* GSIN Tool — initial content (to be refined): a full-page map with the user's saved
    region and vessel analyses. Sample data only. */
@@ -339,10 +340,10 @@ const ANALYSES = {
 };
 
 const TILES = {
-  light:     { label:'Light',     url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
-  street:    { label:'Street',    url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
   satellite: { label:'Satellite', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' },
-  dark:      { label:'Dark',      url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+  street:    { label:'Street View', url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
+  dark:      { label:'Dark Mode',  url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
+  light:     { label:'Light Mode', url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}' },
 };
 
 const state = { tab:'regions', query:'', selected:null, detail:null, product:null, openPasses:{}, collapsed:false, panel:true, tiles:'light', showRegions:true, showVessels:true, showAoi:true, showFootprints:true, showVFoot:true, showTrack:true, showInterp:true, vdetail:null, vprod:null, showEo:true, show_matched:true, show_ais:true, show_large:true, show_small:true, drawing:false, fs:false };

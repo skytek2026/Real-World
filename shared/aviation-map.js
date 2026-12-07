@@ -135,7 +135,7 @@ function setMapType(type) {
   if (!map || !MAP_TYPES[type]) return;
   currentMapType = type;
   if (tileLayer) map.removeLayer(tileLayer);
-  tileLayer = L.tileLayer(MAP_TYPES[type].url, { attribution: '', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+  tileLayer = L.tileLayer(MAP_TYPES[type].url, { attribution:'Tiles &copy; Esri', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
   const mapEl = document.getElementById('avia-map') || document.getElementById('avia-detail-map');
   if (mapEl) mapEl.style.background = MAP_TYPES[type].bg;
   document.querySelectorAll('[data-map-type]').forEach(b => {

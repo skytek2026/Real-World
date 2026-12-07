@@ -696,6 +696,7 @@
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
 <script src="shared/map-chrome.js?v=4"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script>
@@ -4529,7 +4530,7 @@ function VesselTrackingCard() {
           <div id="he-vt-map-layers-menu" class="hidden" role="menu" style="position:absolute;top:0;right:calc(100% + 8px);width:220px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 20px 32px -8px rgb(15 23 42 / .20), 0 10px 16px -6px rgb(15 23 42 / .12);overflow:hidden;">
             <div style="padding:12px 12px;border-bottom:1px solid #e5e7eb;"><span style="font-size:14px;font-weight:600;color:#111827;">Map Type</span></div>
             <div style="padding:4px 0;">
-              ${[{id:'osm',label:'Open Street Map'},{id:'imagery',label:'World Imagery'},{id:'street',label:'World Street Map'},{id:'oceans',label:'Oceans'}].map(o => `<label class="ev-row"><input type="radio" name="vessel-map-type" class="ev-cb" data-vessel-map-type="${o.id}"><span>${o.label}</span></label>`).join('')}
+              ${[{id:'satellite',label:'Satellite'},{id:'street',label:'Street View'},{id:'dark',label:'Dark Mode'},{id:'light',label:'Light Mode'}].map(o => `<label class="ev-row"><input type="radio" name="vessel-map-type" class="ev-cb" data-vessel-map-type="${o.id}"><span>${o.label}</span></label>`).join('')}
               <div style="height:1px;background:#e5e7eb;margin:4px 12px;"></div>
               <label class="ev-row"><input type="checkbox" class="ev-cb" data-map-overlay="grid"><span>Grid Lines</span></label>
               <label class="ev-row nc-row" id="he-nc-badge" data-disabled="true" title="Zoom in to view nautical charts"><input type="checkbox" class="ev-cb" id="he-nc-cb" disabled aria-describedby="he-nc-hint"><span>Nautical Charts <span class="nc-hint" id="he-nc-hint">(zoom in)</span></span></label>
@@ -5023,15 +5024,15 @@ let map = null;
 
 let tileLayer = null;
 
-let currentMapType = 'osm';
+let currentMapType = 'satellite';
 
 let _mapOverlays = {};
 
-const MAP_TYPES = {
-  osm:     { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', maxNative:16 },
-  imagery: { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' },
-  street:  { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
-  oceans:  { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', maxNative:13 },
+const MAP_TYPES = {   // DS: the four map types (Satellite default)
+  satellite: { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' },
+  street:    { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}' },
+  dark:      { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', maxNative:16 },
+  light:     { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', maxNative:16 },
 };
 
 function makeGridLayer() {
@@ -5073,7 +5074,7 @@ const NC_RESTRICT = [[50.64,-1.04],[50.66,-0.86],[50.58,-0.80],[50.55,-0.98]];
 
 function makeSeamarkLayer() {
   const g = L.layerGroup();
-  L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { maxZoom:18, opacity:1, attribution:'' }).addTo(g);
+  L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { maxZoom:18, opacity:1, attribution:'&copy; OpenSeaMap contributors' }).addTo(g);
   const icon = (k, s = 22) => L.divIcon({ className:'nc-mk', html:`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${NC_SVG[k]}</svg>`, iconSize:[s, s], iconAnchor:[s / 2, k === 'light' || k === 'anch' ? s / 2 : s - 2] });
   const tip = (k, n) => `<b>${NC_NAME[k]}</b>${n ? '<br><span style="color:#6b7280">' + n + '</span>' : ''}`;
   NC_CABLES.forEach(line => L.polyline(line, { color:'#c084fc', weight:4, opacity:.9, dashArray:'2 4', lineCap:'round', interactive:true }).bindTooltip('<b>Submarine cable</b><br><span style="color:#6b7280">No anchoring or trawling</span>', { sticky:true }).addTo(g));
@@ -5096,7 +5097,7 @@ function setMapType(type) {
   currentMapType = type;
   if (tileLayer) map.removeLayer(tileLayer);
   const t = MAP_TYPES[type];
-  tileLayer = L.tileLayer(t.url, { maxZoom:19, maxNativeZoom: t.maxNative || 19, subdomains: t.sub || 'abc', attribution:'' }).addTo(map);
+  tileLayer = L.tileLayer(t.url, { maxZoom:19, maxNativeZoom: t.maxNative || 19, subdomains: t.sub || 'abc', attribution:'Tiles &copy; Esri' }).addTo(map);
   tileLayer.bringToBack();
   document.querySelectorAll('[data-vessel-map-type]').forEach(b => { b.checked = b.dataset.vesselMapType === type; });
 }
@@ -5122,7 +5123,6 @@ function initMap() {
     zoom: 5,
     zoomControl: true,
     scrollWheelZoom: true,
-    attributionControl: false,
   });
 
   setMapType(currentMapType);

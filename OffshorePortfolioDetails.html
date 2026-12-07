@@ -118,6 +118,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 const Ico = SC.I;
@@ -502,7 +503,7 @@ let assetMarkers = [];
 function setMapType(type) {
   if (!mapInstance) return;
   if (tileLayer) mapInstance.removeLayer(tileLayer);
-  tileLayer = L.tileLayer(MAP_TYPES[type].url, { attribution:'', subdomains:'abcd', maxZoom:19 }).addTo(mapInstance);
+  tileLayer = L.tileLayer(MAP_TYPES[type].url, { attribution:'Tiles &copy; Esri', subdomains:'abcd', maxZoom:19 }).addTo(mapInstance);
   document.getElementById('asset-map').style.background = MAP_TYPES[type].bg;
   document.querySelectorAll('[data-map-type]').forEach(b => {
     const isOn = b.dataset.mapType === type;
@@ -530,7 +531,7 @@ function initMap() {
   const el = document.getElementById('asset-map');
   if (!el) return;
   if (mapInstance) { mapInstance.remove(); mapInstance = null; tileLayer = null; assetMarkers = []; }
-  mapInstance = L.map(el, { center:[10.6, -70.5], zoom:7, zoomControl:true, attributionControl:false });
+  mapInstance = L.map(el, { center:[10.6, -70.5], zoom:7, zoomControl:true });
   setMapType(mapState.type);
 
   ASSETS.forEach(a => {

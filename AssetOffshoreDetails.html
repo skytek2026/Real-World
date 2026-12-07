@@ -117,6 +117,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 const Ico = SC.I;
@@ -418,7 +419,7 @@ function setMapType(type) {
   if (!detailMap || !MAP_TYPES[type]) return;
   currentMapType = type;
   if (mapTile) detailMap.removeLayer(mapTile);
-  mapTile = L.tileLayer(MAP_TYPES[type].url, { attribution:'', subdomains:'abcd', maxZoom:19 }).addTo(detailMap);
+  mapTile = L.tileLayer(MAP_TYPES[type].url, { attribution:'Tiles &copy; Esri', subdomains:'abcd', maxZoom:19 }).addTo(detailMap);
   const mapEl = document.getElementById('asset-detail-map');
   if (mapEl) mapEl.style.background = MAP_TYPES[type].bg;
   document.querySelectorAll('[data-map-type]').forEach(b => {

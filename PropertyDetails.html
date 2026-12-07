@@ -117,6 +117,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 const Ico = SC.I;
@@ -569,7 +570,7 @@ const TILES = {
 function setMapType(type) {
   if (!propMap) return;
   if (propTile) propMap.removeLayer(propTile);
-  propTile = L.tileLayer(TILES[type], { attribution:'', maxZoom:19 }).addTo(propMap);
+  propTile = L.tileLayer(TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(propMap);
   propTile.bringToBack();
   document.querySelectorAll('[data-map-type]').forEach(el => {
     el.style.background = el.dataset.mapType === type ? '#f3f4f6' : '';

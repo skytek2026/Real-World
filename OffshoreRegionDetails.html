@@ -143,6 +143,7 @@ window.PAGE = { id:'regions', title:'Offshore Region', crumb: regionName };
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -217,7 +218,7 @@ function initMap() {
   if (!el) return;
   if (rMap) { rMap.remove(); rMap = null; rTile = null; }
   rMap = L.map(el, { center:[36.5,-120], zoom:6, zoomControl:false, scrollWheelZoom:true });
-  rTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution:'', maxZoom:19 }).addTo(rMap);
+  rTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(rMap);
   L.control.zoom({ position:'topleft' }).addTo(rMap);
 
   // California coast polygon (marine region boundary)
@@ -353,7 +354,7 @@ function initMap() {
     if (!RG_TILES[type] || !rMap) return;
     rMapType = type;
     if (rTile) rMap.removeLayer(rTile);
-    rTile = L.tileLayer(RG_TILES[type], { attribution:'', maxZoom:19 }).addTo(rMap);
+    rTile = L.tileLayer(RG_TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(rMap);
     rTile.bringToBack();
     document.querySelectorAll('#mrd-layers-menu [data-map-type]').forEach(b => {
       const on = b.dataset.mapType === type;

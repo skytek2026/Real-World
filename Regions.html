@@ -355,6 +355,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
 <script src="shared/map-chrome.js?v=4"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -661,7 +662,7 @@ function setMapType(type) {
   rLayersOpen = false;
   if (!rMap) return;
   if (rTile) rMap.removeLayer(rTile);
-  rTile = L.tileLayer(MAP_TILES[type], { attribution:'', maxZoom:12 }).addTo(rMap);
+  rTile = L.tileLayer(MAP_TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:12 }).addTo(rMap);
   rTile.bringToBack();
 }
 
@@ -811,7 +812,7 @@ function initMap() {
   if (rMap) { rMap.remove(); rMap = null; rTile = null; }
 
   rMap = L.map(el, { center:[28,18], zoom:2, zoomControl:true, scrollWheelZoom:true });
-  rTile = L.tileLayer(MAP_TILES[rMapType], { attribution:'', maxZoom:12 }).addTo(rMap);
+  rTile = L.tileLayer(MAP_TILES[rMapType], { attribution:'Tiles &copy; Esri', maxZoom:12 }).addTo(rMap);
 
   const monitored = (MAP_REGIONS_BY_TAB[activeTab] || MAP_REGIONS).map(r => ({...r, src:'My Monitored Regions'}));
   const skytek = SKYTEK_REGION_LIST.map(r => ({...r, assets:r.count, src:'Skytek Regions'}));

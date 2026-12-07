@@ -137,6 +137,7 @@ window.PAGE = { id:'regions', title:'Aviation Region', crumb: regionName };
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="shared/chrome.js?v=56"></script>
+<script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
 
@@ -263,7 +264,7 @@ function initMap() {
   if (!el) return;
   if (rMap) { rMap.remove(); rMap = null; rTile = null; }
   rMap = L.map(el, { center:[32.0,118.0], zoom:4, zoomControl:false, scrollWheelZoom:true });
-  rTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution:'', maxZoom:19 }).addTo(rMap);
+  rTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(rMap);
   L.control.zoom({ position:'topleft' }).addTo(rMap);
 
   const GEO = (()=>{try{return JSON.parse(sessionStorage.getItem('selectedRegionGeo')||'null')}catch(e){return null}})();
@@ -329,7 +330,7 @@ function initMap() {
     if (!RG_TILES[type] || !rMap) return;
     rMapType = type;
     if (rTile) rMap.removeLayer(rTile);
-    rTile = L.tileLayer(RG_TILES[type], { attribution:'', maxZoom:19 }).addTo(rMap);
+    rTile = L.tileLayer(RG_TILES[type], { attribution:'Tiles &copy; Esri', maxZoom:19 }).addTo(rMap);
     rTile.bringToBack();
     document.querySelectorAll('#ard-layers-menu [data-map-type]').forEach(b => {
       const on=b.dataset.mapType===type, lbl=b.querySelector('[data-label]'), chk=b.querySelector('[data-check]');
