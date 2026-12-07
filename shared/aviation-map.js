@@ -103,7 +103,7 @@ function buildAirportPopupHTML(a) {
   return `
     <div class="ds-pop-hd">
       <div class="ds-pop-title">${a.name}</div>
-      <div class="ds-pop-sub">${a.code} &middot; ${a.country}</div>
+      <div class="ds-pop-sub">${a.code} &middot; ${rwFlagCountry(a.country)}</div>
     </div>
     <div style="padding:12px 16px 4px;">
       ${row('Latitude', lat)}

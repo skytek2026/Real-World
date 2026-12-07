@@ -343,7 +343,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=58"></script>
+<script src="shared/chrome.js?v=59"></script>
+<script src="shared/country-flags.js?v=1"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
@@ -985,7 +986,7 @@ function cargoPortPopupHTML(rawName, role, coords, color) {
   <div>
     <div class="ds-pop-hd" style="--pop-hd:${color}">
       <div class="ds-pop-title">${name}</div>
-      <div class="ds-pop-sub">${sub}</div>
+      <div class="ds-pop-sub">${rwFlagCountry(sub)}</div>
     </div>
     <div class="pp-body">
       <div class="pp-row"><span class="pp-k">Role:</span><span class="pp-v">${role}</span></div>

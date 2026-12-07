@@ -43,6 +43,9 @@
       .leaflet-popup .ds-pop-hd { background: var(--pop-hd, #1485c5) !important; color: #fff !important; padding: 12px 44px 12px 16px !important; display: block !important; margin: 0 !important; }
       .leaflet-popup .ds-pop-title { font-family: 'Exo', 'Inter', system-ui, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 700 !important; letter-spacing: .02em; color: #fff !important; display: flex !important; align-items: center; gap: 6px; flex: none !important; margin: 0 !important; white-space: normal !important; overflow-wrap: anywhere; }
       .leaflet-popup .ds-pop-sub { font-family: 'Inter', system-ui, sans-serif !important; font-size: 12px !important; line-height: 16px !important; font-weight: 400 !important; color: rgba(255,255,255,.85) !important; opacity: 1 !important; margin: 2px 0 0 !important; }
+      /* A country named in the header shows its flag (16 × 12, radius 2) 4px before the name; built by rwFlagCountry() in shared/country-flags.js */
+      .leaflet-popup .ds-pop-country { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; vertical-align: top; }
+      .leaflet-popup .ds-pop-flag { width: 16px; height: 12px; border-radius: 2px; object-fit: cover; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(255,255,255,.35); background: rgba(255,255,255,.25); }
       /* Header actions (DS): popups with their own buttons (Vessel Details track / events: Pin + Close) put them top-right in the band,
          same 24px style as the close button, 4px apart; the band keeps 72px on the right. Event popups lead with the event-type chip. */
       .leaflet-popup .ds-pop-hd { position: relative; }
