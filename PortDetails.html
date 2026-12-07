@@ -28,24 +28,51 @@
   html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.scroll-thin::-webkit-scrollbar-thumb:hover,.ds-scroll::-webkit-scrollbar-thumb:hover{background:#1485c5}
   /* Card */
   .card { background:#fff; border-radius:12px; border:1px solid #e5e7eb; box-shadow:0 1px 2px rgba(15,23,42,.05); overflow:hidden; }
-  .card-hdr { padding:12px 16px; border-bottom:1px solid #f3f4f6; display:flex; align-items:center; justify-content:space-between; }
-  .card-title { font-size:14px; font-weight:700; color:#111827; }
+  .card-hdr { padding:12px 16px; min-height:57px; box-sizing:border-box; border-bottom:1px solid #ECEEF2; display:flex; align-items:center; justify-content:space-between; gap:8px; }   /* one header height on every card, so headers in a row line up (the tabs and selects are 32px) */
+  .card-title { font-family:'Exo','Inter',sans-serif; font-size:14px; line-height:20px; font-weight:600; color:#111827; margin:0; }   /* DS t-h4 / ds-card-title */
   /* Sub tabs */
-  .stab { display:inline-flex; background:var(--brand-50,#eff6ff); border-radius:999px; padding:4px; gap:2px; }
-  .stab-btn { font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; border:0; cursor:pointer; transition:background 120ms,color 120ms; }
-  .stab-btn.active { background:var(--brand-500,#1a92d1); color:#fff; }
-  .stab-btn:not(.active) { background:transparent; color:var(--brand-700,#0f6aa0); }
+  /* DS pill tabs with the sliding pill (same component as Airport Details, Notifications, Reports) */
+  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:3px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;max-width:100%}
+  .ds-tab{position:relative;font:inherit;font-size:13px;font-weight:600;line-height:18px;padding:3px 12px;background:transparent;border:0;border-radius:9999px;color:#4B5563;cursor:pointer;transition:color 140ms ease;white-space:nowrap}
+  .ds-tab:hover{color:#111827}
+  .ds-tab[aria-selected="true"]{color:#fff}
+  .ds-tab:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .ds-tab-pill{position:absolute;top:3px;left:0;height:calc(100% - 6px);width:0;background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill.is-init{transition:none}
+  .ds-tab-label{position:relative;z-index:1}
+  @media (prefers-reduced-motion:reduce){ .ds-tab-pill{transition:none} }
+  /* DS caption, field label, select (ds-input ds-select) */
+  .pd-caption { font-size:12px; line-height:16px; font-weight:400; color:#4B5563; }
+  .pd-field-label { display:block; font-size:12px; line-height:16px; font-weight:600; color:#111827; margin-bottom:6px; }
+  .pd-select { appearance:none; -webkit-appearance:none; height:32px; padding:0 28px 0 10px; font:inherit; font-size:13px; color:#111827; background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>") no-repeat right 10px center; border:1px solid #9CA3AF; border-radius:6px; cursor:pointer; transition:border-color 120ms, box-shadow 120ms; }
+  .pd-select:hover { border-color:#6B7280; }
+  .pd-select:focus { outline:0; border-color:#4fb0e3; box-shadow:0 0 0 3px rgba(26,146,209,.25); }
+  /* DS metric value (brand-tint chip) */
+  .pd-metric { display:inline-block; background:var(--brand-050,#eff6ff); color:var(--brand-700,#0f6aa0); font-weight:600; font-size:14px; line-height:20px; padding:8px 20px; border-radius:8px; font-variant-numeric:tabular-nums; }
+  .pd-iconbtn { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:6px; background:transparent; color:#6B7280; cursor:pointer; }
+  .pd-iconbtn:hover { background:#f3f4f6; color:#111827; }
+  .pd-iconbtn:focus-visible { outline:2px solid #1485c5; outline-offset:1px; }
+  .t-mono { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12.5px; line-height:18px; }
   /* Tables */
   .dt { width:100%; border-collapse:collapse; }
-  .dt th { font-size:12px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; padding:8px 16px; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
-  .dt td { font-size:14px; color:#374151; padding:8px 16px; border-bottom:1px solid #f3f4f6; vertical-align:middle; }
-  .dt tr:last-child td { border-bottom:0; }
-  .dt tr:hover td { background:#f9fafb; }
-  .lnk { color:var(--brand-700,#0f6aa0); font-weight:600; cursor:pointer; }
+  /* DS table: 11px / 600 uppercase headers on slate-50, 13px cells, 10/12 padding (16 at the card edges), brand-050 hover, numbers right-aligned in tabular figures */
+  .dt, .risk-table, .trend-table, .pd-sum { font-size:13px; line-height:18px; }
+  .dt th, .risk-table th, .trend-table th, .pd-sum th { font-size:11px; font-weight:600; line-height:16px; color:#6B7280; text-transform:uppercase; letter-spacing:.04em; padding:8px 12px; text-align:left; border-bottom:1px solid #E5E7EB; background:#F9FAFB; white-space:nowrap; }
+  .dt td, .risk-table td, .trend-table td, .pd-sum td { font-size:13px; line-height:18px; color:#374151; padding:10px 12px; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
+  :is(.dt,.risk-table,.trend-table,.pd-sum) :is(th,td):first-child { padding-left:16px; }
+  :is(.dt,.risk-table,.trend-table,.pd-sum) :is(th,td):last-child { padding-right:16px; }
+  :is(.dt,.risk-table,.pd-sum) tr:last-child td { border-bottom:0; }
+  :is(.dt,.risk-table,.pd-sum) tbody tr:hover td { background:#eff6ff; }
+  :is(.dt,.risk-table,.trend-table,.pd-sum) .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  :is(.dt,.risk-table,.pd-sum) .strong { font-weight:600; color:#111827; }
+  .pd-sum { width:100%; border-collapse:collapse; }
+  .pd-sum th.is-cur, .pd-sum td.is-cur { color:#111827; }
+  .pd-sum td.is-cur { font-weight:600; }
+  .lnk { color:var(--brand-700,#0f6aa0); font-weight:600; cursor:pointer; white-space:nowrap; }
   .lnk:hover { color:var(--brand-800,#0d5580); }
   /* Stat grid */
   .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); }
-  .stat-col-hdr { font-size:12px; font-weight:700; color:#6b7280; padding:8px 16px; border-bottom:1px solid #f3f4f6; }
+  .stat-col-hdr { font-size:11px; font-weight:600; color:#6b7280; text-transform:uppercase; letter-spacing:.04em; padding:8px 16px; border-bottom:1px solid #E5E7EB; }
   .stat-row { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; border-bottom:1px solid #f3f4f6; }
   .stat-row:last-child { border-bottom:0; }
   .stat-cell { padding:12px 16px; font-size:12px; }
@@ -54,22 +81,22 @@
   .stat-cell .unit { font-size:12px; color:#6b7280; display:block; }
   /* Trends table */
   .trend-table { width:100%; border-collapse:collapse; font-size:12px; table-layout:fixed; }
-  .trend-table th { padding:8px 12px; font-size:12px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); text-align:right; white-space:nowrap; }
+  .trend-table th { text-align:right; }
   .trend-table th:first-child { text-align:left; width:150px; }
-  .trend-table td { padding:8px 12px; border-bottom:1px solid #f3f4f6; text-align:right; color:#374151; tabular-nums; white-space:nowrap; }
-  .trend-table td:first-child { text-align:left; font-weight:600; width:150px; }
+  .trend-table td { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .trend-table td:first-child { text-align:left; width:150px; }
   .trend-table tr.expandable td:first-child { cursor:pointer; }
-  .trend-table tr.expandable td.trend-label-cell { padding:12px; }
+  .trend-table tr.expandable td.trend-label-cell { padding:10px 12px 10px 16px; }
   .trend-table tr.expandable:hover .trend-label { color:var(--brand-700,#0f6aa0); }
   .trend-table tr.expandable.open .trend-label { color:var(--brand-700,#0f6aa0); }
   .trend-table tr.expandable .tr-chev { color:#6b7280; margin-top:1px; }
   .trend-table tr.expandable.open .tr-chev { transform:rotate(90deg); color:var(--brand-700,#0f6aa0); }
   .trend-table tr.trend-detail { display:none; }
   .trend-table tr.trend-detail.open { display:table-row; }
-  .trend-table tr.trend-detail td { border-bottom:1px solid #f3f4f6; background:#f9fafb; }
+  .trend-table tr.trend-detail td { border-bottom:1px solid #ECEEF2; background:#f9fafb; }
   .trend-detail-inner { padding:8px 0 12px; }
   /* Grid bar chart — column template MATCHES the table (150px label + 12 equal month cols) */
-  .tr-chart-title { font-size:12px; font-weight:700; color:#111827; padding:2px 12px 8px 12px; }
+  .tr-chart-title { font-size:12px; line-height:16px; font-weight:600; color:#111827; padding:2px 16px 8px 16px; }
   .tr-grid { display:grid; grid-template-columns:150px repeat(12, 1fr); grid-template-rows:150px auto; }
   .tr-yaxis { position:relative; height:150px; }
   .tr-ytick { position:absolute; right:8px; transform:translateY(-50%); font-size:12px; color:#6b7280; white-space:nowrap; }
@@ -83,11 +110,7 @@
   .tr-leg span { width:11px; height:11px; border-radius:4px; }
   /* Risk table */
   .risk-table { width:100%; border-collapse:collapse; }
-  .risk-table th { font-size:12px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; padding:8px 16px; border-bottom:1px solid var(--border-default,#E5E7EB); text-align:left; }
-  .risk-table td { font-size:14px; color:#374151; padding:12px 16px; border-bottom:1px solid #f3f4f6; }
-  .risk-table tr:last-child td { border-bottom:0; }
-  .risk-table tr:hover td { background:#f9fafb; }
-  .type-dot { width:10px; height:10px; border-radius:4px; flex-shrink:0; }
+  .type-dot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
   /* Map */
   #port-map { position:absolute; inset:0; background:#1f2937; }
   .leaflet-control-zoom,.leaflet-bar { border:1px solid #e5e7eb !important; box-shadow:0 1px 2px rgba(15,23,42,.05) !important; border-radius:8px !important; overflow:hidden; }
@@ -125,10 +148,10 @@
   .risk-scroll .risk-table { min-width: 600px; }
   /* Vessels table scroll — keep min-width so columns don't squish */
   .vessels-scroll { overflow-x: auto; }
-  .vessels-scroll .dt { min-width: 560px; }
+  .vessels-scroll .dt { min-width: 520px; }
+  .vessels-scroll .dt :is(th,td):not(:first-child):not(:last-child) { padding-left:8px; padding-right:8px; }
   /* Trends summary 4-col table */
   .trends-summary-scroll { overflow-x: auto; }
-  .trends-summary-scroll .trends-summary-grid { min-width: 520px; }
 
   @media (max-width: 900px) {
     .pd-row-2, .pd-row-2-rev, .pd-row-3 { grid-template-columns: 1fr; }
@@ -138,7 +161,7 @@
     .exposure-inner > div:first-child { border-right: 0 !important; border-bottom: 1px solid #f3f4f6; flex-direction: row !important; flex-wrap: wrap; gap: 12px !important; }
     .exposure-inner > div:first-child > div { flex: 1 1 calc(50% - 6px); min-width: 120px; }
     .card-hdr { flex-wrap: wrap; gap: 8px; row-gap: 4px; }
-    .stab-btn { font-size: 12px; padding: 4px 8px; }
+    .ds-tab { padding: 5px 10px; }
     /* Prevent horizontal page overflow */
     html, body { overflow-x: hidden; }
   }
@@ -149,17 +172,16 @@
   .pcc-strip { display:flex; margin:12px 12px 8px; background:var(--brand-050,#eff6ff); border:1px solid var(--brand-100,#dbeafe); border-radius:8px; overflow:hidden; }
   .pcc-metric { flex:1; min-width:0; padding:12px 8px; text-align:center; }
   .pcc-metric + .pcc-metric { border-left:1px solid var(--brand-100,#dbeafe); }
-  .pcc-metric-l { font-size:12px; font-weight:500; color:#6b7280; margin-bottom:4px; }
-  .pcc-metric-v { font-size:24px; font-weight:700; color:var(--brand-700,#0f6aa0); line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .pcc-metric-l { font-size:12px; line-height:16px; font-weight:400; color:#4B5563; margin-bottom:4px; }
+  .pcc-metric-v { font-size:24px; font-weight:600; color:var(--brand-700,#0f6aa0); line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
   .pcc-vcards { display:none; }
-  .pcc-vtbl th, .pcc-vtbl td { padding-left:12px; padding-right:12px; }
   .pcc-vtbl th { white-space:normal; line-height:1.25; vertical-align:bottom; }
   .pcc-vcard { background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:12px 16px; }
   .pcc-vkv { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 16px; margin:0; }
   .pcc-vkv .pcc-wide { grid-column:1 / -1; padding-bottom:12px; border-bottom:1px solid #f3f4f6; }
-  .pcc-vkv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .pcc-vkv dd { margin:4px 0 0; font-size:14px; color:#374151; font-variant-numeric:tabular-nums; }
-  .pcc-vkv dd strong { font-weight:700; color:#111827; }
+  .pcc-vkv dt { font-size:11px; line-height:16px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#6b7280; }
+  .pcc-vkv dd { margin:4px 0 0; font-size:13px; line-height:18px; color:#374151; font-variant-numeric:tabular-nums; }
+  .pcc-vkv dd strong { font-weight:600; color:#111827; }
   /* switch to cards whenever the card itself is narrow (phones, and the 3-column row at ~1024px) */
   #pcc-body { container-type:inline-size; }
   @container (max-width:420px) {
@@ -167,6 +189,15 @@
     .pcc-vcards { display:flex; flex-direction:column; gap:8px; padding:4px 12px 12px; }
     .pcc-metric-v { font-size:20px; }
   }
+  html[data-theme="dark"] .ds-tabs { background:#15233c; border-color:#2a374d; }
+  html[data-theme="dark"] .ds-tab:not([aria-selected="true"]) { color:#93a0b4; }
+  html[data-theme="dark"] .pd-caption { color:#93a0b4; }
+  html[data-theme="dark"] .pd-field-label { color:#e7ecf4; }
+  html[data-theme="dark"] .pd-select { background-color:#0f1724; color:#e7ecf4; border-color:#3a4a63; }
+  html[data-theme="dark"] .pd-metric { background:#15233c; color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .pd-iconbtn:hover { background:#1f2937; color:#e7ecf4; }
+  html[data-theme="dark"] :is(.dt,.risk-table,.pd-sum) tbody tr:hover td { background:#15233c; }
+  html[data-theme="dark"] :is(.dt,.risk-table,.pd-sum) .strong, html[data-theme="dark"] .pd-sum :is(th,td).is-cur { color:#e7ecf4; }
   html[data-theme="dark"] .pcc-strip { background:#15233c; border-color:#2a374d; }
   html[data-theme="dark"] .pcc-metric + .pcc-metric { border-color:#2a374d; }
   html[data-theme="dark"] .pcc-metric-l { color:#93a0b4; }
@@ -178,7 +209,7 @@
   /* Card footer ghost button (DS tertiary, ALL CAPS) */
   .ds-card-foot { padding:12px 16px; border-top:1px solid #ECEEF2; background:#F9FAFB; display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-shrink:0; border-bottom-left-radius:inherit; border-bottom-right-radius:inherit; }
   .ds-card-foot--start { justify-content:flex-start; }
-  .pd-foot-btn { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 8px; border-radius:8px; background:transparent; border:0; cursor:pointer; font-family:inherit; font-size:12px; font-weight:600; line-height:1; letter-spacing:.05em; text-transform:uppercase; color:var(--brand-700,#0f6aa0); }
+  .pd-foot-btn { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 8px; border-radius:8px; background:transparent; border:0; cursor:pointer; font-family:inherit; font-size:12px; font-weight:600; line-height:1; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-700,#0f6aa0); }
   .pd-foot-btn:hover { background:#f3f4f6; color:var(--brand-800,#0d5580); }
   .pd-foot-btn:focus-visible { outline:2px solid #1485c5; outline-offset:1px; }
   html[data-theme="dark"] .ds-card-foot { background:#121a27; border-color:#212d40; }
@@ -377,22 +408,22 @@ function DonutChart(slices) {
 
 /* ---- Sections ---- */
 function CardExposureSummary() {
-  const pill = v => `<div style="display:inline-block;background:var(--brand-050,#eff6ff);color:var(--brand-700,#0f6aa0);font-weight:700;font-size:14px;padding:8px 20px;border-radius:8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;">${v}</div>`;
+  const pill = v => `<div class="pd-metric">${v}</div>`;
   return `
   <div class="card">
     <div class="card-hdr"><span class="card-title">Exposure</span></div>
-    <div style="padding:20px 16px;display:flex;flex-direction:column;gap:16px;">
+    <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
       <div style="text-align:center;">
-        <div style="font-size:12px;font-weight:500;color:#6b7280;margin-bottom:8px;">Skytek Exposure</div>
+        <div class="pd-caption" style="margin-bottom:8px;">Skytek Exposure</div>
         ${pill('$6.31M')}
       </div>
       <div style="text-align:center;">
-        <div style="font-size:12px;font-weight:500;color:#6b7280;margin-bottom:8px;">Total Exposure</div>
+        <div class="pd-caption" style="margin-bottom:8px;">Total Exposure</div>
         ${pill('$7.89B')}
       </div>
       <div>
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Select past exposure</div>
-        <select style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:8px 8px;font-size:12px;color:#374151;background:#f9fafb;">
+        <label class="pd-field-label" for="pd-past-exposure">Select past exposure</label>
+        <select id="pd-past-exposure" class="pd-select" style="width:100%;">
           <option>08/08/2024</option><option>07/08/2024</option><option>06/08/2024</option>
         </select>
       </div>
@@ -426,15 +457,15 @@ function pccBody() {
     </div>
     <div style="flex:1;overflow:auto;" class="scroll-thin">
       <table class="dt pcc-vtbl">
-        <thead><tr><th>Type</th><th style="text-align:right;">No</th><th style="text-align:right;">Hull Value</th><th style="text-align:right;">Cargo Onboard</th><th style="text-align:right;">Agg. Cargo Value</th></tr></thead>
+        <thead><tr><th>Type</th><th class="num">No</th><th class="num">Hull Value</th><th class="num">Cargo Onboard</th><th class="num">Agg. Cargo Value</th></tr></thead>
         <tbody>
           ${PCC_VESSEL_ROWS.map(r => `
             <tr>
               <td style="white-space:nowrap;"><span class="lnk">${r.type}</span></td>
-              <td style="text-align:right;">${r.no}</td>
-              <td style="text-align:right;">${r.hull}</td>
-              <td style="text-align:right;">${r.onboard}</td>
-              <td style="text-align:right;font-weight:600;">${r.agg}</td>
+              <td class="num">${r.no}</td>
+              <td class="num">${r.hull}</td>
+              <td class="num">${r.onboard}</td>
+              <td class="num strong">${r.agg}</td>
             </tr>`).join('')}
         </tbody>
       </table>
@@ -451,17 +482,17 @@ function pccBody() {
     </div>`;
   return `
     <div style="display:flex;justify-content:center;padding:12px 0 4px;">
-      <span style="display:inline-block;background:var(--brand-050,#eff6ff);color:var(--brand-700,#0f6aa0);font-weight:700;font-size:14px;padding:8px 20px;border-radius:8px;">$3.34B</span>
+      <span class="pd-metric">$3.34B</span>
     </div>
     <div style="flex:1;overflow:auto;" class="scroll-thin">
       <table class="dt">
-        <thead><tr><th>Type</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Est. Value</th></tr></thead>
+        <thead><tr><th>Type</th><th class="num">Qty</th><th class="num">Est. Value</th></tr></thead>
         <tbody>
           ${PCC_PORT_ROWS.map(r => `
             <tr>
-              <td style="font-weight:600;">${r.type}</td>
-              <td style="text-align:right;tabular-nums;">${r.qty}</td>
-              <td style="text-align:right;font-weight:600;">${r.val}</td>
+              <td class="strong">${r.type}</td>
+              <td class="num">${r.qty}</td>
+              <td class="num strong">${r.val}</td>
             </tr>`).join('')}
         </tbody>
       </table>
@@ -471,24 +502,48 @@ function CardExposureCargo() {
   return `
   <div class="card" style="display:flex;flex-direction:column;">
     <div class="card-hdr">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div class="stab" role="group" aria-label="Cargo view">
-          <button type="button" class="stab-btn${pccTab === 'port' ? ' active' : ''}" data-pcc-tab="port" aria-pressed="${pccTab === 'port'}">Port Side Cargo</button>
-          <button type="button" class="stab-btn${pccTab === 'vessels' ? ' active' : ''}" data-pcc-tab="vessels" aria-pressed="${pccTab === 'vessels'}">Vessels &amp; Cargo</button>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0;">
+        <div class="ds-tabs" role="tablist" aria-label="Cargo view" id="pcc-tabs">
+          <span class="ds-tab-pill is-init" aria-hidden="true"></span>
+          <button type="button" role="tab" class="ds-tab" data-pcc-tab="port" aria-selected="${pccTab === 'port'}" aria-controls="pcc-body"><span class="ds-tab-label">Port Side Cargo</span></button>
+          <button type="button" role="tab" class="ds-tab" data-pcc-tab="vessels" aria-selected="${pccTab === 'vessels'}" aria-controls="pcc-body"><span class="ds-tab-label">Vessels &amp; Cargo</span></button>
         </div>
-        <span style="font-size:12px;font-weight:600;color:#6b7280;">08/08/2024</span>
+        <span class="pd-caption" style="font-variant-numeric:tabular-nums;">08/08/2024</span>
       </div>
     </div>
-    <div id="pcc-body" style="flex:1;min-height:0;display:flex;flex-direction:column;">${pccBody()}</div>
+    <div id="pcc-body" role="tabpanel" style="flex:1;min-height:0;display:flex;flex-direction:column;">${pccBody()}</div>
   </div>`;
 }
+/* Sliding pill: sits under the selected tab and glides to the next one (DS tabs) */
+function pccPlacePill(animate) {
+  const g = document.getElementById('pcc-tabs'); if (!g) return;
+  const pill = g.querySelector('.ds-tab-pill'), on = g.querySelector('.ds-tab[aria-selected="true"]'); if (!pill || !on) return;
+  if (!animate) pill.classList.add('is-init');
+  pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`;
+  if (!animate) requestAnimationFrame(() => pill.classList.remove('is-init'));
+}
 function wirePortCargoTabs() {
-  document.querySelectorAll('[data-pcc-tab]').forEach(btn => btn.addEventListener('click', () => {
-    if (pccTab === btn.dataset.pccTab) return;
-    pccTab = btn.dataset.pccTab;
-    document.querySelectorAll('[data-pcc-tab]').forEach(b => { const on = b.dataset.pccTab === pccTab; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-    const body = document.getElementById('pcc-body'); if (body) body.innerHTML = pccBody();
-  }));
+  const tabs = [...document.querySelectorAll('[data-pcc-tab]')];
+  const pick = (btn, focus) => {
+    if (pccTab !== btn.dataset.pccTab) {
+      pccTab = btn.dataset.pccTab;
+      tabs.forEach(b => { const on = b.dataset.pccTab === pccTab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+      const body = document.getElementById('pcc-body'); if (body) body.innerHTML = pccBody();
+      pccPlacePill(true);
+    }
+    if (focus) btn.focus();
+  };
+  tabs.forEach((btn, i) => {
+    btn.tabIndex = btn.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    btn.addEventListener('click', () => pick(btn));
+    btn.addEventListener('keydown', e => {
+      const n = tabs.length, j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      if (j >= 0) { e.preventDefault(); pick(tabs[j], true); }
+    });
+  });
+  pccPlacePill(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => pccPlacePill(false));
+  if (!window.__pccResize) { window.__pccResize = true; window.addEventListener('resize', () => pccPlacePill(false)); }
 }
 
 const TRENDS_SUMMARY = [
@@ -502,20 +557,19 @@ function CardTrendsSummary() {
   return `
   <div class="card" style="display:flex;flex-direction:column;">
     <div class="card-hdr"><span class="card-title">Trends &amp; Statistics</span></div>
-    <div style="padding:0;" class="trends-summary-scroll">
-      <div class="trends-summary-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid #f3f4f6;">
-        <div style="padding:8px 16px;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;"></div>
-        <div style="padding:8px 16px;font-size:12px;font-weight:700;color:#6b7280;text-align:center;">2023</div>
-        <div style="padding:8px 16px;font-size:12px;font-weight:700;color:#111827;text-align:center;border-bottom:2px solid var(--brand-600,#2563eb);">2024</div>
-        <div style="padding:8px 16px;font-size:12px;font-weight:700;color:#6b7280;text-align:center;">YTD</div>
-      </div>
-      ${rows.map(r => `
-        <div class="trends-summary-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid #f3f4f6;">
-          <div style="padding:12px 16px;"><span class="lnk" style="font-size:12px;">${r.label}</span></div>
-          <div style="padding:12px 16px;text-align:center;font-size:12px;color:#6b7280;">${r.y2023}</div>
-          <div style="padding:12px 16px;text-align:center;font-size:12px;font-weight:600;color:#111827;">${r.y2024}</div>
-          <div style="padding:12px 16px;text-align:center;font-size:12px;color:#6b7280;">${r.ytd}</div>
-        </div>`).join('')}
+    <div class="trends-summary-scroll">
+      <table class="pd-sum" style="min-width:420px;">
+        <thead><tr><th>Category</th><th class="num">2023</th><th class="num is-cur">2024</th><th class="num">YTD</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td><span class="lnk">${r.label}</span></td>
+              <td class="num">${r.y2023}</td>
+              <td class="num is-cur">${r.y2024}</td>
+              <td class="num">${r.ytd}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
     </div>
     <div class="ds-card-foot ds-card-foot--start" style="margin-top:auto;">
       <button type="button" class="pd-foot-btn" id="trends-download">
@@ -543,16 +597,15 @@ function CardVessels() {
     <div class="card-hdr"><span class="card-title">Current Vessels In Port</span></div>
     <div style="flex:1;overflow-y:auto;" class="scroll-thin vessels-scroll">
       <table class="dt">
-        <thead><tr><th>Asset</th><th>Flag</th><th>MMSI</th><th>Type</th><th>Length</th><th>Width</th></tr></thead>
+        <thead><tr><th>Asset</th><th>Flag</th><th>MMSI</th><th>Type</th><th class="num" title="Length × width, metres">Size (m)</th></tr></thead>
         <tbody>
           ${VESSELS.map(v => `
             <tr>
               <td><span class="lnk">${v.name}</span></td>
-              <td style="font-size:12px;"><img src="flags/${v.flag.toLowerCase()}.svg" width="14" style="vertical-align:middle;border-radius:4px;margin-right:4px;" />United States</td>
-              <td><span class="lnk">${v.mmsi}</span></td>
-              <td style="font-size:12px;color:#6b7280;">${v.type}</td>
-              <td style="tabular-nums;">${v.len}</td>
-              <td style="tabular-nums;">${v.wid}</td>
+              <td style="white-space:nowrap;"><span style="display:inline-flex;align-items:center;gap:6px;"><img src="flags/${v.flag.toLowerCase()}.svg" width="16" height="12" alt="" style="border-radius:2px;flex-shrink:0;" />United States</span></td>
+              <td><span class="lnk t-mono">${v.mmsi}</span></td>
+              <td>${v.type}</td>
+              <td class="num" style="white-space:nowrap;">${v.len} &times; ${v.wid}</td>
             </tr>`).join('')}
         </tbody>
       </table>
@@ -601,7 +654,7 @@ function CardTrendsDetail() {
   <div class="card">
     <div class="card-hdr">
       <span class="card-title">Trends &amp; Statistics</span>
-      <select style="border:1px solid #e5e7eb;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;color:#374151;background:#fff;">
+      <select class="pd-select" aria-label="Year">
         <option>2024</option><option>2023</option><option>2022</option>
       </select>
     </div>
@@ -620,8 +673,8 @@ function CardTrendsDetail() {
                 <div style="display:flex;align-items:flex-start;gap:8px;">
                   ${chevron}
                   <div>
-                    <div class="trend-label" style="font-weight:600;font-size:12px;">${r.label}</div>
-                    <div style="font-size:12px;color:#6b7280;">${r.unit}</div>
+                    <div class="trend-label" style="font-weight:600;color:#111827;">${r.label}</div>
+                    <div class="pd-caption" style="color:#6b7280;">${r.unit}</div>
                   </div>
                 </div>
               </td>
@@ -639,24 +692,24 @@ function CardTrendsDetail() {
 }
 
 function CardRiskExposure() {
-  const exportIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+  const exportIco = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
   return `
   <div class="card">
     <div class="card-hdr">
       <span class="card-title">Port Side Risk Exposure</span>
-      <button style="background:none;border:0;cursor:pointer;padding:4px;">${exportIco}</button>
+      <button type="button" class="pd-iconbtn" aria-label="Download Port Side Risk Exposure" title="Download">${exportIco}</button>
     </div>
     <div class="risk-scroll">
     <table class="risk-table" style="width:100%;">
-      <thead><tr><th>Zone</th><th>Asset Type</th><th>Count/Area</th><th>Unit Value</th><th>Total Value</th></tr></thead>
+      <thead><tr><th>Zone</th><th>Asset Type</th><th class="num">Count/Area</th><th class="num">Unit Value</th><th class="num">Total Value</th></tr></thead>
       <tbody>
         ${RISK_ZONES.map(z => `
           <tr>
-            <td style="font-weight:600;">${z.zone}</td>
-            <td><div style="display:flex;align-items:center;gap:4px;"><div class="type-dot" style="background:${z.color};"></div><span style="font-size:12px;">${z.assetType}</span></div></td>
-            <td style="tabular-nums;">${z.count}</td>
-            <td style="tabular-nums;">${z.unit}</td>
-            <td style="tabular-nums;font-weight:600;">${z.total}</td>
+            <td class="strong">${z.zone}</td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div class="type-dot" style="background:${z.color};"></div><span style="text-transform:capitalize;">${z.assetType}</span></div></td>
+            <td class="num">${z.count}</td>
+            <td class="num">${z.unit}</td>
+            <td class="num strong">${z.total}</td>
           </tr>`).join('')}
       </tbody>
     </table>
@@ -669,12 +722,12 @@ function CardTerminals() {
   <div class="card" style="overflow:hidden;">
     <div class="card-hdr"><span class="card-title">Terminals</span></div>
     <table class="dt">
-      <thead><tr><th>Name</th><th style="text-align:right;">Num Berths</th></tr></thead>
+      <thead><tr><th>Name</th><th class="num">Num Berths</th></tr></thead>
       <tbody>
         ${TERMINALS.map(t => `
           <tr>
             <td><span class="lnk">${t.name}</span></td>
-            <td style="text-align:right;font-weight:600;">${t.berths}</td>
+            <td class="num strong">${t.berths}</td>
           </tr>`).join('')}
       </tbody>
     </table>
@@ -794,7 +847,7 @@ function initMap() {
   L.marker([PORT.lat, PORT.lng], { icon }).bindPopup(`<b>${PORT.name}</b><br>${PORT.country}`).addTo(portMap);
 
   /* Label */
-  const labelIcon = L.divIcon({ className:'', html:`<div style="background:rgba(15,23,42,.65);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;backdrop-filter:blur(2px);">${PORT.name}</div>`, iconSize:[0,0], iconAnchor:[-14,28] });
+  const labelIcon = L.divIcon({ className:'', html:`<div style="background:rgba(15,23,42,.65);color:#fff;font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap;backdrop-filter:blur(2px);">${PORT.name}</div>`, iconSize:[0,0], iconAnchor:[-14,28] });
   pdLabel = L.marker([PORT.lat, PORT.lng], { icon:labelIcon, interactive:false, keyboard:false });
   if (pdLabelsOn) pdLabel.addTo(portMap);
 
