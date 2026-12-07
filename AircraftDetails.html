@@ -40,11 +40,14 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgb(15 23 42 / .05);cursor:pointer;flex-shrink:0}
   .map-btn:hover{background:#f3f4f6}
   .shadow-card-hover{box-shadow:0 4px 16px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.04)}
+  /* Side by side: the columns sit 12px apart, the same as the gaps between cards (left panel's 12px padding, right panel none) */
+  .ac-right-inner{padding-left:0;}
   /* Mobile responsive */
   @media(max-width:767px){
     .aircraft-body{flex-direction:column!important;overflow-y:auto!important;}
     .aircraft-left-panel{width:100%!important;min-height:unset!important;border-right:0!important;border-bottom:1px solid #e5e7eb;flex-shrink:0!important;}
     .aircraft-right-panel{min-width:0!important;width:100%!important;}
+    .ac-right-inner{padding-left:12px!important;}
     .dep-arr-grid{grid-template-columns:1fr!important;}
     .spec-grid{grid-template-columns:1fr 1fr!important;}
   }
@@ -446,7 +449,7 @@ function Content() {
         </div>
       </div>
       <div class="flex-1 min-w-0 aircraft-right-panel">
-        <div class="p-4 flex flex-col gap-3">
+        <div class="ac-right-inner p-3 flex flex-col gap-3">
           ${SectionMap()}
           ${SectionDepArr()}
           ${SectionSpecs()}
