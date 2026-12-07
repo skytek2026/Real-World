@@ -391,10 +391,10 @@ function Topbar() {
       <div class="flex items-center justify-between px-4 py-3 border-b border-ink-100">
         <div class="text-sm font-semibold text-ink-900">Notifications</div>
       </div>
-      <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100">
+      <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100" role="list" aria-label="Recent notifications">
         ${NOTIFS.map(n => {
           const t = toneClasses(n.tone);
-          return `<div class="flex items-start gap-3 p-3 hover:bg-ink-50 cursor-pointer">
+          return `<div class="flex items-start gap-3 p-3" role="listitem" style="cursor:default">   <!-- read-only preview: no hover, not clickable; "View all notifications" is the only action -->
             <div class="mt-0.5 h-8 w-8 rounded-lg ${t.bg} ${t.text} flex items-center justify-center shrink-0" aria-hidden="true">${I[n.icon || 'bell']}</div>
             <div class="min-w-0 flex-1">
               <div class="text-sm font-medium text-ink-900 truncate">${n.t}</div>
