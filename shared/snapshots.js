@@ -34,7 +34,7 @@ var __XLSX_SRC__ = (function(){ try { return new URL('../vendor/sheetjs/xlsx.ful
   .ds-toast-region[data-expanded="true"] .ds-toast-timer{animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){.ds-toast,.ds-toast[data-removed="true"]{transition:opacity 1ms}.ds-toast:not([data-mounted="true"]){transform:none}.ds-toast-spinner{animation-duration:2.4s}}
 
-  .snap-card{background:#fff;border:1px solid var(--border-default,#e5e7eb);border-radius:12px;overflow:hidden;box-shadow:0 2px 4px 0 rgb(15 23 42/.08),0 1px 2px 0 rgb(15 23 42/.06);display:flex;flex-direction:column;margin-top:12px}
+  .snap-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;overflow:hidden;box-shadow:0 2px 4px 0 rgb(15 23 42/.08),0 1px 2px 0 rgb(15 23 42/.06);display:flex;flex-direction:column;margin-top:12px}
   .snap-tbl{width:100%;border-collapse:collapse;font-size:12px}
   .snap-tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--border-default,#e5e7eb);background:var(--slate-50,#f9fafb);white-space:nowrap}
   .snap-tbl td{padding:12px 12px;border-bottom:1px solid var(--border-subtle,#f3f4f6);color:#111827;font-weight:500;vertical-align:middle;white-space:nowrap}

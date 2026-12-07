@@ -120,7 +120,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=55"></script>
+<script src="shared/chrome.js?v=56"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script src="shared/aviation-map.js"></script>
@@ -278,7 +278,7 @@ function PanelDetails() {
     ['Number of Active Policies:',506],
   ];
   return `
-  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 1px 2px rgba(15,23,42,.05);display:flex;flex-direction:column;height:100%;">
+  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;height:100%;">
     <div class="px-4 pt-4 pb-2 border-b border-ink-100 shrink-0">
       <div class="text-sm font-bold text-ink-900">Details</div>
     </div>
@@ -309,7 +309,7 @@ function PanelTotals() {
     ['Total loss only hull war exposure:',   '$91.4M'],
   ];
   return `
-  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 1px 2px rgba(15,23,42,.05);display:flex;flex-direction:column;height:100%;">
+  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;height:100%;">
     <div class="px-4 pt-4 pb-2 border-b border-ink-100 shrink-0">
       <div class="text-sm font-bold text-ink-900">Totals</div>
     </div>
@@ -425,7 +425,7 @@ function PanelSummary() {
   const isDestinations = summaryTab === 'Destinations';
 
   return `
-  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 1px 2px rgba(15,23,42,.05);display:flex;flex-direction:column;height:100%;">
+  <div class="bg-white rounded-xl border border-ink-200 overflow-hidden" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;height:100%;">
     <!-- Tab bar -->
     <div class="px-4 pt-3 pb-3 border-b border-ink-100 flex items-center gap-3">
       <div class="ds-tabs" id="summary-tabs">
@@ -453,7 +453,7 @@ function PolicySection() {
   const totalPages = Math.ceil(TOTAL / policyPerPage);
 
   return `
-  <div class="bg-white rounded-xl border border-ink-200" style="box-shadow:0 1px 2px rgba(15,23,42,.05);overflow:hidden;">
+  <div class="bg-white rounded-xl border border-ink-200" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;">
     <!-- View switcher + toolbar -->
     <div class="pol-toolbar flex items-center gap-3 px-4 py-3 border-b border-ink-100 flex-wrap">
       <div class="tabs-desktop-wrap">

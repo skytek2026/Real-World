@@ -58,7 +58,7 @@
   .rcat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch}
   .rcat-grid>.rcat-card{height:100%}
   @media(max-width:1100px){.rcat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .rcat-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .rcat-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
   .rcat-head{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
   .rcat-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .rcat-headtext{min-width:0}
@@ -292,7 +292,7 @@
   .typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}
   @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
   /* Form card */
-  .form-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;max-width:640px}
+  .form-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;overflow:hidden;max-width:640px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
   .form-section{padding:20px 20px;border-bottom:1px solid #f3f4f6}
   .form-section:last-child{border-bottom:0}
   .form-sec-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#111827;margin-bottom:12px}
@@ -387,7 +387,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
-<script src="shared/chrome.js?v=55"></script>
+<script src="shared/chrome.js?v=56"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
 <script src="shared/pagination.js"></script>
 <script src="shared/report-builder.js?v=13"></script>
@@ -1081,7 +1081,7 @@ function competitorCard(c) {
       <span style="font-size:14px;font-weight:600;color:#111827;text-align:right">${value}</span>
     </div>`;
   return `
-  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.05);overflow:hidden;display:flex;flex-direction:column">
+  <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column">
     <div style="display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid #f3f4f6">
       ${CA_ICONS.building}
       <span style="flex:1;font-size:14px;font-weight:700;color:#111827;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</span>
@@ -1528,7 +1528,7 @@ function tabContent() {
   const title = 'Competitor Analysis';
   const desc  = 'Benchmarking and competitive fleet analytics will appear here once configured.';
   return `<div style="flex:1;display:flex;align-items:center;justify-content:center;background:#f9fafb"><div style="text-align:center;max-width:360px">
-    <div style="width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)">${icon}</div>
+    <div style="width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid #ECEEF2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)">${icon}</div>
     <h3 style="font-size:16px;font-weight:700;color:#111827;margin-bottom:8px">${title}</h3>
     <p style="font-size:14px;color:#6b7280;line-height:1.6">${desc}</p>
   </div></div>`;
@@ -1557,7 +1557,7 @@ window.render = function() {
             </div>
           </div>
         </div>
-        <div style="flex:1;min-height:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
+        <div style="flex:1;min-height:0;background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
           <div class="reports-cardhead">
             ${activeTab === 'sample' ? `
               <div class="ds-tabs" id="sample-tabs">

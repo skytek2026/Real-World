@@ -90,7 +90,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
-<script src="shared/chrome.js?v=55"></script>
+<script src="shared/chrome.js?v=56"></script>
 <script>
 const SC = window.sharedChrome;
 const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -198,7 +198,7 @@ function Main() {
         <span id="e4-dev-hint" class="sr-only">Changes which asset type this 404 page shows. The link updates so you can share it.</span>
       </div>
 
-      <section class="bg-white rounded-xl border border-ink-200 shadow-sm mt-4 overflow-hidden" aria-labelledby="e4-title">
+      <section class="bg-white rounded-xl border border-ink-200 shadow-card mt-4 overflow-hidden" aria-labelledby="e4-title">
         <div id="e4-swap" class="e4-swap">
           <div class="e4-body">
             <div class="e4-ghost" role="img" aria-label="${esc(t.kind)} ${esc(t.id)}: no record">
