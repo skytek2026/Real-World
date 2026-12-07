@@ -43,6 +43,19 @@
       .leaflet-popup .ds-pop-hd { background: var(--pop-hd, #1485c5) !important; color: #fff !important; padding: 12px 44px 12px 16px !important; display: block !important; margin: 0 !important; }
       .leaflet-popup .ds-pop-title { font-family: 'Exo', 'Inter', system-ui, sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 700 !important; letter-spacing: .02em; color: #fff !important; display: flex !important; align-items: center; gap: 6px; flex: none !important; margin: 0 !important; white-space: normal !important; overflow-wrap: anywhere; }
       .leaflet-popup .ds-pop-sub { font-family: 'Inter', system-ui, sans-serif !important; font-size: 12px !important; line-height: 16px !important; font-weight: 400 !important; color: rgba(255,255,255,.85) !important; opacity: 1 !important; margin: 2px 0 0 !important; }
+      /* Header actions (DS): popups with their own buttons (Vessel Details track / events: Pin + Close) put them top-right in the band,
+         same 24px style as the close button, 4px apart; the band keeps 72px on the right. Event popups lead with the event-type chip. */
+      .leaflet-popup .ds-pop-hd { position: relative; }
+      .leaflet-popup .ds-pop-hd.has-acts { padding-right: 72px !important; }
+      .leaflet-popup .ds-pop-acts { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; }
+      .leaflet-popup .ds-pop-act { width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #fff; opacity: .9; cursor: pointer; font: 400 20px/1 'Inter', system-ui, sans-serif; transition: background-color 120ms ease, opacity 120ms ease; }
+      .leaflet-popup .ds-pop-act > span { display: block; line-height: 1; transform: translateY(-1px); }
+      .leaflet-popup .ds-pop-act svg { width: 14px; height: 14px; }
+      .leaflet-popup .ds-pop-act:hover { background: rgba(255,255,255,.18); opacity: 1; }
+      .leaflet-popup .ds-pop-act:active, .leaflet-popup .ds-pop-act[aria-pressed="true"] { background: rgba(255,255,255,.28); opacity: 1; }
+      .leaflet-popup .ds-pop-act:focus { outline: none; }
+      .leaflet-popup .ds-pop-act:focus-visible { outline: 2px solid #fff; outline-offset: 1px; opacity: 1; }
+      .leaflet-popup .ds-pop-ic { width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 1.5px rgba(255,255,255,.6); }
       /* DS popup close: 24px, radius-sm, white glyph; hover / pressed tint; focus ring. Same on every map popup. */
       .leaflet-container .leaflet-popup:has(.ds-pop-hd) a.leaflet-popup-close-button { top: 10px !important; right: 10px !important; width: 24px !important; height: 24px !important; padding: 0 !important; display: flex !important; align-items: center; justify-content: center; border: 0 !important; border-radius: 4px !important; background: transparent !important; color: #fff !important; opacity: .9 !important; font: 400 20px/1 'Inter', system-ui, sans-serif !important; text-decoration: none !important; box-shadow: none !important; transition: background-color 120ms ease, opacity 120ms ease; }
       .leaflet-container .leaflet-popup:has(.ds-pop-hd) a.leaflet-popup-close-button span { display: block; line-height: 1; transform: translateY(-1px); }

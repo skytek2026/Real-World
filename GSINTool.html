@@ -195,8 +195,7 @@
   .gs-cand svg{width:14px;height:14px}
   .gs-pop .leaflet-popup-content-wrapper{padding:0;border-radius:12px;overflow:hidden}
   .gs-pop .leaflet-popup-content{margin:0;font-family:'Inter',sans-serif;width:280px !important}
-  .gs-pop-head{background:#0f2f4f;color:#fff;font-weight:600;font-size:14px;padding:10px 36px 10px 14px}
-  .gs-pop .leaflet-popup-close-button{color:#fff !important;top:6px !important;right:8px !important;font-size:20px !important}
+  /* header + close: DS Map popup header (.ds-pop-hd, styles in shared/chrome.js) */
   .gs-pop-body{padding:4px 14px}
   .gs-pop-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#111827}
   .gs-pop-row span:first-child{font-weight:600;color:#374151}
@@ -302,7 +301,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="shared/lucide-local.js?v=5"></script>
-<script src="shared/chrome.js?v=57"></script>
+<script src="shared/chrome.js?v=58"></script>
 <script src="shared/map-chrome.js?v=4"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
@@ -1194,9 +1193,12 @@ function openTargetPopup() {
 }
 function TargetPopup(d) {
   const row = (k, v) => `<div class="gs-pop-row"><span>${k}</span><span>${v}</span></div>`;
-  return `<div class="gs-pop-head">${DET[d.status].label}</div>
+  return `<div class="ds-pop-hd">
+      <div class="ds-pop-title">${esc(displayName(d))}</div>
+      <div class="ds-pop-sub">${DET[d.status].label}</div>
+    </div>
     <div class="gs-pop-body">
-      ${row('Name', esc(d.name))}${row('MMSI', esc(d.mmsi))}${row('IMO', esc(d.imo))}
+      ${row('MMSI', esc(d.mmsi))}${row('IMO', esc(d.imo))}
       ${row('Compliance', `<span class="gs-comp"><span class="gs-dot" style="background:${d.compliance === 'Ok' ? '#16A34A' : '#DC2626'}" aria-hidden="true"></span>${esc(d.compliance)}</span>`)}
       ${row('Type', esc(d.type))}${row('Length', d.length + 'm')}${row('Width', d.width + 'm')}
     </div>
