@@ -276,6 +276,7 @@
   .sa-desc { margin:8px 0 0; font-size:14px; line-height:1.45; color:#4b5563; }
   .sa-more { margin-top:8px; padding:8px 12px; background:#F9FAFB; border-left:2px solid #1a92d1; border-radius:0 6px 6px 0; font-size:12px; line-height:18px; color:#374151; max-width:520px; }
   .sa-more[hidden] { display:none; }
+  .sa-flag { display:inline-flex; vertical-align:-2px; margin-left:4px; color:#DC2626; }
   .sa-more p { margin:0; }
   .sa-more .sa-src { margin-top:6px; color:#6B7280; }
   .sa-more .sa-src span { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-right:4px; }
@@ -925,6 +926,13 @@ const SUSPICIOUS_ACTIVITY = [
   { start:'2024-11-02 21:05 UTC', end:'2024-11-03 05:20 UTC', duration:'8h 15m',  alertType:'Drifting',                  alertColor:'bg-[#cffafe] text-[#1F2937]',   region:'Gulf of Guinea',           regionFlag:true,  desc:'Vessel stationary for extended period with engines showing minimal power', more:'Speed under 0.5 kn for 8h 15m, 62 nm off Bonny outside any anchorage, in an area with two piracy reports this quarter. Draught was unchanged before and after, so no cargo was moved; the operator has not filed a breakdown notice.', src:'Terrestrial AIS, IMB piracy reports' },
   { start:'2024-11-01 16:30 UTC', end:'2024-11-01 16:30 UTC', duration:'Ongoing', alertType:'Name/Flag Change',           alertColor:'bg-[#fce7f3] text-[#1F2937]',   region:'Miami',                    regionFlag:false, desc:'Vessel identity changed multiple times in short period', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
 ];
+/* Flagged-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600 */
+function saFlagIcon() {
+  const d = window.lucide && lucide.icons && lucide.icons.Flag;
+  const inner = d ? (d[2] || []).map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('') : '';
+  const attrs = d ? Object.entries(d[1]).filter(([k]) => !/^(width|height|class)$/.test(k)).map(([k, v]) => `${k}="${v}"`).join(' ') : 'viewBox="0 0 24 24"';
+  return `<span class="sa-flag" title="Flagged region"><svg ${attrs} width="14" height="14" aria-hidden="true" focusable="false">${inner}</svg><span class="sr-only">Flagged region</span></span>`;
+}
 /* "Show more" on Suspicious Activity: expands the alert's full assessment and its sources in place (state survives re-renders) */
 const saOpen = new Set();
 function saMore(r, key) {
@@ -3840,7 +3848,7 @@ function InspectionTable() {
         </thead>
         <tbody>
           ${SUSPICIOUS_ACTIVITY.map((r, i) => {
-            const flagIcon = `<svg class="w-3 h-3 text-red-400 inline ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15" stroke="currentColor" stroke-width="2"/></svg>`;
+            const flagIcon = saFlagIcon();
             return `
             <tr class="border-b border-ink-100 last:border-0 hover:bg-ink-50">
               <td class="px-3 py-3 text-ink-700">${r.start}</td>
@@ -3858,7 +3866,7 @@ function InspectionTable() {
       </table>
       <div class="sa-cards" role="list" aria-label="Suspicious activity">
         ${SUSPICIOUS_ACTIVITY.map(r => {
-            const flagIcon = `<svg class="w-3 h-3 text-red-400 inline ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15" stroke="currentColor" stroke-width="2"/></svg>`;
+            const flagIcon = saFlagIcon();
             return `
         <article class="sa-card" role="listitem">
           <div class="sa-card-top">
