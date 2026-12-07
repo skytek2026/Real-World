@@ -133,7 +133,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=56"></script>
+<script src="shared/chrome.js?v=57"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC  = window.sharedChrome;
@@ -196,11 +196,9 @@ const PROPERTIES = [
 function buildPropertyPopupHTML(p, idx) {
   return `
   <div class="pp">
-    <div class="pp-header">
-      <div>
-        <span class="pp-title">${p.name}</span>
-        <span class="pp-cat">· ${p.cat}</span>
-      </div>
+    <div class="ds-pop-hd">
+      <div class="ds-pop-title">${p.name}</div>
+      <div class="ds-pop-sub">${p.cat}</div>
     </div>
     <div class="pp-body">
       <div class="pp-row"><span class="pp-k">Location</span><span class="pp-v">${p.location}</span></div>

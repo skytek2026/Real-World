@@ -353,7 +353,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=56"></script>
+<script src="shared/chrome.js?v=57"></script>
 <script src="shared/map-chrome.js?v=4"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
@@ -821,10 +821,9 @@ function initMap() {
     const riskColor = {Low:'#16a34a',Medium:'#d97706',High:'#dc2626',Critical:'#991b1b'}[r.risk]||'#6b7280';
     const popupHTML = `
     <div style="font-family:'Inter',sans-serif;width:250px;border-radius:12px;overflow:hidden">
-      <div style="background:var(--brand-500,#1a92d1);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px">
-        <span style="width:11px;height:11px;border-radius:50%;background:${r.color};flex-shrink:0;border:1.5px solid rgba(255,255,255,.5)"></span>
-        <span style="font-size:14px;font-weight:700;flex:1">${r.name}</span>
-      </div>
+      <div class="ds-pop-hd">
+      <div class="ds-pop-title"><span style="width:11px;height:11px;border-radius:50%;background:${r.color};flex-shrink:0;border:1.5px solid rgba(255,255,255,.5)"></span>${r.name}</div>
+    </div>
       <div style="background:#fff;padding:16px">
         <div style="display:flex;justify-content:space-between;margin-bottom:8px">
           <span style="color:#6b7280;font-size:14px">Our Exposure:</span>

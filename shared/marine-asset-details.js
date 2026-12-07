@@ -297,7 +297,7 @@
   function popupHTML(v) {
     const lat = `${Math.abs(v.lat).toFixed(2)}${v.lat >= 0 ? 'N' : 'S'}`, lng = `${Math.abs(v.lng).toFixed(2)}${v.lng >= 0 ? 'E' : 'W'}`;
     return `<div class="vp">
-      <div class="vp-header"><div class="vp-title">${flagImg(v.flag.cc, v.flag.name, 16, 12)}${esc(v.r.asset)}</div><div class="vp-subtitle">${v.type}</div></div>
+      <div class="vp-header ds-pop-hd"><div class="vp-title ds-pop-title">${flagImg(v.flag.cc, v.flag.name, 16, 12)}${esc(v.r.asset)}</div><div class="vp-subtitle ds-pop-sub">${v.type}</div></div>
       <div class="vp-route"><div class="vp-port"><div class="vp-port-code">${v.from.code}</div><div class="vp-port-name">${v.from.name}</div><div class="vp-port-time">ADT: ${v.adt}</div></div><div class="vp-arrow">→</div><div class="vp-port"><div class="vp-port-code">${v.to.code}</div><div class="vp-port-name">${v.to.name}</div><div class="vp-port-time">ETA (UTC): ${v.eta}</div></div></div>
       <div class="vp-grid">
         <div><div class="vp-k">Estimated Duration:</div><div class="vp-v">${v.durH}h ${v.durM}m</div></div>

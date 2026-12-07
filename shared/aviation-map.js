@@ -55,11 +55,9 @@ function buildFlightPopupHTML(p) {
       <span style="font-size:14px;font-weight:700;color:#111827;${extra||''}">${val}</span>
     </div>`;
   return `
-    <div style="background:var(--brand-600,#2563eb);padding:12px 36px 12px 16px;">
-      <div style="color:#fff;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-        <span style="font-weight:700;font-size:14px;">${p.flight}</span>
-        <span style="font-weight:400;opacity:.85;font-size:12px;"> &middot; ${p.reg} &middot; ${p.type}</span>
-      </div>
+    <div class="ds-pop-hd">
+      <div class="ds-pop-title">${p.flight}</div>
+      <div class="ds-pop-sub">${p.reg} &middot; ${p.type}</div>
     </div>
     <div style="padding:16px 16px 12px;border-bottom:1px solid #e5e7eb;">
       <div style="display:flex;align-items:flex-start;gap:4px;">
@@ -103,11 +101,9 @@ function buildAirportPopupHTML(a) {
       <span style="font-size:14px;font-weight:700;color:#111827;">${val}</span>
     </div>`;
   return `
-    <div style="background:var(--brand-600,#2563eb);padding:12px 36px 12px 16px;">
-      <div style="color:#fff;line-height:1.35;">
-        <span style="font-weight:700;font-size:14px;">${a.name}</span>
-        <span style="font-weight:400;opacity:.85;font-size:12px;"> &middot; ${a.code} &middot; ${a.country}</span>
-      </div>
+    <div class="ds-pop-hd">
+      <div class="ds-pop-title">${a.name}</div>
+      <div class="ds-pop-sub">${a.code} &middot; ${a.country}</div>
     </div>
     <div style="padding:12px 16px 4px;">
       ${row('Latitude', lat)}

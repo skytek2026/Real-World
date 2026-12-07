@@ -132,7 +132,7 @@
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=56"></script>
+<script src="shared/chrome.js?v=57"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
@@ -616,10 +616,10 @@ function initMap() {
   const vesselIcon = L.divIcon({ className:'', html:`<div style="width:15px;height:15px;background:var(--brand-600,#1485c5);border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(45,127,251,.6)"></div>`, iconSize:[15,15], iconAnchor:[7,7] });
   const popHtml = `
     <div class="vp">
-      <div class="vp-header">
+      <div class="vp-header ds-pop-hd">
         <div class="vp-header-main">
-          <div class="vp-title">${flag('es')} FRESH BREEZE</div>
-          <div class="vp-subtitle">Crude Oil Tanker · En Route</div>
+          <div class="vp-title ds-pop-title">${flag('es')} FRESH BREEZE</div>
+          <div class="vp-subtitle ds-pop-sub">Crude Oil Tanker · En Route</div>
         </div>
       </div>
       <div class="vp-grid">

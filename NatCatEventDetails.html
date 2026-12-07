@@ -117,7 +117,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="shared/chrome.js?v=56"></script>
+<script src="shared/chrome.js?v=57"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
 const SC = window.sharedChrome;
@@ -658,9 +658,9 @@ function initDetailMap() {
       const IMG_W = BA_W - 28;
       m.bindPopup(`
         <div style="font-family:'Inter',sans-serif;width:${BA_W}px;">
-          <div class="ba-hd">
-            <div class="ba-hd-name">${p.name}</div>
-            <div class="ba-hd-loc">${p.loc}</div>
+          <div class="ba-hd ds-pop-hd">
+            <div class="ba-hd-name ds-pop-title">${p.name}</div>
+            <div class="ba-hd-loc ds-pop-sub">${p.loc}</div>
           </div>
           <div style="padding:12px 16px 16px;">
           <div class="ba-slider" style="position:relative;width:${IMG_W}px;height:290px;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;background:#111827;user-select:none;touch-action:none;">
