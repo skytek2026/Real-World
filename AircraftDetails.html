@@ -103,11 +103,11 @@ const AC = (() => {
 
 /* ---- Static data ---- */
 const RECENT_FLIGHTS = [
-  { badge:'BA179', color:'#0f6aa0', from:'LHR', to:'DXB', dur:'6h 28m', date:'2024-12-07' },
-  { badge:'BA178', color:'#0f6aa0', from:'DXB', to:'LHR', dur:'7h 35m', date:'2024-12-06' },
-  { badge:'BA179', color:'#0f6aa0', from:'LHR', to:'DXB', dur:'6h 25m', date:'2024-12-04' },
-  { badge:'BA178', color:'#0f6aa0', from:'DXB', to:'LHR', dur:'7h 35m', date:'2024-12-03' },
-  { badge:'BA179', color:'#0f6aa0', from:'LHR', to:'DXB', dur:'6h 28m', date:'2024-12-01' },
+  { badge:'BA179', from:'LHR', to:'DXB', dur:'6h 28m', date:'2024-12-07' },
+  { badge:'BA178', from:'DXB', to:'LHR', dur:'7h 35m', date:'2024-12-06' },
+  { badge:'BA179', from:'LHR', to:'DXB', dur:'6h 25m', date:'2024-12-04' },
+  { badge:'BA178', from:'DXB', to:'LHR', dur:'7h 35m', date:'2024-12-03' },
+  { badge:'BA179', from:'LHR', to:'DXB', dur:'6h 28m', date:'2024-12-01' },
 ];
 
 const SPEED_ITEMS = [
@@ -164,7 +164,7 @@ function CardValue() {
         </div>
         <div>
           <div class="info-label">Condition</div>
-          <div class="info-value text-brand-700">Excellent</div>
+          <div class="info-value" style="color:#15803d">Excellent</div>
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ function CardFlights() {
     <div>
       ${RECENT_FLIGHTS.map(f => `
         <div class="px-3 py-2 flex items-center gap-2 hover:bg-ink-50 border-b border-ink-100 last:border-0">
-          <span class="text-white text-xs font-bold px-2 py-0.5 rounded shrink-0 tabular-nums" style="background:${f.color};min-width:38px;text-align:center;">${f.badge}</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded shrink-0 tabular-nums border" style="background:#f3f4f6;color:#374151;border-color:#eceef2;min-width:38px;text-align:center;">${f.badge}</span>
           <div class="flex-1 min-w-0">
             <div class="text-[12px] font-semibold text-ink-900">${f.from} → ${f.to}</div>
             <div class="text-xs text-ink-500 tabular-nums">${f.date}</div>
@@ -407,8 +407,8 @@ function SectionDepArr() {
         <div class="text-sm text-ink-500 ${country(arr) ? 'mb-1.5' : 'mb-4'}">${NAMES[arr.code] || arr.name || arr.code}</div>
         ${country(arr)}
         <div class="flex flex-col gap-1 text-sm">
-          <div><span class="font-semibold text-ink-900">Scheduled:</span> <span class="text-brand-700">${AC.arr || '05:55+1 UTC'}</span></div>
-          <div><span class="font-semibold text-ink-900">Terminal:</span> <span class="text-brand-700">Terminal 3</span></div>
+          <div><span class="font-semibold text-ink-900">Scheduled:</span> <span class="text-ink-700">${AC.arr || '05:55+1 UTC'}</span></div>
+          <div><span class="font-semibold text-ink-900">Terminal:</span> <span class="text-ink-700">Terminal 3</span></div>
           <div><span class="font-semibold text-ink-900">Gate:</span> <span class="text-ink-700">A15</span></div>
         </div>
       </div>

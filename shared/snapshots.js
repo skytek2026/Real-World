@@ -23,13 +23,13 @@ var __XLSX_SRC__ = (function(){ try { return new URL('../vendor/sheetjs/xlsx.ful
   .ds-toast-dismiss{display:inline-grid;place-content:center;width:24px;height:24px;border:0;background:transparent;border-radius:8px;color:var(--text-muted,#6b7280);cursor:pointer;transition:background 140ms,color 140ms}
   .ds-toast-dismiss:hover{background:var(--slate-100,#f3f4f6);color:var(--text-primary,#111827)}
   .ds-toast-dismiss:focus-visible{outline:0;box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
-  .ds-toast--info{border-left-color:var(--info-500,#2563eb)}.ds-toast--info .ds-toast-icon{color:var(--info-700,#1d4ed8)}
+  .ds-toast--info{border-left-color:var(--info-500,#1485c5)}.ds-toast--info .ds-toast-icon{color:var(--info-700,#0d5580)}
   .ds-toast--success{border-left-color:var(--success-500,#16a34a)}.ds-toast--success .ds-toast-icon{color:var(--success-700,#15803d)}
   .ds-toast--danger{border-left-color:var(--danger-500,#dc2626)}.ds-toast--danger .ds-toast-icon{color:var(--danger-700,#b91c1c)}
   .ds-toast-timer{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--slate-300,#d1d5db);transform-origin:left center;animation:ds-toast-deplete linear forwards}
-  .ds-toast--info .ds-toast-timer{background:var(--info-500,#2563eb)}.ds-toast--success .ds-toast-timer{background:var(--success-500,#16a34a)}
+  .ds-toast--info .ds-toast-timer{background:var(--info-500,#1485c5)}.ds-toast--success .ds-toast-timer{background:var(--success-500,#16a34a)}
   @keyframes ds-toast-deplete{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-  .ds-toast-spinner{width:16px;height:16px;margin-top:1px;border:2px solid var(--slate-200,#e5e7eb);border-top-color:var(--info-500,#2563eb);border-radius:50%;animation:ds-spin .8s linear infinite}
+  .ds-toast-spinner{width:16px;height:16px;margin-top:1px;border:2px solid var(--slate-200,#e5e7eb);border-top-color:var(--info-500,#1485c5);border-radius:50%;animation:ds-spin .8s linear infinite}
   @keyframes ds-spin{to{transform:rotate(360deg)}}
   .ds-toast-region[data-expanded="true"] .ds-toast-timer{animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){.ds-toast,.ds-toast[data-removed="true"]{transition:opacity 1ms}.ds-toast:not([data-mounted="true"]){transform:none}.ds-toast-spinner{animation-duration:2.4s}}
