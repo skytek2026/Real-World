@@ -11,7 +11,7 @@
       extend: {
         fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
         colors: {
-          brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+          brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
           ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
         },
         boxShadow: {
@@ -39,7 +39,7 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#1485c5);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
 
@@ -60,18 +60,21 @@
   .storm-popup .leaflet-popup-content{margin:0;width:230px !important;font-family:'Inter',sans-serif}
   .storm-popup .leaflet-popup-close-button{color:#fff !important;top:8px !important;right:10px !important;font-size:20px !important;font-weight:300 !important}
   .pp-header{padding:12px 16px 8px;color:#fff}
-  .pp-row{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid #f3f4f6;font-size:14px}
+  .pp-row{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid #ECEEF2;font-size:14px}
   .pp-row:last-child{border-bottom:0}
   .pp-k{color:#6b7280;font-weight:500}
-  .pp-v{font-weight:700;color:#111827}
+  .pp-v{font-weight:600;color:#111827}
 
   /* Map type menu (matches Marine Dashboard — styled via Tailwind utilities on .map-type-opt) */
 
   /* List table */
+  .wx-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);white-space:nowrap}   /* DS Badge */
+  .ds-tab{font-size:13px !important}
   .wx-tbl{width:100%;border-collapse:collapse}
-  .wx-tbl th{padding:12px 16px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
-  .wx-tbl td{padding:12px 16px;font-size:14px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle}
-  .wx-tbl tr:hover td{background:#f9fafb}
+  .wx-tbl th{position:sticky;top:0;z-index:1;padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
+  .wx-tbl td{padding:12px 12px;font-size:13px;color:#374151;border-bottom:1px solid #ECEEF2;vertical-align:middle}
+  .wx-tbl tbody tr:hover td{background:#EFF8FD}   /* DS row hover: brand-050 */
+  html[data-theme="dark"] .wx-tbl tbody tr:hover td{background:#15233c}
   /* List view: table on wider screens, one card per weather system on phones */
   .wx-cards{display:none}
   @media (max-width:767px){
@@ -79,13 +82,13 @@
     .wx-cards{display:flex;flex-direction:column;gap:8px;padding:12px}
   }
   .wx-card{background:#fff;border:1px solid #ECEEF2;border-radius:8px;padding:12px 16px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
-  .wx-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid #f3f4f6}
+  .wx-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid #ECEEF2}
   .wx-kv--top{grid-template-columns:minmax(0,1fr) auto;margin:0;padding:0;border:0}
   .wx-kv--top > div:last-child{text-align:right}
-  .wx-kv dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
-  .wx-kv dd{margin:4px 0 0;font-size:14px;color:#374151}
+  .wx-kv dt{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b7280}
+  .wx-kv dd{margin:4px 0 0;font-size:14px;font-weight:500;color:#4B5563}
   .wx-kv-wide{grid-column:1 / -1}
-  .wx-link{font-weight:600;color:var(--brand-700,#0f6aa0);text-decoration:none}.wx-link:hover{color:var(--brand-800,#0d5580);text-decoration:underline;text-underline-offset:2px}.wx-link:focus-visible{outline:2px solid var(--brand-400,#60a5fa);outline-offset:2px;border-radius:4px}
+  .wx-link{font-weight:600;color:var(--brand-700,#0f6aa0);text-decoration:none}.wx-link:hover{color:var(--brand-800,#0d5580);text-decoration:underline;text-underline-offset:2px}.wx-link:focus-visible{outline:2px solid var(--brand-400,#43a8df);outline-offset:2px;border-radius:4px}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
 </style>
 </head>
@@ -250,7 +253,7 @@ function setMapType(type) {
     const isOn = b.dataset.mapType === type;
     const lbl   = b.querySelector('[data-label]');
     const check = b.querySelector('[data-check]');
-    if (lbl)   { lbl.style.color = isOn ? '#2563eb' : '#374151'; lbl.style.fontWeight = isOn ? '600' : '500'; }
+    if (lbl)   { lbl.style.color = isOn ? '#1485c5' : '#374151'; lbl.style.fontWeight = isOn ? '600' : '500'; }
     if (check) { check.style.opacity = isOn ? '1' : '0'; }
   });
 }
@@ -269,8 +272,8 @@ function stormPopup(s) {
       <div class="pp-row"><span class="pp-k">Pressure</span><span class="pp-v">${s.pressure} hPa</span></div>
       <div class="pp-row"><span class="pp-k">Movement</span><span class="pp-v">${s.movement}</span></div>
     </div>
-    <div style="padding:12px 16px;border-top:1px solid #f3f4f6">
-      <button style="width:100%;height:32px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#2563eb;border:0;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 120ms" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='transparent'" onclick="openStormDetails(${s.id})">
+    <div style="padding:12px 16px;border-top:1px solid #ECEEF2">
+      <button style="width:100%;height:32px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#0f6aa0;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 120ms" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='transparent'" onclick="openStormDetails(${s.id})">
         View Details
       </button>
     </div>
@@ -426,7 +429,7 @@ const SEVERITY = {
   Critical: { bg:'#FEE2E2', fg:'#991B1B', dot:'#991B1B' },
 };
 const sevBadge = v => { const c = SEVERITY[v] || SEVERITY.Low;
-  return `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:${c.bg};color:${c.fg};white-space:nowrap"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:${c.dot}"></span>${v}</span>`; };
+  return `<span class="wx-badge" style="background:${c.bg};color:${c.fg}"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:${c.dot}"></span>${v}</span>`; };
 
 function ListView() {
   return `
@@ -450,9 +453,9 @@ function ListView() {
             </div>
           </td>
           <td>${s.type}</td>
-          <td style="font-weight:600;color:${s.color}">${s.cat}</td>
+          <td style="font-weight:600;color:#111827">${s.cat}</td>
           <td>${sevBadge(s.severity)}</td>
-          <td><span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c">Ongoing</span></td>
+          <td><span class="wx-badge" style="background:#fee2e2;color:#b91c1c">Ongoing</span></td>
         </tr>`).join('')}
       </tbody>
     </table>
@@ -466,11 +469,11 @@ function ListView() {
               <a href="WeatherEventDetails.html" class="wx-link" data-storm-id="${s.id}">${s.name}</a>
             </span>
           </dd></div>
-          <div><dt>Status</dt><dd><span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c">Ongoing</span></dd></div>
+          <div><dt>Status</dt><dd><span class="wx-badge" style="background:#fee2e2;color:#b91c1c">Ongoing</span></dd></div>
         </dl>
         <dl class="wx-kv">
           <div><dt>Type</dt><dd>${s.type}</dd></div>
-          <div><dt>Category</dt><dd style="font-weight:600;color:${s.color}">${s.cat}</dd></div>
+          <div><dt>Category</dt><dd style="font-weight:600;color:#111827">${s.cat}</dd></div>
           <div><dt>Severity</dt><dd>${sevBadge(s.severity)}</dd></div>
         </dl>
       </article>`).join('')}
@@ -498,7 +501,7 @@ function Content() {
             <span class="ds-tab-label">${lico('List', 13)} List</span>
           </button>
         </div>
-        <span style="margin-left:auto;background:#b91c1c;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap">${SYSTEMS.filter(s=>s.status==='Ongoing').length} Ongoing</span>
+        <span class="wx-badge" style="margin-left:auto;background:#fee2e2;color:#b91c1c"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#dc2626"></span>${SYSTEMS.filter(s=>s.status==='Ongoing').length} Ongoing</span>
       </div>
       ${viewMode === 'Map' ? MapView() : ListView()}
     </div>
