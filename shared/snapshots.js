@@ -303,7 +303,7 @@ var __XLSX_SRC__ = (function(){ try { return new URL('../vendor/sheetjs/xlsx.ful
     return `
     <div class="snap-card" id="snap-card">
       <div class="snap-hdr">
-        <span style="font-size:14px;font-weight:700;color:#111827;flex:1">Historical Snapshots</span>
+        <span style="font-size:14px;font-weight:600;color:#111827;flex:1">Historical Snapshots</span>
         <div class="snap-search" id="snap-search-wrap">
           <span class="snap-search-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
           <input id="snap-search" type="text" placeholder="Search snapshots..." aria-label="Search snapshots" value="${snapQuery.replace(/"/g, '&quot;')}" />

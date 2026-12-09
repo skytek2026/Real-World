@@ -15,7 +15,7 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
     theme: { extend: {
       fontFamily: { sans:['Inter','ui-sans-serif','system-ui','sans-serif'], display:['Exo','Inter','sans-serif'] },
       colors: {
-        brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+        brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
         ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
       },
       boxShadow: {
@@ -27,8 +27,8 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
 </script>
 <style>
   html,body { font-family:'Inter',system-ui,sans-serif; }
-  h1,h2,h3,h4,h5,h6,.font-display,.tracking-micro { font-family:'Exo','Inter',sans-serif; }
-  .tracking-micro { letter-spacing:.08em; }
+  h1,h2,h3,h4,h5,h6,.font-display { font-family:'Exo','Inter',sans-serif; }
+  .tracking-micro { letter-spacing:.06em; }   /* DS: Inter; card-foot buttons .06em */
   /* Scrollbars — DS Motion spec: 6px thin bar, brand-blue thumb on light-grey track */
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { width:6px; height:6px; }
@@ -45,10 +45,10 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .pf-pane { grid-area:1/1; min-width:0; min-height:0; display:flex; flex-direction:column; visibility:hidden; }
   .pf-pane.is-on { visibility:visible; }
   .pg-scroll { flex:1 1 0; height:0; min-height:0; overflow:auto; }
-  .pg-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; text-align:center; background:var(--brand-50,#eff6ff); border:1px solid var(--brand-100,#dbeafe); border-radius:8px; padding:12px 16px; }
+  .pg-summary { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; text-align:center; background:var(--brand-50,#eff8fd); border:1px solid var(--brand-100,#dceffb); border-radius:8px; padding:12px 16px; }
   .pg-sum-l { font-size:12px; font-weight:500; color:#6b7280; margin-bottom:4px; }
   .pg-sum-v { font-size:20px; font-weight:700; color:#111827; font-variant-numeric:tabular-nums; letter-spacing:-.02em; line-height:1; }
-  .pg-sum-div { width:1px; height:28px; background:var(--brand-100,#dbeafe); }
+  .pg-sum-div { width:1px; height:28px; background:var(--brand-100,#dceffb); }
   /* Dark theme: same tint/border the shared chrome gives the other metric strips */
   html[data-theme="dark"] .pg-summary { background:#15233c; border-color:#2a374d; }
   html[data-theme="dark"] .pg-sum-div { background:#2a374d; }
@@ -77,14 +77,14 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .ds-tab  { position:relative; font:inherit; font-size:12px; font-weight:600; padding:8px 16px; background:transparent; border:0; border-radius:9999px; color:#6b7280; cursor:pointer; transition:color 140ms ease; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
   .ds-tab:hover { color:#111827; }
   .ds-tab[aria-selected="true"] { color:#fff; }
-  .ds-tab-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:var(--brand-600,#2563eb); border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transition:transform 300ms cubic-bezier(.34,1.2,.64,1), width 300ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
+  .ds-tab-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:var(--brand-600,#1485c5); border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transition:transform 300ms cubic-bezier(.34,1.2,.64,1), width 300ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
   .ds-tab-pill.is-init { transition:none; }
   .ds-tab-label { position:relative; z-index:1; }
   /* Analysis tabs (flat row style) */
   .atab-row { display:flex; gap:0; border-bottom:2px solid #e5e7eb; }
   .atab { padding:8px 16px; font-size:14px; font-weight:600; color:#6b7280; cursor:pointer; border:0; background:transparent; display:inline-flex; align-items:center; gap:4px; position:relative; white-space:nowrap; }
   .atab.active { color:var(--brand-700,#0f6aa0); }
-  .atab.active::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--brand-600,#2563eb); border-radius:2px 2px 0 0; }
+  .atab.active::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--brand-600,#1485c5); border-radius:2px 2px 0 0; }
   .atab:hover:not(.active) { color:#374151; }
   /* PSC stat boxes */
   .psc-box { background:#fff; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden; }
@@ -134,11 +134,11 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .pcard.open .pcard-chev { transform:rotate(180deg); }
   /* Stat badge */
   .stat-badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:700; }
-  .stat-badge.blue   { background:var(--brand-100,#dbeafe); color:var(--brand-700,#1d4ed8); }
+  .stat-badge.blue   { background:var(--brand-100,#dceffb); color:var(--brand-700,#0f6aa0); }
   .stat-badge.green  { background:#dcfce7; color:#15803d; }
   .stat-badge.purple { background:#ede9fe; color:#9333ea; }
   /* Stat pill (full width) */
-  .stat-pill { display:block; width:100%; padding:4px 12px; border-radius:8px; background:var(--brand-100,#dbeafe); color:var(--brand-700,#1d4ed8); font-size:12px; font-weight:700; text-align:center; margin-top:4px; }
+  .stat-pill { display:block; width:100%; padding:4px 12px; border-radius:8px; background:var(--brand-100,#dceffb); color:var(--brand-700,#0f6aa0); font-size:12px; font-weight:700; text-align:center; margin-top:4px; }
   /* Dark theme: Portfolio Activity metric badges match the Our Aggregated Exposure box
      (same background and border colour); inset outline so badge sizes don't change */
   html[data-theme="dark"] .stat-badge.blue, html[data-theme="dark"] .stat-pill, html[data-theme="dark"] .pf-ok-badge { background:#15233c !important; color:#e7ecf4 !important; box-shadow:inset 0 0 0 1px #2a374d; }
@@ -216,9 +216,63 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   html[data-theme="dark"] .pol-empty { color:#93a0b4; }
 </style>
 <style>.pol-table.cas-table th,.pol-table.cas-table td{position:static !important;left:auto !important;width:auto !important;min-width:0 !important;max-width:none !important;box-shadow:none !important;white-space:normal}.pol-table.cas-table{width:100%;min-width:0 !important;table-layout:auto}.pol-table.cas-table th{text-transform:none;letter-spacing:0;white-space:nowrap}.pol-table.cas-table th svg{display:inline-block}.cas-wrap{overflow-y:hidden}.pol-table.cas-table td:nth-child(1),.pol-table.cas-table td:nth-child(5){white-space:nowrap !important}</style>
-<style>.voy-sel{appearance:none;-webkit-appearance:none;height:30px;padding:0 28px 0 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;font-size:12px;font-weight:600;color:#374151;background:#fff;cursor:pointer;outline:none}.voy-sel:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}.voy-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 14px rgb(15 23 42/.14);padding:8px 12px;font-size:12px;color:#111827;white-space:nowrap;z-index:5}.voy-tip-d{font-weight:600;margin-bottom:4px}.voy-tip-r{display:flex;align-items:center;gap:4px}.voy-tip-r b{font-weight:600}.voy-tip-r span:last-child{margin-left:8px}.voy-tip-dot{width:7px;height:7px;border-radius:50%;background:var(--brand-500,#1a92d1)}.voy-radio{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#374151;cursor:pointer}.voy-radio input{width:15px;height:15px;accent-color:var(--brand-600,#2563eb);margin:0;cursor:pointer}</style>
+<style>.voy-sel{appearance:none;-webkit-appearance:none;height:30px;padding:0 28px 0 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;font-size:12px;font-weight:600;color:#374151;background:#fff;cursor:pointer;outline:none}.voy-sel:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}.voy-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 14px rgb(15 23 42/.14);padding:8px 12px;font-size:12px;color:#111827;white-space:nowrap;z-index:5}.voy-tip-d{font-weight:600;margin-bottom:4px}.voy-tip-r{display:flex;align-items:center;gap:4px}.voy-tip-r b{font-weight:600}.voy-tip-r span:last-child{margin-left:8px}.voy-tip-dot{width:7px;height:7px;border-radius:50%;background:var(--brand-500,#1a92d1)}.voy-radio{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#374151;cursor:pointer}.voy-radio input{width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;cursor:pointer}</style>
 <style>@media(max-width:639px){.co-rs-toggles,.co-rs-grid{display:contents !important}.co-rs-sanc{order:1;align-self:flex-end;flex-direction:row-reverse}.co-rs-gauge{order:2}.co-rs-trend{order:3;align-self:flex-end;margin-top:4px}.co-rs-years{order:4}.co-rs-body > :not(.co-rs-toggles):not(.co-rs-grid){order:5}}</style>
 <style>.rs-tip{display:none}.rs-info:hover .rs-tip,.rs-info:focus-within .rs-tip{display:block}</style>
+<style>
+/* ── Marine Portfolio Details → Skytek DS conformance (later than every other sheet; !important beats inline styles and late Tailwind) ── */
+.ds-tab { font-size:13px !important; }
+/* DS Table: header */
+#main-content table thead th { background:#F9FAFB !important; border-bottom:1px solid #E5E7EB !important; color:#6B7280 !important; font-size:11px !important; font-weight:600 !important; text-transform:uppercase !important; letter-spacing:.04em !important; }
+#main-content table thead th :is(button,span,a,div) { font-size:11px !important; letter-spacing:.04em !important; text-transform:uppercase !important; font-weight:600 !important; }
+#main-content table thead th input { text-transform:none; }
+/* DS Table: body (default density 13px) */
+#main-content table tbody td { font-size:13px !important; border-bottom-color:#ECEEF2 !important; }
+#main-content table tbody tr { border-bottom-color:#ECEEF2 !important; }
+#main-content table tbody td[style*="JetBrains"] { font-size:12px !important; }   /* DS mono value 12px */
+/* DS Table: compact density for the small in-card tables (12.5px, 8px × 12px) */
+#main-content :is(.pg-table, table.mp-compact) tbody td { font-size:12.5px !important; padding:8px 12px !important; }
+/* DS Table: no zebra; row hover brand-050 on every table (sticky cells too) */
+#main-content table tbody tr:not(.pg-child) { background-color:transparent !important; }
+#main-content table tbody tr:hover > td { background-color:#EFF8FD !important; }
+/* PSC comparison cards → DS Card head + compact table */
+.psc-head, .mp-card-hd { background:#fff !important; color:#111827 !important; font-family:'Inter',system-ui,sans-serif !important; font-weight:600 !important; font-size:14px !important; letter-spacing:0 !important; text-align:left !important; padding:12px 16px !important; border-bottom:1px solid #ECEEF2; }
+.psc-subhead span { font-size:11px !important; }
+.psc-row { border-bottom-color:#ECEEF2 !important; transition:background-color 120ms ease; }
+.psc-row:hover { background:#EFF8FD; }
+.psc-cell { font-size:12.5px !important; }
+/* metric strip label */
+.pg-sum-l { font-size:11px !important; color:#6B7280 !important; letter-spacing:.02em; }
+/* DS Badge geometry (11px/600, 4px × 8px, pill, 1px border tinted from its text colour) */
+.mp-badge, .stat-badge { display:inline-flex !important; align-items:center; gap:4px; font-size:11px !important; font-weight:600 !important; line-height:1 !important; padding:4px 8px !important; border-radius:9999px !important; border:1px solid color-mix(in srgb, currentColor 20%, transparent) !important; white-space:nowrap; }
+.stat-badge.blue, .stat-pill { background:#DCEFFB !important; color:#0D5580 !important; }
+.stat-badge.green { background:#DCFCE7 !important; color:#15803D !important; }
+.stat-badge.purple { background:#F3E8FF !important; color:#7E22CE !important; }
+.stat-pill { font-size:11px !important; font-weight:600 !important; padding:4px 8px !important; border-radius:9999px !important; border:1px solid color-mix(in srgb, currentColor 20%, transparent); }
+/* DS Fact list */
+.mp-fact { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #ECEEF2; font-size:13px; line-height:18px; }
+.mp-fact:last-child { border-bottom:0; }
+.mp-fact-k { color:#6B7280; }
+.mp-fact-v { color:#111827; }
+/* Environmental Rating: DS t-label headings, Fact-list type, Rating chips */
+.mp-label { font-size:12px; line-height:16px; font-weight:600; color:#4B5563; text-transform:uppercase; letter-spacing:.04em; }
+.mp-fact-row, .mp-k, .mp-v { font-size:13px; line-height:18px; }
+.mp-k { color:#6B7280; } .mp-v { color:#111827; }
+.mp-v.text-red-600 { color:#B91C1C; }   /* danger-700 */
+.mp-cap { font-size:12px; line-height:16px; color:#4B5563; }
+.mp-rating { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; font-size:11px; font-weight:700; line-height:1; border-radius:4px; }
+/* Phones: PSC cards one per row so "Last 3 Years" stays on one line; policy cards per DS row card */
+@media (max-width:767px) { .psc-grid { grid-template-columns:1fr !important; } }
+.pcard-k { font-size:11px !important; letter-spacing:.05em !important; }
+.pcard-v { color:#4B5563; } .pcard-v.is-strong { color:#111827; }
+/* card-foot ghost buttons: Inter ALL CAPS .06em */
+.ds-card-foot .tracking-micro { font-family:'Inter',system-ui,sans-serif !important; letter-spacing:.06em !important; }
+html[data-theme="dark"] #main-content table thead th { background:#1e293b !important; color:#9ca3af !important; border-color:#2a374d !important; }
+html[data-theme="dark"] #main-content table tbody td { border-bottom-color:#2a374d !important; }
+html[data-theme="dark"] #main-content table tbody tr:hover > td, html[data-theme="dark"] .psc-row:hover { background-color:#15233c !important; }
+html[data-theme="dark"] .mp-fact { border-color:#2a374d; } html[data-theme="dark"] .mp-fact-v { color:#e7ecf4; }
+html[data-theme="dark"] .psc-head, html[data-theme="dark"] .mp-card-hd { background:#161f2e !important; color:#e7ecf4 !important; border-color:#2a374d; }
+</style>
 </head>
 <body class="bg-ink-100 text-ink-900" data-density="compact">
 <div id="app" class="min-h-screen w-full flex"></div>
@@ -377,7 +431,7 @@ POLICIES.forEach((p, i) => {
 function PanelPortfolioDetails() {
   const compStatus = PORTFOLIO.sanctioned ? 'SANCTIONED' : 'OK';
   const compBadge = compStatus === 'OK'
-    ? `<span class="pf-ok-badge" style="font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px;background:#f0fdf4;color:#15803d">OK</span>`
+    ? `<span class="pf-ok-badge mp-badge" style="background:#dcfce7;color:#15803d">OK</span>`
     : `<span style="font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px;background:#fee2e2;color:#b91c1c">SANCTIONED</span>`;
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col min-w-0 overflow-hidden">
@@ -389,8 +443,8 @@ function PanelPortfolioDetails() {
       </div>
     </div>
     <div class="pf-stack">${PortfolioGroupsBody()}<div class="pf-pane${pfTab === 'details' ? ' is-on' + (pfAnim ? ' pf-tab-in' : '') : ''}" ${pfTab === 'details' ? '' : 'aria-hidden="true" inert'}>
-    <div class="mx-3 mt-3" style="width:fit-content;align-self:center;background:var(--brand-50,#eff6ff);border:1px solid var(--brand-100,#dbeafe);border-radius:8px;padding:12px 16px;text-align:center;">
-      <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Our Aggregated Exposure</div>
+    <div class="mx-3 mt-3" style="width:fit-content;align-self:center;background:var(--brand-50,#eff8fd);border:1px solid var(--brand-100,#dceffb);border-radius:8px;padding:12px 16px;text-align:center;">
+      <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Our Aggregated Exposure</div>
       <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">${PORTFOLIO.exposure || '$24.4B'}</div>
     </div>
     <div class="flex-1 px-3 py-2 space-y-0">
@@ -400,12 +454,12 @@ function PanelPortfolioDetails() {
         ['Total number of Policies',PORTFOLIO.policies || 695],
         ['Number of Active Policies',PORTFOLIO.activePolicies || 677],
       ].map(([k,v]) => `
-        <div class="flex items-center justify-between py-2 border-b border-ink-50 last:border-0 text-xs">
-          <span class="text-ink-500">${k}:</span>
-          <span class="font-semibold text-ink-800 truncate max-w-[150px]">${v}</span>
+        <div class="mp-fact">
+          <span class="mp-fact-k">${k}</span>
+          <span class="mp-fact-v truncate max-w-[150px]">${v}</span>
         </div>`).join('')}
-      <div class="flex items-center justify-between py-2 border-b border-ink-50 last:border-0 text-xs">
-        <span class="text-ink-500">Overall Compliance:</span>
+      <div class="mp-fact">
+        <span class="mp-fact-k">Overall Compliance</span>
         ${compBadge}
       </div>
     </div>
@@ -454,7 +508,7 @@ function PortCallsContent() {
           <td style="padding:8px 8px;color:#374151;">
             <span style="display:inline-flex;align-items:center;gap:8px;">
               <span style="display:inline-block;width:56px;height:6px;border-radius:999px;background:#f3f4f6;position:relative;overflow:hidden;">
-                <span style="position:absolute;inset:0 auto 0 0;width:${(p.pct/max*100).toFixed(1)}%;background:var(--brand-600,#2563eb);border-radius:999px;"></span>
+                <span style="position:absolute;inset:0 auto 0 0;width:${(p.pct/max*100).toFixed(1)}%;background:var(--brand-600,#1485c5);border-radius:999px;"></span>
               </span>
               <span style="font-variant-numeric:tabular-nums;color:#0d5580;font-weight:500;">${p.pct.toFixed(1)}%</span>
             </span>
@@ -669,7 +723,7 @@ function PanelRiskBreakdown() {
       2024: { good:18, avg:2, bad:1 },
     };
     const deltaPill = (d, extra='') => { const up = d >= 0, p = yearPill(up ? 60 : 10);
-      return `<div style="background:#eff6ff;color:#0F6AA0;border:1px solid #b8ddf5;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="${up ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M5 12l7 7 7-7'}"/></svg>${up ? '+' : '−'} ${Math.abs(d)}${extra}</div>`; };
+      return `<div class="mp-badge" style="${up ? 'background:#fee2e2;color:#b91c1c' : 'background:#dcfce7;color:#15803d'}" title="${up ? 'Risk score up (worse)' : 'Risk score down (better)'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="${up ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M5 12l7 7 7-7'}"/></svg>${up ? '+' : '−'} ${Math.abs(d)}${extra}</div>`; };
     const donut = (year, score, max, sw, numPx) => {
       const dist = RS_DIST[year], total = RS_BANDS.reduce((t, b) => t + dist[b.k], 0);
       const r = 50 - sw / 2, C = 2 * Math.PI * r, live = RS_BANDS.filter(b => dist[b.k] > 0), gap = live.length > 1 ? 0.9 : 0;
@@ -685,7 +739,7 @@ function PanelRiskBreakdown() {
         </div>
       </div>`;
     };
-    const yearPillTag = y => `<span style="background:#6b7280;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;">${y}</span>`;
+    const yearPillTag = y => `<span class="mp-badge" style="background:#f3f4f6;color:#374151">${y}</span>`;
     let body = `
     <div class="co-rs-body" style="padding:8px 12px 16px;flex:1;overflow:visible;display:flex;flex-direction:column;gap:4px;">
       <div class="co-rs-toggles" style="display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;">
@@ -724,7 +778,7 @@ function PanelRiskBreakdown() {
     </div>`;
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col min-w-0">
-    <div class="px-4 pt-3 pb-2 border-b border-ink-100"><div class="text-sm font-bold text-ink-900">Risk Score</div></div>
+    <div class="px-4 pt-3 pb-2 border-b border-ink-100"><div class="text-sm font-semibold text-ink-900">Risk Score</div></div>
     ${body}
   </div>`;
 }
@@ -787,15 +841,15 @@ const ENV_RATING = {
 function EnvironmentalRatingContent() {
   const gradeBox = `
     <div class="flex items-center justify-center w-20 h-20 rounded-lg mb-3" style="background:#6fa84a;">
-      <span class="text-4xl font-bold text-white">${ENV_RATING.grade}</span>
+      <span class="text-4xl font-bold" style="color:${/[BCD]/.test(ENV_RATING.grade) ? '#111827' : '#fff'}">${ENV_RATING.grade}</span>
     </div>`;
 
   const aspectBadge = (item) => `
     <div class="flex items-center justify-between py-2">
-      <span class="text-xs text-ink-700">${item.label}</span>
+      <span class="mp-k">${item.label}</span>
       <div class="flex items-center gap-2">
         ${item.icon ? `<svg class="w-3.5 h-3.5 text-ink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>` : ''}
-        <span class="px-2 py-0.5 rounded text-xs font-bold text-white" style="background:${item.color}">${item.badge}</span>
+        <span class="mp-rating" style="background:${item.color};color:${/[BCD]/.test(item.badge) ? '#111827' : '#fff'}">${item.badge}</span>
       </div>
     </div>`;
 
@@ -805,48 +859,48 @@ function EnvironmentalRatingContent() {
       <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] env-cols">
         <!-- Left: Operational -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Operational - CII (Carbon Intensity Fleet Index)</div>
+          <div class="mp-label mb-3">Operational - CII (Carbon Intensity Fleet Index)</div>
           ${gradeBox}
           <div class="space-y-2">
             ${ENV_RATING.operational.map(item => `
-              <div class="flex justify-between text-xs">
-                <span class="text-ink-700">${item.label}</span>
-                <span class="${item.label.includes('Attained') ? 'text-red-600 font-semibold' : 'text-ink-900 font-medium'}">${item.value}</span>
+              <div class="flex justify-between mp-fact-row">
+                <span class="mp-k">${item.label}</span>
+                <span class="${item.label.includes('Attained') ? 'mp-v text-red-600 font-semibold' : 'mp-v'}">${item.value}</span>
               </div>
             `).join('')}
           </div>
         </div>
         <!-- Middle: Operational Aspect -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Operational Aspect</div>
+          <div class="mp-label mb-3">Operational Aspect</div>
           <div class="space-y-1">
             ${ENV_RATING.operationalAspect.map(aspectBadge).join('')}
           </div>
         </div>
         <!-- Right: Technical Aspect -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Technical Aspect</div>
+          <div class="mp-label mb-3">Technical Aspect</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 items-start">
           <div class="space-y-2 min-w-0">
             ${ENV_RATING.technical.slice(0,5).map(item => `
-              <div class="flex justify-between items-start text-xs">
+              <div class="flex justify-between items-start mp-fact-row">
                 <div class="flex-1">
                   <div class="flex items-center justify-between mb-0.5">
-                    <span class="text-ink-700">${item.label}</span>
-                    <span class="${item.label.includes('Attained') ? 'text-red-600 font-semibold' : 'text-ink-900 font-medium'}">${item.value}</span>
+                    <span class="mp-k">${item.label}</span>
+                    <span class="${item.label.includes('Attained') ? 'mp-v text-red-600 font-semibold' : 'mp-v'}">${item.value}</span>
                   </div>
-                  ${item.sub ? `<div class="text-xs text-ink-500 flex justify-between"><span>${item.sub.split('\n')[0]}</span>${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}</div>` : ''}
-                  ${item.sub && item.sub.includes('\n') ? `<div class="text-xs text-ink-500 flex justify-between"><span>${item.sub.split('\n')[1]}</span>${item.pct2 ? `<span class="font-semibold text-ink-900">${item.pct2}</span>` : ''}</div>` : ''}
+                  ${item.sub ? `<div class="mp-cap flex justify-between"><span>${item.sub.split('\n')[0]}</span>${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}</div>` : ''}
+                  ${item.sub && item.sub.includes('\n') ? `<div class="mp-cap flex justify-between"><span>${item.sub.split('\n')[1]}</span>${item.pct2 ? `<span class="font-semibold text-ink-900">${item.pct2}</span>` : ''}</div>` : ''}
                 </div>
               </div>
             `).join('')}
           </div>
             <div class="space-y-2 min-w-0">
               ${ENV_RATING.compliance.map(item => `
-                <div class="flex justify-between text-xs">
-                  <span class="text-ink-700">${item.label}</span>
+                <div class="flex justify-between mp-fact-row">
+                  <span class="mp-k">${item.label}</span>
                   <div class="flex items-center gap-2">
-                    <span class="text-ink-600">${item.value}</span>
+                    <span class="mp-v whitespace-nowrap">${item.value}</span>
                     ${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}
                   </div>
                 </div>
@@ -860,18 +914,18 @@ function EnvironmentalRatingContent() {
 
 function UtilisationContent() {
   const cards = [
-    { title:'Main Sailed',     accent:'var(--brand-400,#60a5fa)', rows:[['2024','150 nm','125 nm'],['2023','200 nm','200 nm']] },
+    { title:'Main Sailed',     accent:'var(--brand-400,#43a8df)', rows:[['2024','150 nm','125 nm'],['2023','200 nm','200 nm']] },
     { title:'Ports Visited',   accent:'var(--brand-600,#1485c5)', rows:[['2024','4.1','3.2'],['2023','21 nm','21 nm']] },
-    { title:'Days in Port',    accent:'var(--brand-600,#2563eb)', rows:[['2024','142.8','104.2'],['2023','24','30']] },
-    { title:'Days Travelling', accent:'var(--brand-700,#1d4ed8)', rows:[['2024','153.4','202.9'],['2023','102.8','261.2']] },
-    { title:'Flop Idle',       accent:'var(--brand-800,#1e40af)', rows:[['2024','139.6','133.0'],['2023','70.4','66.8']] },
+    { title:'Days in Port',    accent:'var(--brand-600,#1485c5)', rows:[['2024','142.8','104.2'],['2023','24','30']] },
+    { title:'Days Travelling', accent:'var(--brand-700,#0f6aa0)', rows:[['2024','153.4','202.9'],['2023','102.8','261.2']] },
+    { title:'Flop Idle',       accent:'var(--brand-800,#0d5580)', rows:[['2024','139.6','133.0'],['2023','70.4','66.8']] },
   ];
   return `
   <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;padding:4px 2px;">
     ${cards.map(c => `
       <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)">
-        <div style="background:${c.accent};color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:700">${c.title}</div>
-        <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <div class="mp-card-hd">${c.title}</div>
+        <table class="mp-compact" style="width:100%;border-collapse:collapse;font-size:14px">
           <thead>
             <tr style="background:var(--slate-50,#F9FAFB)">
               <th style="padding:8px 12px;text-align:center;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border-default,#E5E7EB)">Period</th>
@@ -909,9 +963,9 @@ function analysisContentFor(tab) {
 
 const CASUALTIES = [
   { date:'2023-12-13', vessel:'ARDMORE ENCOUNTER',   place:'Red Sea',                   type:'Ship Casualties',  sev:'Not Serious', loc:'At Sea',                desc:'War-loss / Hostilities' },
-  { date:'2022-02-05', vessel:'ARDMORE SEAVANGUARD', place:'Satlantic Ecoast Samerica', type:'Contact',          sev:'Not Serious', loc:'Estuary River',         desc:'-' },
-  { date:'2018-04-20', vessel:'ARDMORE EXPORTER',    place:'Australasia',               type:'Hull Mchy Damage', sev:'Serious',     loc:'At Sea',                desc:'-' },
-  { date:'2016-10-04', vessel:'ARDMORE SEALION',     place:'Australasia',               type:'Wrecked Stranded', sev:'Not Serious', loc:'In Port Harbour Dock At', desc:'-' },
+  { date:'2022-02-05', vessel:'ARDMORE SEAVANGUARD', place:'Satlantic Ecoast Samerica', type:'Contact',          sev:'Not Serious', loc:'Estuary River',         desc:'—' },
+  { date:'2018-04-20', vessel:'ARDMORE EXPORTER',    place:'Australasia',               type:'Hull Mchy Damage', sev:'Serious',     loc:'At Sea',                desc:'—' },
+  { date:'2016-10-04', vessel:'ARDMORE SEALION',     place:'Australasia',               type:'Wrecked Stranded', sev:'Not Serious', loc:'In Port Harbour Dock At', desc:'—' },
 ];
 let casSort = { key:'date', dir:-1 };
 let voyYear = '2026', voyRegion = 'High Risk Areas', voyMetric = 'ships';
@@ -1009,7 +1063,7 @@ document.addEventListener('change', e => {
 function CasualtiesContent() {
   const rows = [...CASUALTIES].sort((a,b) => a[casSort.key] < b[casSort.key] ? -casSort.dir : a[casSort.key] > b[casSort.key] ? casSort.dir : 0);
   const sortIco = k => {
-    const on = casSort.key === k, c = on ? 'var(--brand-600, #2563eb)' : '#9ca3af';
+    const on = casSort.key === k, c = on ? 'var(--brand-600, #1485c5)' : '#9ca3af';
     return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;vertical-align:-1px;">${on ? (casSort.dir < 0 ? '<path d="M12 5v14M6 13l6 6 6-6"/>' : '<path d="M12 19V5M6 11l6-6 6 6"/>') : '<path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/>'}</svg>`;
   };
   const th = (k, label) => `<th style="cursor:pointer;user-select:none;" data-cas-sort="${k}">${label}${sortIco(k)}</th>`;
@@ -1170,7 +1224,7 @@ function PolicyResults() {
               <span class="pcard-title">#${p.num}</span>
               <div class="pcard-sub"><a href="VesselDetails.html" class="lnk">${p.vessel}</a></div>
             </div>
-            <span class="stat-badge" style="background:var(--brand-50,#eff6ff);color:var(--brand-700,#1d4ed8);font-size:12px;">${p.type}</span>
+            <span class="stat-badge" style="background:var(--brand-50,#eff8fd);color:var(--brand-700,#0f6aa0);font-size:12px;">${p.type}</span>
           </div>
           <div class="pcard-key">
             <div class="pcard-kv" style="grid-column:1/-1;"><span class="pcard-k">Policy Ref</span><span class="pcard-v">${p.ref}</span></div>

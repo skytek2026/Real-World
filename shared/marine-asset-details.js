@@ -29,7 +29,7 @@
   .ad-tbl .ds-th--active .ds-th-sort{color:var(--text-primary,#111827)}
   .ad-tbl td{font-variant-numeric:tabular-nums}
   .ad-tbl td.ad-asset{max-width:150px;overflow:hidden;text-overflow:ellipsis}
-  .ad-tbl td.ad-na{color:var(--text-disabled,#9ca3af)}
+  .ad-tbl td.ad-na{color:var(--text-muted,#6b7280)}
   .ad-tbl tr.is-sel td{background:var(--brand-050,#eff6ff)}
   .ad-tbl input[type=checkbox],.ad-card input[type=checkbox]{width:14px;height:14px;accent-color:var(--brand-600,#1485c5);cursor:pointer;margin:0}
   .ad-empty{padding:40px 16px;text-align:center;font-size:14px;color:var(--text-muted,#6b7280)}
@@ -106,7 +106,7 @@
   const vis = () => COLS.filter(c => !S.hidden.has(c.k));
   const cell = (c, r) => {
     const v = r[c.k];
-    if (v == null) return `<td class="ad-na">-</td>`;
+    if (v == null) return `<td class="ad-na"><span aria-hidden="true">—</span><span class="sr-only">No value</span></td>`;
     const t = c.f ? c.f(v) : v;
     if (c.link === 'policy') return `<td class="lnk">${esc(t)}</td>`;
     if (c.link === 'vessel') return `<td class="lnk ad-asset" title="${esc(t)}"><a href="VesselDetails.html">${esc(t)}</a></td>`;
@@ -137,7 +137,7 @@
       </div>
       <div class="ad-cards">${pr.length ? pr.map(r => `<article class="ad-card">
         <div class="ad-card-top"><input type="checkbox" data-ad-row="${r.id}" aria-label="Select ${esc(r.num)}" ${S.sel.has(r.id) ? 'checked' : ''} style="margin-top:4px"><div class="ad-card-id"><a href="VesselDetails.html">${esc(r.asset)}</a><span>${esc(r.num)} · ${esc(r.type)}</span></div></div>
-        <div class="ad-card-kv"><div><small>Exposure</small><span>${m(r.exp)}</span></div><div><small>Total Insured Value</small><span>${m(r.tiv)}</span></div><div><small>War Exposure</small><span>${m(r.warExp)}</span></div><div><small>Premium</small><span>${m(r.prem)}</span></div><div style="grid-column:1/-1"><small>Coverage Period</small><span>${r.period || '-'}</span></div></div>
+        <div class="ad-card-kv"><div><small>Exposure</small><span>${m(r.exp)}</span></div><div><small>Total Insured Value</small><span>${m(r.tiv)}</span></div><div><small>War Exposure</small><span>${m(r.warExp)}</span></div><div><small>Premium</small><span>${m(r.prem)}</span></div><div style="grid-column:1/-1"><small>Coverage Period</small><span>${r.period || '—'}</span></div></div>
       </article>`).join('') : empty}</div>
       <div id="ad-pg">${dsPagination({ page:S.page, totalPages:pages, totalItems:total, perPage:S.per, perPageOptions:[10, 25, 50], label:'results' })}</div>`;
   }
