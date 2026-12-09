@@ -340,6 +340,38 @@
   html[data-theme="dark"] .nt-table tbody tr:nth-child(even){background:#131c2a}
   html[data-theme="dark"] .nt-table tbody tr:hover{background:#1e293b}
   html[data-theme="dark"] .nt-link{color:#8ec5fd}
+
+  /* ── Notifications tables → DS Table / Badge / Severity chip (Skytek DS). Later in the sheet so these win. ── */
+  @media (min-width:768px){
+    .nt-table td{padding:12px;border-bottom:1px solid #ECEEF2;vertical-align:middle}
+    .nt-table tbody tr:not(.nt-dayrow):hover > td{background:#EFF8FD}
+  }
+  .nt-table tbody tr:nth-child(even){background:transparent}
+  /* Phones: one DS row card per notification (2-col key grid, 11px/700 keys, 14px/500 values) */
+  @media (max-width:767px){
+    .nt-table tr:not(.nt-dayrow){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;border:1px solid #ECEEF2;border-radius:8px;padding:12px 16px;margin:8px 12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06)}
+    .nt-table tr:not(.nt-dayrow) > td{width:auto;padding:0;border:0;font-size:14px;font-weight:500;color:#4B5563}
+    .nt-table td::before{font-size:11px;font-weight:700;letter-spacing:.05em;color:#6B7280;margin-bottom:2px}
+    .nt-table .nt-link{font-size:14px}
+    .nt-table .nt-type{white-space:normal;align-items:flex-start}
+    .nt-stable tr:not(.nt-dayrow) > td[data-label="Report"],.nt-stable tr:not(.nt-dayrow) > td.nt-actcol{grid-column:1 / -1}
+  }
+  .nt-table th[aria-sort="ascending"] .nt-si,.nt-table th[aria-sort="descending"] .nt-si{color:#0F6AA0}
+  .nt-sort:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485C5}
+  .nt-table .nt-link{font-size:13px;font-weight:500}
+  .nt-table .nt-link:focus-visible{outline:none;border-radius:4px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485C5}
+  /* Over threshold → DS Severity chip (pill, 12px/600, 4px × 12px, no border) */
+  .nt-sev{height:auto;line-height:1;padding:4px 12px;border:0;border-radius:9999px;font-size:12px;font-weight:600;gap:4px}
+  .nt-sevdot{width:7px;height:7px}
+  .nt-sev.is-high{background:#FEE2E2;color:#B91C1C} .nt-sev.is-high .nt-sevdot{background:#DC2626}
+  .nt-sev.is-med{background:#FEF3C7;color:#B45309}  .nt-sev.is-med .nt-sevdot{background:#D97706}
+  .nt-sev.is-low{background:#F3F4F6;color:#374151}  .nt-sev.is-low .nt-sevdot{background:#9CA3AF}
+  .nt-sev + .nt-thr{margin-top:4px}
+  /* Saved reports: schedule badge → DS Badge (pill, 11px/600, 4px × 8px, 1px tinted border) */
+  .nt-badge{height:auto;line-height:1;padding:4px 8px;border-radius:9999px;font-size:11px;font-weight:600;border:1px solid}
+  .nt-badge.is-daily{background:#DCEFFB;color:#0D5580;border-color:color-mix(in srgb,#1485C5 22%,transparent)}
+  .nt-badge.is-weekly{background:#F3F4F6;color:#374151;border-color:#ECEEF2}
+  .nt-sfile{font-size:12px}   /* DS mono value: 12px */
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
