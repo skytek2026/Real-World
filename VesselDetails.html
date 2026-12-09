@@ -926,7 +926,7 @@ const SUSPICIOUS_ACTIVITY = [
   { start:'2024-11-02 21:05 UTC', end:'2024-11-03 05:20 UTC', duration:'8h 15m', alertType:'Identical Speed & Heading', alertColor:'background:#CFFAFE;color:#0E7490', region:'South China Sea', regionFlag:true, desc:'Speed and heading stayed exactly the same across 98 consecutive reports', more:'Every report for 8h 15m gave 12.0 kn and heading 087°, with no variation at all, while wind and current in the area changed. Real vessels show small fluctuations; identical values usually mean the AIS unit is replaying data or the position is being generated.', src:'Terrestrial AIS, satellite AIS, Copernicus ocean currents' },
   { start:'2024-11-02 03:10 UTC', end:'2024-11-02 06:40 UTC', duration:'3h 30m', alertType:'Heading/Course Discrepancy', alertColor:'background:#FFEDD5;color:#C2410C', region:'Arabian Sea', regionFlag:true, desc:'Reported heading differed from course over ground by more than 90°', more:'For 3½ hours the bow heading was reported as 300° while the track moved at 140° over ground at 10 kn. Current and wind cannot account for that difference at this speed, which suggests manually entered or manipulated AIS data.', src:'Terrestrial AIS, satellite AIS' },
   { start:'2024-11-01 22:00 UTC', end:'2024-11-02 01:30 UTC', duration:'3h 30m', alertType:'Excessive Average Speed', alertColor:'background:#FEE2E2;color:#B91C1C', region:'Black Sea', regionFlag:false, desc:'Average speed between reports was 31 kn, well above the vessel\'s 14.5 kn design speed', more:'The vessel covered 108 nm in 3½ hours according to its positions, an average of 31 kn. Its maximum service speed is 14.5 kn, so at least some of the reported positions are wrong; this often accompanies position spoofing.', src:'Satellite AIS, IHS vessel particulars' },
-  { start:'2024-11-01 16:30 UTC', end:'2024-11-01 16:30 UTC', duration:'Ongoing', alertType:'Frequent Identity Changes', alertColor:'background:#FCE7F3;color:#BE185D', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
+  { start:'2024-11-01 16:30 UTC', end:'', duration:'Ongoing', alertType:'Frequent Identity Changes', alertColor:'background:#FCE7F3;color:#BE185D', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
 ];
 /* Monitored-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600, DS tooltip "Your monitored region" */
 function saFlagIcon() {
@@ -934,6 +934,10 @@ function saFlagIcon() {
   const inner = d ? (d[2] || []).map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('') : '';
   const attrs = d ? Object.entries(d[1]).filter(([k]) => !/^(width|height|class)$/.test(k)).map(([k, v]) => `${k}="${v}"`).join(' ') : 'viewBox="0 0 24 24"';
   return `<span class="sa-flag" data-tip="Your monitored region" tabindex="0" role="img" aria-label="Monitored region"><svg ${attrs} width="14" height="14" aria-hidden="true" focusable="false">${inner}</svg></span>`;
+}
+/* Ongoing alerts have no end time: DS missing-value dash, announced as "No end time" */
+function saEnd(r) {
+  return r.end || `<span class="text-ink-500" aria-hidden="true">—</span><span class="sr-only">No end time</span>`;
 }
 /* "Show more" on Suspicious Activity: expands the alert's full assessment and its sources in place (state survives re-renders) */
 const saOpen = new Set();
@@ -3854,7 +3858,7 @@ function InspectionTable() {
             return `
             <tr class="border-b border-ink-100 last:border-0 hover:bg-ink-50">
               <td class="px-3 py-3 text-ink-700">${r.start}</td>
-              <td class="px-3 py-3 text-ink-700">${r.end}</td>
+              <td class="px-3 py-3 text-ink-700">${saEnd(r)}</td>
               <td class="px-3 py-3 text-ink-700">${r.duration}</td>
               <td class="px-3 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style="${r.alertColor}">${r.alertType}</span></td>
               <td class="px-3 py-3 text-ink-700">${r.region}${r.regionFlag ? flagIcon : ''}</td>
@@ -3878,7 +3882,7 @@ function InspectionTable() {
           <div class="sa-region">${r.region}${r.regionFlag ? flagIcon : ''}</div>
           <dl class="sa-kv">
             <div><dt>Start Time</dt><dd>${r.start}</dd></div>
-            <div><dt>End Time</dt><dd>${r.end}</dd></div>
+            <div><dt>End Time</dt><dd>${saEnd(r)}</dd></div>
           </dl>
           <p class="sa-desc">${r.desc}</p>
           ${saMore(r, 'c' + SUSPICIOUS_ACTIVITY.indexOf(r))}
