@@ -276,7 +276,7 @@
   .sa-desc { margin:8px 0 0; font-size:14px; line-height:1.45; color:#4b5563; }
   .sa-more { margin-top:8px; padding:8px 12px; background:#F9FAFB; border-left:2px solid #1a92d1; border-radius:0 6px 6px 0; font-size:12px; line-height:18px; color:#374151; max-width:520px; }
   .sa-more[hidden] { display:none; }
-  .sa-flag { display:inline-flex; vertical-align:-2px; margin-left:4px; color:#DC2626; }
+  .sa-flag { display:inline-flex; vertical-align:-2px; margin-left:4px; color:#DC2626; cursor:default; }
   .sa-more p { margin:0; }
   .sa-more .sa-src { margin-top:6px; color:#6B7280; }
   .sa-more .sa-src span { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-right:4px; }
@@ -928,12 +928,12 @@ const SUSPICIOUS_ACTIVITY = [
   { start:'2024-11-01 22:00 UTC', end:'2024-11-02 01:30 UTC', duration:'3h 30m', alertType:'Excessive Average Speed', alertColor:'background:#FEE2E2;color:#B91C1C', region:'Black Sea', regionFlag:false, desc:'Average speed between reports was 31 kn, well above the vessel\'s 14.5 kn design speed', more:'The vessel covered 108 nm in 3½ hours according to its positions, an average of 31 kn. Its maximum service speed is 14.5 kn, so at least some of the reported positions are wrong; this often accompanies position spoofing.', src:'Satellite AIS, IHS vessel particulars' },
   { start:'2024-11-01 16:30 UTC', end:'2024-11-01 16:30 UTC', duration:'Ongoing', alertType:'Frequent Identity Changes', alertColor:'background:#FCE7F3;color:#BE185D', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
 ];
-/* Flagged-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600 */
+/* Monitored-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600, DS tooltip "Your monitored region" */
 function saFlagIcon() {
   const d = window.lucide && lucide.icons && lucide.icons.Flag;
   const inner = d ? (d[2] || []).map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('') : '';
   const attrs = d ? Object.entries(d[1]).filter(([k]) => !/^(width|height|class)$/.test(k)).map(([k, v]) => `${k}="${v}"`).join(' ') : 'viewBox="0 0 24 24"';
-  return `<span class="sa-flag" title="Flagged region"><svg ${attrs} width="14" height="14" aria-hidden="true" focusable="false">${inner}</svg><span class="sr-only">Flagged region</span></span>`;
+  return `<span class="sa-flag" data-tip="Your monitored region" tabindex="0" role="img" aria-label="Monitored region"><svg ${attrs} width="14" height="14" aria-hidden="true" focusable="false">${inner}</svg></span>`;
 }
 /* "Show more" on Suspicious Activity: expands the alert's full assessment and its sources in place (state survives re-renders) */
 const saOpen = new Set();
