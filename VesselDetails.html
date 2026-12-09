@@ -697,6 +697,8 @@
   :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr:hover > td { background-color:#EFF8FD !important; }
   .sts-top-red { border-left-color:#DC2626 !important; }
   .sts-top-orange { border-left-color:#D97706 !important; }
+  /* DS Badge (Skytek DS · Badge): 11px/600, 4px × 8px, pill, 1px border tinted from the badge's own text colour */
+  .vd-badge { display:inline-flex; align-items:center; gap:4px; font-size:11px !important; font-weight:600 !important; line-height:1 !important; padding:4px 8px !important; border-radius:9999px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; }
   .vd-btn-sec { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 12px; font:inherit; font-size:12px !important; font-weight:500; line-height:1; white-space:nowrap; color:#1F2937; background:#fff; border:1px solid #E5E7EB; border-radius:6px; cursor:pointer; transition:background .12s ease,border-color .12s ease; }
   .vd-btn-sec:hover { background:#F9FAFB; border-color:#D1D5DB; }
   .vd-btn-sec:active { background:#F3F4F6; }
@@ -3630,9 +3632,9 @@ function InspectionTable() {
         </thead>
         <tbody>
           ${(() => {
-            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
-            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
-            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
+            const okBadge = `<span class="vd-badge text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
+            const badBadge = `<span class="vd-badge text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
+            const warnBadge = `<span class="vd-badge text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
             const LISTS = ['ofac','un','eu','aus','ofsi'];
             const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</td>`).join('');
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
@@ -3662,10 +3664,10 @@ function InspectionTable() {
       </table>
       <div class="sc-cards" role="list" aria-label="Sanction compliance">
         ${(() => {
-            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
-            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
+            const okBadge = `<span class="vd-badge text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
+            const badBadge = `<span class="vd-badge text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
-            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
+            const warnBadge = `<span class="vd-badge text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
             const LISTS = [['ofac','OFAC'],['un','UN'],['eu','EU'],['aus','Australia'],['ofsi','OFSI']];
             const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt tabindex="0" data-tip="${SC_HEAD_TIPS[lbl + ' List'] || ''}">${lbl}</dt><dd>${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</dd></div>`).join('')}</dl>`;
             return SANCTION_COMPLIANCE.map((r, i) => {
@@ -3705,7 +3707,7 @@ function InspectionTable() {
             const s = ({ Severe:{bg:'#fee2e2',text:'#b91c1c',dot:'#dc2626'}, Moderate:{bg:'#fef3c7',text:'#b45309',dot:'#d97706'}, Minor:{bg:'#dceffb',text:'#0d5580',dot:'#1485c5'} })[c.severity] || {bg:'#dceffb',text:'#0d5580',dot:'#1485c5'};
             return `<tr class="bg-white hover:bg-brand-50 border-b border-ink-100">
               <td class="px-3 py-2 text-ink-700 whitespace-nowrap">${c.date}</td>
-              <td class="px-3 py-2"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:${s.bg};color:${s.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot};"></span>${c.severity}</span></td>
+              <td class="px-3 py-2"><span class="vd-badge" style="background:${s.bg};color:${s.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot};"></span>${c.severity}</span></td>
               <td class="px-3 py-2 text-ink-900 font-medium">${c.type}</td>
               <td class="px-3 py-2 text-ink-700">${c.location}</td>
               <td class="px-3 py-2 text-ink-500">${c.desc}</td>
@@ -3720,7 +3722,7 @@ function InspectionTable() {
         <article class="cas-card" role="listitem">
           <div class="cas-card-top">
             <div class="cas-type">${c.type}</div>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:${s.bg};color:${s.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot};"></span>${c.severity}</span>
+            <span class="vd-badge" style="background:${s.bg};color:${s.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot};"></span>${c.severity}</span>
           </div>
           <div class="cas-meta"><span>${c.date}</span><span aria-hidden="true">·</span><span>${c.location}</span></div>
           <p class="cas-desc">${c.desc}</p>
@@ -3874,7 +3876,7 @@ function InspectionTable() {
               <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${r.start}</td>
               <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${saEnd(r)}</td>
               <td class="px-3 py-3 text-ink-700">${r.duration}</td>
-              <td class="px-3 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style="${r.alertColor}">${r.alertType}</span></td>
+              <td class="px-3 py-3"><span class="vd-badge" style="${r.alertColor}">${r.alertType}</span></td>
               <td class="px-3 py-3 text-ink-700">${r.region}${r.regionFlag ? flagIcon : ''}</td>
               <td class="px-3 py-3">
                 <div class="text-ink-700">${r.desc}</div>
@@ -3890,7 +3892,7 @@ function InspectionTable() {
             return `
         <article class="sa-card" role="listitem">
           <div class="sa-card-top">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style="${r.alertColor}">${r.alertType}</span>
+            <span class="vd-badge" style="${r.alertColor}">${r.alertType}</span>
             <span class="sa-duration">${r.duration}</span>
           </div>
           <div class="sa-region">${r.region}${r.regionFlag ? flagIcon : ''}</div>
