@@ -119,7 +119,7 @@
   .map-btn { position:relative; }
   .map-btn.is-on { background:#eff6ff; color:#0F6AA0; border-color:#b8ddf5; }
   .ev-row { display:flex; align-items:center; gap:8px; padding:8px 12px; font-size:14px; color:#374151; cursor:pointer; }
-  .ev-row:hover { background:var(--brand-50,#eff6ff); }
+  .ev-row:hover { background:var(--brand-50,#eff8fd); }
   .ev-cb { width:15px; height:15px; accent-color:var(--brand-600,#1485c5); cursor:pointer; flex-shrink:0; margin:0; }
   .ev-cb:focus-visible { outline:2px solid var(--brand-400,#60a5fa); outline-offset:1px; }
   #map-events-count { color:var(--brand-700,#0f6aa0) !important; font-weight:600; }
@@ -135,7 +135,7 @@
   .env-msg { display:none; }
   .env-off .env-msg { display:flex; align-items:center; justify-content:center; min-height:180px; font-size:14px; color:#4b5563; text-align:center; }
   .env-msg-in { display:flex; flex-direction:column; align-items:center; gap:8px; }
-  .env-msg-ic { width:44px; height:44px; border-radius:50%; background:var(--brand-50,#eff6ff); color:var(--brand-700,#0f6aa0); display:inline-flex; align-items:center; justify-content:center; }
+  .env-msg-ic { width:44px; height:44px; border-radius:50%; background:var(--brand-50,#eff8fd); color:var(--brand-700,#0f6aa0); display:inline-flex; align-items:center; justify-content:center; }
   .env-off > :not(.env-head):not(.env-msg) { display:none !important; }
   .env-period-sel { appearance:none; -webkit-appearance:none; height:32px; padding:0 32px 0 12px; font-size:14px; font-weight:500; color:#1f2937; background:#fff; border:1px solid #e5e7eb; border-radius:8px; cursor:pointer; box-shadow:none; }
   .env-period-sel:hover { border-color:#d1d5db; }
@@ -150,7 +150,7 @@
   .trp-body--presets .trp-preset { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 12px; font-size:14px; }
   .trp-preset-d { font-size:12px; color:#6b7280; font-weight:400; font-variant-numeric:tabular-nums; }
   .trp-preset.is-active .trp-preset-d { color:var(--brand-700,#0f6aa0); }
-  .trp-preset.is-active { background:var(--brand-50,#eff6ff); color:var(--brand-700,#0f6aa0); font-weight:600; }
+  .trp-preset.is-active { background:var(--brand-50,#eff8fd); color:var(--brand-700,#0f6aa0); font-weight:600; }
   .trp-preset:focus-visible, .trp-day:focus-visible, .trp-nav:focus-visible, .trp-btn:focus-visible, .trp-switch:focus-visible { outline:none; box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
   .trp-months { display:flex; gap:20px; padding:12px 16px; }
   .trp-mhead { display:flex; align-items:center; justify-content:space-between; padding:0 2px 8px; }
@@ -165,7 +165,7 @@
   .trp-day:disabled { color:#d1d5db; cursor:not-allowed; }
   .trp-day.is-today { font-weight:700; }
   .trp-day.is-today::after { content:''; position:absolute; bottom:4px; width:4px; height:4px; border-radius:50%; background:var(--brand-600,#1485c5); }
-  .trp-day.is-in { background:var(--brand-50,#eff6ff); color:var(--brand-700,#0f6aa0); border-radius:0; }
+  .trp-day.is-in { background:var(--brand-50,#eff8fd); color:var(--brand-700,#0f6aa0); border-radius:0; }
   .trp-day.is-start, .trp-day.is-end { background:var(--brand-600,#1485c5); color:#fff; font-weight:600; }
   .trp-day.is-start { border-radius:4px 0 0 4px; }
   .trp-day.is-end { border-radius:0 4px 4px 0; }
@@ -239,8 +239,8 @@
   .sts-vessel { margin-top:4px; }
   .sts-vessel-name { display:flex; align-items:center; gap:4px; font-size:14px; font-weight:600; color:var(--brand-700,#0f6aa0); }
   .sts-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:8px 0 0; }
-  .sts-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .sts-kv dd { margin:2px 0 0; font-size:14px; color:#374151; font-variant-numeric:tabular-nums; min-height:18px; display:flex; align-items:center; }
+  .sts-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .sts-kv dd { margin:2px 0 0; font-size:14px; font-weight:500; color:#4B5563; font-variant-numeric:tabular-nums; min-height:18px; display:flex; align-items:center; }
   .sts-hop { display:flex; gap:8px; margin:8px 0; padding:12px 12px; background:rgb(255 255 255/.7); border:1px solid #e5e7eb; border-radius:8px; }
   .sts-card:not(.sts-card--red):not(.sts-card--orange) .sts-hop { background:#f9fafb; }
   .sts-hop-icon { padding-top:2px; color:#6b7280; }
@@ -256,10 +256,10 @@
   }
   .ra-card { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
   .ra-entity { font-size:14px; line-height:1.35; }
-  .ra-kv { display:flex; flex-direction:column; gap:8px; margin:8px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; }
+  .ra-kv { display:flex; flex-direction:column; gap:8px; margin:8px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; }
   .ra-kv--top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 20px; margin-top:0; padding-top:0; border-top:0; }
-  .ra-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .ra-kv dd { margin:4px 0 0; font-size:14px; line-height:1.45; color:#374151; }
+  .ra-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .ra-kv dd { margin:4px 0 0; font-size:14px; font-weight:500; line-height:1.45; color:#4B5563; }
   /* Suspicious Activity: table on wider screens, one card per alert on phones */
   .sa-cards { display:none; }
   @media (max-width:767px) {
@@ -270,9 +270,9 @@
   .sa-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .sa-duration { flex-shrink:0; font-size:12px; font-weight:600; color:#374151; font-variant-numeric:tabular-nums; }
   .sa-region { margin-top:8px; font-size:14px; font-weight:600; color:#111827; }
-  .sa-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:8px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; }
-  .sa-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .sa-kv dd { margin:2px 0 0; font-size:14px; color:#374151; font-variant-numeric:tabular-nums; }
+  .sa-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:8px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; }
+  .sa-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .sa-kv dd { margin:2px 0 0; font-size:14px; font-weight:500; color:#4B5563; font-variant-numeric:tabular-nums; }
   .sa-desc { margin:8px 0 0; font-size:14px; line-height:1.45; color:#4b5563; }
   .sa-more { margin-top:8px; padding:8px 12px; background:#F9FAFB; border-left:2px solid #1a92d1; border-radius:0 6px 6px 0; font-size:12px; line-height:18px; color:#374151; max-width:520px; }
   .sa-more[hidden] { display:none; }
@@ -298,7 +298,7 @@
   .cas-card-top > span { flex-shrink:0; }
   .cas-meta { display:flex; flex-wrap:wrap; gap:2px 4px; margin-top:4px; font-size:12px; color:#6b7280; }
   .cas-meta > span:first-child { font-variant-numeric:tabular-nums; }
-  .cas-desc { margin:8px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; font-size:14px; line-height:1.45; color:#4b5563; }
+  .cas-desc { margin:8px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; font-size:14px; line-height:1.45; color:#4b5563; }
   /* Sanction Compliance: table on wider screens, one card per entity on phones */
   .sc-cards { display:none; }
   @media (max-width:767px) {
@@ -309,27 +309,27 @@
   .sc-card-rel-row { font-size:12px; color:#6b7280; }
   .sc-card-rel { display:inline-block; font-weight:500; }
   .sc-card-name { margin-top:4px; font-size:14px; line-height:1.35; }
-  .sc-lists { display:grid; grid-template-columns:repeat(auto-fill, minmax(128px, 1fr)); gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; }
+  .sc-lists { display:grid; grid-template-columns:repeat(auto-fill, minmax(128px, 1fr)); gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; }
   .sc-lists > div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; min-height:24px; }
-  .sc-lists dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; white-space:nowrap; }
+  .sc-lists dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; white-space:nowrap; }
   .sc-lists dd { margin:0; }
   .sc-card-kids { margin-top:12px; display:flex; flex-direction:column; gap:8px; }
-  .sc-card-kid { background:var(--brand-50,#eff6ff); border-left:2px solid var(--brand-100,#dbeafe); border-radius:8px; padding:12px 12px; }
+  .sc-card-kid { background:var(--brand-50,#eff8fd); border-left:2px solid var(--brand-100,#dceffb); border-radius:8px; padding:12px 12px; }
   .sc-card-kid-rel { font-size:12px; color:#6b7280; }
   .sc-card-kid-name { display:flex; align-items:center; gap:4px; margin-top:4px; font-size:14px; color:#111827; font-weight:500; }
-  .sc-card-kid .sc-lists { border-top-color:var(--brand-100,#dbeafe); margin-top:8px; padding-top:12px; }
+  .sc-card-kid .sc-lists { border-top-color:var(--brand-100,#dceffb); margin-top:8px; padding-top:12px; }
   .sc-toggle { all:unset; display:inline-flex; align-items:center; gap:8px; cursor:pointer; color:var(--brand-700,#0f6aa0); font-weight:500; border-radius:4px; }
   .sc-toggle:hover { color:var(--brand-800,#0d5580); }
   .sc-toggle:hover > span { text-decoration:underline; text-underline-offset:2px; }
-  .sc-toggle:focus-visible { outline:2px solid var(--brand-400,#60a5fa); outline-offset:2px; }
+  .sc-toggle:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   .sc-rel { display:inline-block; padding-left:24px; }
   .sc-count { font-size:12px; font-weight:600; color:#4b5563; background:#f3f4f6; border-radius:9999px; padding:1px 8px; }
   .sc-link { color:var(--brand-700,#0f6aa0); font-weight:500; }
   .sc-link:hover { color:var(--brand-800,#0d5580); text-decoration:underline; text-underline-offset:2px; }
-  .sc-child { background:var(--brand-50,#eff6ff); }
-  .sc-table tr.sc-open { background:var(--brand-50,#eff6ff); }   /* open folder row matches its sub-rows */
+  .sc-child { background:var(--brand-50,#eff8fd); }
+  .sc-table tr.sc-open { background:var(--brand-50,#eff8fd); }   /* open folder row matches its sub-rows */
   .sc-child > td:first-child { padding-left:44px; position:relative; }
-  .sc-child > td:first-child::before { content:''; position:absolute; left:19px; top:0; bottom:0; border-left:1px solid var(--brand-100,#dbeafe); }
+  .sc-child > td:first-child::before { content:''; position:absolute; left:19px; top:0; bottom:0; border-left:1px solid var(--brand-100,#dceffb); }
   .sc-child-rel { font-size:12px; }
   .trk-leaflet .leaflet-popup-content-wrapper { padding:0; border-radius:12px; overflow:hidden; box-shadow:0 10px 28px rgb(15 23 42/.22); }
   .trk-leaflet .leaflet-popup-content { margin:0; width:280px !important; max-width:calc(100vw - 48px); font-family:inherit; }
@@ -366,9 +366,9 @@
   .insp-port a { font-weight:600; }
   .insp-date { flex-shrink:0; font-size:12px; color:#6b7280; font-variant-numeric:tabular-nums; padding-top:2px; }
   .insp-country { display:flex; align-items:center; gap:8px; margin-top:4px; font-size:14px; color:#4b5563; }
-  .insp-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; }
-  .insp-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .insp-kv dd { margin:2px 0 0; font-size:14px; color:#374151; }
+  .insp-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; }
+  .insp-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .insp-kv dd { margin:2px 0 0; font-size:14px; font-weight:500; color:#4B5563; }
   .defects-link { color:var(--brand-700,#0f6aa0); font-weight:600; text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
   .defects-link:hover { color:var(--brand-800,#0d5580); text-decoration-thickness:2px; }
   .defects-link:focus-visible { outline:2px solid var(--brand-400,#60a5fa); outline-offset:2px; border-radius:4px; }
@@ -484,7 +484,7 @@
   .br-tbd { display:none; }
   .br-card[data-br="Alerts"] > :not(:first-child):not(.br-tbd) { display:none !important; }
   .br-card[data-br="Alerts"] > .br-tbd { flex:1; min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; color:var(--text-muted,#6b7280); }
-  .br-tbd-ico { width:44px; height:44px; border-radius:999px; display:grid; place-items:center; background:var(--brand-50,#eff6ff); color:var(--brand-700,#0f6aa0); }
+  .br-tbd-ico { width:44px; height:44px; border-radius:999px; display:grid; place-items:center; background:var(--brand-50,#eff8fd); color:var(--brand-700,#0f6aa0); }
   .br-tbd-ico svg { width:20px; height:20px; }
   .nc-hint { font-weight:500; color:var(--text-muted,#6b7280); }
   .nc-hint:empty { display:none; }
@@ -504,11 +504,11 @@
   .hist-cal-btn { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; color:var(--brand-700,#0f6aa0); cursor:pointer; box-shadow:none; flex-shrink:0; position:relative; }
   .hist-cal-btn:hover { background:#f9fafb; border-color:#d1d5db; color:var(--brand-800,#0d5580); }
   .hist-cal-btn:focus-visible { outline:none; box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
-  .hist-cal-btn[aria-expanded="true"] { background:var(--brand-50,#eff6ff); border-color:var(--brand-300,#93c5fd); }
+  .hist-cal-btn[aria-expanded="true"] { background:var(--brand-50,#eff8fd); border-color:var(--brand-300,#93c5fd); }
   .hist-pager { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; border-top:1px solid #e5e7eb; }
   .hist-pager-sum { font-size:12px; color:#6b7280; font-variant-numeric:tabular-nums; }
   .hist-ev:hover { background:#f9fafb; }
-  .hist-ev.is-sel { background:var(--brand-50,#eff6ff); box-shadow:inset 3px 0 0 var(--brand-600,#1485c5); }
+  .hist-ev.is-sel { background:var(--brand-50,#eff8fd); box-shadow:inset 3px 0 0 var(--brand-600,#1485c5); }
   .hist-ev:focus-visible { outline:none; box-shadow:inset 0 0 0 2px var(--brand-600,#1485c5); }
   .ev-marker svg { width:13px; height:13px; }
   .ev-ic { width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -687,6 +687,20 @@
   table th:has(> button):focus-within { box-shadow:inset 0 0 0 2px rgba(46,134,192,.32); }
   html[data-theme="dark"] table th:has(> button):hover { background-color:rgba(255,255,255,.06) !important; }
   html[data-theme="dark"] table th:has(> button):hover > button { color:#d1d5db !important; }
+
+  /* ── Section card tables (Inspection · Sanction · Casualty · STS · Suspicious Activity · Risk): DS Table spec.
+     !important because the preview loads Tailwind after this sheet. ── */
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th { background:#F9FAFB !important; border-bottom:1px solid #E5E7EB !important; position:sticky; top:0; z-index:1; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th, :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th * { font-size:11px !important; letter-spacing:.04em !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr > td { font-size:13px !important; padding-top:12px !important; padding-bottom:12px !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr { border-bottom-color:#ECEEF2 !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr:hover > td { background-color:#EFF8FD !important; }
+  .sts-top-red { border-left-color:#DC2626 !important; }
+  .sts-top-orange { border-left-color:#D97706 !important; }
+  .vd-btn-sec { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 12px; font:inherit; font-size:12px !important; font-weight:500; line-height:1; white-space:nowrap; color:#1F2937; background:#fff; border:1px solid #E5E7EB; border-radius:6px; cursor:pointer; transition:background .12s ease,border-color .12s ease; }
+  .vd-btn-sec:hover { background:#F9FAFB; border-color:#D1D5DB; }
+  .vd-btn-sec:active { background:#F3F4F6; }
+  .vd-btn-sec:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
 </style>
 <link rel="stylesheet" href="modals/modal-base.css?v=4">
 <script src="modals/InspectionDefectsModal.js?v=8"></script>
@@ -1461,7 +1475,7 @@ function PortCallsCard() {
         <div class="border-l-2 border-dashed border-ink-300 h-3"></div>
 
         <!-- Destination port outlined -->
-        <div style="width:100%;border:1.5px solid var(--brand-300,#43a8df);border-radius:8px;padding:8px 12px;background:var(--brand-50,#eff6ff);">
+        <div style="width:100%;border:1.5px solid var(--brand-300,#43a8df);border-radius:8px;padding:8px 12px;background:var(--brand-50,#eff8fd);">
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-700,#0f6aa0);margin-bottom:4px;">Destination Port</div>
           <div class="flex items-center justify-center gap-1 min-w-0">
             ${flag('de')}
@@ -3616,9 +3630,9 @@ function InspectionTable() {
         </thead>
         <tbody>
           ${(() => {
-            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-[#dcfce7]"><span class="w-1.5 h-1.5 rounded-full bg-[#16a34a]"></span>Ok</span>`;
-            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>Sanctioned</span>`;
-            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
+            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
+            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
+            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
             const LISTS = ['ofac','un','eu','aus','ofsi'];
             const cells = hit => LISTS.map(k => `<td class="px-3 py-2 text-center">${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</td>`).join('');
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
@@ -3648,10 +3662,10 @@ function InspectionTable() {
       </table>
       <div class="sc-cards" role="list" aria-label="Sanction compliance">
         ${(() => {
-            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-[#dcfce7]"><span class="w-1.5 h-1.5 rounded-full bg-[#16a34a]"></span>Ok</span>`;
-            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-[#ea580c]"></span>Sanctioned</span>`;
+            const okBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-green-700 border" style="background:#dcfce7;border-color:color-mix(in srgb,#16a34a 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#16a34a"></span>Ok</span>`;
+            const badBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-red-700 border" style="background:#fee2e2;border-color:color-mix(in srgb,#dc2626 18%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#dc2626"></span>Sanctioned</span>`;
             const folder = open => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${open ? '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>' : '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'}</svg>`;
-            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-[rgba(217,119,6,0.2)]"><span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>Warning</span>`;
+            const warnBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-amber-700 border" style="background:#fef3c7;border-color:color-mix(in srgb,#d97706 20%,transparent)"><span class="w-1.5 h-1.5 rounded-full" style="background:#d97706"></span>Warning</span>`;
             const LISTS = [['ofac','OFAC'],['un','UN'],['eu','EU'],['aus','Australia'],['ofsi','OFSI']];
             const lists = hit => `<dl class="sc-lists">${LISTS.map(([k, lbl]) => `<div><dt tabindex="0" data-tip="${SC_HEAD_TIPS[lbl + ' List'] || ''}">${lbl}</dt><dd>${withTip(hit && hit[k] === 'warn' ? warnBadge : hit && hit[k] ? badBadge : okBadge, scTip(hit && hit[k], k))}</dd></div>`).join('')}</dl>`;
             return SANCTION_COMPLIANCE.map((r, i) => {
@@ -3683,13 +3697,13 @@ function InspectionTable() {
             <th class="px-3 py-2 text-left">${sortHead('Severity')}</th>
             <th class="px-3 py-2 text-left">${sortHead('Type')}</th>
             <th class="px-3 py-2 text-left">${sortHead('Location')}</th>
-            <th class="px-3 py-2 text-left">Description</th>
+            <th class="px-3 py-2 text-left"><span class="text-xs font-semibold tracking-wider uppercase text-ink-500">Description</span></th>
           </tr>
         </thead>
         <tbody>
           ${CASUALTY_DATA.map((c, i) => {
-            const s = ({ Severe:{bg:'#fee2e2',text:'#b91c1c',dot:'#dc2626'}, Moderate:{bg:'#fef3c7',text:'#b45309',dot:'#d97706'}, Minor:{bg:'#dbeafe',text:'#1d4ed8',dot:'#2563eb'} })[c.severity] || {bg:'#dbeafe',text:'#1d4ed8',dot:'#2563eb'};
-            return `<tr class="${i%2===0?'bg-white':'bg-ink-50'} hover:bg-brand-50 border-b border-ink-100">
+            const s = ({ Severe:{bg:'#fee2e2',text:'#b91c1c',dot:'#dc2626'}, Moderate:{bg:'#fef3c7',text:'#b45309',dot:'#d97706'}, Minor:{bg:'#dceffb',text:'#0d5580',dot:'#1485c5'} })[c.severity] || {bg:'#dceffb',text:'#0d5580',dot:'#1485c5'};
+            return `<tr class="bg-white hover:bg-brand-50 border-b border-ink-100">
               <td class="px-3 py-2 text-ink-700 whitespace-nowrap">${c.date}</td>
               <td class="px-3 py-2"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:${s.bg};color:${s.text};"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot};"></span>${c.severity}</span></td>
               <td class="px-3 py-2 text-ink-900 font-medium">${c.type}</td>
@@ -3701,7 +3715,7 @@ function InspectionTable() {
       </table>
       <div class="cas-cards" role="list" aria-label="Casualties">
         ${CASUALTY_DATA.map(c => {
-            const s = ({ Severe:{bg:'#fee2e2',text:'#b91c1c',dot:'#dc2626'}, Moderate:{bg:'#fef3c7',text:'#b45309',dot:'#d97706'}, Minor:{bg:'#dbeafe',text:'#1d4ed8',dot:'#2563eb'} })[c.severity] || {bg:'#dbeafe',text:'#1d4ed8',dot:'#2563eb'};
+            const s = ({ Severe:{bg:'#fee2e2',text:'#b91c1c',dot:'#dc2626'}, Moderate:{bg:'#fef3c7',text:'#b45309',dot:'#d97706'}, Minor:{bg:'#dceffb',text:'#0d5580',dot:'#1485c5'} })[c.severity] || {bg:'#dceffb',text:'#0d5580',dot:'#1485c5'};
             return `
         <article class="cas-card" role="listitem">
           <div class="cas-card-top">
@@ -3787,7 +3801,7 @@ function InspectionTable() {
               <td class="px-3 py-2 text-ink-700 ${r.mid?'align-top':'align-middle'}">${r.mid ? `<div class="flex flex-col gap-0.5"><div class="flex items-center min-h-8 text-transparent select-none">—</div><div class="h-2"></div><div class="flex items-center min-h-8 whitespace-nowrap">${r.mid.end}</div><div class="h-2"></div><div class="flex items-center min-h-8 whitespace-nowrap">${r.end}</div></div>` : r.end}</td>
               <td class="px-3 py-2 font-medium text-ink-900 ${r.mid?'align-top':'align-middle'}">${r.mid ? `<div class="flex flex-col gap-0.5"><div class="flex items-center min-h-8 text-transparent select-none">—</div><div class="h-2"></div><div class="flex items-center min-h-8 whitespace-nowrap">${r.mid.duration}</div><div class="h-2"></div><div class="flex items-center min-h-8 whitespace-nowrap">${r.duration}</div></div>` : r.duration}</td>
               <td class="px-3 py-2 align-middle">
-                <button class="inline-flex items-center gap-1 px-3 py-2 border border-brand-600 text-brand-700 text-xs font-semibold rounded-lg hover:bg-brand-50 transition-colors">
+                <button class="vd-btn-sec">
                   Create Analysis <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
                 </button>
               </td>
@@ -3834,7 +3848,7 @@ function InspectionTable() {
           ${vessel(r.v2)}
           <div class="sts-card-foot">
             <span class="sts-sec-label">Actions</span>
-            <button class="inline-flex items-center gap-1 px-3 py-2 border border-brand-600 text-brand-700 text-xs font-semibold rounded-lg hover:bg-brand-50 transition-colors">
+            <button class="vd-btn-sec">
                   Create Analysis <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
                 </button>
           </div>
@@ -3849,7 +3863,7 @@ function InspectionTable() {
             <th class="px-3 py-2 text-left">${sortHead('Duration')}</th>
             <th class="px-3 py-2 text-left">${sortHead('Alert Type')}</th>
             <th class="px-3 py-2 text-left">${sortHead('Region')}</th>
-            <th class="px-3 py-2 text-left">Description</th>
+            <th class="px-3 py-2 text-left"><span class="text-xs font-semibold tracking-wider uppercase text-ink-500">Description</span></th>
           </tr>
         </thead>
         <tbody>
@@ -3857,8 +3871,8 @@ function InspectionTable() {
             const flagIcon = saFlagIcon();
             return `
             <tr class="border-b border-ink-100 last:border-0 hover:bg-ink-50">
-              <td class="px-3 py-3 text-ink-700">${r.start}</td>
-              <td class="px-3 py-3 text-ink-700">${saEnd(r)}</td>
+              <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${r.start}</td>
+              <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${saEnd(r)}</td>
               <td class="px-3 py-3 text-ink-700">${r.duration}</td>
               <td class="px-3 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap" style="${r.alertColor}">${r.alertType}</span></td>
               <td class="px-3 py-3 text-ink-700">${r.region}${r.regionFlag ? flagIcon : ''}</td>
@@ -3903,7 +3917,7 @@ function InspectionTable() {
         </thead>
         <tbody>
           ${INSPECTIONS.map((r, i) => `
-            <tr class="${i%2===0?'bg-white':'bg-ink-50'} hover:bg-brand-50 border-b border-ink-100 last:border-0">
+            <tr class="bg-white hover:bg-brand-50 border-b border-ink-100 last:border-0">
               <td class="px-3 py-2 text-ink-700">${r.date}</td>
               <td class="px-3 py-2">
                 <div class="flex items-center gap-2">
@@ -3959,7 +3973,7 @@ function AssocRoleMenu() {
   const all = ASSOC_ROLE_OPTS.every(o => sel.includes(o));
   const summary = all ? 'All roles' : sel.length === 0 ? 'None' : sel.length === 1 ? sel[0] : `${sel.length} selected`;
   const box = on => on
-    ? '<span class="w-3.5 h-3.5 rounded-[4px] bg-brand-500 inline-flex items-center justify-center shrink-0"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>'
+    ? '<span class="w-3.5 h-3.5 rounded-[4px] inline-flex items-center justify-center shrink-0" style="background:#1485c5"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>'
     : '<span class="w-3.5 h-3.5 rounded-[4px] border border-ink-300 bg-white inline-flex shrink-0"></span>';
   return `
   <div class="relative shrink-0" data-assoc-filter-wrap>

@@ -5,12 +5,12 @@
    to compact prev / pill / next. Desktop shows the full numbered list.
    ────────────────────────────────────────────────────────────────── */
 
-/* Base wrapper used inside table cards (count left, controls right). */
+/* Base wrapper used inside table cards (count left, controls right). DS Pagination: 13px text-muted, border-subtle rule. */
 .ds-pagination-wrap {
   display:flex; align-items:center; justify-content:space-between;
   gap:12px; padding:12px 16px;
-  border-top:1px solid #e5e7eb; background:#f9fafb;
-  font-size:14px; color:#4B5563;
+  border-top:1px solid #ECEEF2; background:#f9fafb;
+  font-size:13px; color:#6B7280;
   flex-wrap:wrap;
 }
 
@@ -27,30 +27,30 @@
   min-width:32px; height:32px;
   display:inline-flex; align-items:center; justify-content:center;
   padding:0 8px; gap:4px;
-  background:#fff; color:#374151;
-  border:1px solid #e5e7eb; border-radius:8px;
-  font:inherit; font-size:14px; font-weight:500; line-height:1;
+  background:transparent; color:#4B5563;
+  border:1px solid transparent; border-radius:6px;
+  font:inherit; font-size:13px; font-weight:500; line-height:1;
   cursor:pointer; transition:background 120ms, border-color 120ms, color 120ms;
 }
-.ds-page-btn:hover:not(:disabled):not(.is-active) { background:#f3f4f6; color:#111827; }
-.ds-page-btn:disabled { opacity:.4; cursor:not-allowed; }
+.ds-page-btn:hover:not(:disabled):not(.is-active) { background:#F3F4F6; color:#111827; border-color:#ECEEF2; }
+.ds-page-btn:disabled { opacity:.35; cursor:not-allowed; }
 .ds-page-btn.is-active {
-  background:var(--brand-600, #2563eb);
-  border-color:var(--brand-600, #2563eb);
-  color:#fff;
+  background:var(--brand-500, #1a92d1);
+  border-color:var(--brand-500, #1a92d1);
+  color:#fff; font-weight:600;
 }
 
 /* Ellipsis between page ranges. */
 .ds-page-ellipsis {
-  min-width:24px; height:32px;
+  min-width:32px; height:32px;
   display:inline-flex; align-items:center; justify-content:center;
-  color:#6b7280; font-size:14px; user-select:none;
+  color:#6B7280; font-size:13px; user-select:none;
 }
 
 /* Compact label between prev/next. */
 .ds-pagination--compact .page-label,
 .ds-pagination .page-label {
-  font-size:14px; color:#6b7280;
+  font-size:13px; color:#6B7280;
   padding:0 12px; white-space:nowrap;
 }
 .ds-pagination .page-label strong,
@@ -59,12 +59,12 @@
 /* "Rows per page" select used in the table-footer pattern. */
 .ds-page-perpage {
   display:inline-flex; align-items:center; gap:4px;
-  font-size:14px; color:#6b7280;
+  font-size:13px; color:#6B7280;
 }
 .ds-page-perpage select {
   height:28px; padding:0 28px 0 8px;
-  border:1px solid #e5e7eb; border-radius:8px; background:#fff;
-  font:inherit; font-size:14px; color:#374151; cursor:pointer;
+  border:1px solid #E5E7EB; border-radius:6px; background:#fff;
+  font:inherit; font-size:13px; color:#374151; cursor:pointer;
   appearance:none; -webkit-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 8px center;
@@ -101,16 +101,17 @@
   .ds-pagination .ds-page-btn.is-next {
     flex:1; min-width:0; height:44px; padding:0 12px;
     justify-content:center; font-size:14px; font-weight:600;
+    background:#fff; border-color:#E5E7EB; color:#374151;
   }
   .ds-pagination .ds-page-btn.is-next:not(:disabled) {
-    background:var(--brand-600, #2563eb);
-    border-color:var(--brand-600, #2563eb);
+    background:var(--brand-600, #1485c5);
+    border-color:var(--brand-600, #1485c5);
     color:#fff;
   }
   /* Page-of-total pill between prev/next */
   .ds-pagination .page-label {
     display:inline-flex; align-items:center; justify-content:center;
-    min-width:86px; padding:0 16px; height:44px;
+    min-width:86px; padding:0 16px; height:44px; gap:4px;   /* keeps the spaces in "Page 1 of 1" (flex drops them) */
     background:#fff; border:1px solid #e5e7eb; border-radius:8px;
     font-size:14px; font-weight:600; font-variant-numeric:tabular-nums;
     white-space:nowrap;
