@@ -326,7 +326,7 @@ function Sidebar() {
   <aside id="sidebar" class="shrink-0 bg-white border-r border-ink-200 h-screen sticky top-0 flex flex-col transition-[width,transform] duration-200 max-md:fixed max-md:left-0 max-md:top-0 max-md:-translate-x-full" style="width:56px; z-index:2000">
     <div class="h-14 flex items-center border-b border-ink-200 px-2 gap-2">
       <img src="${(window.__resources&&window.__resources.logoLandscape)||'images/skytek-realworld-landscape-color.png'}" alt="Real World" class="sidebar-logo" style="height:28px;object-fit:contain;opacity:0;pointer-events:none;transition:opacity 150ms;flex:1;min-width:0;" />
-      <button id="collapse-btn" class="shrink-0 p-2 rounded-lg hover:bg-ink-100 text-ink-700 ring-focus" title="Toggle menu">${I.menu}</button>
+      <button id="collapse-btn" class="shrink-0 p-2 rounded-md hover:bg-ink-100 text-ink-700 ring-focus" title="Toggle menu" aria-label="Toggle menu">${I.menu}</button>
     </div>
     <nav class="flex-1 py-3 flex flex-col items-stretch gap-0.5 px-2 overflow-y-auto scroll-thin">
       ${NAV.map(item => {
@@ -334,11 +334,11 @@ function Sidebar() {
         const tag = item.href ? 'a' : 'button';
         const hrefAttr = item.href ? `href="${item.href}"` : '';
         return `
-        <${tag} ${hrefAttr} data-nav="${item.id}" class="nav-item group relative flex items-center gap-3 h-10 rounded-lg px-2 text-ink-500 hover:text-ink-800 hover:bg-ink-100 ring-focus no-underline ${active ? 'is-nav-active' : ''}">
+        <${tag} ${hrefAttr} data-nav="${item.id}" class="nav-item group relative flex items-center gap-3 h-10 rounded-md px-2 text-ink-600 hover:text-ink-900 hover:bg-ink-100 ring-focus no-underline ${active ? 'is-nav-active' : ''}">
           <span class="shrink-0 flex items-center justify-center w-7 h-7 nav-ico">${I[item.icon]}</span>
-          <span class="nav-label truncate hidden text-sm font-medium">${item.label}</span>
+          <span class="nav-label truncate hidden">${item.label}</span>
           ${item.badge?`<span class="absolute top-1.5 left-7 h-1.5 w-1.5 rounded-full bg-red-600 dot-pulse"></span>`:''}
-          <span class="nav-tip pointer-events-none fixed whitespace-nowrap rounded-lg text-white text-sm font-semibold px-4 py-2 transition-opacity" style="background:#111827; box-shadow:0 6px 12px -2px rgb(15 23 42 / .12), 0 3px 6px -3px rgb(15 23 42 / .10); z-index:99999; opacity:0; pointer-events:none;">
+          <span class="nav-tip pointer-events-none fixed whitespace-nowrap text-white transition-opacity" style="background:#111827; font-size:12px; font-weight:500; line-height:16px; padding:6px 8px; border-radius:4px; box-shadow:0 6px 12px -2px rgb(15 23 42 / .12), 0 3px 6px -3px rgb(15 23 42 / .10); z-index:99999; opacity:0; pointer-events:none;">
             ${item.label}
             <span aria-hidden="true" class="absolute top-1/2 -translate-y-1/2" style="left:-5px; width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-right:6px solid #111827;"></span>
           </span>
@@ -833,7 +833,7 @@ function applyTweaks() {
 
   const sb = document.getElementById('sidebar');
   if (sb) {
-    sb.style.width = TWEAKS.sidebarExpanded ? '212px' : '56px';
+    sb.style.width = TWEAKS.sidebarExpanded ? '220px' : '56px';   // DS .ds-sidebar width 220px
     sb.dataset.expanded = TWEAKS.sidebarExpanded ? 'true' : 'false';
     document.querySelectorAll('.nav-label').forEach(el => el.classList.toggle('hidden', !TWEAKS.sidebarExpanded));
     // Dismiss any open tooltips when sidebar state changes (avoids flash)
@@ -857,7 +857,16 @@ function wireChrome() {
       #sidebar:not([data-expanded="true"]) .nav-item { justify-content:center; padding-left:0; padding-right:0; }
       #sidebar[data-expanded="true"] .nav-item { justify-content:flex-start; }
       #sidebar:not([data-expanded="true"]) .sidebar-logo { display:none !important; }
-      #sidebar:not([data-expanded="true"]) > div:first-child { justify-content:center; padding-left:0; padding-right:0; gap:0; }`;
+      #sidebar:not([data-expanded="true"]) > div:first-child { justify-content:center; padding-left:0; padding-right:0; gap:0; }
+      /* DS Sidebar (Skytek DS · .ds-sidebar-item): 13px text-secondary, hover slate-100 + text-primary, selected brand-500 + white 600, radius-md, 16px icons when expanded */
+      #sidebar .nav-item { color:#4B5563; border-radius:6px; }
+      #sidebar .nav-item:not(.is-nav-active):hover { color:#111827; background:#F3F4F6; }
+      #sidebar .nav-label { font-size:13px; font-weight:400; }
+      #sidebar .nav-item.is-nav-active .nav-label { font-weight:600; }
+      #sidebar[data-expanded="true"] .nav-ico svg { width:16px !important; height:16px !important; }   /* DS: 16px icons beside labels; the collapsed rail keeps 20px */
+      #sidebar .ring-focus:focus-visible { outline:0; box-shadow:0 0 0 2px #fff, 0 0 0 4px #1485c5; }
+      html[data-theme="dark"] #sidebar .nav-item:not(.is-nav-active) { color:#9CA3AF; }
+      html[data-theme="dark"] #sidebar .nav-item:not(.is-nav-active):hover { color:#F3F4F6; background:#1B2536; }`;
     document.head.appendChild(s);
   }
   // Portal nav tooltips to <body> so they escape sidebar overflow + all stacking contexts.
@@ -916,7 +925,7 @@ function wireChrome() {
     if (!sidebarEl) return;
     sidebarEl.classList.remove('max-md:-translate-x-full');
     sidebarEl.classList.add('max-md:translate-x-0');
-    sidebarEl.style.width = '212px';
+    sidebarEl.style.width = '220px';
     sidebarEl.dataset.expanded = 'true';
     // Explicitly enforce left-aligned nav + logo (overrides any CSS that may still target collapsed state)
     const logoEl = sidebarEl.querySelector('.sidebar-logo');
