@@ -170,6 +170,9 @@
   .divide-ink-50 > :not([hidden]) ~ :not([hidden]) { border-color:#ECEEF2 !important; }
   /* card footer ghost buttons: Inter, ALL CAPS .06em (DS .ds-card-foot .ds-btn) */
   .ds-card-foot .tracking-micro { letter-spacing:.06em; }
+  /* DS Table row hover: brand-050 on every list row (was grey or none) */
+  .md-row { transition:background-color 120ms ease; }
+  .md-row:hover { background-color:#EFF8FD !important; }
   /* DS Metric strip */
   .md-metric-strip { display:flex; background:#EFF8FD; border:1px solid #DCEFFB; border-radius:8px; overflow:hidden; }
   .md-metric-label { font-size:11px; font-weight:500; color:#6B7280; letter-spacing:.02em; white-space:nowrap; margin-bottom:4px; }
@@ -668,7 +671,7 @@ function PortfolioCard() {
 
       const groupRow = `
         <div class="border-b border-ink-100 last:border-0">
-          <div class="w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs" style="gap:8px">
+          <div class="md-row w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs" style="gap:8px">
             <span class="inline-flex items-center gap-1 min-w-0 flex-1">
               <button type="button" data-group-idx="${gi}" aria-expanded="${isExpanded}" aria-label="${isExpanded ? 'Collapse' : 'Expand'} ${g.name}" class="folder-btn">${isExpanded ? folderOpenIco : folderIco}</button>
               <a href="MarinePortfolioGroupOverview.html?group=${encodeURIComponent(g.name)}" data-group-link="${gi}" class="text-brand-700 font-semibold truncate hover:underline">${g.name}</a>
@@ -682,7 +685,7 @@ function PortfolioCard() {
             const pf = PORTFOLIOS.find(p => p.name === pName) || { name: pName, policies: '—', exposure: '—' };
             const pfIdx = PORTFOLIOS.indexOf(pf);
             return `
-          <button data-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 hover:bg-ink-50 flex items-center justify-between gap-2 text-xs bg-ink-50/60">
+          <button data-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 md-row flex items-center justify-between gap-2 text-xs bg-ink-50/60">
             <span class="text-brand-500 font-medium truncate">${pf.name}</span>
             <span class="flex items-center shrink-0" style="gap:20px">
               <span class="tabular-nums text-ink-500 text-right" style="min-width:80px">${typeof pf.policies === 'number' ? pf.policies : pf.policies}</span>
@@ -730,7 +733,7 @@ function PortfolioCard() {
     </div>
     <div class="flex-1 overflow-y-auto scroll-thin divide-y divide-ink-50 md-rows">
       ${PORTFOLIOS.map((p, i) => `
-        <button data-pf-idx="${i}" class="w-full text-left px-3 py-2 hover:bg-ink-50 flex items-center justify-between text-xs">
+        <button data-pf-idx="${i}" class="w-full text-left px-3 py-2 md-row flex items-center justify-between text-xs">
           <span class="truncate text-brand-700 font-semibold hover:underline">${p.name}</span>
           <span class="flex items-center gap-6 tabular-nums text-ink-600 shrink-0">
             <span class="w-10 text-right">${p.policies}</span>
@@ -796,7 +799,7 @@ function RegionsCard() {
         const folderOpenIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--brand-700, #0F6AA0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`;
         return `
         <div>
-          <div class="w-full text-left px-3 py-2 flex items-center justify-between gap-4 text-xs">
+          <div class="md-row w-full text-left px-3 py-2 flex items-center justify-between gap-4 text-xs">
             <span class="inline-flex items-center gap-1 min-w-0">
               <button type="button" data-agg-idx="${ai}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${a.name}" class="folder-btn">${open ? folderOpenIco : folderIco}</button>
               <span class="text-ink-900 font-semibold truncate">${a.name}</span>
@@ -806,7 +809,7 @@ function RegionsCard() {
           </div>
           ${open ? `<div class="bg-ink-50/60 border-t border-ink-100 divide-y divide-ink-100">
             ${a.subs.map(s => `
-            <button data-subagg="${s.name}" data-subagg-count="${s.count}" data-subagg-value="${s.riskValue}" class="w-full text-left pl-9 pr-3 py-2 flex items-center justify-between gap-4 text-xs hover:bg-ink-100/60">
+            <button data-subagg="${s.name}" data-subagg-count="${s.count}" data-subagg-value="${s.riskValue}" class="w-full text-left pl-9 pr-3 py-2 flex items-center justify-between gap-4 text-xs md-row">
               <span class="inline-flex items-center gap-1 min-w-0">
                 <span class="truncate text-brand-700 font-medium hover:underline">${s.name}</span>
                 <span class="text-ink-500 shrink-0">(${s.count.toLocaleString()})</span>
@@ -834,7 +837,7 @@ function RegionsCard() {
         const folderOpenIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--brand-700, #0F6AA0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`;
         return `
         <div>
-          <div class="w-full text-left px-3 py-2 grid grid-cols-[1fr_96px_88px] gap-4 items-center text-xs">
+          <div class="md-row w-full text-left px-3 py-2 grid grid-cols-[1fr_96px_88px] gap-4 items-center text-xs">
             <span class="inline-flex items-center gap-2 min-w-0">
               <button type="button" data-region-idx="${ri}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${r.name}" class="folder-btn">${open ? folderOpenIco : folderIco}</button>
               <span class="shrink-0">${flag(r.cc,'sm')}</span>
@@ -845,7 +848,7 @@ function RegionsCard() {
           </div>
           ${open ? `<div class="bg-ink-50/60 border-t border-ink-100 divide-y divide-ink-100">
             ${r.subs.map(s => `
-            <button data-subregion="${s.name}" class="w-full text-left pl-9 pr-3 py-2 grid grid-cols-[1fr_96px_88px] gap-4 items-center text-xs hover:bg-ink-100/60">
+            <button data-subregion="${s.name}" class="w-full text-left pl-9 pr-3 py-2 grid grid-cols-[1fr_96px_88px] gap-4 items-center text-xs md-row">
               <span class="inline-flex items-center gap-2 min-w-0">
                 <span class="shrink-0">${flag(s.cc,'sm')}</span>
                 <span class="truncate text-brand-700 font-medium hover:underline">${s.name}</span>
@@ -939,7 +942,7 @@ function AlertsCard() {
     </div>
     <div class="divide-y divide-ink-50">
       ${WEATHER_EVENTS.map(e => `
-      <div class="px-3 py-3 grid items-center" style="grid-template-columns:1fr auto auto;gap:0 12px;">
+      <div class="md-row px-3 py-3 grid items-center" style="grid-template-columns:1fr auto auto;gap:0 12px;">
         <div>
           <a href="NatCatEventDetails.html" class="text-brand-700 font-semibold text-xs hover:underline">${e.name}</a>
           <div class="flex items-center gap-1 mt-0.5 text-xs text-ink-500">
@@ -987,7 +990,7 @@ function AlertsCard() {
     </div>
     <div class="flex-1 overflow-y-auto scroll-thin divide-y divide-ink-50 md-rows">
       ${SANCTIONED_VESSELS.map(v => `
-      <div class="px-3 py-2 grid items-center text-xs" style="grid-template-columns:1fr auto auto;gap:0 16px;">
+      <div class="md-row px-3 py-2 grid items-center text-xs" style="grid-template-columns:1fr auto auto;gap:0 16px;">
         <span class="flex items-center gap-1 min-w-0">
           ${flagIco}
           <a href="VesselDetails.html?compliance=Sanctioned&v=${encodeURIComponent(v.name)}" class="text-brand-700 font-semibold truncate hover:underline">${v.name}</a>
@@ -1030,7 +1033,7 @@ function MapCard() {
               { id:'dark',      label:'Dark Mode' },
               { id:'light',     label:'Light Mode' },
             ].map(o => `
-              <button data-map-type="${o.id}" class="map-type-opt w-full flex items-center justify-between px-3 py-2 text-sm text-ink-700 hover:bg-ink-50 transition-colors">
+              <button data-map-type="${o.id}" class="map-type-opt w-full flex items-center justify-between px-3 py-2 text-sm text-ink-700 md-row transition-colors">
                 <span data-label>${o.label}</span>
                 <span class="text-brand-700 opacity-0" data-check>${Ico.check}</span>
               </button>`).join('')}
