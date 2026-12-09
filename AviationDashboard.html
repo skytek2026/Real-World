@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aviation — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -30,9 +30,28 @@
   .border-ink-100 { border-color:#f3f4f6; }
   .border-ink-200 { border-color:#e5e7eb; }
   .shadow-card { box-shadow:0 1px 2px rgba(15,23,42,.05), 0 0 0 1px rgba(15,23,42,.02); }
-  .text-brand-700 { color:#2563eb; }
-  .bg-brand-500 { background:#2563eb; }
-  .bg-brand-050 { background:#eff6ff; }
+  .text-brand-700 { color:#0f6aa0; }
+  .bg-brand-500 { background:#1a92d1; }
+  .bg-brand-050 { background:#eff8fd; }
+
+  /* ── Aviation Dashboard → Skytek DS conformance ── */
+  .ds-tab { font-size:13px !important; }
+  .ds-tabs.is-stretch .ds-tab { padding:8px 10px !important; min-width:0; white-space:nowrap; flex:1 1 auto !important; }
+  .ds-tabs.is-stretch:has(> .ds-tab:nth-of-type(3)) .ds-tab { padding:8px 6px !important; }
+  .tracking-micro.uppercase.text-ink-500 { font-size:11px !important; line-height:16px; padding-top:8px !important; padding-bottom:8px !important; border-bottom:1px solid #E5E7EB !important; background:#F9FAFB; color:#6B7280; }
+  .ds-card-foot .tracking-micro { letter-spacing:.06em; }
+  .av-row { font-size:12.5px !important; transition:background-color 120ms ease; }
+  .av-row .text-xs { font-size:12.5px; }
+  .av-row:hover { background-color:#EFF8FD !important; }
+  .av-row-full { font-size:13px; transition:background-color 120ms ease; }   /* DS Table default density */
+  .av-row-full:hover { background-color:#EFF8FD; }
+  .divide-ink-50 > :not([hidden]) ~ :not([hidden]) { border-color:#ECEEF2 !important; }
+  .av-badge { display:inline-flex; align-items:center; font-size:11px; font-weight:600; line-height:1; padding:4px 8px; border-radius:9999px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; flex-shrink:0; }
+  .severity-chip { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; line-height:1; padding:4px 12px; border-radius:9999px; white-space:nowrap; }
+  .severity-chip .sd { width:7px; height:7px; border-radius:50%; }
+  .severity-chip--severe { background:#FEE2E2; color:#B91C1C; } .severity-chip--severe .sd { background:#DC2626; }
+  .severity-chip--moderate { background:#FEF3C7; color:#B45309; } .severity-chip--moderate .sd { background:#D97706; }
+  .severity-chip--minor { background:#F3F4F6; color:#374151; } .severity-chip--minor .sd { background:#9CA3AF; }
   /* Scrollbars — DS Motion spec: 6px thin bar, brand-blue thumb on light-grey track */
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { width:6px; height:6px; }
@@ -45,7 +64,7 @@
   .scroll-thin::-webkit-scrollbar-thumb, .ds-scroll::-webkit-scrollbar-thumb { background:#1a92d1; border-radius:999px; }
   .scroll-thin::-webkit-scrollbar-thumb:hover, .ds-scroll::-webkit-scrollbar-thumb:hover { background:#1485c5; }
   .tracking-micro { letter-spacing:0.04em; }
-  .ring-focus:focus-visible { outline:2px solid #1a92d1; outline-offset:2px; border-radius:8px; }
+  .ring-focus:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; border-radius:8px; }
   [data-density="compact"] .py-density { padding-top:.75rem; padding-bottom:.75rem; }
   [data-density="comfortable"] .py-density { padding-top:1.25rem; padding-bottom:1.25rem; }
   [data-density="compact"] .gap-density { gap:.75rem; }
@@ -57,7 +76,7 @@
   .ds-tab { position:relative; font:inherit; font-size:14px; font-weight:600; padding:8px 20px; background:transparent; border:0; border-radius:9999px; color:#4B5563; cursor:pointer; transition:color 140ms ease; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; text-align:center; }
   .ds-tab:hover { color:#111827; }
   .ds-tab[aria-selected="true"], .ds-tab[aria-selected="true"]:hover { color:#fff; }
-  .ds-tab-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:#2563eb; border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transform:translateX(0) scaleX(1); transform-origin:left center; transition:transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
+  .ds-tab-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:#1a92d1; border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transform:translateX(0) scaleX(1); transform-origin:left center; transition:transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
   .ds-tab-pill.is-init { transition:none; }
   .ds-tab-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:4px; }
   /* Leaflet custom */
@@ -103,7 +122,7 @@
     .tabs-desktop-wrap{display:none!important;}
     .avia-top-row{grid-template-columns:1fr!important;}
     .airport-metrics{flex-wrap:wrap;}
-    .airport-metrics>div{min-width:50%;border-bottom:1px solid #dbeafe;}
+    .airport-metrics>div{min-width:50%;border-bottom:1px solid #dceffb;}
     /* Shrink the big metric numbers so they don't push the row wider than the card */
     .airport-metrics>div>div:last-child{font-size:20px!important;}
     /* Airport rows: hide CHW / HULLW / TLOHW columns on mobile (data is in the summary bar);
@@ -518,7 +537,7 @@ function tabs(tabs, active, groupAttr) {
   <div class="ds-tabs is-stretch" data-tab-group="${groupAttr}">
     <span class="ds-tab-pill is-init" data-tab-pill></span>
     ${tabs.map(t => `
-      <button ${groupAttr}="${t}" aria-selected="${t===active}" class="ds-tab" style="font-size:12px; padding:8px 12px;">
+      <button ${groupAttr}="${t}" aria-selected="${t===active}" class="ds-tab" style="font-size:13px; padding:8px 12px;">
         <span class="ds-tab-label">${t}</span>
       </button>
     `).join('')}
@@ -544,7 +563,7 @@ function positionTabPills() {
 function PortfolioCard() {
   const folderIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#43a8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
   const folderOpenIco = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#43a8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`;
-  const sortIco = `<span style="font-size:12px;color:#6b7280;vertical-align:middle;"> ↕</span>`;
+  const sortIco = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-left:4px;color:#6B7280;opacity:.6"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>`;
 
   if (state.portfolioTab === 'Portfolio Groups') {
     const rows = PORTFOLIO_GROUPS.map((g, gi) => {
@@ -554,7 +573,7 @@ function PortfolioCard() {
 
       return `
         <div class="border-b border-ink-100 last:border-0">
-          <button data-avi-group-idx="${gi}" class="w-full text-left px-3 py-2 hover:bg-ink-50 flex items-center justify-between gap-2 text-xs" style="gap:8px">
+          <button data-avi-group-idx="${gi}" class="w-full text-left px-3 py-2 av-row flex items-center justify-between gap-2 text-xs" style="gap:8px">
             <span class="inline-flex items-center gap-1 min-w-0 flex-1">
               ${isExpanded ? folderOpenIco : folderIco}
               <span class="text-brand-700 font-semibold truncate hover:underline">${g.name}</span>
@@ -568,7 +587,7 @@ function PortfolioCard() {
             const pfIdx = PORTFOLIOS.findIndex(p => p.name === pName);
             const pf    = pfIdx >= 0 ? PORTFOLIOS[pfIdx] : { name: pName, assets:'—', exposure:'—' };
             return `
-          <button data-avi-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 hover:bg-ink-50 flex items-center justify-between gap-2 text-xs bg-ink-50/60">
+          <button data-avi-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 av-row flex items-center justify-between gap-2 text-xs bg-ink-50/60">
             <span class="text-brand-500 font-medium truncate">${pf.name}</span>
             <span class="flex items-center shrink-0" style="gap:20px">
               <span class="tabular-nums text-ink-500 text-right" style="min-width:80px">${pf.assets}</span>
@@ -613,7 +632,7 @@ function PortfolioCard() {
         <span class="text-right">Exposure ${window.dsSortInd(false)}</span>
       </div>
       ${PORTFOLIOS.map((p, i) => `
-        <button data-avi-pf-idx="${i}" class="w-full text-left px-3 py-2 hover:bg-ink-50 flex items-center justify-between text-xs">
+        <button data-avi-pf-idx="${i}" class="w-full text-left px-3 py-2 av-row flex items-center justify-between text-xs">
           <span class="truncate text-brand-700 font-semibold hover:underline">${p.name}</span>
           <span class="flex items-center gap-6 tabular-nums text-ink-600 shrink-0">
             <span class="w-10 text-right">${p.assets}</span>
@@ -649,17 +668,17 @@ function AirportCard() {
     return `
     <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="max-height:360px">
       ${tabBar}
-      <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;display:flex;">
-        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total CHW</div>
+      <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff8fd;border:1px solid #dceffb;border-radius:8px;overflow:hidden;display:flex;">
+        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total CHW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$0</div>
         </div>
-        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total HULLW</div>
+        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total HULLW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$56.8M</div>
         </div>
         <div style="flex:1;padding:12px 8px;text-align:center;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total TLOHW</div>
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total TLOHW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$86.5M</div>
         </div>
       </div>
@@ -674,7 +693,7 @@ function AirportCard() {
           <span class="inline-flex items-center gap-1 justify-end">${infoIcon} TLOHW</span>
         </div>
         ${ENGINES_SPARES.map(e => `
-          <div class="px-3 py-2 hover:bg-ink-50 grid grid-cols-[1.4fr_0.8fr_1fr_1.4fr_auto_auto_auto] gap-3 text-xs items-center">
+          <div class="px-3 py-2 av-row grid grid-cols-[1.4fr_0.8fr_1fr_1.4fr_auto_auto_auto] gap-3 text-xs items-center">
             <span class="font-semibold text-brand-700 truncate hover:underline cursor-pointer">${e.name}</span>
             <span class="text-ink-700 truncate">${e.type}</span>
             <span class="text-ink-700 truncate">${e.operator}</span>
@@ -692,17 +711,17 @@ function AirportCard() {
     return `
     <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="max-height:360px">
       ${tabBar}
-      <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;display:flex;">
-        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total CHW</div>
+      <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff8fd;border:1px solid #dceffb;border-radius:8px;overflow:hidden;display:flex;">
+        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total CHW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$0</div>
         </div>
-        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total HULLW</div>
+        <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total HULLW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$45.9B</div>
         </div>
         <div style="flex:1;padding:12px 8px;text-align:center;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total TLOHW</div>
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total TLOHW</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$55.1B</div>
         </div>
       </div>
@@ -714,7 +733,7 @@ function AirportCard() {
           <span class="inline-flex items-center gap-1 justify-end">${infoIcon} TLOHW</span>
         </div>
         ${REGION_EXPOSURE.map(r => `
-          <div class="px-3 py-2 hover:bg-ink-50 grid grid-cols-[1fr_auto_auto_auto] gap-4 text-xs items-center">
+          <div class="px-3 py-2 av-row grid grid-cols-[1fr_auto_auto_auto] gap-4 text-xs items-center">
             <div class="flex items-center gap-2 min-w-0">
               ${folderIco}
               <span class="font-semibold text-brand-700 truncate hover:underline cursor-pointer">${r.name}</span>
@@ -731,21 +750,21 @@ function AirportCard() {
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="max-height:360px">
     ${tabBar}
-    <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;display:flex;">
-      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total</div>
+    <div class="airport-metrics" style="margin:8px 12px 8px;background:#eff8fd;border:1px solid #dceffb;border-radius:8px;overflow:hidden;display:flex;">
+      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total</div>
         <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$287.6B</div>
       </div>
-      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total CHW</div>
+      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total CHW</div>
         <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$0</div>
       </div>
-      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dbeafe;">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total HULLW</div>
+      <div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid #dceffb;">
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total HULLW</div>
         <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$159.8B</div>
       </div>
       <div style="flex:1;padding:12px 8px;text-align:center;">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total TLOHW</div>
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total TLOHW</div>
         <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$191.4B</div>
       </div>
     </div>
@@ -758,7 +777,7 @@ function AirportCard() {
         <span class="is-mcol inline-flex items-center gap-1">${infoIcon} TLOHW</span>
       </div>
       ${AIRPORTS.map(a => `
-        <div class="airport-row-grid px-3 py-2 hover:bg-ink-50 grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 text-xs items-center">
+        <div class="airport-row-grid px-3 py-2 av-row grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 text-xs items-center">
           <div class="flex items-center gap-2 min-w-0">
             ${flag(a.flag)}
             <a href="AirportDetails.html" data-airport-code="${a.code}" class="flex items-center gap-2 min-w-0 hover:underline">
@@ -778,19 +797,18 @@ function AirportCard() {
 
 function NotamCard() {
   const badge = (txt, isWarn) => {
-    const bg = isWarn ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700';
-    return `<span class="px-2 py-0.5 rounded-lg text-xs font-semibold ${bg}">${txt}</span>`;
+    // DS Badge: Level 1 danger, Level 3 warning
+    return `<span class="av-badge" style="${isWarn ? 'background:#fef3c7;color:#b45309' : 'background:#fee2e2;color:#b91c1c'}">${txt}</span>`;
   };
   const icon = (isWarn) => {
-    const color = isWarn ? '#eab308' : '#ea580c';
+    const color = isWarn ? '#d97706' : '#dc2626';   // DS warning-500 / danger-500 marks
     return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="${color}" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
   };
 
   const tabBar = `<div class="p-3 border-b border-ink-100 shrink-0">${tabs(['NOTAMs','Alerts','Weather'], state.notamTab, 'data-notam-tab')}</div>`;
 
   if (state.notamTab === 'Weather') {
-    const catColor = { rose:'#dc2626', orange:'#ea580c', amber:'#d97706', yellow:'#ca8a04' };
-    const catBg    = { rose:'#fef2f2', orange:'#fffbeb', amber:'#fffbeb', yellow:'#fffbeb' };
+    const catSev = { rose:'severe', orange:'moderate', amber:'moderate', yellow:'minor' };   // DS Severity chip
     const windIco = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`;
 
     return `
@@ -804,7 +822,7 @@ function NotamCard() {
         </div>
         <div class="divide-y divide-ink-50">
           ${WEATHER_EVENTS.map(e => `
-          <div class="px-3 py-3 grid items-center" style="grid-template-columns:1fr auto auto;gap:0 12px;">
+          <div class="av-row px-3 py-3 grid items-center" style="grid-template-columns:1fr auto auto;gap:0 12px;">
             <div>
               <a href="NatCatEventDetails.html" class="text-brand-700 font-semibold text-xs hover:underline">${e.name}</a>
               <div class="flex items-center gap-1 mt-0.5 text-xs text-ink-500">
@@ -816,7 +834,7 @@ function NotamCard() {
               <div class="text-xs text-ink-500 mt-0.5">${e.date}</div>
             </div>
             <div>
-              <span style="font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;background:${catBg[e.catTone]};color:${catColor[e.catTone]};white-space:nowrap;">${e.cat}</span>
+              <span class="severity-chip severity-chip--${catSev[e.catTone]}"><span class="sd" aria-hidden="true"></span>${e.cat}</span>
             </div>
           </div>`).join('')}
         </div>
@@ -829,10 +847,11 @@ function NotamCard() {
 
   if (state.notamTab === 'Alerts') {
     const sev = {
-      Critical: { fill:'#ea580c', border:'#fecaca', bg:'#fef2f2', text:'#dc2626' },
-      High:     { fill:'#d97706', border:'#fef3c7', bg:'#fffbeb', text:'#ea580c' },
-      Medium:   { fill:'#eab308', border:'#fef3c7', bg:'#fffbeb', text:'#ca8a04' },
-      Low:      { fill:'#1a92d1', border:'#b8ddf5', bg:'#eff6ff', text:'#2563eb' },
+      // DS tokens: danger · loitering orange · warning · neutral (fill = 500 mark, text = 700 tone)
+      Critical: { fill:'#dc2626', bg:'#fee2e2', text:'#b91c1c' },
+      High:     { fill:'#c2410c', bg:'#ffedd5', text:'#c2410c' },
+      Medium:   { fill:'#d97706', bg:'#fef3c7', text:'#b45309' },
+      Low:      { fill:'#9ca3af', bg:'#f3f4f6', text:'#374151' },
     };
     const triangleIco = (color) => `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
 
@@ -844,7 +863,7 @@ function NotamCard() {
       ${tabBar}
       <div class="px-3 pt-3 pb-2 shrink-0">
         <div class="relative">
-          <select id="alert-filter-sel" class="w-full appearance-none border border-ink-200 rounded-lg bg-ink-50/60 px-3 py-2 pr-9 text-sm font-medium text-ink-800 focus:outline-none focus:border-brand-400 cursor-pointer">
+          <select id="alert-filter-sel" class="w-full appearance-none border border-ink-200 rounded-lg bg-ink-50/60 px-3 py-2 pr-9 text-sm font-medium text-ink-800 focus:outline-none focus:border-brand-600 cursor-pointer">
             ${filterOptions.map(o => `<option value="${o}" ${o===state.alertFilter?'selected':''}>${o}</option>`).join('')}
           </select>
           <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -854,7 +873,7 @@ function NotamCard() {
         ${filtered.map(a => {
           const s = sev[a.severity] || sev.Low;
           return `
-          <div class="rounded-lg border border-ink-100 bg-white hover:bg-ink-50 px-3 py-3 text-xs">
+          <div class="av-row rounded-lg border border-ink-100 bg-white px-3 py-3 text-xs" style="border-color:#ECEEF2">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-start gap-2 flex-1 min-w-0">
                 ${triangleIco(s.fill)}
@@ -864,7 +883,7 @@ function NotamCard() {
                   <div class="text-ink-500 text-xs mt-0.5">Type: <span class="text-ink-800 font-semibold">${a.type}</span></div>
                 </div>
               </div>
-              <span class="shrink-0 px-2 py-0.5 rounded-lg text-xs font-semibold border" style="color:${s.text};border-color:${s.border};background:${s.bg};">${a.severity}</span>
+              <span class="av-badge" style="color:${s.text};background:${s.bg};">${a.severity}</span>
             </div>
           </div>`;
         }).join('') || `<div class="text-center text-ink-500 text-xs py-6">No alerts of this type.</div>`}
@@ -886,7 +905,7 @@ function NotamCard() {
       ${NOTAMS.map(n => {
         const isWarn = n.level.includes('3');
         return `
-        <div class="px-3 py-2 hover:bg-ink-50 text-xs border-t border-ink-100 first:border-0">
+        <div class="px-3 py-2 av-row text-xs">
           <div class="flex items-start justify-between gap-3 mb-1">
             <div class="flex items-center gap-2 flex-1 min-w-0">
               ${icon(isWarn)}
@@ -947,7 +966,7 @@ function buildFlightPopupHTML(p) {
       ${row('Speed', p.spd)}
     </div>
     <div style="padding:12px 16px 16px;display:flex;justify-content:center;">
-      <button style="padding:0 16px;height:32px;border:1px solid transparent;color:var(--brand-700, #0F6AA0);border-radius:var(--radius-md,8px);font-size:14px;font-weight:500;background:transparent;cursor:pointer;" onmouseover="this.style.background='var(--brand-50,#eff6ff)'" onmouseout="this.style.background='transparent'" onclick="window.location.href='AircraftDetails.html'">View Details</button>
+      <button style="padding:0 16px;height:32px;border:1px solid transparent;color:var(--brand-700, #0F6AA0);border-radius:var(--radius-md,8px);font-size:14px;font-weight:500;background:transparent;cursor:pointer;" onmouseover="this.style.background='var(--brand-50,#eff8fd)'" onmouseout="this.style.background='transparent'" onclick="window.location.href='AircraftDetails.html'">View Details</button>
     </div>`;
 }
 
@@ -985,7 +1004,7 @@ function buildAirportPopupHTML(a) {
       ${row('Runways', a.runways + ' runway' + (a.runways !== 1 ? 's' : ''))}
     </div>
     <div style="padding:8px 16px 16px;display:flex;justify-content:center;">
-      <button style="background:transparent;border:1px solid transparent;border-radius:var(--radius-md,8px);padding:0 16px;height:32px;font-size:14px;font-weight:500;color:var(--brand-700, #0F6AA0);cursor:pointer;" onmouseover="this.style.background='var(--brand-50,#eff6ff)'" onmouseout="this.style.background='transparent'" onclick="window.location.href='AirportDetails.html'">View Details</button>
+      <button style="background:transparent;border:1px solid transparent;border-radius:var(--radius-md,8px);padding:0 16px;height:32px;font-size:14px;font-weight:500;color:var(--brand-700, #0F6AA0);cursor:pointer;" onmouseover="this.style.background='var(--brand-50,#eff8fd)'" onmouseout="this.style.background='transparent'" onclick="window.location.href='AirportDetails.html'">View Details</button>
     </div>`;
 }
 
@@ -1284,8 +1303,8 @@ function Content() {
         <div class="flex items-center gap-2 view-tabs-wrap">
           <div class="ds-tabs" data-tab-group="data-view">
             <span class="ds-tab-pill is-init" data-tab-pill></span>
-            <button data-view="Map"  aria-selected="${state.viewMode==='Map'}"  class="ds-tab" style="font-size:12px;padding:8px 16px;"><span class="ds-tab-label" style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>Map</span></button>
-            <button data-view="List" aria-selected="${state.viewMode==='List'}" class="ds-tab" style="font-size:12px;padding:8px 16px;"><span class="ds-tab-label" style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List</span></button>
+            <button data-view="Map"  aria-selected="${state.viewMode==='Map'}"  class="ds-tab" style="font-size:13px;padding:8px 16px;"><span class="ds-tab-label" style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>Map</span></button>
+            <button data-view="List" aria-selected="${state.viewMode==='List'}" class="ds-tab" style="font-size:13px;padding:8px 16px;"><span class="ds-tab-label" style="display:inline-flex;align-items:center;gap:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List</span></button>
           </div>
         </div>
         ${state.viewMode === 'List' ? `
@@ -1342,7 +1361,7 @@ function AirportListContent() {
       </div>
       <div class="divide-y divide-ink-50">
         ${rows.map(a => `
-          <a href="AirportDetails.html" class="px-4 py-3 grid grid-cols-[1fr_140px_260px] gap-6 items-center text-sm hover:bg-ink-50 transition-colors">
+          <a href="AirportDetails.html" class="av-row-full px-4 py-3 grid grid-cols-[1fr_140px_260px] gap-6 items-center">
             <span class="text-brand-700 font-semibold hover:underline truncate">${a.name}</span>
             <span class="text-ink-700 tracking-wide">${a.code}</span>
             <span class="flex items-center gap-2 text-ink-700 min-w-0">
