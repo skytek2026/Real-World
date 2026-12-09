@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ports — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
   .map-btn:hover { background:#f3f4f6; }
 
   /* Port marker */
-  .port-marker { position:relative; width:30px; height:30px; border-radius:50%; background:var(--brand-600,#2563eb); border:1px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .port-marker { position:relative; width:30px; height:30px; border-radius:50%; background:var(--brand-600,#1485c5); border:1px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; cursor:pointer; }
   .port-marker-sanctioned { position:relative; width:30px; height:30px; border-radius:50%; background:#dc2626; border:1px solid #fff; box-shadow:0 2px 8px rgba(220,38,38,.5); display:flex; align-items:center; justify-content:center; cursor:pointer; animation:pulse-red 2s infinite; }
   @keyframes pulse-red { 0%,100%{box-shadow:0 2px 8px rgba(220,38,38,.5)} 50%{box-shadow:0 0 0 6px rgba(220,38,38,.15),0 2px 8px rgba(220,38,38,.4)} }
   /* Port labels */
@@ -46,7 +46,7 @@
   .port-popup .leaflet-popup-tip { background:#fff; }
   .port-popup .leaflet-popup-close-button { color:#fff !important; top:8px !important; right:10px !important; font-size:24px !important; font-weight:300 !important; width:24px !important; height:24px !important; opacity:.85; }
   .port-popup .leaflet-popup-close-button:hover { background:rgba(255,255,255,.2) !important; color:#fff !important; opacity:1; }
-  .pp-header { background:var(--brand-600,#2563eb); color:#fff; padding:12px 16px 12px; }
+  .pp-header { background:var(--brand-600,#1485c5); color:#fff; padding:12px 16px 12px; }
   .pp-title { font-size:14px; font-weight:700; }
   .pp-sub { font-size:12px; font-weight:500; opacity:.75; margin-left:4px; }
   .pp-body { background:#fff; }
@@ -55,22 +55,34 @@
   .pp-k { color:#6b7280; font-weight:500; }
   .pp-v { font-weight:700; color:#111827; }
   .pp-cta { display:block; width:calc(100% - 28px); margin:4px 12px 12px; background:transparent; color:var(--brand-700,#0f6aa0)!important; border:1px solid transparent; border-radius:var(--radius-md,8px); padding:0 12px; height:32px; line-height:32px; font-weight:500; font-size:14px; cursor:pointer; text-align:center; transition:background .15s; }
-  .pp-cta:hover { background:var(--brand-50,#eff6ff); }
+  .pp-cta:hover { background:var(--brand-50,#eff8fd); }
 
   /* View toggle — pill tabs */
   .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;}
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   .ds-tab:hover{color:#111827;}
   .ds-tab[aria-selected="true"]{color:#fff;}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#1485c5);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
   .ds-tab-pill.is-init{transition:none;}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;}
 
   /* List view */
+
+  /* ── Ports → Skytek DS conformance ── */
+  .ds-tab { font-size:13px !important; }
+  .po-chip { display:inline-flex; align-items:center; gap:4px; margin-left:4px; font-size:11px; font-weight:700; line-height:1; letter-spacing:.03em; text-transform:uppercase; padding:4px 8px; border-radius:4px; color:#B91C1C; background:#FEE2E2; vertical-align:middle; }   /* DS Event chip · sanctioned */
+  .po-chip::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.8; }
+  .po-badge { display:inline-flex; align-items:center; font-size:11px; font-weight:600; line-height:1; padding:4px 8px; border-radius:9999px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; }   /* DS Badge */
+  .po-btn-primary { display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 16px; border:0; border-radius:6px; background:#1a92d1; color:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background-color 120ms ease; }   /* DS Button · primary md */
+  .po-btn-primary:hover { background:#1485c5; }
+  .po-btn-primary:active { background:#0f6aa0; }
+  .po-btn-primary:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   .ports-table { width:100%; border-collapse:collapse; }
-  .ports-table th { padding:12px 16px; font-size:12px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
-  .ports-table td { padding:12px 16px; font-size:14px; color:#374151; border-bottom:1px solid #f3f4f6; vertical-align:middle; }
-  .ports-table tr:hover td { background:#f9fafb; }
+  .ports-table th { padding:8px 12px; font-size:11px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
+  .ports-table td { padding:12px 12px; font-size:13px; color:#374151; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
+  .ports-table tbody tr:hover td { background:#EFF8FD; }   /* DS row hover: brand-050 */
+  html[data-theme="dark"] .ports-table tbody tr:hover td { background:#15233c; }
+  .ports-table thead th { position:sticky; top:0; z-index:1; }   /* DS table header stays visible while the list scrolls */
   .port-link { color:var(--brand-700,#0f6aa0); font-weight:600; cursor:pointer; }
   .port-link:hover { color:var(--brand-800,#0d5580); text-decoration:underline !important; }
 
@@ -200,7 +212,7 @@ function portPopupHTML(p, idx) {
     : '';
   return `
   <div>
-    <div class="ds-pop-hd" style="--pop-hd:${p.sanctioned?'#dc2626':'var(--brand-600,#2563eb)'}">
+    <div class="ds-pop-hd" style="--pop-hd:${p.sanctioned?'#dc2626':'var(--brand-600,#1485c5)'}">
       <div class="ds-pop-title">${p.name}</div>
       <div class="ds-pop-sub">${rwFlagCountry(p.country)}</div>
     </div>
@@ -291,9 +303,9 @@ function initMap() {
   if (labelsBtn) {
     labelsBtn.addEventListener('click', () => {
       showLabels = !showLabels;
-      labelsBtn.style.background  = showLabels ? 'var(--brand-50,#eff6ff)' : '';
+      labelsBtn.style.background  = showLabels ? 'var(--brand-50,#eff8fd)' : '';
       labelsBtn.style.borderColor = showLabels ? 'var(--brand-200,#b8ddf5)' : '';
-      labelsBtn.style.color       = showLabels ? 'var(--brand-600,#2563eb)' : '';
+      labelsBtn.style.color       = showLabels ? 'var(--brand-600,#1485c5)' : '';
       if (portsMap) {
         portsMap.eachLayer(layer => {
           if (layer.getTooltip && layer.getTooltip()) {
@@ -380,12 +392,12 @@ function ListView() {
       <tbody>
         ${window.__ports.map((p, idx) => `
           <tr>
-            <td><a class="port-link" href="PortDetails.html" onclick="sessionStorage.setItem('selectedPort', JSON.stringify(window.__ports[${idx}]))" style="text-decoration:none;">${p.name}${p.sanctioned?` <span style="font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;vertical-align:middle;">SANCTIONED</span>`:''}</a></td>
+            <td><a class="port-link" href="PortDetails.html" onclick="sessionStorage.setItem('selectedPort', JSON.stringify(window.__ports[${idx}]))" style="text-decoration:none;">${p.name}${p.sanctioned?` <span class="po-chip">SANCTIONED</span>`:''}</a></td>
             <td>${flagImg(p.country)}</td>
             <td class="tabular-nums">${p.lat.toFixed(4)}°</td>
             <td class="tabular-nums">${p.lng.toFixed(4)}°</td>
             <td class="tabular-nums font-semibold">${p.terminals}</td>
-            <td><span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:${p.sanctioned?'#fef2f2':'var(--brand-50,#eff6ff)'};color:${p.sanctioned?'#b91c1c':'var(--brand-600,#2563eb)'};">${p.type}</span></td>
+            <td><span class="po-badge" style="background:${p.sanctioned?'#fee2e2':'#dceffb'};color:${p.sanctioned?'#b91c1c':'#0d5580'};">${p.type}</span></td>
           </tr>`).join('')}
       </tbody>
     </table>
@@ -399,7 +411,7 @@ function Content() {
   <div class="flex-1 overflow-hidden px-4 py-4" style="display:flex;flex-direction:column;">
     <!-- Page header: Add Port button -->
     <div class="flex items-center justify-end mb-3 shrink-0">
-      <button id="add-port-btn" class="inline-flex items-center gap-1 text-xs font-semibold text-white rounded-lg px-4 py-2" style="background:var(--brand-500,#1a92d1);">
+      <button id="add-port-btn" class="po-btn-primary">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add Port
       </button>
