@@ -210,12 +210,12 @@
     .hd-cards { display:flex; flex-direction:column; gap:8px; padding:0 12px 12px; }
   }
   .hd-card { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
-  .hd-kv { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #f3f4f6; }
+  .hd-kv { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 16px; margin:12px 0 0; padding-top:12px; border-top:1px solid #ECEEF2; }
   .hd-kv--top { margin:0; padding:0; border:0; }
-  .hd-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .hd-kv dd { margin:2px 0 0; font-size:14px; color:#374151; overflow-wrap:anywhere; }
+  .hd-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .hd-kv dd { margin:2px 0 0; font-size:14px; font-weight:500; color:#4B5563; overflow-wrap:anywhere; }
   .hd-kv dd.hd-date { font-weight:600; color:#111827; font-variant-numeric:tabular-nums; }
-  .hd-kv dd.hd-changed { color:#ea580c; font-weight:600; }
+  .hd-kv dd.hd-changed { color:#b45309; font-weight:600; }
   /* Additional Details: table on wider screens, one card per record on phones */
   .ad-cards { display:none; }
   @media (max-width:767px) {
@@ -224,8 +224,8 @@
   }
   .ad-card { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
   .ad-kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:0; }
-  .ad-kv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .ad-kv dd { margin:2px 0 0; font-size:14px; color:#374151; }
+  .ad-kv dt { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .ad-kv dd { margin:2px 0 0; font-size:14px; font-weight:500; color:#4B5563; }
   /* Ship-To-Ship: table on wider screens, one card per transfer on phones */
   .sts-cards { display:none; }
   @media (max-width:767px) {
@@ -690,15 +690,30 @@
 
   /* ── Section card tables (Inspection · Sanction · Casualty · STS · Suspicious Activity · Risk): DS Table spec.
      !important because the preview loads Tailwind after this sheet. ── */
-  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th { background:#F9FAFB !important; border-bottom:1px solid #E5E7EB !important; position:sticky; top:0; z-index:1; }
-  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th, :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) thead th * { font-size:11px !important; letter-spacing:.04em !important; }
-  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr > td { font-size:13px !important; padding-top:12px !important; padding-bottom:12px !important; }
-  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr { border-bottom-color:#ECEEF2 !important; }
-  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table) tbody > tr:hover > td { background-color:#EFF8FD !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) thead th { padding-top:8px !important; padding-bottom:8px !important; background:#F9FAFB !important; border-bottom:1px solid #E5E7EB !important; position:sticky; top:0; z-index:1; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) thead th, :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) thead th * { font-size:11px !important; letter-spacing:.04em !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) tbody > tr > td { font-size:13px !important; padding-top:12px !important; padding-bottom:12px !important; border-bottom-color:#ECEEF2 !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) tbody > tr { border-bottom-color:#ECEEF2 !important; }
+  :is(.insp-table,.sc-table,.cas-table,.sts-table,.sa-table,.ra-table table,.ad-table table,.hist-tbl) tbody > tr:hover > td { background-color:#EFF8FD !important; }
   .sts-top-red { border-left-color:#DC2626 !important; }
   .sts-top-orange { border-left-color:#D97706 !important; }
   /* DS Badge (Skytek DS · Badge): 11px/600, 4px × 8px, pill, 1px border tinted from the badge's own text colour */
   .vd-badge { display:inline-flex; align-items:center; gap:4px; font-size:11px !important; font-weight:600 !important; line-height:1 !important; padding:4px 8px !important; border-radius:9999px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; }
+  /* DS type roles used in the Environmental Rating / Full Vessel Details tabs */
+  .vd-label { font-size:12px; line-height:16px; font-weight:600; color:#4B5563; text-transform:uppercase; letter-spacing:.04em; }   /* t-label */
+  .vd-fact-row { font-size:13px; line-height:18px; }
+  .vd-fact-k { font-size:13px; line-height:18px; color:#6B7280; }   /* DS Fact list: label text-muted */
+  .vd-fact-v { font-size:13px; line-height:18px; color:#111827; }   /* value text-primary */
+  .vd-caption { font-size:12px; line-height:16px; color:#4B5563; }   /* t-caption */
+  .vd-rating { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; font-size:11px; font-weight:700; line-height:1; border-radius:4px; }   /* DS Rating chip */
+  .ds-facts { margin:0; }
+  .ds-facts--2col { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; }
+  .ds-fact { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #ECEEF2; font-size:13px; line-height:18px; }
+  .ds-fact dt { color:#6B7280; display:flex; align-items:flex-start; gap:4px; }
+  .ds-fact dd { margin:0; color:#111827; text-align:right; text-wrap:pretty; }
+  .ds-facts .ds-fact:last-child { border-bottom:0; }
+  @media (min-width:768px) { .ds-facts--2col .ds-fact:nth-last-child(2):nth-child(odd) { border-bottom:0; } }
+  @media (max-width:767px) { .ds-facts--2col { grid-template-columns:1fr; } }
   .vd-btn-sec { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 12px; font:inherit; font-size:12px !important; font-weight:500; line-height:1; white-space:nowrap; color:#1F2937; background:#fff; border:1px solid #E5E7EB; border-radius:6px; cursor:pointer; transition:background .12s ease,border-color .12s ease; }
   .vd-btn-sec:hover { background:#F9FAFB; border-color:#D1D5DB; }
   .vd-btn-sec:active { background:#F3F4F6; }
@@ -4092,10 +4107,10 @@ function EnvironmentalRatingCard() {
     const bg = item.color;
     return `
     <div class="flex items-center justify-between py-2">
-      <span class="text-xs text-ink-700">${item.label}</span>
+      <span class="vd-fact-k">${item.label}</span>
       <div class="flex items-center gap-2">
         ${item.icon ? `<svg class="w-3.5 h-3.5 text-ink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>` : ''}
-        <span class="px-2 py-0.5 rounded text-xs font-bold ${gradeText(bg) === '#111827' ? 'grade-ink' : 'text-white'}" style="background:${bg}">${item.badge}</span>
+        <span class="vd-rating ${gradeText(bg) === '#111827' ? 'grade-ink' : 'text-white'}" style="background:${bg}">${item.badge}</span>
       </div>
     </div>`;
   };
@@ -4131,13 +4146,13 @@ function EnvironmentalRatingCard() {
       <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] env-cols">
         <!-- Left Column: Operational -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Operational - CII (Carbon Intensity Fleet Index)</div>
+          <div class="vd-label mb-3">Operational - CII (Carbon Intensity Fleet Index)</div>
           ${gradeBox}
           <div class="space-y-2">
             ${ENV_RATING.operational.map(item => `
-              <div class="flex justify-between text-xs">
-                <span class="text-ink-700">${item.label}</span>
-                <span class="${item.label.includes('Attained') ? 'text-red-600 font-semibold' : 'text-ink-900 font-medium'}">${item.value}</span>
+              <div class="flex justify-between vd-fact-row">
+                <span class="vd-fact-k">${item.label}</span>
+                <span class="${item.label.includes('Attained') ? 'vd-fact-v text-red-600 font-semibold' : 'vd-fact-v'}">${item.value}</span>
               </div>
             `).join('')}
           </div>
@@ -4145,7 +4160,7 @@ function EnvironmentalRatingCard() {
         
         <!-- Middle Column: Operational Aspect -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Operational Aspect</div>
+          <div class="vd-label mb-3">Operational Aspect</div>
           <div class="space-y-1">
             ${ENV_RATING.operationalAspect.map(aspectBadge).join('')}
           </div>
@@ -4153,18 +4168,18 @@ function EnvironmentalRatingCard() {
         
         <!-- Right Column: Technical Aspect -->
         <div>
-          <div class="text-xs font-semibold text-ink-900 mb-3">Technical Aspect</div>
+          <div class="vd-label mb-3">Technical Aspect</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 items-start">
           <div class="space-y-2 min-w-0">
             ${ENV_RATING.technical.slice(0,5).map(item => `
-              <div class="flex justify-between items-start text-xs">
+              <div class="flex justify-between items-start vd-fact-row">
                 <div class="flex-1">
                   <div class="flex items-center justify-between mb-0.5">
-                    <span class="text-ink-700">${item.label}</span>
-                    <span class="${item.label.includes('Attained') ? 'text-red-600 font-semibold' : 'text-ink-900 font-medium'}">${item.value}</span>
+                    <span class="vd-fact-k">${item.label}</span>
+                    <span class="${item.label.includes('Attained') ? 'vd-fact-v text-red-600 font-semibold' : 'vd-fact-v'}">${item.value}</span>
                   </div>
-                  ${item.sub ? `<div class="text-xs text-ink-500 flex justify-between"><span>${item.sub.split('\n')[0]}</span>${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}</div>` : ''}
-                  ${item.sub && item.sub.includes('\n') ? `<div class="text-xs text-ink-500 flex justify-between"><span>${item.sub.split('\n')[1]}</span>${item.pct2 ? `<span class="font-semibold text-ink-900">${item.pct2}</span>` : ''}</div>` : ''}
+                  ${item.sub ? `<div class="vd-caption flex justify-between"><span>${item.sub.split('\n')[0]}</span>${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}</div>` : ''}
+                  ${item.sub && item.sub.includes('\n') ? `<div class="vd-caption flex justify-between"><span>${item.sub.split('\n')[1]}</span>${item.pct2 ? `<span class="font-semibold text-ink-900">${item.pct2}</span>` : ''}</div>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -4172,9 +4187,9 @@ function EnvironmentalRatingCard() {
             <div class="space-y-2 min-w-0">
               ${ENV_RATING.compliance.map(item => `
                 <div class="flex justify-between text-xs">
-                  <span class="text-ink-700">${item.label}</span>
+                  <span class="vd-fact-k">${item.label}</span>
                   <div class="flex items-center gap-2">
-                    <span class="text-ink-600">${item.value}</span>
+                    <span class="vd-fact-v whitespace-nowrap">${item.value}</span>
                     ${item.pct ? `<span class="font-semibold text-ink-900">${item.pct}</span>` : ''}
                   </div>
                 </div>
@@ -4188,7 +4203,7 @@ function EnvironmentalRatingCard() {
 }
 
 function FullVesselDetailsBody() {
-  const INFO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info shrink-0 text-brand-500" style="margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+  const INFO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info shrink-0 text-ink-500" style="margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
   // Ship Identification — paired rows [left, right]
   const idPairs = [
     [['Name', 'SAGA FRONTIER'], ['Latest Timestamp', '2026-09-28 14:23:38 UTC']],
@@ -4252,25 +4267,21 @@ function FullVesselDetailsBody() {
       ['Prime Mover Descriptive Overview Narrative', '1 oil engine driving 1 FP propeller at 135 rpm. Total Power: Mcr 9,510kW (12,930hp). Service Speed: 14.90kts. Speed &amp; Consumption: 14.00 knots on 32.00 tonnes per day'],
       ['Total Power Of All Engines', '11,910'],
     ];
-  const idCell = (p, right) => p ? `<div class="${right ? 'text-right' : ''}" style="text-wrap:pretty"><span class="text-ink-500">${p[0]}:</span> <span class="text-ink-800 font-medium">${p[1]}</span></div>` : '<div></div>';
-  const idRow = (pair, i) => `
-    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-3 py-2 text-sm items-start ${i % 2 === 0 ? 'bg-white' : 'bg-ink-50/60'}">${idCell(pair[0])}${idCell(pair[1], true)}</div>`;
-  const r = (k, v, i) => `
-    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-3 py-2 text-sm items-start ${i % 2 === 0 ? 'bg-white' : 'bg-ink-50/60'}">
-      <span class="flex items-start gap-1 text-ink-500"><span title="${k}" class="inline-flex">${INFO}</span><span>${k}</span></span>
-      <span class="text-ink-800 font-medium text-right" style="text-wrap:pretty">${v}</span>
-    </div>`;
-  const card = (title, inner) => `
-    <div class="border border-ink-200 rounded-lg overflow-hidden">
-      <div class="px-3 py-3 border-b border-ink-200 bg-white"><span class="text-sm font-semibold text-ink-900">${title}</span></div>
-      <div>${inner}</div>
+  // DS Fact list: <dl>, label 13px text-muted, value 13px text-primary right-aligned, 5px rows with a border-subtle rule, "—" for missing
+  const dash = v => (v == null || v === '' || v === '--') ? '<span class="text-ink-500">—</span>' : v;
+  const idFacts = idPairs.flat().filter(Boolean).map(p => `<div class="ds-fact"><dt>${p[0]}</dt><dd>${dash(p[1])}</dd></div>`).join('');
+  const r = (k, v) => `<div class="ds-fact"><dt><span class="inline-flex" aria-hidden="true">${INFO}</span><span>${k}</span></dt><dd>${dash(v)}</dd></div>`;
+  const card = (title, inner, two) => `
+    <div class="border border-ink-200 rounded-lg overflow-hidden bg-white">
+      <div class="ds-card-head" style="padding:12px 16px;border-bottom:1px solid #ECEEF2"><h3 class="text-sm font-semibold text-ink-900" style="margin:0;font-family:inherit">${title}</h3></div>
+      <dl class="ds-facts${two ? ' ds-facts--2col' : ''}" style="padding:4px 16px">${inner}</dl>
     </div>`;
   return `
   <div class="px-4 pt-3 pb-3 grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
-    ${card('Ship Identification', idPairs.map(idRow).join(''))}
-    ${card('Cargo Particulars', cargo.map((p, i) => r(p[0], p[1], i)).join(''))}
-    ${card('Constructive Fields', constructive.map((p, i) => r(p[0], p[1], i)).join(''))}
-    ${card('Machinery Details', machinery.map((p, i) => r(p[0], p[1], i)).join(''))}
+    ${card('Ship Identification', idFacts, true)}
+    ${card('Cargo Particulars', cargo.map(p => r(p[0], p[1])).join(''))}
+    ${card('Constructive Fields', constructive.map(p => r(p[0], p[1])).join(''))}
+    ${card('Machinery Details', machinery.map(p => r(p[0], p[1])).join(''))}
   </div>`;
 }
 
@@ -4302,7 +4313,7 @@ function AdditionalDetailsBody() {
         </thead>
         <tbody>
           ${ROWS.map((r, i) => `
-            <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-ink-50/60'} border-b border-ink-100 last:border-0 hover:bg-brand-50/40">
+            <tr class="bg-white border-b border-ink-100 last:border-0">
               <td class="px-3 py-3 text-ink-500">${r.name}</td>
               <td class="px-3 py-3 text-ink-700 tabular-nums">${r.mmsi}</td>
               <td class="px-3 py-3 text-ink-700 whitespace-nowrap"><span class="inline-flex items-center gap-2">${flag(r.flag)}<span>Russia</span></span></td>
@@ -4343,10 +4354,10 @@ function HistoricalDetailsBody() {
     .hist-tbl { border-collapse: separate; border-spacing: 0; }
     .hist-tbl .hd-stk-1, .hist-tbl .hd-stk-2 { position: sticky; z-index: 2; }
     .hist-tbl .hd-stk-1 { left: 0; width: 130px; min-width: 130px; }
-    .hist-tbl .hd-stk-2 { left: 130px; width: 130px; min-width: 130px; box-shadow: 1px 0 0 #e5e7eb; }
+    .hist-tbl .hd-stk-2 { left: 130px; width: 130px; min-width: 130px; box-shadow: 1px 0 0 #ECEEF2; }
     .hist-tbl thead .hd-stk-1, .hist-tbl thead .hd-stk-2 { background: #f9fafb; z-index: 3; }
     .hist-tbl tbody tr.row-even .hd-stk-1, .hist-tbl tbody tr.row-even .hd-stk-2 { background: #ffffff; }
-    .hist-tbl tbody tr.row-odd  .hd-stk-1, .hist-tbl tbody tr.row-odd  .hd-stk-2 { background: #f9fafb; }
+    .hist-tbl tbody tr.row-odd  .hd-stk-1, .hist-tbl tbody tr.row-odd  .hd-stk-2 { background: #ffffff; }
     .hist-tbl tbody tr:not(:last-child) td { border-bottom: 1px solid #f3f4f6; }
   </style>
   <div>
@@ -4382,10 +4393,10 @@ function HistoricalDetailsBody() {
                 ? `<td class="px-3 py-3 text-orange-600 font-semibold whitespace-nowrap"><span class="inline-flex items-center gap-2">${flag(r.flag)}<span>${flagLabel}</span>${arrow}</span></td>`
                 : `<td class="px-3 py-3 text-ink-700 whitespace-nowrap">${flagInner}</td>`;
               const durBadge = r.duration === 'Current'
-                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700"><span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>Current</span>`
+                ? `<span class="vd-badge" style="background:#dceffb;color:#0d5580"><span class="inline-block w-1.5 h-1.5 rounded-full" style="background:#1485c5"></span>Current</span>`
                 : `<span class="text-ink-700">${r.duration}</span>`;
               return `
-              <tr class="${i % 2 === 0 ? 'row-even bg-white' : 'row-odd bg-ink-50/60'} border-b border-ink-100 last:border-0">
+              <tr class="row-even bg-white border-b border-ink-100 last:border-0">
                 <td class="px-3 py-3 text-ink-900 font-medium whitespace-nowrap tabular-nums hd-stk-1">${r.date}</td>
                 <td class="px-3 py-3 whitespace-nowrap hd-stk-2">${durBadge}</td>
                 ${cell(r.name, ch('name'))}
@@ -4408,7 +4419,7 @@ function HistoricalDetailsBody() {
         const ch = (k) => r.changed.includes(k);
         const flagLabel = r.flag === 'hk' ? 'Hong Kong' : r.flag === 'pa' ? 'Panama' : r.flag.toUpperCase();
         const durBadge = r.duration === 'Current'
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700"><span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>Current</span>`
+          ? `<span class="vd-badge" style="background:#dceffb;color:#0d5580"><span class="inline-block w-1.5 h-1.5 rounded-full" style="background:#1485c5"></span>Current</span>`
           : `<span>${r.duration}</span>`;
         const item = (label, val, key) => ch(key)
           ? `<div><dt>${label}</dt><dd class="hd-changed"><span class="inline-flex items-center flex-wrap gap-x-2">${val}${arrow}</span></dd></div>`
