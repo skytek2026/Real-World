@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Extras — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,6 +32,13 @@
   @media(max-width:599px){.extras-grid{grid-template-columns:1fr;}}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
 </style>
+<style>
+/* ── Skytek DS conformance (last sheet; beats late-loading Tailwind and inline styles) ── */
+.extra-card{box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06) !important}
+.edit-btn{height:32px !important;border-radius:6px !important;font-size:13px !important;font-weight:600 !important;color:#1F2937 !important;border-color:#E5E7EB !important}
+.edit-btn:hover{background:#F9FAFB !important;border-color:#D1D5DB !important}
+.icon-badge{border-radius:6px !important}
+</style>
 </head>
 <body class="bg-gray-100 text-gray-900">
 <div id="app" class="h-screen w-full flex overflow-hidden"></div>
@@ -56,43 +63,43 @@ const SC = window.sharedChrome;
 const EXTRAS = [
   {
     id:'high-risk', title:'High Risk Areas',
-    iconBg:'#fef2f2', iconColor:'#ea580c',
+    iconBg:'#FEE2E2', iconColor:'#B91C1C',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
     desc:'Configure and manage geographic regions with elevated security, piracy, or operational risks. Set alert thresholds and monitoring parameters for vessels entering these zones.',
   },
   {
     id:'countries', title:'Countries',
-    iconBg:'#eff6ff', iconColor:'#2563eb',
+    iconBg:'#DCEFFB', iconColor:'#0F6AA0',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     desc:'Manage country-specific compliance requirements, sanctions lists, and regulatory frameworks. Configure alerts for vessels entering restricted territorial waters.',
   },
   {
     id:'sea', title:'Sea',
-    iconBg:'#f0fdf4', iconColor:'#0891b2',
+    iconBg:'#DCEFFB', iconColor:'#0F6AA0',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
     desc:'Define maritime boundaries, exclusive economic zones, and sea-specific regulations. Monitor vessel activities across different oceanic regions and territorial waters.',
   },
   {
     id:'commodities', title:'Commodities',
-    iconBg:'#f0fdf4', iconColor:'#16a34a',
+    iconBg:'#DCFCE7', iconColor:'#15803D',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
     desc:'Track and manage commodity classifications, trade restrictions, and cargo monitoring. Configure alerts for sanctioned goods and regulated materials.',
   },
   {
     id:'upload-ihs', title:'Upload IHS Excel',
-    iconBg:'#eff6ff', iconColor:'#9333ea',
+    iconBg:'#F3F4F6', iconColor:'#374151',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>`,
     desc:'Import vessel data and maritime intelligence from IHS Excel files. Bulk upload and process vessel registrations, technical specifications, and ownership information.',
   },
   {
     id:'dark-periods', title:'Find Dark Periods',
-    iconBg:'#fffbeb', iconColor:'#ea580c',
+    iconBg:'#FEF3C7', iconColor:'#B45309',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     desc:'Identify and analyze periods when vessels disable AIS tracking systems. Detect potential compliance violations and suspicious maritime activities.',
   },
   {
     id:'risk-factors', title:'Risk Factors',
-    iconBg:'#fffbeb', iconColor:'#d97706',
+    iconBg:'#FEF3C7', iconColor:'#B45309',
     icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
     desc:'Configure comprehensive risk assessment parameters including vessel age, flag state, ownership changes, and operational patterns for enhanced due diligence.',
   },
@@ -134,7 +141,7 @@ function renderContent() {
         <!-- Header row: icon + title -->
         <div style="display:flex;align-items:center;gap:12px">
           <div class="icon-badge" style="background:${card.iconBg};color:${card.iconColor}">${card.icon}</div>
-          <h3 style="font-size:14px;font-weight:700;color:#111827;line-height:1.3">${card.title}</h3>
+          <h3 style="font-size:14px;font-weight:600;color:#111827;line-height:1.3">${card.title}</h3>
         </div>
         <!-- Description -->
         <p style="font-size:14px;color:#6b7280;flex:1">${card.desc}</p>

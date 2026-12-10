@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Organisations — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -60,6 +60,24 @@
   .access-row.checked-weather {background:#eff8fd;border-color:#b8ddf5}
   .access-row.checked-risk    {background:#eff8fd;border-color:#b8ddf5}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+</style>
+<style>
+/* ── Skytek DS conformance (last sheet; beats late-loading Tailwind and inline styles) ── */
+.org-tbl th{padding:8px 12px !important;font-size:11px !important;font-weight:600 !important;letter-spacing:.04em !important;text-transform:uppercase;color:#6B7280 !important;background:#F9FAFB !important;border-bottom:1px solid #E5E7EB !important}
+.org-tbl td{padding:12px !important;font-size:13px !important;border-bottom:1px solid #ECEEF2 !important}
+.org-tbl tbody tr:last-child td{border-bottom:0 !important}
+.org-tbl tbody tr:hover td{background:#EFF8FD !important}
+html[data-theme="dark"] .org-tbl tbody tr:hover td{background:#15233c !important}
+.sbadge,.chip{display:inline-flex !important;align-items:center;font-size:11px !important;font-weight:600 !important;line-height:1;padding:4px 8px !important;border-radius:9999px !important;border:1px solid color-mix(in srgb,currentColor 20%,transparent) !important;white-space:nowrap}
+.sb-active{background:#DCFCE7 !important;color:#15803D !important}
+.sb-pending{background:#FEF3C7 !important;color:#B45309 !important}
+.sb-inactive{background:#F3F4F6 !important;color:#374151 !important}
+.chip-ports,.chip-weather,.chip-risk{background:#F3F4F6 !important;color:#374151 !important}
+.hbtn{height:36px !important;border-radius:6px !important;font-size:13px !important;color:#1F2937 !important}
+.hbtn:hover{background:#F9FAFB !important;border-color:#D1D5DB !important}
+.fdrop-item{font-size:13px !important}
+.actbtn{border-radius:6px !important}
+.form-label{font-size:12px !important;font-weight:600 !important;color:#111827 !important;text-transform:none !important;letter-spacing:0 !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -174,7 +192,7 @@ function renderModal() {
           <div class="text-gray-900" style="font-family:Exo,Inter,sans-serif;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:.01em">Create New Organisation</div>
           <div class="text-xs text-gray-500 mt-0.5">Set up a new client organisation on Real World</div>
         </div>
-        <button id="modal-close" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:0;background:transparent;cursor:pointer;color:#6b7280;transition:background .1s,color .1s" onmouseover="this.style.background='#f3f4f6';this.style.color='#374151'" onmouseout="this.style.background='transparent';this.style.color='#9ca3af'">${SVG.x}</button>
+        <button id="modal-close" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;border:0;background:transparent;cursor:pointer;color:#6b7280;transition:background .1s,color .1s" onmouseover="this.style.background='#f3f4f6';this.style.color='#374151'" onmouseout="this.style.background='transparent';this.style.color='#6b7280'">${SVG.x}</button>
       </div>
 
       <!-- Body -->
@@ -253,8 +271,8 @@ function renderModal() {
 
       <!-- Footer -->
       <div class="shrink-0 px-6 py-4 border-t border-gray-100 flex items-center gap-3">
-        <button id="modal-cancel" style="flex:1;height:36px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:14px;font-weight:500;color:#4b5563;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Cancel</button>
-        <button id="modal-create" style="flex:1;height:36px;border-radius:8px;border:0;background:var(--brand-500,#1a92d1);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='var(--brand-700)'" onmouseout="this.style.background='var(--brand-600)'">Create Organisation</button>
+        <button id="modal-cancel" style="flex:1;height:36px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:600;color:#1F2937;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Cancel</button>
+        <button id="modal-create" style="flex:1;height:36px;border-radius:6px;border:0;background:var(--brand-500,#1a92d1);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='var(--brand-600,#1485c5)'" onmouseout="this.style.background='var(--brand-500,#1a92d1)'">Create Organisation</button>
       </div>
     </div>
   </div>`;
@@ -314,7 +332,7 @@ function renderPage() {
       </div>
 
       <!-- Create -->
-      <button id="create-org-btn" style="display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 16px;border-radius:8px;background:var(--brand-500,#1a92d1);color:#fff;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s" onmouseover="this.style.background='var(--brand-700)'" onmouseout="this.style.background='var(--brand-600)'">
+      <button id="create-org-btn" style="display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 16px;border-radius:6px;background:var(--brand-500,#1a92d1);color:#fff;font-size:13px;font-weight:600;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s" onmouseover="this.style.background='var(--brand-600,#1485c5)'" onmouseout="this.style.background='var(--brand-500,#1a92d1)'">
         ${SVG.plus} Create New Organisation
       </button>
     </div>

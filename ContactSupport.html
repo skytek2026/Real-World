@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Contact Support — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--brand-600,var(--brand-600,#2563eb));text-decoration:none}a:hover{color:var(--brand-700,var(--brand-700,#1d4ed8));text-decoration:underline}
+a{color:var(--brand-700,#0f6aa0);text-decoration:none}a:hover{color:var(--brand-800,#0d5580);text-decoration:underline}
 .scroll-thin{scrollbar-width:thin;scrollbar-color:#1a92d1 #f3f4f6}
 .pcard{background:#fff;border:1px solid #ECEEF2;border-radius:12px;padding:24px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
-.cs-lbl{display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:4px}
+.cs-lbl{display:block;font-size:12px;font-weight:600;color:#111827;margin-bottom:4px}
 .cs-lbl .opt{font-weight:500;color:#6b7280}
 .cs-lbl .req{color:#b91c1c}
 .pfield{width:100%;height:38px;border:1px solid #e5e7eb;border-radius:8px;padding:0 12px;font-size:14px;color:#111827;background:#f9fafb;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
@@ -31,22 +31,22 @@ select.pfield{appearance:none;-webkit-appearance:none;padding-right:36px;backgro
 .cs-seg{display:flex;flex-wrap:wrap;gap:8px}
 .cs-seg label{display:inline-flex;align-items:center;gap:8px;height:36px;white-space:nowrap;flex-shrink:0;padding:0 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-weight:500;color:#374151;cursor:pointer;user-select:none;transition:border-color .12s,background .12s}
 .cs-seg label:hover{border-color:#d1d5db}
-.cs-seg label:has(input:checked){border-color:var(--brand-600,#2563eb);background:var(--brand-50,#f9fafb);color:#111827}
+.cs-seg label:has(input:checked){border-color:var(--brand-600,#1485c5);background:var(--brand-50,#eff8fd);color:#111827}
 .cs-dot{width:8px;height:8px;border-radius:50%}
 .ds-radio,.ds-check{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border:1px solid #9CA3AF;background:#fff;display:inline-grid;place-content:center;cursor:pointer;transition:background .12s,border-color .12s;flex-shrink:0}
 .ds-radio{border-radius:50%}.ds-check{border-radius:4px}
-.ds-radio:checked,.ds-check:checked{background:var(--brand-600,#2563eb);border-color:var(--brand-600,#2563eb)}
+.ds-radio:checked,.ds-check:checked{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
 .ds-radio:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 .ds-check:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 .ds-radio:focus-visible,.ds-check:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
 .cs-drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #d1d5db;border-radius:8px;padding:16px 16px;background:#f9fafb;cursor:pointer;transition:border-color .12s,background .12s}
-.cs-drop:hover,.cs-drop.over{border-color:var(--brand-300,#93c5fd);background:var(--brand-50,#eff6ff)}
+.cs-drop:hover,.cs-drop.over{border-color:var(--brand-300,#84c5ec);background:var(--brand-50,#eff8fd)}
 .cs-file{display:flex;align-items:center;gap:8px;font-size:14px;color:#374151;background:#f3f4f6;border-radius:8px;padding:8px 8px 8px 12px}
 .cs-file button{margin-left:auto;background:none;border:0;color:#6b7280;cursor:pointer;display:flex;padding:2px;border-radius:4px}
 .cs-file button:hover{color:#111827;background:#e5e7eb}
 .btn-primary{height:38px;padding:0 20px;border:0;border-radius:8px;background:var(--brand-500,#1a92d1);color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .12s}
 .btn-primary:hover{background:var(--brand-600,#1485c5)}
-.btn-primary:disabled{background:var(--brand-300,#93c5fd);cursor:default}
+.btn-primary:disabled{background:var(--brand-300,#84c5ec);cursor:default}
 .btn-ghost{height:38px;padding:0 16px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#374151;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn-ghost:hover{background:#f3f4f6;text-decoration:none;color:#111827}
 .cs-tech{font-size:12px;color:#4b5563;background:#f9fafb;border:1px solid #f3f4f6;border-radius:8px;padding:12px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
@@ -54,6 +54,17 @@ select.pfield{appearance:none;-webkit-appearance:none;padding-right:36px;backgro
 .cs-tech dd{overflow-wrap:anywhere}
 @keyframes csSpin{to{transform:rotate(360deg)}}
 .cs-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:csSpin .7s linear infinite}
+</style>
+<style>
+/* ── Skytek DS conformance (last sheet; beats late-loading Tailwind and inline styles) ── */
+.pfield{height:36px !important;border:1px solid #9CA3AF !important;border-radius:6px !important;font-size:13px !important;background-color:#fff !important;color:#111827}
+textarea.pfield{height:auto !important;min-height:120px}
+.pfield.err{border-color:#DC2626 !important;background-color:#fff !important}
+.cs-seg label{font-size:13px !important;border-width:1px !important;border-radius:6px !important;border-color:#E5E7EB}
+.btn-primary,.btn-ghost{height:36px !important;border-radius:6px !important;font-size:13px !important;font-weight:600 !important}
+.btn-ghost{color:#1F2937 !important} .btn-ghost:hover{background:#F9FAFB !important;border-color:#D1D5DB !important}
+.cs-file{font-size:13px !important;border-radius:6px !important}
+.cs-tech{border-color:#ECEEF2 !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -95,7 +106,7 @@ function FormView() {
   return `
   <form id="cs-form" class="pcard" novalidate>
     <div style="margin-bottom:20px">
-      <h1 style="font-size:20px;font-weight:700;color:#111827">Contact Support</h1>
+      <h1 style="font-size:20px;font-weight:600;color:#111827">Contact Support</h1>
       <p style="font-size:14px;color:#6b7280;margin-top:4px">Tell us what went wrong or what you need. We reply by email, usually within one working day.</p>
     </div>
     <div class="cs-grid">
@@ -161,7 +172,7 @@ function DoneView() {
   return `
   <div class="pcard" style="text-align:center;padding:40px 24px">
     <div style="width:56px;height:56px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">${OK_ICO}</div>
-    <h1 style="font-size:20px;font-weight:700;color:#111827">Thanks, we’ve got it</h1>
+    <h1 style="font-size:20px;font-weight:600;color:#111827">Thanks, we’ve got it</h1>
     <p style="font-size:14px;color:#4b5563;margin-top:4px;text-wrap:pretty">Your reference is <b style="color:#111827">${CS.ref}</b>. We’ll reply to <b style="color:#111827">${esc(CS.email)}</b>, usually within one working day.</p>
     <div style="display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap">
       <button type="button" class="btn-ghost" id="cs-again">Send another</button>

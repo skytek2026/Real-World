@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Administration — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,7 +34,7 @@
   .pgbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#374151;cursor:pointer;font-size:14px;font-weight:600;transition:background .1s}
   .pgbtn:hover:not([disabled]):not(.pactive){background:#f3f4f6}
   .pgbtn[disabled]{opacity:.4;cursor:not-allowed}
-  .pgbtn.pactive{background:#2563eb;color:#fff;border-color:#2563eb}
+  .pgbtn.pactive{background:#1a92d1;color:#fff;border-color:#1a92d1}
   /* Search */
   .srch-wrap{position:relative}
   .srch-wrap input{height:34px;padding:0 12px 0 32px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;color:#374151;outline:none;font-family:inherit;background:#f9fafb;transition:border-color .15s,box-shadow .15s}
@@ -43,6 +43,21 @@
   .dots-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:#6b7280;cursor:pointer;font-size:20px;font-weight:700;line-height:1}
   .dots-btn:hover{background:#f3f4f6;color:#374151}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+</style>
+<style>
+/* ── Skytek DS conformance (last sheet; beats late-loading Tailwind and inline styles) ── */
+.adm-tbl th{padding:8px 12px !important;font-size:11px !important;font-weight:600 !important;letter-spacing:.04em !important;text-transform:uppercase;color:#6B7280 !important;background:#F9FAFB !important;border-bottom:1px solid #E5E7EB !important}
+.adm-tbl td{padding:12px !important;font-size:13px !important;border-bottom:1px solid #ECEEF2 !important}
+.adm-tbl tbody tr:last-child td{border-bottom:0 !important}
+.adm-tbl tbody tr:hover td{background:#EFF8FD !important}
+html[data-theme="dark"] .adm-tbl tbody tr:hover td{background:#15233c !important}
+.badge{display:inline-flex !important;align-items:center;font-size:11px !important;font-weight:600 !important;line-height:1;padding:4px 8px !important;border-radius:9999px !important;border:1px solid color-mix(in srgb,currentColor 20%,transparent) !important;white-space:nowrap}
+.badge-yes,.badge-active{background:#DCFCE7 !important;color:#15803D !important}
+.badge-inactive{background:#F3F4F6 !important;color:#374151 !important}
+.badge-pending{background:#FEF3C7 !important;color:#B45309 !important}
+.utab{font-size:13px !important}
+.srch-wrap input{height:36px !important;border:1px solid #9CA3AF !important;border-radius:6px !important;font-size:13px !important;background:#fff !important}
+.dots-btn{border-radius:6px !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -155,7 +170,7 @@ function userSection() {
     <tbody>
       ${rows.map(u => `<tr>
         <td><div style="display:flex;align-items:center;gap:8px;color:#111827;font-weight:500">${USER_ICO} ${u.name}</div></td>
-        <td><div style="display:flex;align-items:center;gap:4px;color:#2563eb">${EMAIL_ICO} ${u.email}</div></td>
+        <td><div style="display:flex;align-items:center;gap:4px;color:#0f6aa0">${EMAIL_ICO} ${u.email}</div></td>
         <td><div style="display:flex;align-items:center;gap:4px;color:#6b7280">${CLOCK_ICO} ${u.lastLogin}</div></td>
         <td>${u.admin ? `<span class="badge badge-yes">Yes</span>` : `<span style="font-size:14px;color:#6b7280">No</span>`}</td>
         <td><button class="dots-btn">···</button></td>
@@ -172,7 +187,7 @@ function userSection() {
     <tbody>
       ${PENDING.map(p => `<tr>
         <td style="font-weight:500;color:#111827">${p.name}</td>
-        <td style="color:#2563eb">${p.email}</td>
+        <td style="color:#0f6aa0">${p.email}</td>
         <td style="color:#6b7280">${p.invited}</td>
         <td style="color:#374151">${p.invitedBy}</td>
         <td><button class="dots-btn">···</button></td>
@@ -185,8 +200,8 @@ function userSection() {
   <!-- User Management -->
   <div style="margin-bottom:20px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <h2 style="font-size:16px;font-weight:700;color:#111827">User Management</h2>
-      <button style="display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 16px;border-radius:8px;background:#2563eb;color:#fff;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">
+      <h2 style="font-size:16px;font-weight:600;color:#111827">User Management</h2>
+      <button style="display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 16px;border-radius:6px;background:#1a92d1;color:#fff;font-size:13px;font-weight:600;border:0;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#1485c5'" onmouseout="this.style.background='#1a92d1'">
         ${USER_ICO} Add Users
       </button>
     </div>
@@ -221,8 +236,8 @@ function orgSection() {
   <!-- Organisation Management -->
   <div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <h2 style="font-size:16px;font-weight:700;color:#111827">Organisation Management</h2>
-      <button style="display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 16px;border-radius:8px;background:#2563eb;color:#fff;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">
+      <h2 style="font-size:16px;font-weight:600;color:#111827">Organisation Management</h2>
+      <button style="display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 16px;border-radius:6px;background:#1a92d1;color:#fff;font-size:13px;font-weight:600;border:0;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#1485c5'" onmouseout="this.style.background='#1a92d1'">
         + Create New Organisation
       </button>
     </div>
@@ -287,7 +302,7 @@ function wire() {
   const us = document.getElementById('user-search');
   if (us) {
     us.addEventListener('input', e => { ST.userSearch = e.target.value; ST.userPage = 1; rc(); });
-    us.addEventListener('focus', e => { e.target.style.borderColor='#93c5fd'; e.target.style.boxShadow='0 0 0 3px rgba(59,130,246,.12)'; e.target.style.background='#fff'; });
+    us.addEventListener('focus', e => { e.target.style.borderColor='#1485c5'; e.target.style.boxShadow='0 0 0 2px #fff, 0 0 0 4px #1485c5'; e.target.style.background='#fff'; });
     us.addEventListener('blur',  e => { e.target.style.borderColor='#e5e7eb'; e.target.style.boxShadow=''; e.target.style.background='#f9fafb'; });
   }
 
@@ -295,7 +310,7 @@ function wire() {
   const os = document.getElementById('org-search');
   if (os) {
     os.addEventListener('input', e => { ST.orgSearch = e.target.value; ST.orgPage = 1; rc(); });
-    os.addEventListener('focus', e => { e.target.style.borderColor='#93c5fd'; e.target.style.boxShadow='0 0 0 3px rgba(59,130,246,.12)'; e.target.style.background='#fff'; });
+    os.addEventListener('focus', e => { e.target.style.borderColor='#1485c5'; e.target.style.boxShadow='0 0 0 2px #fff, 0 0 0 4px #1485c5'; e.target.style.background='#fff'; });
     os.addEventListener('blur',  e => { e.target.style.borderColor='#e5e7eb'; e.target.style.boxShadow=''; e.target.style.background='#f9fafb'; });
   }
 
