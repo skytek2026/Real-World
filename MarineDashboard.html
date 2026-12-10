@@ -686,7 +686,7 @@ function PortfolioCard() {
             const pfIdx = PORTFOLIOS.indexOf(pf);
             return `
           <button data-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 md-row flex items-center justify-between gap-2 text-xs bg-ink-50/60">
-            <span class="text-brand-500 font-medium truncate">${pf.name}</span>
+            <span class="text-brand-700 font-medium truncate">${pf.name}</span>
             <span class="flex items-center shrink-0" style="gap:20px">
               <span class="tabular-nums text-ink-500 text-right" style="min-width:80px">${typeof pf.policies === 'number' ? pf.policies : pf.policies}</span>
               <span class="tabular-nums font-semibold text-ink-700 text-right" style="min-width:60px">${pf.exposure}</span>

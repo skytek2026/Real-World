@@ -588,7 +588,7 @@ function PortfolioCard() {
             const pf    = pfIdx >= 0 ? PORTFOLIOS[pfIdx] : { name: pName, assets:'—', exposure:'—' };
             return `
           <button data-avi-pf-idx="${pfIdx}" class="w-full text-left pl-5 pr-3 py-2 av-row flex items-center justify-between gap-2 text-xs bg-ink-50/60">
-            <span class="text-brand-500 font-medium truncate">${pf.name}</span>
+            <span class="text-brand-700 font-medium truncate">${pf.name}</span>
             <span class="flex items-center shrink-0" style="gap:20px">
               <span class="tabular-nums text-ink-500 text-right" style="min-width:80px">${pf.assets}</span>
               <span class="tabular-nums font-semibold text-ink-700 text-right" style="min-width:60px">${pf.exposure}</span>
