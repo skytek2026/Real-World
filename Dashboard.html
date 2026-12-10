@@ -14,7 +14,7 @@
       extend: {
         fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'], display:['Exo','Inter','sans-serif'] },
         colors: {
-          brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+          brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
           ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
         },
         boxShadow: {
@@ -84,25 +84,25 @@
   .dash-search-field input::-webkit-search-cancel-button { cursor:pointer; }
   .dash-kbd, .dash-hint kbd { font:600 11px/14px 'JetBrains Mono',ui-monospace,monospace; color:#4B5563; background:#f3f4f6; border:1px solid #e5e7eb; border-bottom-width:2px; border-radius:8px; padding:4px 8px; }
   .dash-results { position:absolute; z-index:40; top:calc(100% + 6px); left:0; right:0; max-height:min(440px, 60vh); overflow-y:auto; padding:8px; box-shadow:0 12px 32px -8px rgba(15,23,42,.18), 0 4px 10px -4px rgba(15,23,42,.1); }
-  .dash-grp { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; padding:8px 12px 4px; }
+  .dash-grp { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; padding:8px 12px 4px; }
   .dash-opt { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; text-decoration:none !important; color:inherit; }
   .dash-opt.is-active { background:#f3f4f6; }
-  .dash-opt-ico { width:30px; height:30px; flex-shrink:0; display:grid; place-items:center; border-radius:8px; background:var(--brand-050,#eff6ff); color:var(--brand-700, #0F6AA0); }
+  .dash-opt-ico { width:30px; height:30px; flex-shrink:0; display:grid; place-items:center; border-radius:8px; background:var(--brand-050,#eff8fd); color:var(--brand-700, #0F6AA0); }
   .dash-opt-txt { flex:1; min-width:0; display:flex; flex-direction:column; }
   .dash-opt-name { font-size:14px; font-weight:600; color:#111827; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .dash-opt-name mark { background:var(--brand-100,#dbeafe); color:inherit; border-radius:4px; padding:0 1px; }
+  .dash-opt-name mark { background:var(--brand-100,#dceffb); color:inherit; border-radius:4px; padding:0 1px; }
   .dash-opt-sub { font-size:12px; color:#6b7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .dash-opt-type { flex-shrink:0; font-size:12px; font-weight:600; color:#6b7280; }
-  .dash-empty { padding:16px 12px; font-size:14px; color:#6b7280; text-align:center; }
-  .dash-hint { display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:flex-end; padding:8px 12px 4px; margin-top:4px; border-top:1px solid #f3f4f6; font-size:12px; color:#6b7280; }
+  .dash-empty { padding:16px 12px; font-size:13px; color:#6b7280; text-align:center; }
+  .dash-hint { display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:flex-end; padding:8px 12px 4px; margin-top:4px; border-top:1px solid #ECEEF2; font-size:12px; color:#6b7280; }
   .dash-hint kbd { margin-right:2px; padding:2px 4px; }
   @media (max-width:639px) { .dash-kbd, .dash-hint, .dash-opt-type { display:none; } }
   html[data-theme="dark"] .dash-search-field input { color:#e7ecf4; }
   html[data-theme="dark"] .dash-search-field input::placeholder { color:#7d8aa0; }
-  html[data-theme="dark"] .dash-search-field:focus-within { border-color:var(--brand-400,#60a5fa); }
+  html[data-theme="dark"] .dash-search-field:focus-within { border-color:var(--brand-400,#43a8df); }
   html[data-theme="dark"] .dash-kbd, html[data-theme="dark"] .dash-hint kbd { background:#1f2937; border-color:#2a374d; color:#93a0b4; }
   html[data-theme="dark"] .dash-opt.is-active { background:#1f2937; }
-  html[data-theme="dark"] .dash-opt-ico { background:#15233c; color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .dash-opt-ico { background:#15233c; color:var(--brand-300,#84c5ec); }
   html[data-theme="dark"] .dash-opt-name { color:#e7ecf4; }
   html[data-theme="dark"] .dash-opt-name mark { background:rgba(96,165,250,.28); }
   html[data-theme="dark"] .dash-opt-sub, html[data-theme="dark"] .dash-opt-type, html[data-theme="dark"] .dash-empty { color:#93a0b4; }
@@ -133,7 +133,7 @@ const Ico = SC.I;
 const spark = SC.sparkline, tone = SC.toneClasses;
 
 const KPIS = [
-  { label:'Total Exposure', value:'$4.2B', hint:'USD', icon:'bolt', tone:'indigo', delta:'+2.4%', dir:'up', spark:[28,30,29,33,31,36,34,40,38,44], sparkColor:'#2563eb' },
+  { label:'Total Exposure', value:'$4.2B', hint:'USD', icon:'bolt', tone:'indigo', delta:'+2.4%', dir:'up', spark:[28,30,29,33,31,36,34,40,38,44], sparkColor:'#1a92d1' },
   { label:'Active Policies', value:'156', hint:'renewals in 30d: 12', icon:'doc', tone:'emerald', delta:'+6', dir:'up', spark:[10,12,11,14,13,17,16,20,22,26], sparkColor:'#16a34a' },
   { label:'Risk Alerts', value:'12', hint:'3 critical · 9 watch', icon:'bolt', tone:'amber', delta:'+3', dir:'up', danger:true, spark:[14,12,15,13,16,14,18,15,13,17], sparkColor:'#ea580c' },
   { label:'Global Regions', value:'24', hint:'across 4 continents', icon:'pin', tone:'rose', delta:'', dir:'' },
@@ -339,16 +339,16 @@ function Content() {
       <div class="bg-white rounded-xl border border-ink-200 grid grid-cols-2 md:grid-cols-4 divide-y divide-x divide-ink-100 md:divide-y-0 overflow-hidden">
       ${KPIS.map(k => {
         const t = tone(k.tone);
-        const deltaCls = k.dir==='up' ? (k.danger?'text-[#b91c1c] bg-[#fef2f2]':'text-[#15803d] bg-[#f0fdf4]') : k.dir==='down' ? 'text-[#b91c1c] bg-[#fef2f2]' : 'text-ink-500 bg-ink-100';
+        const deltaCls = k.dir==='up' ? (k.danger?'text-[#b91c1c] bg-[#fee2e2]':'text-[#15803d] bg-[#dcfce7]') : k.dir==='down' ? 'text-[#b91c1c] bg-[#fee2e2]' : 'text-ink-500 bg-ink-100';
         const arrow = k.dir==='up' ? Ico.arrowUp : k.dir==='down' ? Ico.arrowDown : '';
         return `<div class="relative text-left p-4">
           <div class="flex items-start justify-between">
             <div class="h-9 w-9 rounded-lg ${t.bg} ${t.text} flex items-center justify-center ring-1 ${t.ring}">${Ico[k.icon]}</div>
-            ${k.delta ? `<span class="inline-flex items-center gap-1 text-xs font-semibold rounded-full px-2 py-0.5 ${deltaCls}">${arrow}${k.delta}</span>` : ''}
+            ${k.delta ? `<span class="inline-flex items-center gap-1 rounded-full ${deltaCls}" style="font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);">${arrow}${k.delta}</span>` : ''}
           </div>
           <div class="mt-3">
-            <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">${k.label}</div>
-            <div class="mt-1 text-2xl font-bold tabular-nums" style="color:${k.danger?'#b91c1c':'#111827'};font-family:Exo">${k.value}</div>
+            <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">${k.label}</div>
+            <div class="mt-1 text-2xl font-bold tabular-nums" style="color:${k.danger?'#b91c1c':'#111827'};font-family:'Inter',system-ui,sans-serif;letter-spacing:-.02em;line-height:1;">${k.value}</div>
             <div class="text-xs text-ink-500 mt-0.5">${k.hint}</div>
           </div>
         </div>`;
@@ -416,20 +416,20 @@ window.render();
 </html>
 
 <style id="__om-edit-overrides">
-a:nth-child(1) >.text-2xl { font-family: Exo !important }
-a:nth-child(2) >.text-2xl { font-family: Exo !important }
-a:nth-child(3) >.text-2xl { font-family: Exo !important }
-a:nth-child(4) >.text-2xl { font-family: Exo !important }
-a:nth-child(1) >.text-base { font-family: Exo !important }
-a:nth-child(2) >.text-base { font-family: Exo !important }
-a:nth-child(3) >.text-base { font-family: Exo !important }
-a:nth-child(4) >.text-base { font-family: Exo !important }
-#app .mx-auto a:nth-child(1) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(2) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(3) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(4) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(5) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(6) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(7) >.text-sm { font-family: Exo !important }
-#app .mx-auto a:nth-child(8) >.text-sm { font-family: Exo !important }
+a:nth-child(1) >.text-2xl { font-family: 'Inter', system-ui, sans-serif !important }
+a:nth-child(2) >.text-2xl { font-family: 'Inter', system-ui, sans-serif !important }
+a:nth-child(3) >.text-2xl { font-family: 'Inter', system-ui, sans-serif !important }
+a:nth-child(4) >.text-2xl { font-family: 'Inter', system-ui, sans-serif !important }
+a:nth-child(1) >.text-base { font-family: 'Exo', 'Inter', sans-serif !important }
+a:nth-child(2) >.text-base { font-family: 'Exo', 'Inter', sans-serif !important }
+a:nth-child(3) >.text-base { font-family: 'Exo', 'Inter', sans-serif !important }
+a:nth-child(4) >.text-base { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(1) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(2) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(3) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(4) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(5) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(6) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(7) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
+#app .mx-auto a:nth-child(8) >.text-sm { font-family: 'Exo', 'Inter', sans-serif !important }
 </style>

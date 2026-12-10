@@ -305,7 +305,7 @@ const NOTIFS = [
 
 function toneClasses(tone) {
   const m = {
-    indigo:  { bg:'bg-[#eff6ff]',  text:'text-[#1d4ed8]',  ring:'ring-indigo-100' },
+    indigo:  { bg:'bg-[#eff8fd]',  text:'text-[#0f6aa0]',  ring:'ring-[#dceffb]' },   /* DS brand-050 / brand-700 (was old #eff6ff / #1d4ed8) */
     emerald: { bg:'bg-[#f0fdf4]', text:'text-[#15803d]', ring:'ring-emerald-100' },
     amber:   { bg:'bg-amber-50',   text:'text-amber-600',   ring:'ring-amber-100' },
     rose:    { bg:'bg-red-50',    text:'text-red-700',    ring:'ring-red-100' },
