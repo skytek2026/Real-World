@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Marine Region Details — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -47,7 +47,7 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   .ds-tab:hover{color:#111827;}
   .ds-tab[aria-selected="true"]{color:#fff;}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
   .ds-tab-pill.is-init{transition:none;}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;}
   /* Legacy pill tabs (kept for any leftover usage) */
@@ -61,9 +61,9 @@
   .seg-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
   .seg-tab:not(.active):hover{color:#374151}
   /* Stat pills */
-  .spill-gray{display:inline-block;background:#f3f4f6;color:#374151;font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px}
-  .spill-blue{display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px}
-  .spill-red {display:inline-block;background:#fef2f2;color:#b91c1c;font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px}
+  .spill-gray{display:inline-block;background:#F3F4F6;color:#374151;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}
+  .spill-blue{display:inline-block;background:#DCEFFB;color:#0D5580;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}
+  .spill-red {display:inline-block;background:#FEE2E2;color:#B91C1C;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}
   /* Totals table */
   .tot-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
   .tot-row:last-child{border-bottom:0}
@@ -72,12 +72,13 @@
   .pf-tbl th{padding:8px 12px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-align:left;border-bottom:1px solid #f3f4f6;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
   .pf-tbl td{padding:8px 12px;font-size:14px;color:#374151;border-bottom:1px solid #f9fafb;vertical-align:middle}
   .pf-tbl tr:last-child td{border-bottom:0}
-  .pf-tbl tbody tr:hover td{background:#f9fafb}
+  .pf-tbl tbody tr:hover td{background:#EFF8FD}
+  html[data-theme="dark"] .pf-tbl tbody tr:hover td{background:#15233c}
   /* Policies toolbar + table */
   .pol-toolbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0;flex-wrap:wrap}
   .pol-search{flex:1;min-width:200px;position:relative}
   .pol-search input{width:100%;height:38px;border:1px solid #e5e7eb;border-radius:8px;padding:0 12px 0 36px;font-size:14px;color:#374151;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
-  .pol-search input:focus{border-color:var(--brand-600,#2563eb);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
+  .pol-search input:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
   .pol-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#6b7280;width:15px;height:15px}
   .pol-btn{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 16px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:#374151;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
   .pol-btn:hover{background:#f9fafb;border-color:#d1d5db}
@@ -90,18 +91,18 @@
   .pol-tbl th:hover{color:var(--text-primary,#111827)}
   .pol-tbl th .th-in{display:inline-flex;align-items:center;gap:4px}
   .pol-tbl td{padding:12px 16px;font-size:14px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap}
-  .pol-tbl tbody tr:nth-child(even) td{background:#f9fafb}
-  .pol-tbl tbody tr:hover td{background:#eff6ff}
+    .pol-tbl tbody tr:hover td{background:#EFF8FD}
+  html[data-theme="dark"] .pol-tbl tbody tr:hover td{background:#15233c}
   .pol-link{color:var(--brand-700,#0f6aa0);font-weight:500;cursor:pointer}
   .pol-link:hover{text-decoration:underline}
   .pol-flags{display:inline-flex;align-items:center;gap:12px}
   .pol-flag{display:inline-flex;align-items:center;gap:4px}
   /* Notifications header */
   .notif-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0}
-  .notif-title{font-size:14px;font-weight:700;color:#111827}
+  .notif-title{font-size:14px;font-weight:600;color:#111827}
   .notif-tbl td{font-size:14px}
   /* Region History */
-  .hist-title{font-size:14px;font-weight:700;color:#111827;padding:16px 16px 4px}
+  .hist-title{font-size:14px;font-weight:600;color:#111827;padding:16px 16px 4px}
   .hist-legend{padding:8px 20px 16px}.hist-legend:empty{display:none}
   .hist-legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
   .hist-leg-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:#6b7280;margin-bottom:4px;min-height:24px}
@@ -109,34 +110,34 @@
   .hist-leg-clear:hover{text-decoration:underline}
   button.hist-leg{font:inherit;font-size:12px;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 8px;cursor:pointer;text-align:left;transition:background .12s,opacity .12s,border-color .12s}
   button.hist-leg:hover{background:#f3f4f6}
-  button.hist-leg.is-on{background:var(--brand-50,#eff6ff);border-color:var(--brand-200,#b8ddf5);color:#111827;font-weight:600}
+  button.hist-leg.is-on{background:var(--brand-50,#eff8fd);border-color:var(--brand-200,#b8ddf5);color:#111827;font-weight:600}
   button.hist-leg.is-dim{opacity:.45}
-  button.hist-leg:focus-visible{outline:2px solid var(--brand-400,#60a5fa);outline-offset:1px}
+  button.hist-leg:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .hist-leg{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#374151;min-width:0}
   .hist-leg svg{flex-shrink:0}
   .hist-cb{width:14px;height:14px;flex-shrink:0;border:1px solid #d1d5db;border-radius:4px;background:#fff;display:inline-grid;place-content:center;transition:background .12s,border-color .12s}
-  .hist-cb.on{background:var(--brand-600,#2563eb);border-color:var(--brand-600,#2563eb)}
+  .hist-cb.on{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
   .hist-cb.on::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
   button.hist-leg:hover .hist-cb:not(.on){border-color:#9ca3af}
   .hist-leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hist-controls{display:flex;gap:12px;padding:4px 20px 20px;flex-wrap:wrap}
   .hist-panel{border:1px solid #e5e7eb;border-radius:8px;padding:16px 16px;min-width:200px}
-  .hist-panel h4{font-size:14px;font-weight:700;color:#111827;margin:0 0 1px}
+  .hist-panel h4{font-size:14px;font-weight:600;color:#111827;margin:0 0 1px}
   .hist-panel .hist-sub{font-size:12px;color:#6b7280;margin-bottom:8px}
   .hist-opt{display:flex;align-items:center;gap:8px;font-size:14px;color:#374151;padding:4px 0;cursor:pointer;user-select:none}
   .hist-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #d1d5db;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .15s,border-color .15s}
   .hist-inline{display:flex;flex-wrap:wrap;gap:2px 16px}
   .ds-radio{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border:1px solid var(--border-strong,#d1d5db);border-radius:50%;background:#fff;display:inline-grid;place-content:center;cursor:pointer;transition:background .12s,border-color .12s;flex-shrink:0}
-  .ds-radio:checked{background:var(--brand-600,#2563eb);border-color:var(--brand-600,#2563eb)}
+  .ds-radio:checked{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
   .ds-radio:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
   .ds-radio:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
-  .hist-radio.on{background:var(--brand-600,#2563eb);border-color:var(--brand-600,#2563eb)}
+  .hist-radio.on{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
   .hist-check{width:18px;height:18px;border-radius:8px;border:1.5px solid #d1d5db;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .15s,border-color .15s}
-  .hist-check.on{background:var(--brand-600,#2563eb);border-color:var(--brand-600,#2563eb)}
+  .hist-check.on{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
   /* Create Region Report form */
   .rpt-select{appearance:none;-webkit-appearance:none;height:38px;padding:0 36px 0 12px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;color:#374151;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;background-size:13px;font-family:inherit;cursor:pointer;outline:none;transition:border-color .15s,box-shadow .15s}
   .rpt-select:hover{border-color:#d1d5db}
-  .rpt-select:focus{border-color:var(--brand-600,#2563eb);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
+  .rpt-select:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
   /* DS button + card footer (mirrors design-system styles.css) */
   .ds-btn{font-family:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 12px;height:32px;border-radius:8px;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;outline:0;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
   .ds-btn svg{width:14px;height:14px}
@@ -158,7 +159,7 @@
   .map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer}
   .map-btn:hover{background:#f3f4f6}
   /* Port marker — matches Ports page */
-  .port-marker{width:30px;height:30px;border-radius:50%;background:var(--brand-600,#2563eb);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+  .port-marker{width:30px;height:30px;border-radius:50%;background:var(--brand-600,#1485c5);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
   .port-marker-sanctioned{width:30px;height:30px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 8px rgba(220,38,38,.5);display:flex;align-items:center;justify-content:center;animation:pulse-red 2s infinite}
   @keyframes pulse-red{0%,100%{box-shadow:0 2px 8px rgba(220,38,38,.5)}50%{box-shadow:0 0 0 6px rgba(220,38,38,.15),0 2px 8px rgba(220,38,38,.4)}}
   /* Port popup — matches Ports page */
@@ -167,16 +168,16 @@
   .port-popup .leaflet-popup-tip { background:#fff; }
   .port-popup .leaflet-popup-close-button { color:#fff !important; top:8px !important; right:10px !important; font-size:24px !important; font-weight:300 !important; width:24px !important; height:24px !important; opacity:.85; }
   .port-popup .leaflet-popup-close-button:hover { background:rgba(255,255,255,.2) !important; color:#fff !important; opacity:1; }
-  .pp-header { background:var(--brand-600,#2563eb); color:#fff; padding:12px 16px 12px; }
-  .pp-title { font-size:14px; font-weight:700; }
+  .pp-header { background:var(--brand-600,#1485c5); color:#fff; padding:12px 16px 12px; }
+  .pp-title { font-size:14px; font-weight:600; }
   .pp-sub { font-size:12px; font-weight:500; opacity:.75; margin-left:4px; }
   .pp-body { background:#fff; }
   .pp-row { display:flex; align-items:center; justify-content:space-between; padding:8px 16px; border-bottom:1px solid #f3f4f6; font-size:14px; }
   .pp-row:last-child { border-bottom:0; }
   .pp-k { color:#6b7280; font-weight:500; }
-  .pp-v { font-weight:700; color:#111827; }
+  .pp-v { font-weight:600; color:#111827; }
   .pp-cta { display:block; width:calc(100% - 28px); margin:4px 12px 12px; background:transparent; color:var(--brand-700,#0f6aa0)!important; border:1px solid transparent; border-radius:var(--radius-md,8px); padding:0 12px; height:32px; line-height:32px; font-weight:500; font-size:14px; cursor:pointer; text-align:center; transition:background .15s; }
-  .pp-cta:hover { background:var(--brand-50,#eff6ff); }
+  .pp-cta:hover { background:var(--brand-50,#eff8fd); }
   /* Port labels (hover tooltip) — matches Ports page */
   .port-label { background:#111827 !important; border:0 !important; border-radius:8px !important; color:#fff !important; font-size:12px !important; font-weight:600 !important; padding:4px 8px !important; white-space:nowrap !important; box-shadow:0 2px 6px rgba(0,0,0,.3) !important; }
   .port-label::before { border-top-color:#111827 !important; }
@@ -198,18 +199,18 @@
   .vessel-popup .leaflet-popup-close-button { color:#fff !important; top:8px !important; right:10px !important; font-size:24px !important; font-weight:300 !important; width:24px !important; height:24px !important; opacity:.85; }
   .vessel-popup .leaflet-popup-close-button:hover { background:rgba(255,255,255,.2) !important; color:#fff !important; opacity:1; }
   .vp { background:#fff; color:#111827; }
-  .vp-header { background:var(--brand-600,#2563eb); color:#fff; padding:12px 16px 12px; }
-  .vp-title { font-weight:700; font-size:14px; letter-spacing:.02em; display:flex; align-items:center; }
+  .vp-header { background:var(--brand-600,#1485c5); color:#fff; padding:12px 16px 12px; }
+  .vp-title { font-weight:600; font-size:14px; letter-spacing:.02em; display:flex; align-items:center; }
   .vp-subtitle { font-size:12px; color:rgba(255,255,255,.85); margin-top:2px; }
   .vp-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; padding:12px 16px; }
   .vp-grid > div { min-width:0; }
   .vp-span { grid-column:1 / -1; }
   .vp-k { font-size:12px; color:#6b7280; }
   .vp-v { font-size:14px; color:#111827; margin-top:1px; font-weight:600; }
-  .vp-strong { font-weight:700; color:#111827; }
+  .vp-strong { font-weight:600; color:#111827; }
   .vp-nav { color:#15803d; font-weight:700; }
   .vp-cta { display:block; width:calc(100% - 28px); margin:4px 12px 12px; background:transparent; color:var(--brand-700,#0f6aa0)!important; border:1px solid transparent; border-radius:var(--radius-md,8px); padding:0 12px; height:32px; line-height:32px; font-weight:500; font-size:14px; cursor:pointer; text-align:center; text-decoration:none; transition:background .15s; }
-  .vp-cta:hover { background:var(--brand-50,#eff6ff); }
+  .vp-cta:hover { background:var(--brand-50,#eff8fd); }
   /* Mobile responsive */
   .mrd-top-row{display:flex;gap:12px;margin-bottom:12px;min-height:0;height:440px;}
   .mrd-top-row>div{height:440px;overflow-y:auto!important}
@@ -217,7 +218,7 @@
   /* Card tab dropdown — used in place of pill tabs */
   .tab-dd{display:inline-block;min-width:240px;max-width:100%;padding:8px 36px 8px 16px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;font-weight:600;color:#111827;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;background-size:12px;font-family:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s;}
   .tab-dd:hover{border-color:#d1d5db;}
-  .tab-dd:focus{outline:none;border-color:var(--brand-600,#2563eb);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5;}
+  .tab-dd:focus{outline:none;border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5;}
   .mobile-tab-select{display:none;width:100%;padding:8px 12px;border:1px solid #e5e7eb;border-radius:9999px;font-size:14px;font-weight:600;color:#374151;background:#f3f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:inherit;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;}
   /* Phones and tablet portrait: stack the three top-row cards full width */
   @media(max-width:1023px){
@@ -251,7 +252,29 @@
   html[data-theme="dark"] .mrd-pf-kv .mrd-wide { border-color:#1f2a3d; }
   html[data-theme="dark"] .mrd-pf-kv dd { color:#c0c9d8; }
   html[data-theme="dark"] .mrd-pf-kv dd strong { color:#e7ecf4; }
-  html[data-theme="dark"] .mrd-pf-name { color:var(--brand-300,#93c5fd) !important; }
+  html[data-theme="dark"] .mrd-pf-name { color:var(--brand-300,#84c5ec) !important; }
+</style>
+<style>
+/* ── Marine Region Details → Skytek DS (last sheet; beats late Tailwind) ── */
+.ds-tab,.ptab,.seg-tab{font-size:13px !important}
+.tot-row{font-size:13px !important;border-bottom-color:#ECEEF2 !important}
+/* Region Exposure by Portfolio: DS compact table */
+.pf-tbl th{font-size:11px !important;background:#F9FAFB;border-bottom:1px solid #E5E7EB !important}
+.pf-tbl td{font-size:12.5px !important;border-bottom:1px solid #ECEEF2 !important}
+/* Policies / Notifications / Casualties: DS default table */
+.pol-tbl th{font-size:11px !important;background:#F9FAFB !important;padding:8px 12px !important}
+.pol-tbl td,.notif-tbl td{font-size:13px !important;padding:12px !important;border-bottom-color:#ECEEF2 !important}
+/* Controls */
+.pol-search input,.rpt-select{height:36px !important;border-color:#9CA3AF !important;border-radius:6px !important;font-size:13px !important}
+.pol-btn{height:36px !important;border-radius:6px !important;font-size:13px !important;color:#1F2937 !important}
+.pol-btn-primary{color:#fff !important}
+.ds-btn{border-radius:6px !important;font-size:13px !important;font-weight:600 !important}
+.ds-btn--sm{font-size:12px !important}
+.ds-card-foot .ds-btn{letter-spacing:.06em !important}
+.hist-check{border-radius:4px !important;width:16px !important;height:16px !important;border-width:1px !important;border-color:#9CA3AF}
+.hist-radio{width:16px !important;height:16px !important;border-width:1px !important;border-color:#9CA3AF}
+.hist-opt{font-size:13px !important}
+button.hist-leg{border-radius:6px !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -357,7 +380,7 @@ const NOTIFICATIONS = [
 const HIST_TICKS = ['16 Jun','30 Jun','14 Jul','28 Jul','11 Aug','25 Aug','8 Sep','22 Sep','6 Oct','20 Oct','3 Nov','17 Nov','1 Dec','15 Dec','29 Dec','12 Jan','26 Jan','9 Feb','23 Feb','9 Mar','23 Mar','6 Apr','20 Apr','4 May','18 May','1 Jun'];
 const HIST_SERIES = [
   { name:'Ardmore MR Pool LLC',                        color:'#1a92d1', profile:'low' },
-  { name:'BL portfolio',                               color:'#1d4ed8', profile:'low' },
+  { name:'BL portfolio',                               color:'#0d5580', profile:'low' },
   { name:'Bernhard Schulte Shipmanagement (Singapore)',color:'#16a34a', profile:'flat' },
   { name:'Cargo Exposure',                             color:'#ea580c', profile:'flat' },
   { name:'Cargo Exposure 2',                           color:'#6b7280', profile:'peaks' },
@@ -367,7 +390,7 @@ const HIST_SERIES = [
   { name:'Fleet Ship Management',                      color:'#eab308', profile:'flat' },
   { name:'Gatik Ship Management M S',                  color:'#2dd4bf', profile:'low' },
   { name:'Kai Heng Long Global Energy Limited',        color:'#43a8df', profile:'low' },
-  { name:'MKL vessels',                                color:'#2563eb', profile:'low' },
+  { name:'MKL vessels',                                color:'#1485c5', profile:'low' },
   { name:'MPP Carriers 2026',                          color:'#16a34a', profile:'flat' },
   { name:'MSC containers',                             color:'#d97706', profile:'flat' },
   { name:'SCI LNG 2026',                               color:'#4b5563', profile:'low' },
@@ -376,7 +399,7 @@ const HIST_SERIES = [
   { name:'Scorpio Commercial Management',              color:'#ea580c', profile:'flat' },
   { name:'Stefan Portfolio Test',                      color:'#d97706', profile:'flat' },
   { name:'Tankers - VLCC',                             color:'#5eead4', profile:'mid4' },
-  { name:'Top 500 yachts',                             color:'#60a5fa', profile:'low' },
+  { name:'Top 500 yachts',                             color:'#84c5ec', profile:'low' },
   { name:'Torm AS',                                    color:'#818cf8', profile:'flat' },
   { name:'Upload_test',                                color:'#15803d', profile:'flat' },
   { name:'White Fox Ship Management - FZCO',           color:'#dc2626', profile:'flat' },
@@ -435,7 +458,7 @@ function histVessels(v, x, si) {
 function histSeriesData() {
   const u = HIST_UNITS[histValue], idx = HIST_SERIES.map((_, i) => i), shown = idx.filter(i => !histHidden.has(i));
   const raw = histGroup
-    ? (() => { const sum = histDaily(0).map(([x]) => [x, 0]); idx.forEach(i => histDaily(i).forEach(([, v], d) => sum[d][1] += v)); return [{ name:'All portfolios', color:'#2563eb', si:99, pts: histAgg(sum) }]; })()
+    ? (() => { const sum = histDaily(0).map(([x]) => [x, 0]); idx.forEach(i => histDaily(i).forEach(([, v], d) => sum[d][1] += v)); return [{ name:'All portfolios', color:'#1a92d1', si:99, pts: histAgg(sum) }]; })()
     : shown.map(i => ({ name: HIST_SERIES[i].name, color: HIST_SERIES[i].color, si:i, pts: histAgg(histDaily(i)) }));
   const MAX_PTS = 26;
   raw.forEach(s => { const st = Math.max(1, Math.ceil(s.pts.length / MAX_PTS)); s.pts = s.pts.filter((_, k) => k % st === 0); });
@@ -473,7 +496,7 @@ function mountHistoryChart() {
   });
 }
 function historyLegend() {
-  if (histGroup) return `<div style="display:flex;justify-content:center"><span class="hist-leg" style="padding:4px 8px;font-weight:600;color:#111827"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#2563eb" stroke-width="2"/><circle cx="11" cy="5" r="3" fill="#2563eb"/></svg><span>All portfolios</span></span></div>`;
+  if (histGroup) return `<div style="display:flex;justify-content:center"><span class="hist-leg" style="padding:4px 8px;font-weight:600;color:#111827"><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#1a92d1" stroke-width="2"/><circle cx="11" cy="5" r="3" fill="#1a92d1"/></svg><span>All portfolios</span></span></div>`;
   const n = HIST_SERIES.length - histHidden.size, all = !histHidden.size;
   return `<div class="hist-leg-bar"><span>${all ? 'Showing all portfolios' : `Showing ${n} of ${HIST_SERIES.length} portfolios`}</span><button type="button" class="hist-leg-clear" data-hist-all="${all ? 'none' : 'all'}">${all ? 'Clear all' : 'Select all'}</button></div>
   <div class="hist-legend-grid">${HIST_SERIES.map((s, i) => { const on = !histHidden.has(i);
@@ -580,7 +603,7 @@ const MAP_PIN  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" st
 
 /* ── Vessels (region) ───────────────────────────────────────────────────── */
 const MRD_VTYPES = [
-  { k:'Container',          color:'#2563eb' },
+  { k:'Container',          color:'#1485c5' },
   { k:'Bulk Carrier',       color:'#1a92d1' },
   { k:'Tanker',             color:'#ea580c' },
   { k:'Gas Carrier',        color:'#d97706' },
@@ -696,8 +719,8 @@ function initMap() {
     [35.5,-122.0],[37.0,-123.0],[38.5,-124.0],[40.0,-124.8],[42.0,-124.5],
   ];
   const regionRisk      = 'High';
-  const regionRiskColor = {Low:'#16a34a',Medium:'#d97706',High:'#dc2626',Critical:'#991b1b'}[regionRisk] || '#6b7280';
-  const regionDotColor  = '#2563eb';
+  const regionRiskColor = {Low:'#15803d',Medium:'#b45309',High:'#b91c1c',Critical:'#991b1b'}[regionRisk] || '#6b7280';
+  const regionDotColor  = '#1a92d1';
   const regionExposure  = '$5.5B';
   const regionAssets    = 1247;
   const regionPopupHTML = `
@@ -707,23 +730,23 @@ function initMap() {
     </div>
       <div style="background:#fff;padding:16px">
         <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-          <span style="color:#6b7280;font-size:14px">Our Exposure:</span>
-          <span style="font-weight:700;color:#111827;font-size:14px">${regionExposure}</span>
+          <span style="color:#6b7280;font-size:13px">Our Exposure</span>
+          <span style="font-weight:600;color:#111827;font-size:13px">${regionExposure}</span>
         </div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-          <span style="color:#6b7280;font-size:14px">Assets:</span>
-          <span style="font-weight:700;color:#111827;font-size:14px">${regionAssets.toLocaleString()}</span>
+          <span style="color:#6b7280;font-size:13px">Assets</span>
+          <span style="font-weight:600;color:#111827;font-size:13px">${regionAssets.toLocaleString()}</span>
         </div>
         <div style="display:flex;justify-content:space-between">
-          <span style="color:#6b7280;font-size:14px">Risk Level:</span>
-          <span style="font-weight:700;font-size:14px;color:${regionRiskColor}">${regionRisk}</span>
+          <span style="color:#6b7280;font-size:13px">Risk Level</span>
+          <span style="font-weight:600;font-size:13px;color:${regionRiskColor}">${regionRisk}</span>
         </div>
       </div>
     </div>`;
   const GEO = (()=>{try{return JSON.parse(sessionStorage.getItem('selectedRegionGeo')||'null')}catch(e){return null}})();
   const oddPoly=(b,seed)=>{const s=b[0][0],w=b[0][1],n=b[1][0],e=b[1][1],cy=(s+n)/2,cx=(w+e)/2,ry=(n-s)/2,rx=(e-w)/2;let h=(seed||1)>>>0;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280;};return Array.from({length:11},(_,i)=>{const a=i/11*6.28318,j=0.55+rnd()*0.6;return [cy+Math.sin(a)*ry*j,cx+Math.cos(a)*rx*j];});};
-  (GEO ? L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#2563eb)', weight:2, fillColor:'var(--brand-600,#2563eb)', fillOpacity:0.18 })
-       : L.polygon(coastPoly, { color:'#2563eb', weight:2, fillColor:'#1a92d1', fillOpacity:0.18 }))
+  (GEO ? L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#1485c5)', weight:2, fillColor:'var(--brand-600,#1485c5)', fillOpacity:0.18 })
+       : L.polygon(coastPoly, { color:'#1485c5', weight:2, fillColor:'#1a92d1', fillOpacity:0.18 }))
     .addTo(rMap)
     .bindPopup(regionPopupHTML, { maxWidth:260, minWidth:250, closeButton:true, className:'region-popup' });
   if (GEO) rMap.fitBounds(GEO.bounds, { padding:[40,40] });
@@ -808,12 +831,12 @@ function initMap() {
     const sanctionBadge = p.sanctioned
       ? `<div style="background:#fef2f2;border-bottom:1px solid #fecaca;padding:8px 16px;display:flex;align-items:center;gap:8px;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-          <span style="font-size:12px;font-weight:700;color:#b91c1c;letter-spacing:.03em;">SANCTIONED PORT</span>
+          <span style="font-size:11px;font-weight:600;color:#b91c1c;letter-spacing:.06em;">SANCTIONED PORT</span>
         </div>`
       : '';
     const portPopupHTML = `
       <div>
-        <div class="ds-pop-hd" style="--pop-hd:${p.sanctioned?'#dc2626':'var(--brand-600,#2563eb)'}">
+        <div class="ds-pop-hd" style="--pop-hd:${p.sanctioned?'#dc2626':'var(--brand-600,#1485c5)'}">
       <div class="ds-pop-title">${p.name}</div>
       <div class="ds-pop-sub">${rwFlagCountry(p.country)}</div>
     </div>
@@ -893,7 +916,7 @@ function initMap() {
     document.querySelectorAll('#mrd-layers-menu [data-map-type]').forEach(b => {
       const on = b.dataset.mapType === type;
       const lbl = b.querySelector('[data-label]'); const chk = b.querySelector('[data-check]');
-      if (lbl) { lbl.style.color = on ? '#2563eb' : '#374151'; lbl.style.fontWeight = on ? '600' : '500'; }
+      if (lbl) { lbl.style.color = on ? '#0f6aa0' : '#374151'; lbl.style.fontWeight = on ? '600' : '500'; }
       if (chk) chk.style.opacity = on ? '1' : '0';
     });
   };
@@ -930,21 +953,18 @@ function Content() {
         </div>
         <div style="padding:12px 16px">
           ${leftTab === 'totals' ? `
-          <div style="display:flex;justify-content:flex-end;gap:16px;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px;padding-right:4px">
+          <div style="display:flex;justify-content:flex-end;gap:16px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;margin-bottom:4px;padding-right:4px">
             <span>Above Threshold</span><span>Total</span>
           </div>
           ${[['All Risk','$850M','$5.5B'],['Hull','$520M','$3.7B'],['Cargo','$230M','$1.2B'],['Liability','$100M','$550M']].map(([lbl,thr,tot]) => `
           <div class="tot-row">
-            <span style="flex:1;font-size:14px;color:#374151">${lbl}${lbl!=='All Risk'?':':''}</span>
-            <span style="color:#b45309;font-weight:600;font-size:14px;min-width:64px;text-align:right">${thr}</span>
-            <span style="color:#111827;font-weight:600;font-size:14px;min-width:56px;text-align:right">${tot}</span>
+            <span style="flex:1;font-size:13px;color:#6B7280">${lbl}</span>
+            <span style="color:#b45309;font-weight:600;font-size:13px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums">${thr}</span>
+            <span style="color:#111827;font-weight:600;font-size:13px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums">${tot}</span>
           </div>`).join('')}` : `
-          <div style="font-size:14px;color:#6b7280;padding:8px 0">
-            <div style="margin-bottom:8px"><span style="font-weight:600;color:#374151">Region:</span> ${regionName}</div>
-            <div style="margin-bottom:8px"><span style="font-weight:600;color:#374151">Type:</span> Marine</div>
-            <div style="margin-bottom:8px"><span style="font-weight:600;color:#374151">Portfolios:</span> 7</div>
-            <div style="margin-bottom:8px"><span style="font-weight:600;color:#374151">Active Vessels:</span> 5</div>
-            <div><span style="font-weight:600;color:#374151">Major Ports:</span> 5</div>
+          <div>
+            ${[['Region',regionName],['Type','Marine'],['Portfolios','7'],['Active vessels','5'],['Major ports','5']].map(([k,v]) => `
+            <div class="tot-row"><span style="flex:1;font-size:13px;color:#6B7280">${k}</span><span style="font-size:13px;color:#111827;text-align:right">${v}</span></div>`).join('')}
           </div>`}
         </div>
       </div>
@@ -952,7 +972,7 @@ function Content() {
       <!-- MIDDLE: Region Exposure by Portfolio -->
       <div style="flex:1.8;background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column">
         <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
-          <span style="font-size:14px;font-weight:700;color:#111827">Region Exposure by Portfolio</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">Region Exposure by Portfolio</span>
           <span style="display:flex;align-items:center;gap:4px;font-size:14px;color:#6b7280">${LINK_SVG} ${PORTFOLIOS.length}</span>
         </div>
         <div style="flex:1;overflow-y:auto" class="scroll-thin">
@@ -1138,14 +1158,14 @@ function Content() {
               ${[['satellite','Satellite'],['street','Street View'],['dark','Dark Mode'],['light','Light Mode']].map(([k,l])=>`
                 <button data-map-type="${k}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-size:14px;color:#374151;text-align:left">
                   <span data-label>${l}</span>
-                  <span data-check style="display:flex;color:#2563eb;opacity:0">${SC.I.check}</span>
+                  <span data-check style="display:flex;color:#1485c5;opacity:0">${SC.I.check}</span>
                 </button>`).join('')}
             </div>
           </div>
         </div>
         <!-- Legend -->
         <div style="position:absolute;bottom:16px;left:12px;z-index:400;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 12px;box-shadow:0 6px 12px -2px rgba(15,23,42,.12), 0 3px 6px -3px rgba(15,23,42,.10)">
-          <div style="font-size:14px;font-weight:700;color:#111827">Marine Region</div>
+          <div style="font-size:14px;font-weight:600;color:#111827">Marine Region</div>
           <div style="font-size:12px;color:#6b7280;margin-top:2px" id="mrd-legend-stats">5 Major Ports · 5 Active Vessels</div>
         </div>
       </div>` : mapTab === 'policies' ? `
@@ -1179,9 +1199,9 @@ function Content() {
               <tr>
                 <td style="color:#4b5563">${p.date}</td>
                 <td><span class="pol-link">${p.asset}</span></td>
-                <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">-</span>'}</td>
+                <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">—</span>'}</td>
                 <td style="font-weight:600;color:#111827">${p.exp}</td>
-                <td>${p.war === '-' ? '<span style="color:#6b7280">-</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
+                <td>${p.war === '-' ? '<span style="color:#6b7280">—</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
                 <td><span class="pol-link">${p.pf}</span></td>
               </tr>`).join('')}
             </tbody>
@@ -1305,9 +1325,9 @@ function wire() {
       <tr>
         <td style="color:#4b5563">${p.date}</td>
         <td><span class="pol-link">${p.asset}</span></td>
-        <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">-</span>'}</td>
+        <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">—</span>'}</td>
         <td style="font-weight:600;color:#111827">${p.exp}</td>
-        <td>${p.war === '-' ? '<span style="color:#6b7280">-</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
+        <td>${p.war === '-' ? '<span style="color:#6b7280">—</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
         <td><span class="pol-link">${p.pf}</span></td>
       </tr>`).join('');
   });
