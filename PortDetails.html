@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Port Details — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,14 +32,16 @@
   .card-title { font-family:'Exo','Inter',sans-serif; font-size:14px; line-height:20px; font-weight:600; color:#111827; margin:0; }   /* DS t-h4 / ds-card-title */
   /* Sub tabs */
   /* DS pill tabs with the sliding pill (same component as Airport Details, Notifications, Reports) */
-  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:3px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;max-width:100%}
-  .ds-tab{position:relative;font:inherit;font-size:13px;font-weight:600;line-height:18px;padding:3px 12px;background:transparent;border:0;border-radius:9999px;color:#4B5563;cursor:pointer;transition:color 140ms ease;white-space:nowrap}
+  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;max-width:100%}
+  .ds-tab{position:relative;font:inherit;font-size:13px;font-weight:600;line-height:18px;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
-  .ds-tab-pill{position:absolute;top:3px;left:0;height:calc(100% - 6px);width:0;background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1}
+  /* a header holding the 44px DS tab group keeps the shared 57px header height (so card dividers line up) */
+  .card-hdr:has(> .ds-tabs, > div > .ds-tabs){padding-top:6px;padding-bottom:6px}
   @media (prefers-reduced-motion:reduce){ .ds-tab-pill{transition:none} }
   /* DS caption, field label, select (ds-input ds-select) */
   .pd-caption { font-size:12px; line-height:16px; font-weight:400; color:#4B5563; }
@@ -161,7 +163,7 @@
     .exposure-inner > div:first-child { border-right: 0 !important; border-bottom: 1px solid #f3f4f6; flex-direction: row !important; flex-wrap: wrap; gap: 12px !important; }
     .exposure-inner > div:first-child > div { flex: 1 1 calc(50% - 6px); min-width: 120px; }
     .card-hdr { flex-wrap: wrap; gap: 8px; row-gap: 4px; }
-    .ds-tab { padding: 5px 10px; }
+    .ds-tab { padding: 8px 12px; }
     /* Prevent horizontal page overflow */
     html, body { overflow-x: hidden; }
   }
