@@ -48,23 +48,26 @@
   .pd-field-label { display:block; font-size:12px; line-height:16px; font-weight:600; color:#111827; margin-bottom:6px; }
   .pd-select { appearance:none; -webkit-appearance:none; height:32px; padding:0 28px 0 10px; font:inherit; font-size:13px; color:#111827; background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>") no-repeat right 10px center; border:1px solid #9CA3AF; border-radius:6px; cursor:pointer; transition:border-color 120ms, box-shadow 120ms; }
   .pd-select:hover { border-color:#6B7280; }
-  .pd-select:focus { outline:0; border-color:#4fb0e3; box-shadow:0 0 0 3px rgba(26,146,209,.25); }
+  .pd-select:focus { outline:0; border-color:#1485c5; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   /* DS metric value (brand-tint chip) */
-  .pd-metric { display:inline-block; background:var(--brand-050,#eff6ff); color:var(--brand-700,#0f6aa0); font-weight:600; font-size:14px; line-height:20px; padding:8px 20px; border-radius:8px; font-variant-numeric:tabular-nums; }
+  .pd-metric { display:inline-block; background:#DCEFFB; color:#0D5580; font-weight:600; font-size:14px; line-height:1; padding:6px 14px; border-radius:9999px; border:1px solid color-mix(in srgb,currentColor 20%,transparent); font-variant-numeric:tabular-nums; }
   .pd-iconbtn { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:6px; background:transparent; color:#6B7280; cursor:pointer; }
   .pd-iconbtn:hover { background:#f3f4f6; color:#111827; }
-  .pd-iconbtn:focus-visible { outline:2px solid #1485c5; outline-offset:1px; }
-  .t-mono { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12.5px; line-height:18px; }
+  .pd-iconbtn:focus-visible { outline:none; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .t-mono { font-family:inherit; font-size:13px; line-height:18px; font-variant-numeric:tabular-nums; }   /* DS: identifiers in Inter tabular figures */
   /* Tables */
   .dt { width:100%; border-collapse:collapse; }
   /* DS table: 11px / 600 uppercase headers on slate-50, 13px cells, 10/12 padding (16 at the card edges), brand-050 hover, numbers right-aligned in tabular figures */
   .dt, .risk-table, .trend-table, .pd-sum { font-size:13px; line-height:18px; }
   .dt th, .risk-table th, .trend-table th, .pd-sum th { font-size:11px; font-weight:600; line-height:16px; color:#6B7280; text-transform:uppercase; letter-spacing:.04em; padding:8px 12px; text-align:left; border-bottom:1px solid #E5E7EB; background:#F9FAFB; white-space:nowrap; }
-  .dt td, .risk-table td, .trend-table td, .pd-sum td { font-size:13px; line-height:18px; color:#374151; padding:10px 12px; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
+  .dt td, .risk-table td, .trend-table td, .pd-sum td { font-size:13px; line-height:18px; color:#374151; padding:12px; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
   :is(.dt,.risk-table,.trend-table,.pd-sum) :is(th,td):first-child { padding-left:16px; }
   :is(.dt,.risk-table,.trend-table,.pd-sum) :is(th,td):last-child { padding-right:16px; }
   :is(.dt,.risk-table,.pd-sum) tr:last-child td { border-bottom:0; }
-  :is(.dt,.risk-table,.pd-sum) tbody tr:hover td { background:#eff6ff; }
+  :is(.dt,.risk-table,.pd-sum) tbody tr:hover td { background:#EFF8FD; }
+  .trend-table tbody tr.expandable { cursor:pointer; }
+  .trend-table tbody tr.expandable:hover td { background:#EFF8FD; }   /* DS row hover on the expandable rows (not the chart row) */
+  html[data-theme="dark"] .trend-table tbody tr.expandable:hover td { background:#15233c; }
   :is(.dt,.risk-table,.trend-table,.pd-sum) .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   :is(.dt,.risk-table,.pd-sum) .strong { font-weight:600; color:#111827; }
   .pd-sum { width:100%; border-collapse:collapse; }
@@ -88,7 +91,7 @@
   .trend-table td { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .trend-table td:first-child { text-align:left; width:150px; }
   .trend-table tr.expandable td:first-child { cursor:pointer; }
-  .trend-table tr.expandable td.trend-label-cell { padding:10px 12px 10px 16px; }
+  .trend-table tr.expandable td.trend-label-cell { padding:12px 12px 12px 16px; }
   .trend-table tr.expandable:hover .trend-label { color:var(--brand-700,#0f6aa0); }
   .trend-table tr.expandable.open .trend-label { color:var(--brand-700,#0f6aa0); }
   .trend-table tr.expandable .tr-chev { color:#6b7280; margin-top:1px; }
@@ -123,7 +126,7 @@
   .map-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e5e7eb; border-radius:8px; color:#374151; box-shadow:0 1px 2px rgba(15,23,42,.05); cursor:pointer; transition:background 120ms; }
   .map-btn svg { width:16px; height:16px; }
   .map-btn:hover { background:#f3f4f6; }
-  .map-btn.is-on { background:#eff6ff; border-color:#b8ddf5; color:#1485c5; }
+  .map-btn.is-on { background:#EFF8FD; border-color:#B8DDF5; color:#0F6AA0; }
   .map-btn:focus-visible { outline:2px solid #1485c5; outline-offset:2px; }
   .pd-mt-opt:focus-visible { outline:0; box-shadow:inset 0 0 0 2px #1a92d1; }
   #pd-map-card.is-fullscreen { min-height:0 !important; }
@@ -171,11 +174,11 @@
   /* Donut slice separators take the card surface colour in dark mode */
   html[data-theme="dark"] .donut-seg { stroke:#161f2e; }
   /* Vessels & Cargo: totals strip, table (phones: cards) */
-  .pcc-strip { display:flex; margin:12px 12px 8px; background:var(--brand-050,#eff6ff); border:1px solid var(--brand-100,#dbeafe); border-radius:8px; overflow:hidden; }
+  .pcc-strip { display:flex; margin:12px 12px 8px; background:#EFF8FD; border:1px solid #DCEFFB; border-radius:8px; overflow:hidden; }
   .pcc-metric { flex:1; min-width:0; padding:12px 8px; text-align:center; }
-  .pcc-metric + .pcc-metric { border-left:1px solid var(--brand-100,#dbeafe); }
-  .pcc-metric-l { font-size:12px; line-height:16px; font-weight:400; color:#4B5563; margin-bottom:4px; }
-  .pcc-metric-v { font-size:24px; font-weight:600; color:var(--brand-700,#0f6aa0); line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .pcc-metric + .pcc-metric { border-left:1px solid #DCEFFB; }
+  .pcc-metric-l { font-size:11px; line-height:16px; font-weight:500; color:#6B7280; letter-spacing:.02em; margin-bottom:4px; }
+  .pcc-metric-v { font-size:24px; font-weight:700; color:var(--brand-700,#0f6aa0); line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
   .pcc-vcards { display:none; }
   .pcc-vtbl th { white-space:normal; line-height:1.25; vertical-align:bottom; }
   .pcc-vcard { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; }
@@ -196,14 +199,14 @@
   html[data-theme="dark"] .pd-caption { color:#93a0b4; }
   html[data-theme="dark"] .pd-field-label { color:#e7ecf4; }
   html[data-theme="dark"] .pd-select { background-color:#0f1724; color:#e7ecf4; border-color:#3a4a63; }
-  html[data-theme="dark"] .pd-metric { background:#15233c; color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .pd-metric { background:#15233c; color:var(--brand-300,#84c5ec); }
   html[data-theme="dark"] .pd-iconbtn:hover { background:#1f2937; color:#e7ecf4; }
   html[data-theme="dark"] :is(.dt,.risk-table,.pd-sum) tbody tr:hover td { background:#15233c; }
   html[data-theme="dark"] :is(.dt,.risk-table,.pd-sum) .strong, html[data-theme="dark"] .pd-sum :is(th,td).is-cur { color:#e7ecf4; }
   html[data-theme="dark"] .pcc-strip { background:#15233c; border-color:#2a374d; }
   html[data-theme="dark"] .pcc-metric + .pcc-metric { border-color:#2a374d; }
   html[data-theme="dark"] .pcc-metric-l { color:#93a0b4; }
-  html[data-theme="dark"] .pcc-metric-v { color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .pcc-metric-v { color:var(--brand-300,#84c5ec); }
   html[data-theme="dark"] .pcc-vcard { background:#161f2e; border-color:#2a374d; }
   html[data-theme="dark"] .pcc-vkv .pcc-wide { border-color:#1f2a3d; }
   html[data-theme="dark"] .pcc-vkv dd { color:#c0c9d8; }
@@ -215,7 +218,7 @@
   .pd-foot-btn:hover { background:#f3f4f6; color:var(--brand-800,#0d5580); }
   .pd-foot-btn:focus-visible { outline:2px solid #1485c5; outline-offset:1px; }
   html[data-theme="dark"] .ds-card-foot { background:#121a27; border-color:#212d40; }
-  html[data-theme="dark"] .pd-foot-btn { color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .pd-foot-btn { color:var(--brand-300,#84c5ec); }
   html[data-theme="dark"] .pd-foot-btn:hover { background:#1f2937; }
 </style>
 </head>
@@ -240,7 +243,7 @@ const SC = window.sharedChrome;
 /* Read brand color at render time so JS-driven colors (SVG fills, Leaflet styles) follow the theme. */
 function brand(shade) {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--brand-' + shade).trim();
-  return v || ({600:'#2563eb',500:'#1a92d1',700:'#1d4ed8',100:'#dbeafe',50:'#eff6ff'}[shade] || '#2563eb');
+  return v || ({600:'#1485c5',500:'#1a92d1',700:'#0f6aa0',100:'#dceffb',50:'#eff8fd'}[shade] || '#1485c5');
 }
 
 /* ---- Load port ---- */
@@ -287,21 +290,21 @@ const VESSELS = [
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 const TREND_ROWS = [
-  { label:'Dry Bulk', unit:'MT',   color:'#2563eb', data:[245000,238000,251000,247000,255000,262000,258000,263000,257000,260000,254000,248000], prev:[220000,215000,228000,224000,232000,238000,235000,240000,234000,237000,231000,225000] },
-  { label:'Liquid Bulk', unit:'MT',color:'#2563eb', data:[185000,192000,188000,195000,201000,198000,205000,210000,207000,203000,196000,189000], prev:null },
-  { label:'Roll on Roll off', unit:'Cars', color:'#2563eb', data:[42500,45200,43800,46100,48300,50100,49200,51400,50800,49500,47200,44800], prev:null },
-  { label:'Containers', unit:'TEU',color:'#2563eb', data:[325000,318000,334000,342000,351000,358000,365000,372000,368000,361000,349000,337000], prev:null },
-  { label:'Reefers', unit:'TEU',   color:'#2563eb', data:[28500,29200,30100,31800,33200,34500,35800,36400,35100,33900,31700,29800], prev:null },
-  { label:'Cargo Ships', unit:'No.',color:'#2563eb',data:[156,148,162,171,179,185,188,192,186,178,169,160], prev:null },
+  { label:'Dry Bulk', unit:'MT',   color:'#1a92d1', data:[245000,238000,251000,247000,255000,262000,258000,263000,257000,260000,254000,248000], prev:[220000,215000,228000,224000,232000,238000,235000,240000,234000,237000,231000,225000] },
+  { label:'Liquid Bulk', unit:'MT',color:'#1a92d1', data:[185000,192000,188000,195000,201000,198000,205000,210000,207000,203000,196000,189000], prev:null },
+  { label:'Roll on Roll off', unit:'Cars', color:'#1a92d1', data:[42500,45200,43800,46100,48300,50100,49200,51400,50800,49500,47200,44800], prev:null },
+  { label:'Containers', unit:'TEU',color:'#1a92d1', data:[325000,318000,334000,342000,351000,358000,365000,372000,368000,361000,349000,337000], prev:null },
+  { label:'Reefers', unit:'TEU',   color:'#1a92d1', data:[28500,29200,30100,31800,33200,34500,35800,36400,35100,33900,31700,29800], prev:null },
+  { label:'Cargo Ships', unit:'No.',color:'#1a92d1',data:[156,148,162,171,179,185,188,192,186,178,169,160], prev:null },
 ];
 
 const RISK_ZONES = [
-  { zone:'Maersk Terminal',       assetType:'containers', color:'#2563eb', count:'23.7K', unit:'$30.0K', total:'$709.6M' },
-  { zone:'Fenix Terminal',        assetType:'containers', color:'#2563eb', count:'20.5K', unit:'$30.0K', total:'$613.7M' },
-  { zone:'Everport High Stacks',  assetType:'containers', color:'#2563eb', count:'3.2K',  unit:'$30.0K', total:'$94.6M'  },
+  { zone:'Maersk Terminal',       assetType:'containers', color:'#1485c5', count:'23.7K', unit:'$30.0K', total:'$709.6M' },
+  { zone:'Fenix Terminal',        assetType:'containers', color:'#1485c5', count:'20.5K', unit:'$30.0K', total:'$613.7M' },
+  { zone:'Everport High Stacks',  assetType:'containers', color:'#1485c5', count:'3.2K',  unit:'$30.0K', total:'$94.6M'  },
   { zone:'Everport Terminal',     assetType:'containers', color:'#dc2626', count:'8.0K',  unit:'$30.0K', total:'$240.9M' },
   { zone:'Yusen Terminal',        assetType:'containers', color:'#16a34a', count:'11.4K', unit:'$30.0K', total:'$340.9M' },
-  { zone:'Trapac Pier A Terminal',assetType:'containers', color:'#2563eb', count:'6.8K',  unit:'$30.0K', total:'$202.9M' },
+  { zone:'Trapac Pier A Terminal',assetType:'containers', color:'#1485c5', count:'6.8K',  unit:'$30.0K', total:'$202.9M' },
   { zone:'WWL Cars Terminal',     assetType:'cars',       color:'#dc2626', count:'4.8K',  unit:'$30.0K', total:'$143.0M' },
   { zone:'Trapac Terminal',       assetType:'containers', color:'#111827', count:'1.7K',  unit:'$30.0K', total:'$52.3M'  },
   { zone:'West Basin Terminal',   assetType:'containers', color:'#111827', count:'4.5K',  unit:'$30.0K', total:'$136.1M' },
@@ -334,7 +337,7 @@ const BERTH_PURPOSE = [
 
 /* ---- Bar chart SVG (grouped: 2023 / 2024 / Current Year) ---- */
 const TREND_SERIES = [
-  { key:'y2023', label:'2023',         color:'#2563eb' },
+  { key:'y2023', label:'2023',         color:'#0d5580' },
   { key:'y2024', label:'2024',         color:'#1a92d1' },
   { key:'cur',   label:'Current Year', color:'#16a34a' },
 ];
