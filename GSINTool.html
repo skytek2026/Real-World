@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GSIN Tool — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
   .gs-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer}
   .gs-btn:hover{background:#f3f4f6}
   .gs-btn[hidden],.gs-group[hidden]{display:none}
-  .gs-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-btn[aria-pressed="true"]{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
   .gs-btn svg{width:16px;height:16px}
   .gs-group{display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05);background:#fff}
@@ -51,11 +51,11 @@
   .gs-tab{flex:1;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:0;border-radius:9999px;background:transparent;color:#4b5563;cursor:pointer}
   .gs-tab:hover{color:#111827}
   .gs-tab[aria-selected="true"]{background:#1a92d1;color:#fff}
-  .gs-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-tab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-search{position:relative;margin:12px 16px 8px}
   .gs-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#6b7280;pointer-events:none}
   .gs-search input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;font-size:13px;color:#111827;background:#fff}
-  .gs-search input:focus{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .gs-search input:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px}
   .gs-item{display:flex;align-items:center;gap:8px;width:100%;padding:10px 8px;border:0;border-bottom:1px solid #f3f4f6;background:none;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
   .gs-item:hover{background:#f9fafb}
@@ -69,7 +69,7 @@
   .gs-pfoot{padding:12px 16px;border-top:1px solid #e5e7eb;display:flex;justify-content:center}
   .gs-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:#1a92d1;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .gs-cta:hover{background:#1485c5}
-  .gs-cta:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-cta:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-cta svg{width:16px;height:16px}
 
   /* Draw hint, coordinates */
@@ -112,7 +112,7 @@
   .gs-dl svg{width:16px;height:16px}
   .gs-ghost-danger{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
   .gs-ghost-danger:hover{background:#fef2f2}
-  .gs-ghost-danger:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(220,38,38,.3)}
+  .gs-ghost-danger:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-ghost-danger svg{width:16px;height:16px}
   .gs-sw{width:12px;height:12px;border:2px solid;border-radius:2px;margin-left:6px;flex-shrink:0}
   .gs-sw + .gs-sw{margin-left:2px}
@@ -138,11 +138,11 @@
   .gs-fwrap{position:relative}
   .gs-fbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer;white-space:nowrap}
   .gs-fbtn:hover{background:#f9fafb}
-  .gs-fbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .gs-fbtn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-fbtn svg{width:14px;height:14px}
   .gs-fbtn.is-on{border-color:#1a92d1;background:#eff8fd;color:#0f6aa0}
   .gs-fbtn[disabled]{opacity:.5;cursor:default}
-  .gs-fcount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:#1a92d1;color:#fff;font-size:11px;font-weight:700}
+  .gs-fcount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:#0f6aa0;color:#fff;font-size:11px;font-weight:600}
   .gs-fpop{position:absolute;top:calc(100% + 6px);left:0;z-index:700;min-width:220px;max-height:300px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:6px}
   .gs-fpop[hidden]{display:none}
   .gs-twrap{overflow-x:auto}
@@ -182,7 +182,7 @@
   .gs-possw svg{width:16px;height:16px}
   .gs-interp{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#0f2f4f;background:rgba(255,255,255,.7);border-radius:50%}
   .gs-interp svg{width:20px;height:20px}
-  .gs-interp.is-on{background:#fff;box-shadow:0 0 0 3px rgba(26,146,209,.5)}
+  .gs-interp.is-on{background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #1a92d1}
   html[data-theme="dark"] .gs-cloud{color:#9ca3af}
   html[data-theme="dark"] .gs-prod.is-on{background:#15233c}
   /* Vessel product view */
@@ -210,7 +210,7 @@
   .gs-field > label,.gs-field > legend{font-size:13px;font-weight:600;color:#111827;padding:0;margin-bottom:2px}
   .gs-req{color:#B91C1C}
   .gs-input{width:100%;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;font-size:13px;color:#111827;background:#fff}
-  .gs-input:focus{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .gs-input:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .gs-input[aria-invalid="true"]{border-color:#DC2626}
   .gs-dates{display:flex;align-items:center;gap:8px;color:#4b5563}
   .gs-dates .gs-input{flex:1;min-width:0;font-variant-numeric:tabular-nums}
@@ -286,6 +286,35 @@
   html[data-theme="dark"] .gs-tabs{background:#0b1220;border-color:#2a374d}
   html[data-theme="dark"] .gs-search input{background:#0b1220;color:#e7ecf4}
   html[data-theme="dark"] .gs-coords{background:rgba(22,31,46,.85);color:#e7ecf4}
+</style>
+<style>
+/* ── GSIN Tool → Skytek DS conformance (last sheet) ── */
+/* Buttons & controls: radius-md 6px, 13px/600 */
+.gs-cta,.gs-ghost,.gs-ghost-danger,.gs-fbtn,.gs-input,.gs-search input,.gs-per select{border-radius:6px !important}
+.gs-fbtn{border-color:#E5E7EB !important;color:#1F2937 !important;font-weight:600 !important}
+.gs-fbtn:hover{border-color:#D1D5DB !important}
+.gs-fbtn.is-on{border-color:#1a92d1 !important;color:#0f6aa0 !important}
+/* Form field labels (DS ds-field-label) */
+.gs-field > label,.gs-field > legend{font-size:12px !important}
+/* Dividers */
+.gs-item,.gs-pop-row{border-bottom-color:#ECEEF2 !important}
+/* Results card */
+.gs-results{border-color:#ECEEF2 !important;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06) !important}
+/* DS Table: 11px uppercase muted header, 13px body, no zebra, brand-050 hover */
+.gs-table th{background:#F9FAFB !important;color:#6B7280 !important;font-size:11px !important;font-weight:600 !important;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #E5E7EB !important}
+.gs-sort{padding:8px 12px !important;letter-spacing:inherit;text-transform:uppercase !important;font-size:11px !important}
+.gs-table th:last-child{padding:8px 12px !important}
+.gs-sort:hover{color:#111827 !important}
+.gs-table td{padding:12px !important;font-size:13px;border-bottom:1px solid #ECEEF2 !important}
+.gs-table tbody tr:nth-child(even){background:transparent !important}
+.gs-table tbody tr:hover > td{background:#EFF8FD !important}
+html[data-theme="dark"] .gs-table tbody tr:hover > td{background:#15233c !important}
+/* DS Pagination footer */
+.gs-tfoot{background:#F9FAFB;border-top:1px solid #ECEEF2 !important;color:#6B7280 !important;border-radius:0 0 12px 12px}
+html[data-theme="dark"] .gs-tfoot{background:#111a2b}
+.gs-pager{color:#6B7280}
+.gs-pager .gs-btn{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:6px}
+.gs-pager .gs-btn:hover:not([disabled]){background:#F3F4F6 !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -1279,12 +1308,12 @@ function TableHTML() {
   const view = rows.slice((state.res.page - 1) * state.res.per, state.res.page * state.res.per);
   const th = c => { const on = state.res.sort.k === c.k;
     return `<th scope="col" aria-sort="${on ? (state.res.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="gs-sort" data-sort="${c.k}">${c.label}<span class="gs-sort-ico${on ? ' is-on' : ''}" aria-hidden="true">${on ? (state.res.sort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`; };
-  const dash = '<span class="gs-muted">–</span>';
+  const dash = '<span class="gs-muted">—</span>';
   return `<table class="gs-table">
     <thead><tr>${COLS.map(th).join('')}<th scope="col">Locate</th></tr></thead>
     <tbody>${view.length ? view.map(d => { const t = DET[d.status];
       return `<tr data-row="${d.i}" class="${state.res.flash === d.i ? 'is-flash' : ''}${d.target ? ' is-target' : ''}">
-        <td data-label="Name">${d.name ? `<a class="gs-link" href="VesselDetails.html">${esc(d.name)}</a>` : `<span class="gs-muted" aria-hidden="true">–</span><span class="sr-only">${esc(displayName(d))}</span>`}</td>
+        <td data-label="Name">${d.name ? `<a class="gs-link" href="VesselDetails.html">${esc(d.name)}</a>` : `<span class="gs-muted" aria-hidden="true">—</span><span class="sr-only">${esc(displayName(d))}</span>`}</td>
         <td data-label="Matching Status"><span class="gs-status"><span class="gs-ring" style="border-color:${t.color}" aria-hidden="true"></span>${t.label}</span></td>
         <td data-label="Matching Confidence" class="gs-num">${d.conf == null ? dash : d.conf + '%'}</td>
         <td data-label="IMO" class="gs-num">${d.imo || dash}</td>
@@ -1304,8 +1333,8 @@ function TableHTML() {
 function FootHTML() {
   const total = filteredRows().length, pages = Math.max(1, Math.ceil(total / state.res.per)), p = state.res.page;
   const from = total ? (p - 1) * state.res.per + 1 : 0, to = Math.min(total, p * state.res.per);
-  return `<span class="gs-count" role="status">${total} result${total === 1 ? '' : 's'} (${from}–${to} shown)</span>
-    <label class="gs-per">Items per page <select id="gs-per">${[10, 25, 50, 100].map(n => `<option ${n === state.res.per ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  return `<span class="gs-count" role="status">Showing ${from}–${to} of ${total} result${total === 1 ? '' : 's'}</span>
+    <label class="gs-per">Rows per page <select id="gs-per">${[10, 25, 50, 100].map(n => `<option ${n === state.res.per ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <span class="gs-pager"><span>Page ${p} of ${pages}</span>
       <button type="button" class="gs-btn" id="gs-prev" aria-label="Previous page" ${p <= 1 ? 'disabled' : ''}>${icon('ChevronRight', 'gs-flip')}</button>
       <button type="button" class="gs-btn" id="gs-next" aria-label="Next page" ${p >= pages ? 'disabled' : ''}>${icon('ChevronRight')}</button></span>`;
