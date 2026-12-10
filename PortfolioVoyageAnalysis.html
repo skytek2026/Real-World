@@ -15,7 +15,7 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
     theme: { extend: {
       fontFamily: { sans:['Inter','ui-sans-serif','system-ui','sans-serif'], display:['Exo','Inter','sans-serif'] },
       colors: {
-        brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+        brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
         ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
       },
       boxShadow: {
@@ -32,9 +32,10 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .va-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #eceef2}
   .va-card-title{font:600 14px/20px 'Exo','Inter',sans-serif;color:#111827;margin:0}
   .va-table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px}
-  .va-table th{font:600 11px/14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;text-align:left;padding:8px 12px;border-bottom:1px solid #e5e7eb;background:#f9fafb;white-space:nowrap}
+  .va-table th{font:600 11px/14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;text-align:left;padding:8px 12px;border-bottom:1px solid #e5e7eb;background:#f9fafb;white-space:nowrap}
   .va-table td{padding:8px 12px;border-bottom:1px solid #eceef2;color:#111827}
-  .va-table tbody tr:hover{background:#eff8fd}
+  .va-table tbody tr:hover > td{background:#EFF8FD}
+  html[data-theme="dark"] .va-table tbody tr:hover > td{background:#15233c}
   .va-table .num{text-align:right;font-variant-numeric:tabular-nums}
   .va-table th.num{text-align:right}
   .va-table td.muted{color:#6b7280}   /* text-muted */
@@ -54,10 +55,12 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .ds-tabs .ds-tab input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
   label.ds-tab{display:inline-flex;align-items:center;position:relative}
   label.ds-tab:has(input:checked){background:#1a92d1;color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  /* the shared unselected-tab colour (chrome.js, :root-scoped) was winning over the checked radio tab: white text restored */
+  :root label.ds-tab:has(input:checked),:root label.ds-tab:has(input:checked):hover{color:#fff !important}
   label.ds-tab:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .va-search{height:32px;width:240px;max-width:100%;padding:0 10px 0 30px;border:1px solid #9CA3AF;border-radius:6px;font-size:13px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center}
   .va-search:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
-  .va-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;color:#1f2937;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+  .va-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;color:#1f2937;font:600 13px/1 Inter,sans-serif;cursor:pointer}
   .va-btn:hover{background:#f9fafb;border-color:#d1d5db}
   .va-legend-note{font-size:12px;color:#6b7280}
   /* DS Tabs: 34px, 13px/600, padding 8px 20px, selected brand-500 pill */
@@ -68,6 +71,12 @@ const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#
   .ds-tab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .va-table td.nowrap{white-space:nowrap}
   @media (max-width: 1023px){ .va-grid-3{grid-template-columns:1fr !important} .va-stats{grid-template-columns:1fr !important} }
+</style>
+<style>
+/* ── Portfolio Voyage Analysis → Skytek DS (last sheet) ── */
+/* small summary tables in cards: DS compact density; the wide data tables: DS default */
+.va-table td{font-size:12.5px;padding:8px 12px}
+.va-table[style*="min-width"] td{font-size:13px;padding:12px}
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900" data-density="compact">
@@ -215,7 +224,7 @@ function donut(el, year) {
   Highcharts.chart(el, {
     chart:{ type:'pie', spacing:[4,4,4,4], events:{ render(){                /* centre value: 24px Exo bold, drawn at the ring's measured centre */
       const [cx, cy] = this.series[0].center;
-      if (!this.centreLabel) this.centreLabel = this.renderer.text(String(year), 0, 0).attr({ align:'center', zIndex:5 }).css({ fontFamily:'Exo, Inter, sans-serif', fontSize:'24px', fontWeight:'700', color:TOK['text-primary'] }).add();
+      if (!this.centreLabel) this.centreLabel = this.renderer.text(String(year), 0, 0).attr({ align:'center', zIndex:5 }).css({ fontFamily:'Exo, Inter, sans-serif', fontSize:'24px', fontWeight:'600', color:TOK['text-primary'] }).add();
       this.centreLabel.attr({ x:this.plotLeft + cx, y:this.plotTop + cy + 8 });
     } } },
     title:{ text:null },
