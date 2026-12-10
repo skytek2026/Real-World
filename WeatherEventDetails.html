@@ -7,7 +7,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 const tc = c => ({'#06b6d4':'#0e7490','#eab308':'#a16207','#ea580c':'#c2410c','#ec4899':'#be185d','#db2777':'#be185d','#16a34a':'#15803d','#dc2626':'#b91c1c','#d97706':'#b45309','#f97316':'#c2410c','#43a8df':'#0f6aa0','#1a92d1':'#0f6aa0','#84c5ec':'#0f6aa0','#9ca3af':'#6b7280'}[String(c).toLowerCase()] || c);   // text-safe version of a category colour (markers keep the original)
-tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -31,7 +31,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
   /* Map button */
@@ -55,7 +55,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .vessel-popup .leaflet-popup-content{margin:0;width:300px !important;font-family:'Inter',system-ui,sans-serif}
   .vessel-popup .leaflet-popup-tip{background:#fff}
   .vp{background:#fff;color:#111827}
-  .vp-header{background:var(--brand-600,#2563eb);color:#fff;padding:12px 16px 12px}
+  .vp-header{background:var(--brand-600,#1485c5);color:#fff;padding:12px 16px 12px}
   .vp-header-main{min-width:0}
   .vp-title{font-family:'Exo','Inter',sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;display:flex;align-items:center}
   .vp-subtitle{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
@@ -66,7 +66,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .vp-v{font-size:14px;color:#111827;margin-top:1px;font-weight:600}
   .vp-strong{font-weight:700;color:#111827}
   .vp-cta{display:block;width:calc(100% - 28px);margin:4px 12px 12px;background:transparent;color:var(--brand-700,#0f6aa0)!important;border:1px solid transparent;border-radius:var(--radius-md,8px);padding:0 12px;height:32px;line-height:32px;font-weight:500;font-size:14px;cursor:pointer;text-align:center;transition:background .15s;text-decoration:none}
-  .vp-cta:hover{background:var(--brand-50,#eff6ff)}
+  .vp-cta:hover{background:var(--brand-50,#eff8fd)}
   .vessel-popup .leaflet-popup-close-button{color:#fff !important;top:8px !important;right:10px !important;font-size:24px !important;font-weight:400 !important;width:24px !important;height:24px !important;line-height:22px !important;padding:0 !important;border-radius:8px;opacity:.9}
   .vessel-popup .leaflet-popup-close-button:hover{color:#fff !important;background:rgba(255,255,255,.18);opacity:1}
   /* Property markers — match Property Dashboard */
@@ -83,7 +83,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .prop-popup .leaflet-popup-close-button{color:#fff !important;top:8px !important;right:10px !important;font-size:24px !important;font-weight:300 !important;width:24px !important;height:24px !important;opacity:.85}
   .prop-popup .leaflet-popup-close-button:hover{background:rgba(255,255,255,.2) !important;color:#fff !important;opacity:1}
   .pp{background:#fff;color:#111827}
-  .pp-header{background:var(--brand-600,#2563eb);color:#fff;padding:12px 16px 12px;display:flex;align-items:flex-start;justify-content:space-between}
+  .pp-header{background:var(--brand-600,#1485c5);color:#fff;padding:12px 16px 12px;display:flex;align-items:flex-start;justify-content:space-between}
   .pp-title{font-size:14px;font-weight:700;line-height:1.2}
   .pp-cat{font-size:12px;font-weight:500;opacity:.75;margin-left:4px}
   .pp-body{padding:4px 0}
@@ -92,7 +92,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .pp-k{color:#6b7280;font-weight:500}
   .pp-v{font-weight:600;color:#111827;text-align:right}
   .pp-cta{display:block;width:calc(100% - 28px);margin:4px 12px 12px;background:transparent;color:var(--brand-700,#0f6aa0)!important;border:1px solid transparent;border-radius:var(--radius-md,8px);padding:0 12px;height:32px;line-height:32px;font-weight:500;font-size:14px;cursor:pointer;text-align:center;transition:background .15s;text-decoration:none}
-  .pp-cta:hover{background:var(--brand-50,#eff6ff)}
+  .pp-cta:hover{background:var(--brand-50,#eff8fd)}
   /* Vessel filter menu */
   .evt-vf-btn{height:24px;padding:0 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-family:inherit;font-size:12px;font-weight:600;color:#374151;cursor:pointer}
   .evt-vf-btn:hover{background:#f3f4f6}
@@ -138,17 +138,17 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   /* Portfolio table */
   .pf-tbl{width:100%;border-collapse:collapse;font-size:12px}
   /* DS metric strip — matches Skytek DS .ds-metric-* */
-  .ds-metric-strip{display:flex;background:var(--brand-050,#eff6ff);border:1px solid var(--brand-100,#dbeafe);border-radius:var(--radius-lg,12px);overflow:hidden}
-  .ds-metric{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--brand-100,#dbeafe)}
+  .ds-metric-strip{display:flex;background:#EFF8FD;border:1px solid #DCEFFB;border-radius:var(--radius-lg,12px);overflow:hidden}
+  .ds-metric{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--brand-100,#dceffb)}
   .ds-metric:last-child{border-right:0}
-  .ds-metric-label{font-size:12px;font-weight:500;color:var(--text-muted,#6B7280);letter-spacing:.02em;white-space:nowrap}
-  .ds-metric-value{font-size:24px;font-weight:700;line-height:1;color:var(--brand-700,#0f6aa0);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ds-metric-label{font-size:11px;font-weight:500;color:var(--text-muted,#6B7280);letter-spacing:.02em;white-space:nowrap}
+  .ds-metric-value{font-size:24px;font-weight:700;line-height:1;color:var(--text-primary,#111827);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .ds-metric-value--neutral{color:var(--text-primary,#111827)}
   .pf-tbl th{padding:8px 12px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap;position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
   .pf-tbl th:hover{color:var(--text-primary,#111827)}
   .pf-tbl td{padding:8px 12px;border-bottom:1px solid #f3f4f6;color:#374151;vertical-align:middle}
   .pf-tbl tbody tr:last-child td{border-bottom:0}
-  .pf-tbl tbody tr:hover td{background:var(--brand-050,#eff6ff)}
+  .pf-tbl tbody tr:hover td{background:var(--brand-050,#eff8fd)}
   .pf-tbl th.ds-th--sortable, .az-tbl th.ds-th--sortable{padding:0}
   .ds-th-sort{width:100%;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#6B7280);padding:8px 12px;background:transparent;border:0;cursor:pointer;text-align:left;transition:color .12s ease,background .12s ease}
   .ds-th-sort.num{justify-content:flex-end}
@@ -164,7 +164,7 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .az-tbl th:hover{color:var(--text-primary,#111827)}
   .az-tbl td{padding:12px 12px;border-bottom:1px solid #f3f4f6;color:#374151;vertical-align:middle;white-space:nowrap}
   .az-tbl tbody tr:last-child td{border-bottom:0}
-  .az-tbl tbody tr:hover td{background:var(--brand-050,#eff6ff)}
+  .az-tbl tbody tr:hover td{background:var(--brand-050,#eff8fd)}
   .type-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600;white-space:nowrap}
   /* Top row: 2-up on desktop, stacked on small screens */
   .evt-top-row{display:grid;grid-template-columns:1fr 440px;gap:12px;height:640px;min-height:640px;flex-shrink:0}
@@ -212,9 +212,24 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#
   .leaflet-marker-icon:hover .marker-icon::after, .leaflet-marker-icon.is-selected .marker-icon::after { opacity:1; }
   .leaflet-marker-icon.is-selected { z-index:1000 !important; }
   @media (prefers-reduced-motion: reduce) { .plane-marker::after, .airport-icon::after, .marker-icon::after { transition:none; } }
-  body .storm-legend .sl-r{color:#d1d5db}   /* legend sits on a dark panel here */
-  body .storm-legend .sl-h{color:#9ca3af}   /* 6.99:1 on the dark panel */
   body .ds-metric-label{color:#4B5563}   /* metric labels sit on a brand tint here */
+</style>
+<style>
+/* ── Weather Event Details → Skytek DS (last sheet; beats late Tailwind) ── */
+.ds-tab{font-size:13px !important}
+.ds-th-sort{font-size:11px !important}
+.pf-tbl th,.az-tbl th{font-size:11px !important}
+/* Portfolio Summary: DS compact density; Assets in Zone: DS default */
+.pf-tbl td{font-size:12.5px !important;padding:8px 12px !important;border-bottom-color:#ECEEF2 !important}
+.az-tbl td{position:relative;font-size:13px !important;padding:12px !important;border-bottom-color:#ECEEF2 !important;color:#111827}
+.pf-tbl tbody tr:hover td,.az-tbl tbody tr:hover td{background:#EFF8FD !important}
+html[data-theme="dark"] .pf-tbl tbody tr:hover td,html[data-theme="dark"] .az-tbl tbody tr:hover td{background:#15233c !important}
+/* DS Badge · neutral (vessel type) */
+.type-badge{padding:4px 8px !important;font-size:11px !important;font-weight:600 !important;line-height:1;background:#F3F4F6;color:#374151;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.evt-map-type-opt{font-size:13px !important}
+/* phones: date + status drop under the view tabs instead of wrapping */
+@media(max-width:520px){ .evt-map-card > div:first-child{flex-wrap:wrap} .evt-status{margin-left:0 !important;width:100%;justify-content:space-between} }
+.vp-title,.vessel-tip .vtip-name,.asset-tip .atip-name{font-weight:600 !important}
 </style>
 </head>
 <body class="bg-gray-100">
@@ -329,10 +344,10 @@ const PF_TYPE_CFG = {
 
 /* ── Assets in zone ─────────────────────────────────────────────────── */
 const ASSETS = [
-  { name:'AP WUHU',         portfolio:'Ships size > 15',                imo:'9556446', cc:'mh', country:'Marshall Islands', type:'Car Carrier',  typeColor:'#9333ea', typeBg:'#eff6ff', ref:'N/A',         inception:'N/A',        expiry:'N/A',        owner:'Nautical AI World LLC',   exposure:'$500k',  market:'$53.6M',  updated:'2025-02-04' },
+  { name:'AP WUHU',         portfolio:'Ships size > 15',                imo:'9556446', cc:'mh', country:'Marshall Islands', type:'Car Carrier',  typeColor:'#9333ea', typeBg:'#F3F4F6', ref:'N/A',         inception:'N/A',        expiry:'N/A',        owner:'Nautical AI World LLC',   exposure:'$500k',  market:'$53.6M',  updated:'2025-02-04' },
   { name:'ZAARIPH',         portfolio:'Containerships Sample portfolio', imo:'9427959', cc:'lr', country:'Liberia',          type:'Container',    typeColor:'#16a34a', typeBg:'#f0fdf4', ref:'N/A',         inception:'N/A',        expiry:'N/A',        owner:'Megacarrier No 5 Co.',   exposure:'$79.9M', market:'$60.5M',  updated:'2025-02-04' },
   { name:'ZAARIMIKA',       portfolio:'Containerships Tankers',          imo:'9427959', cc:'lr', country:'Liberia',          type:'Container',    typeColor:'#16a34a', typeBg:'#f0fdf4', ref:'CTA_flat_95', inception:'2025-02-20', expiry:'2028-02-20', owner:'Megacarrier No 5 Co.',   exposure:'$79.9M', market:'$60.5M',  updated:'2025-02-04' },
-  { name:'ZAARIGM LEADER',  portfolio:'Car Carrier fleet',               imo:'9204958', cc:'pa', country:'Panama',           type:'Car Carrier',  typeColor:'#9333ea', typeBg:'#eff6ff', ref:'N/A',         inception:'N/A',        expiry:'2026-02-20', owner:'Eastern Heritage Ves Co', exposure:'$200M',  market:'$66.0M',  updated:'2025-02-04' },
+  { name:'ZAARIGM LEADER',  portfolio:'Car Carrier fleet',               imo:'9204958', cc:'pa', country:'Panama',           type:'Car Carrier',  typeColor:'#9333ea', typeBg:'#F3F4F6', ref:'N/A',         inception:'N/A',        expiry:'2026-02-20', owner:'Eastern Heritage Ves Co', exposure:'$200M',  market:'$66.0M',  updated:'2025-02-04' },
   { name:'BW TULIP',        portfolio:'Norway Flag',                     imo:'9730664', cc:'sg', country:'Singapore',        type:'LNG Carrier',  typeColor:'#db2777', typeBg:'#fef2f2', ref:'N/A',         inception:'N/A',        expiry:'N/A',        owner:'BW LNG I Private Li.',   exposure:'$1.0',   market:'$272.4M', updated:'2025-02-04' },
 ];
 
@@ -351,15 +366,15 @@ ASSETS.forEach(a => { ASSET_INFO[a.name] = a; });
    AIS-tracked vessels scattered in the open ocean around the event. */
 const MAP_VESSELS = [
   ...ASSET_POS.map(p => ({ ...ASSET_INFO[p.name], lat:p.lat, lng:p.lng, heading:p.heading })),
-  { name:'OCEAN PIONEER',  type:'Bulk Carrier', typeColor:'#2563eb', cc:'pa', country:'Panama',          lat:-13.8, lng:54.2, heading:70,  imo:'9612345', portfolio:'Bulkcarrier / Renewals',         owner:'Indus Shipping Co.',       exposure:'$31.0M', market:'$44.2M',  ref:'N/A',         inception:'2025-01-12', expiry:'2026-01-12', updated:'2025-02-04' },
+  { name:'OCEAN PIONEER',  type:'Bulk Carrier', typeColor:'#1a92d1', cc:'pa', country:'Panama',          lat:-13.8, lng:54.2, heading:70,  imo:'9612345', portfolio:'Bulkcarrier / Renewals',         owner:'Indus Shipping Co.',       exposure:'$31.0M', market:'$44.2M',  ref:'N/A',         inception:'2025-01-12', expiry:'2026-01-12', updated:'2025-02-04' },
   { name:'NORDIC STAR',    type:'Tanker',       typeColor:'#43a8df', cc:'no', country:'Norway',          lat:-14.2, lng:60.1, heading:250, imo:'9701882', portfolio:'Tankers / Renewals',           owner:'Nordic Tankers AS',        exposure:'$48.0M', market:'$71.5M',  ref:'NRT_22',      inception:'2024-11-03', expiry:'2027-11-03', updated:'2025-02-04' },
   { name:'PACIFIC DAWN',   type:'Container',    typeColor:'#16a34a', cc:'hk', country:'Hong Kong',       lat:-16.4, lng:61.8, heading:300, imo:'9655321', portfolio:'Containerships Sample portfolio', owner:'Pacific Lines Ltd.',       exposure:'$79.9M', market:'$60.5M',  ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
-  { name:'BLUE HORIZON',   type:'Bulk Carrier', typeColor:'#2563eb', cc:'mt', country:'Malta',           lat:-19.1, lng:60.6, heading:205, imo:'9588210', portfolio:'Bulkcarrier / Renewals',         owner:'Horizon Bulk Carriers',    exposure:'$22.0M', market:'$38.9M',  ref:'N/A',         inception:'2025-02-01', expiry:'2028-02-01', updated:'2025-02-04' },
+  { name:'BLUE HORIZON',   type:'Bulk Carrier', typeColor:'#1a92d1', cc:'mt', country:'Malta',           lat:-19.1, lng:60.6, heading:205, imo:'9588210', portfolio:'Bulkcarrier / Renewals',         owner:'Horizon Bulk Carriers',    exposure:'$22.0M', market:'$38.9M',  ref:'N/A',         inception:'2025-02-01', expiry:'2028-02-01', updated:'2025-02-04' },
   { name:'SILVER WAVE',    type:'LNG Carrier',  typeColor:'#db2777', cc:'sg', country:'Singapore',       lat:-21.0, lng:58.8, heading:160, imo:'9744119', portfolio:'Norway Flag',                  owner:'BW LNG I Private Li.',     exposure:'$1.0',   market:'$268.0M', ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
   { name:'CORAL GULF',     type:'Car Carrier',  typeColor:'#9333ea', cc:'mh', country:'Marshall Islands', lat:-20.4, lng:53.2, heading:30,  imo:'9209877', portfolio:'Car Carrier fleet',            owner:'Eastern Heritage Ves Co',  exposure:'$200M',  market:'$66.0M',  ref:'N/A',         inception:'N/A',        expiry:'2026-02-20', updated:'2025-02-04' },
   { name:'ATLANTIC PEARL', type:'Tanker',       typeColor:'#43a8df', cc:'gr', country:'Greece',          lat:-15.0, lng:52.6, heading:110, imo:'9633471', portfolio:'Tankers / VLCC',               owner:'Aegean Maritime SA',       exposure:'$50.0M', market:'$58.3M',  ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
   { name:'MARITIME GLORY', type:'Container',    typeColor:'#16a34a', cc:'lr', country:'Liberia',         lat:-13.0, lng:57.0, heading:190, imo:'9427959', portfolio:'Containerships Tankers',        owner:'Megacarrier No 5 Co.',     exposure:'$79.9M', market:'$60.5M',  ref:'CTA_flat_95', inception:'2025-02-20', expiry:'2028-02-20', updated:'2025-02-04' },
-  { name:'SOUTHERN CROSS', type:'Bulk Carrier', typeColor:'#2563eb', cc:'cy', country:'Cyprus',          lat:-22.2, lng:56.2, heading:20,  imo:'9501230', portfolio:'Bulk sea pontoons',            owner:'Southern Bulk Co.',        exposure:'$5.0M',  market:'$9.4M',   ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
+  { name:'SOUTHERN CROSS', type:'Bulk Carrier', typeColor:'#1a92d1', cc:'cy', country:'Cyprus',          lat:-22.2, lng:56.2, heading:20,  imo:'9501230', portfolio:'Bulk sea pontoons',            owner:'Southern Bulk Co.',        exposure:'$5.0M',  market:'$9.4M',   ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
   { name:'DEEP EXPLORER',  type:'LNG Carrier',  typeColor:'#db2777', cc:'jp', country:'Japan',           lat:-18.9, lng:53.0, heading:130, imo:'9788654', portfolio:'Norway Flag',                  owner:'Nippon Gas Lines',         exposure:'$1.0',   market:'$255.1M', ref:'N/A',         inception:'N/A',        expiry:'N/A',        updated:'2025-02-04' },
 ];
 
@@ -368,7 +383,7 @@ const EVT_VESSEL_TYPES = [
   { k:'Car Carrier',  color:'#9333ea' },
   { k:'Container',    color:'#16a34a' },
   { k:'LNG Carrier',  color:'#db2777' },
-  { k:'Bulk Carrier', color:'#2563eb' },
+  { k:'Bulk Carrier', color:'#1a92d1' },
   { k:'Tanker',       color:'#43a8df' },
 ];
 let evtVesselFilter = new Set(EVT_VESSEL_TYPES.map(t => t.k));
@@ -427,7 +442,7 @@ function evtVesselPopup(a, info) {
    Marker style mirrors the Property Dashboard. Coordinates are placed on
    land masses within the event view (Madagascar + Mauritius + Réunion). */
 const PROPERTY_CATEGORIES = [
-  { k:'Corporate & Office',      color:'#2563eb', ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>` },
+  { k:'Corporate & Office',      color:'#1a92d1', ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>` },
   { k:'Industrial & Logistics',  color:'#ea580c', ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>` },
   { k:'Infrastructure & Energy', color:'#16a34a', ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
   { k:'Retail & Hospitality',    color:'#ec4899', ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><line x1="2" y1="7" x2="22" y2="7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a3 3 0 0 0-3-3 3 3 0 0 0-3 3v4"/></svg>` },
@@ -615,9 +630,11 @@ function applyEvtAviationFilter() {
 /* ── Region-specific asset bundles ──────────────────────────────────────
    Each weather event draws assets that actually belong to its region:
    airports on real airports, vessels at sea / in port, properties on land. */
-const TC = { 'Car Carrier':'#9333ea','Container':'#16a34a','LNG Carrier':'#db2777','Bulk Carrier':'var(--brand-600,#2563eb)','Tanker':'#43a8df' };
+/* DS: missing values are a muted em dash */
+const naDash = v => (v == null || v === '' || v === 'N/A') ? '<span style="color:#6B7280" aria-hidden="true">—</span><span class="sr-only">Not available</span>' : v;
+const TC = { 'Car Carrier':'#9333ea','Container':'#16a34a','LNG Carrier':'#db2777','Bulk Carrier':'#1a92d1','Tanker':'#43a8df' };
 const mkV = (name,type,cc,country,lat,lng,heading,imo,portfolio,owner,exposure,market) =>
-  ({ name, type, typeColor:TC[type]||'var(--brand-600,#2563eb)', cc, country, lat, lng, heading, imo, portfolio, owner, exposure, market, ref:'N/A', inception:'N/A', expiry:'N/A', updated:'2025-07-04' });
+  ({ name, type, typeColor:TC[type]||'var(--brand-600,#1485c5)', cc, country, lat, lng, heading, imo, portfolio, owner, exposure, market, ref:'N/A', inception:'N/A', expiry:'N/A', updated:'2025-07-04' });
 const mkP = (name,cat,lat,lng,location,value,occupancy,size,risk) =>
   ({ name, cat, lat, lng, location, value, occupancy, size, risk, riskColor: risk==='High'?'#dc2626':risk==='Medium'?'#d97706':'#16a34a', status: risk==='High'?'In storm cone':'Monitoring', statusColor: risk==='High'?'#dc2626':'#d97706', inspection:'2025-06-02' });
 const mkO = (name,fullName,assetType,lat,lng,cc,country,operator,waterDepth,status,production,field) =>
@@ -764,7 +781,7 @@ function updateEvtLayersMenu() {
     const on = b.dataset.mapType === mapType;
     const lbl = b.querySelector('[data-label]');
     const chk = b.querySelector('[data-check]');
-    if (lbl) { lbl.style.color = on ? 'var(--brand-600,#2563eb)' : '#374151'; lbl.style.fontWeight = on ? '600' : '500'; }
+    if (lbl) { lbl.style.color = on ? 'var(--brand-700,#0f6aa0)' : '#374151'; lbl.style.fontWeight = on ? '600' : '500'; }
     if (chk) chk.style.opacity = on ? '1' : '0';
   });
 }
@@ -818,7 +835,7 @@ function initEvtMap() {
     const RA = pickRegionAssets();
     evtVesselMarkers = [];
     RA.vessels.forEach(v => {
-      const m = L.marker([v.lat, v.lng], { icon: evtVesselIcon(v.typeColor || 'var(--brand-600,#2563eb)', v.heading) })
+      const m = L.marker([v.lat, v.lng], { icon: evtVesselIcon(v.typeColor || 'var(--brand-600,#1485c5)', v.heading) })
         .bindPopup(evtVesselPopup(v, v), { className:'vessel-popup', maxWidth:320, minWidth:300, closeButton:true, autoPanPadding:[30,30] })
         .bindTooltip(evtVesselTooltip(v.name, v), { className:'vessel-tip', direction:'top', offset:[0,-12], opacity:1 });
       m._vtype = v.type;
@@ -924,7 +941,7 @@ window.render = function() {
           <!-- Portfolio Summary -->
           <div class="evt-portfolio-card" style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
             <div style="padding:12px 16px 12px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
-              <span style="font-size:14px;font-weight:700;color:#111827">Portfolio Summary</span>
+              <span style="font-size:14px;font-weight:600;color:#111827">Portfolio Summary</span>
               <div style="position:relative">
                 <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex">${lico('Search', 13, '#9ca3af')}</span>
                 <input id="pf-search" type="text" placeholder="Search" value="${pfSearch}"
@@ -981,9 +998,9 @@ window.render = function() {
                   <span class="ds-tab-label">Global View</span>
                 </button>
               </div>
-              <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-                <span style="font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums">${stormUpdated}</span>
-                <span style="padding:4px 12px;border-radius:999px;background:#b91c1c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em">${STORM.status || 'Ongoing'}</span>
+              <div class="evt-status" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+                <span style="font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums;white-space:nowrap">${stormUpdated}</span>
+                <span style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#FEE2E2;color:#B91C1C;font-size:11px;font-weight:600;line-height:1;border:1px solid color-mix(in srgb,currentColor 20%,transparent)">${STORM.status || 'Ongoing'}</span>
               </div>
             </div>
             <div style="flex:1;position:relative;overflow:hidden;min-height:0">
@@ -1021,28 +1038,28 @@ window.render = function() {
                       <div class="evt-vf-head">Vessels</div>
                       ${EVT_VESSEL_TYPES.map(t => `
                         <div class="evt-vf-row" data-vtype="${t.k}">
-                          <input type="checkbox" class="evt-vf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#2563eb);margin:0;pointer-events:none" />
+                          <input type="checkbox" class="evt-vf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
                           <svg viewBox="0 0 24 24" width="15" height="15" style="transform:rotate(45deg);color:${tc(t.color)}" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>
                           <span style="font-size:14px;color:#374151">${t.k}</span>
                         </div>`).join('')}
                       <div class="evt-vf-head">Properties</div>
                       ${PROPERTY_CATEGORIES.map(c => `
                         <div class="evt-vf-row" data-pcat="${c.k}">
-                          <input type="checkbox" class="evt-pf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#2563eb);margin:0;pointer-events:none" />
+                          <input type="checkbox" class="evt-pf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
                           <span style="display:inline-flex;align-items:center;justify-content:center;border-radius:8px;width:22px;height:22px;background:${c.color};color:#fff;flex-shrink:0">${c.ico.replace('width="16" height="16"','width="13" height="13"')}</span>
                           <span style="font-size:14px;color:#374151">${c.k}</span>
                         </div>`).join('')}
                       <div class="evt-vf-head">Offshore</div>
                       ${EVT_OFFSHORE_TYPES.map(o => `
                         <div class="evt-vf-row" data-otype="${o.k}">
-                          <input type="checkbox" class="evt-of-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#2563eb);margin:0;pointer-events:none" />
+                          <input type="checkbox" class="evt-of-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
                           <span style="display:inline-flex;width:13px;height:13px;border-radius:50%;background:${o.color};border:2px solid #fff;box-shadow:0 0 0 1px ${o.color};flex-shrink:0;margin:0 1px"></span>
                           <span style="font-size:14px;color:#374151">${o.k}</span>
                         </div>`).join('')}
                       <div class="evt-vf-head">Aviation</div>
                       ${EVT_AVIATION_TYPES.map(t => `
                         <div class="evt-vf-row" data-avtype="${t.k}">
-                          <input type="checkbox" class="evt-av-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#2563eb);margin:0;pointer-events:none" />
+                          <input type="checkbox" class="evt-av-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
                           ${t.k === 'Aircraft'
                             ? `<span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;color:#eab308;flex-shrink:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>`
                             : `<span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#06b6d4;border:2px solid #fff;box-shadow:0 0 0 1px #06b6d4;flex-shrink:0"></span>`}
@@ -1059,7 +1076,7 @@ window.render = function() {
         <!-- Assets in Zone -->
         <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;flex-shrink:0">
           <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center">
-            <span style="font-size:14px;font-weight:700;color:#111827">Assets in Zone</span>
+            <span style="font-size:14px;font-weight:600;color:#111827">Assets in Zone</span>
             <div style="margin-left:auto">
               <select style="border:1px solid #e5e7eb;border-radius:8px;padding:4px 28px 4px 12px;font-size:12px;color:#374151;background:#fff url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E') no-repeat right 7px center;-webkit-appearance:none;font-family:inherit;cursor:pointer;outline:none;font-weight:500">
                 <option>Marine</option><option>Aviation</option><option>Property</option><option>Offshore</option>
@@ -1077,18 +1094,18 @@ window.render = function() {
               </thead>
               <tbody>
                 ${azRows.map(a => `<tr>
-                  <td><a href="#" style="color:var(--brand-700,#0f6aa0);font-weight:600;text-decoration:none" onmouseover="this.style.color='var(--brand-700,#1d4ed8)'" onmouseout="this.style.color='var(--brand-600,#2563eb)'">${a.name}</a></td>
-                  <td><a href="#" style="color:var(--brand-700,#0f6aa0);font-size:12px;text-decoration:none" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${a.portfolio}</a></td>
-                  <td style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#4b5563">${a.imo}</td>
+                  <td><a href="#" style="color:var(--brand-700,#0f6aa0);font-weight:600;text-decoration:none" onmouseover="this.style.color='var(--brand-800,#0d5580)'" onmouseout="this.style.color='var(--brand-700,#0f6aa0)'">${a.name}</a></td>
+                  <td><a href="#" style="color:var(--brand-700,#0f6aa0);text-decoration:none" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${a.portfolio}</a></td>
+                  <td style="font-variant-numeric:tabular-nums;color:#374151">${a.imo}</td>
                   <td><div style="display:flex;align-items:center;gap:4px">${flag(a.cc)}<span>${a.country}</span></div></td>
-                  <td><span class="type-badge" style="background:#f3f4f6;color:#4b5563">${a.type}</span></td>
-                  <td style="color:#6b7280;font-size:12px">${a.ref}</td>
-                  <td style="color:#4b5563;font-size:12px">${a.inception}</td>
-                  <td style="color:#4b5563;font-size:12px">${a.expiry}</td>
-                  <td style="color:#4b5563;font-size:12px">${a.owner}</td>
+                  <td><span class="type-badge">${a.type}</span></td>
+                  <td>${naDash(a.ref)}</td>
+                  <td style="font-variant-numeric:tabular-nums">${naDash(a.inception)}</td>
+                  <td style="font-variant-numeric:tabular-nums">${naDash(a.expiry)}</td>
+                  <td>${naDash(a.owner)}</td>
                   <td style="font-variant-numeric:tabular-nums;font-weight:600">${a.exposure}</td>
                   <td style="font-variant-numeric:tabular-nums;font-weight:500">${a.market}</td>
-                  <td style="color:#6b7280;font-size:12px">${a.updated}</td>
+                  <td style="font-variant-numeric:tabular-nums">${naDash(a.updated)}</td>
                 </tr>`).join('')}
               </tbody>
             </table>
@@ -1228,7 +1245,7 @@ window.render = function() {
   const psi = document.getElementById('pf-search');
   if (psi) {
     psi.addEventListener('input', e => { pfSearch = e.target.value; window.render(); });
-    psi.addEventListener('focus', e => { e.target.style.borderColor='#93c5fd'; e.target.style.background='#fff'; });
+    psi.addEventListener('focus', e => { e.target.style.borderColor='#1485c5'; e.target.style.boxShadow='0 0 0 2px #fff,0 0 0 4px #1485c5'; e.target.style.background='#fff'; });
     psi.addEventListener('blur',  e => { e.target.style.borderColor='#e5e7eb'; e.target.style.background='#f9fafb'; });
   }
 
