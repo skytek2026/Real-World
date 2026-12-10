@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aviation Region Details — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,18 +23,19 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
   /* Totals rows */
-  .tot-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+  .tot-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #ECEEF2;font-size:13px}
   .tot-row:last-child{border-bottom:0}
   /* Portfolio table */
   .pf-tbl{width:100%;border-collapse:collapse}
-  .pf-tbl th{padding:8px 12px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-align:left;border-bottom:1px solid #f3f4f6;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
-  .pf-tbl td{padding:8px 12px;font-size:14px;color:#374151;border-bottom:1px solid #f9fafb;vertical-align:middle;white-space:nowrap}
+  .pf-tbl th{padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-align:left;background:#F9FAFB;border-bottom:1px solid #E5E7EB;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+  .pf-tbl td{padding:8px 12px;font-size:12.5px;color:#374151;border-bottom:1px solid #ECEEF2;vertical-align:middle;white-space:nowrap}
   .pf-tbl tr:last-child td{border-bottom:0}
-  .pf-tbl tbody tr:hover td{background:#f9fafb}
+  .pf-tbl tbody tr:hover td{background:#EFF8FD}
+  html[data-theme="dark"] .pf-tbl tbody tr:hover td{background:#15233c}
   /* Airport row card */
   .airport-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;padding:16px 16px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s;cursor:pointer}
   /* Map airport marker — matches Aviation Dashboard */
@@ -64,8 +65,8 @@
   .airport-card div:has(> .pf-tbl){overflow-x:auto!important}
   .airport-card:hover{border-color:#d1d5db;box-shadow:0 2px 8px rgba(15,23,42,.05)}
   /* Stat pills */
-  .spill-blue{display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
-  .spill-gray{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#f3f4f6;color:#374151;font-size:14px;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}   /* icon beside the number (svg is display:block) */
+  .spill-blue{display:inline-block;background:#DCEFFB;color:#0D5580;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}
+  .spill-gray{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#F3F4F6;color:#374151;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}   /* icon beside the number (svg is display:block) */
   /* Coverage tabs */
   .cov-tab{flex:1;padding:8px 8px;font-size:14px;font-weight:600;cursor:pointer;border:0;font-family:inherit;transition:background .15s,color .15s;border-radius:9999px;background:transparent;color:#6b7280;white-space:nowrap}
   .cov-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
@@ -93,7 +94,7 @@
   .region-popup .leaflet-popup-close-button:hover{opacity:1;background:rgba(255,255,255,.18)}
   /* Coverage map title overlay */
   .ard-map-title{position:absolute;left:12px;top:12px;z-index:400;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 12px;box-shadow:0 1px 3px rgba(15,23,42,.08);display:flex;align-items:center;gap:8px}
-  .ard-map-legend{position:absolute;left:12px;bottom:16px;z-index:400;background:rgba(125,211,252,.92);border-radius:8px;padding:8px 16px;box-shadow:0 6px 12px -2px rgba(15,23,42,.12), 0 3px 6px -3px rgba(15,23,42,.10)}
+  .ard-map-legend{position:absolute;left:12px;bottom:16px;z-index:400;background:rgba(255,255,255,.94);border:1px solid #E5E7EB;border-radius:8px;padding:8px 16px;box-shadow:0 6px 12px -2px rgba(15,23,42,.12), 0 3px 6px -3px rgba(15,23,42,.10)}
   /* DS card footer + Tertiary/Ghost button (ALL CAPS) — per Skytek DS */
   .ds-card-foot{padding:12px 16px;border-top:1px solid #ECEEF2;background:#F9FAFB;display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-shrink:0;border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;}
   .ds-card-foot--end{justify-content:flex-end;}
@@ -109,16 +110,22 @@
   }
   .ard-mcard { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
   .ard-mkv { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 16px; margin:0; }
-  .ard-mkv .ard-wide { grid-column:1 / -1; padding-bottom:12px; border-bottom:1px solid #f3f4f6; }
-  .ard-mkv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .ard-mkv dd { margin:4px 0 0; font-size:14px; color:#374151; font-variant-numeric:tabular-nums; }
-  .ard-mkv dd strong { font-weight:700; color:#111827; }
+  .ard-mkv .ard-wide { grid-column:1 / -1; padding-bottom:12px; border-bottom:1px solid #ECEEF2; }
+  .ard-mkv dt { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
+  .ard-mkv dd { margin:4px 0 0; font-size:13px; color:#374151; font-variant-numeric:tabular-nums; }
+  .ard-mkv dd strong { font-weight:600; color:#111827; }
   .ard-name { display:inline-flex; align-items:center; gap:4px; color:var(--brand-700,#0f6aa0); font-weight:600; }
   html[data-theme="dark"] .ard-mcard { background:#161f2e; border-color:#2a374d; }
   html[data-theme="dark"] .ard-mkv .ard-wide { border-color:#1f2a3d; }
   html[data-theme="dark"] .ard-mkv dd { color:#c0c9d8; }
   html[data-theme="dark"] .ard-mkv dd strong { color:#e7ecf4; }
-  html[data-theme="dark"] .ard-name { color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .ard-name { color:var(--brand-300,#84c5ec); }
+</style>
+<style>
+/* ── Aviation Region Details → Skytek DS (last sheet) ── */
+.ds-tab,.cov-tab{font-size:13px !important}
+.ds-foot-btn{border-radius:6px !important;letter-spacing:.06em !important}
+.airport-card:hover{border-color:#D1D5DB}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -253,7 +260,7 @@ const CAL_ICO    = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" 
 const PLANE_ICO  = (color) => `<svg class="lucide lucide-plane" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`;   // Lucide "plane"
 const BRIEF_ICO  = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`;
 const CHEV_ICO   = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
-const MAP_PIN    = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const MAP_PIN    = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#1485c5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
 const EXPAND_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
 const LAYERS_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`;
 
@@ -270,7 +277,7 @@ function initMap() {
   const GEO = (()=>{try{return JSON.parse(sessionStorage.getItem('selectedRegionGeo')||'null')}catch(e){return null}})();
   const oddPoly=(b,seed)=>{const s=b[0][0],w=b[0][1],n=b[1][0],e=b[1][1],cy=(s+n)/2,cx=(w+e)/2,ry=(n-s)/2,rx=(e-w)/2;let h=(seed||1)>>>0;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280;};return Array.from({length:11},(_,i)=>{const a=i/11*6.28318,j=0.55+rnd()*0.6;return [cy+Math.sin(a)*ry*j,cx+Math.cos(a)*rx*j];});};
   if (GEO) {
-    L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#2563eb)', weight:2, fillColor:'var(--brand-600,#2563eb)', fillOpacity:0.18 }).addTo(rMap);
+    L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#1485c5)', weight:2, fillColor:'var(--brand-600,#1485c5)', fillOpacity:0.18 }).addTo(rMap);
     rMap.fitBounds(GEO.bounds, { padding:[40,40] });
   }
 
@@ -286,10 +293,10 @@ function initMap() {
       <div class="ds-pop-title">${a.name} (${a.code})</div>
     </div>
         <div style="background:#fff;padding:16px">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:14px">Aircraft on Ground:</span><span style="font-weight:700;color:#111827;font-size:14px">${a.aog}</span></div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:14px">Total Hull:</span><span style="font-weight:700;color:#111827;font-size:14px">${a.hull}</span></div>
-          <div style="display:flex;justify-content:space-between"><span style="color:#6b7280;font-size:14px">CHW:</span><span style="font-weight:700;color:#111827;font-size:14px">${a.chw}</span></div>
-          <button class="ard-pp-cta" style="display:block;width:100%;margin-top:12px;height:32px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s" onmouseover="this.style.background='var(--brand-50,#eff6ff)'" onmouseout="this.style.background='transparent'">View Details</button>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:13px">Aircraft on Ground</span><span style="font-weight:600;color:#111827;font-size:13px">${a.aog}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:13px">Total Hull</span><span style="font-weight:600;color:#111827;font-size:13px">${a.hull}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#6b7280;font-size:13px">CHW</span><span style="font-weight:600;color:#111827;font-size:13px">${a.chw}</span></div>
+          <button class="ard-pp-cta" style="display:block;width:100%;margin-top:12px;height:32px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s" onmouseover="this.style.background='var(--brand-50,#eff8fd)'" onmouseout="this.style.background='transparent'">View Details</button>
         </div>
       </div>`;
     L.marker(a.coord,{icon, autoPanOnFocus:false})   // focus mustn't pan the map under the pointer
@@ -336,7 +343,7 @@ function initMap() {
     rTile.bringToBack();
     document.querySelectorAll('#ard-layers-menu [data-map-type]').forEach(b => {
       const on=b.dataset.mapType===type, lbl=b.querySelector('[data-label]'), chk=b.querySelector('[data-check]');
-      if (lbl){ lbl.style.color = on?'var(--brand-600,#2563eb)':'#374151'; lbl.style.fontWeight = on?'600':'500'; }
+      if (lbl){ lbl.style.color = on?'var(--brand-700,#0f6aa0)':'#374151'; lbl.style.fontWeight = on?'600':'500'; }
       if (chk) chk.style.opacity = on?'1':'0';
     });
   };
@@ -368,21 +375,21 @@ const ALERTS = [
 function alertCard(al) {
   const inTransit = al.status !== 'Landed';
   const statusStyle = inTransit
-    ? 'color:#c2410c;border-color:#fef3c7;background:#fffbeb'
-    : 'color:#111827;border-color:#e5e7eb;background:#fff';
+    ? 'color:#B45309;background:#FEF3C7'
+    : 'color:#374151;background:#F3F4F6';
   return `
   <div class="airport-card" style="cursor:default;margin-bottom:8px">
     <div style="display:flex;align-items:center;gap:8px">
-      <span style="display:inline-flex;align-items:center;background:#dc2626;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;flex-shrink:0">Entry Alert</span>
-      <span style="font-size:14px;color:#111827"><strong style="font-weight:700">${al.flight}</strong> <span style="color:#6b7280">•</span> <span style="color:#6b7280">${al.airline}</span></span>
-      <span style="margin-left:auto;font-size:12px;font-weight:600;padding:4px 12px;border:1px solid;border-radius:8px;${statusStyle};flex-shrink:0">${al.status}</span>
+      <span style="display:inline-flex;align-items:center;background:#FEE2E2;color:#B91C1C;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);flex-shrink:0">Entry Alert</span>
+      <span style="font-size:14px;color:#111827"><strong style="font-weight:600">${al.flight}</strong> <span style="color:#6b7280">•</span> <span style="color:#6b7280">${al.airline}</span></span>
+      <span style="margin-left:auto;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:999px;${statusStyle};flex-shrink:0">${al.status}</span>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px">
-      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Aircraft:</div><div style="font-size:14px;font-weight:600;color:var(--brand-700,#0f6aa0)">${al.aircraft}</div></div>
-      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Call Sign:</div><div style="font-size:14px;font-weight:600;color:#111827;letter-spacing:.02em">${al.callsign}</div></div>
-      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Entry Date/Time:</div><div style="font-size:14px;font-weight:600;color:#111827">${al.entry}</div></div>
-      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Exit Date/Time:</div><div style="font-size:14px;font-weight:600;color:#111827">${al.exit}</div></div>
-      <div style="grid-column:1 / -1"><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Airport Name:</div><div style="font-size:14px;font-weight:700;color:#111827">${al.airport}</div></div>
+      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Aircraft</div><div style="font-size:13px;font-weight:600;color:var(--brand-700,#0f6aa0)">${al.aircraft}</div></div>
+      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Call Sign</div><div style="font-size:13px;font-weight:600;color:#111827;letter-spacing:.02em">${al.callsign}</div></div>
+      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Entry Date/Time</div><div style="font-size:13px;font-weight:600;color:#111827">${al.entry}</div></div>
+      <div><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Exit Date/Time</div><div style="font-size:13px;font-weight:600;color:#111827">${al.exit}</div></div>
+      <div style="grid-column:1 / -1"><div style="font-size:12px;color:#6b7280;margin-bottom:2px">Airport Name</div><div style="font-size:13px;font-weight:600;color:#111827">${al.airport}</div></div>
     </div>
   </div>`;
 }
@@ -399,21 +406,21 @@ function airportRow(a) {
   return `
   <div class="airport-card" data-airport="${a.code}">
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="width:38px;height:38px;border-radius:50%;background:var(--brand-50,#eff6ff);display:flex;align-items:center;justify-content:center;flex-shrink:0">${PLANE_ICO('var(--brand-600,#2563eb)')}</div>
+      <div style="width:38px;height:38px;border-radius:50%;background:var(--brand-50,#eff8fd);display:flex;align-items:center;justify-content:center;flex-shrink:0">${PLANE_ICO('var(--brand-600,#1485c5)')}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:14px;font-weight:700;color:#111827">${a.name}</div>
+        <div style="font-size:14px;font-weight:600;color:#111827">${a.name}</div>
         <div style="font-size:12px;color:#6b7280;font-weight:600;letter-spacing:.04em">${a.code}</div>
       </div>
     </div>
     <div class="ap-stats" style="display:grid;gap:8px 16px;font-size:12px;color:#6b7280;margin-top:12px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Aircraft on Ground:</span><span class="spill-gray">${PLANE_ICO('#374151')}${a.aog}</span></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total Portfolios:</span><span class="spill-gray">${BRIEF_ICO}${a.portfolios}</span></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total Hull:</span><span class="spill-blue">${a.hull}</span></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total CHW:</span><span class="spill-blue">${a.chw}</span></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total HULLW:</span><span class="spill-blue">${a.hullw}</span></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total TLOHW:</span><span class="spill-blue">${a.tlohw}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Aircraft on Ground</span><span class="spill-gray">${PLANE_ICO('#374151')}${a.aog}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total Portfolios</span><span class="spill-gray">${BRIEF_ICO}${a.portfolios}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total Hull</span><span class="spill-blue">${a.hull}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total CHW</span><span class="spill-blue">${a.chw}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total HULLW</span><span class="spill-blue">${a.hullw}</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Total TLOHW</span><span class="spill-blue">${a.tlohw}</span></div>
     </div>
-    <div style="margin-top:12px;border-top:1px solid #f3f4f6;padding-top:12px">
+    <div style="margin-top:12px;border-top:1px solid #ECEEF2;padding-top:12px">
       <button type="button" data-airport-toggle="${a.code}" aria-expanded="${open}" style="display:inline-flex;align-items:center;gap:4px;background:transparent;border:0;padding:4px 0;cursor:pointer;color:var(--brand-700,#0f6aa0);font:inherit;font-size:14px;font-weight:600">Portfolios<span style="display:inline-flex;transform:${open?'rotate(180deg)':'rotate(0)'};transition:transform .15s">${CHEV_ICO}</span></button>
     </div>
     ${open ? `
@@ -448,7 +455,7 @@ function airportRow(a) {
 function Content() {
   const s = STATS_BY_COV[covTab] || STATS_BY_COV.CHW;
   return `
-  <div class="flex-1 min-h-0 overflow-y-auto scroll-thin" style="padding:12px 16px;background:#f3f4f6">
+  <div class="flex-1 min-h-0 overflow-y-auto scroll-thin" style="padding:12px 16px;background:var(--bg-canvas,#F5F7FA)">
 
     <!-- Top row: 3 cards -->
     <div class="ard-top-row">
@@ -464,19 +471,19 @@ function Content() {
         </div>
         <div style="padding:12px 16px">
           ${leftTab === 'totals' ? `
-          <div style="display:flex;justify-content:flex-end;gap:24px;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px;padding-right:4px"><span>Above Threshold</span><span>Total</span></div>
+          <div style="display:flex;justify-content:flex-end;gap:24px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;margin-bottom:4px;padding-right:4px"><span>Above Threshold</span><span>Total</span></div>
           ${TOTALS_ROWS.map(r => `
           <div class="tot-row">
-            <span style="flex:1;font-size:14px;color:#374151">${r.label}${r.label!=='All Risk'?':':''}</span>
-            <span style="color:#b45309;font-weight:600;font-size:14px;min-width:64px;text-align:right">${r.thr}</span>
-            <span style="color:#111827;font-weight:600;font-size:14px;min-width:56px;text-align:right;margin-left:16px">${r.tot}</span>
+            <span style="flex:1;font-size:13px;color:#6B7280">${r.label}</span>
+            <span style="color:#b45309;font-weight:600;font-size:13px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums">${r.thr}</span>
+            <span style="color:#111827;font-weight:600;font-size:13px;min-width:56px;text-align:right;margin-left:16px;font-variant-numeric:tabular-nums">${r.tot}</span>
           </div>`).join('')}` : `
-          <div style="font-size:14px;color:#6b7280;padding:8px 0;display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--brand-700,#0f6aa0);font-weight:500">Region Type:</span><span style="color:#111827;font-weight:600">${REGION_INFO.type}</span></div>
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--brand-700,#0f6aa0);font-weight:500">Created at:</span><span style="color:#111827;font-weight:600">${REGION_INFO.created}</span></div>
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--brand-700,#0f6aa0);font-weight:500">Airports:</span><span style="color:#111827;font-weight:600">${REGION_INFO.airports}</span></div>
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--brand-700,#0f6aa0);font-weight:500">Active Policies:</span><span style="color:#111827;font-weight:600">${REGION_INFO.policies}</span></div>
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--brand-700,#0f6aa0);font-weight:500">Countries:</span><span style="color:#111827;font-weight:600">${REGION_INFO.countries}</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div class="tot-row"><span style="flex:1;color:#6B7280">Region Type</span><span style="color:#111827;text-align:right">${REGION_INFO.type}</span></div>
+            <div class="tot-row"><span style="flex:1;color:#6B7280">Created at</span><span style="color:#111827;text-align:right">${REGION_INFO.created}</span></div>
+            <div class="tot-row"><span style="flex:1;color:#6B7280">Airports</span><span style="color:#111827;text-align:right">${REGION_INFO.airports}</span></div>
+            <div class="tot-row"><span style="flex:1;color:#6B7280">Active Policies</span><span style="color:#111827;text-align:right">${REGION_INFO.policies}</span></div>
+            <div class="tot-row"><span style="flex:1;color:#6B7280">Countries</span><span style="color:#111827;text-align:right">${REGION_INFO.countries}</span></div>
           </div>`}
         </div>
       </div>
@@ -484,7 +491,7 @@ function Content() {
       <!-- MIDDLE: Region Exposure by Portfolio -->
       <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
         <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:14px;font-weight:700;color:#111827">Region Exposure by Portfolio</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">Region Exposure by Portfolio</span>
           <span style="display:flex;align-items:center;gap:4px;font-size:14px;color:#6b7280">${LINK_ICO} ${PORTFOLIOS.length}</span>
         </div>
         <div style="flex:1;overflow-y:auto" class="scroll-thin">
@@ -532,15 +539,15 @@ function Content() {
         </div>
         ${rightTab === 'stats' ? `
         <div style="flex:1;overflow-y:auto;padding:12px 16px" class="scroll-thin">
-          <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Date Range:</div>
+          <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:4px">Date range</div>
           <div style="display:grid;grid-template-columns:1fr 14px 1fr;align-items:center;gap:8px;margin-bottom:12px">
             <div style="position:relative">
-              <input type="text" value="Dec 1st 2024" readonly style="width:100%;height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 28px 0 8px;font-size:14px;color:#374151;background:#f9fafb;outline:none;font-family:inherit" />
+              <input type="text" value="Dec 1st 2024" readonly style="width:100%;height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 28px 0 8px;font-size:13px;color:#111827;background:#fff;outline:none;font-family:inherit" />
               <span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex">${CAL_ICO}</span>
             </div>
             <span style="font-size:12px;color:#6b7280;text-align:center">to</span>
             <div style="position:relative">
-              <input type="text" value="Dec 31st 2024" readonly style="width:100%;height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 28px 0 8px;font-size:14px;color:#374151;background:#f9fafb;outline:none;font-family:inherit" />
+              <input type="text" value="Dec 31st 2024" readonly style="width:100%;height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 28px 0 8px;font-size:13px;color:#111827;background:#fff;outline:none;font-family:inherit" />
               <span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex">${CAL_ICO}</span>
             </div>
           </div>
@@ -552,35 +559,35 @@ function Content() {
           <div style="display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
               <div style="flex:1">
-                <div style="font-size:14px;font-weight:600;color:#111827">Average Daily Exposure Value:</div>
+                <div style="font-size:12px;color:#6B7280">Average daily exposure value</div>
               </div>
               <span class="spill-blue">${s.avgExp}</span>
-              <div style="flex:1;display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Average Daily Asset Count:</div>
-              <span style="font-size:14px;font-weight:700;color:#111827;min-width:30px;text-align:right">${s.avgA}</span>
+              <div style="flex:1;display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Average daily asset count</div>
+              <span style="font-size:14px;font-weight:600;color:#111827;min-width:30px;text-align:right;font-variant-numeric:tabular-nums">${s.avgA}</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
               <div style="flex:1">
-                <div style="font-size:14px;font-weight:600;color:#111827">Highest Daily Exposure Value:</div>
+                <div style="font-size:12px;color:#6B7280">Highest daily exposure value</div>
                 <div style="font-size:12px;color:#b45309;font-weight:600;margin-top:2px">${s.hiExpDate}</div>
               </div>
               <span class="spill-blue">${s.hiExp}</span>
               <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Highest Daily Asset Count:</div>
+                <div style="display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Highest daily asset count</div>
                 <div style="font-size:12px;color:#b45309;font-weight:600;margin-top:2px">${s.hiADate}</div>
               </div>
-              <span style="font-size:14px;font-weight:700;color:#111827;min-width:30px;text-align:right">${s.hiA}</span>
+              <span style="font-size:14px;font-weight:600;color:#111827;min-width:30px;text-align:right;font-variant-numeric:tabular-nums">${s.hiA}</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
               <div style="flex:1">
-                <div style="font-size:14px;font-weight:600;color:#111827">Lowest Daily Exposure Value:</div>
+                <div style="font-size:12px;color:#6B7280">Lowest daily exposure value</div>
                 <div style="font-size:12px;color:#b45309;font-weight:600;margin-top:2px">${s.loExpDate}</div>
               </div>
               <span class="spill-blue">${s.loExp}</span>
               <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Lowest Daily Asset Count:</div>
+                <div style="display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12px">${INFO_ICO}Lowest daily asset count</div>
                 <div style="font-size:12px;color:#b45309;font-weight:600;margin-top:2px">${s.loADate}</div>
               </div>
-              <span style="font-size:14px;font-weight:700;color:#111827;min-width:30px;text-align:right">${s.loA}</span>
+              <span style="font-size:14px;font-weight:600;color:#111827;min-width:30px;text-align:right;font-variant-numeric:tabular-nums">${s.loA}</span>
             </div>
           </div>
         </div>` : `
@@ -606,7 +613,7 @@ function Content() {
       <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
         <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:4px">
           ${MAP_PIN}
-          <span style="font-size:14px;font-weight:700;color:#111827">Aviation Coverage Map</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">Aviation Coverage Map</span>
         </div>
         <div id="ard-map-wrap" style="position:relative;flex:1">
           <div id="region-map"></div>
@@ -620,7 +627,7 @@ function Content() {
             </div>
           </div>
           <div class="ard-map-legend">
-            <div style="font-size:14px;font-weight:700;color:#111827">Aviation Region</div>
+            <div style="font-size:14px;font-weight:600;color:#111827">Aviation Region</div>
             <div style="font-size:12px;color:#4b5563;margin-top:2px">${AIRPORTS.length} Major Airports</div>
           </div>
         </div>
