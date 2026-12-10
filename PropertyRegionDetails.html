@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Property Region Details — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,28 +28,29 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
   /* Details list */
-  .det-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+  .det-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ECEEF2;font-size:13px;line-height:18px}
   .det-row:last-child{border-bottom:0}
-  .det-label{color:var(--brand-700,#0f6aa0);font-weight:500}
-  .det-value{color:#111827;font-weight:600;text-align:right}
+  .det-label{color:#6B7280;font-weight:400}
+  .det-value{color:#111827;font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
   /* Portfolio table */
   .pf-tbl{width:100%;border-collapse:collapse}
-  .pf-tbl th{padding:8px 12px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-align:left;border-bottom:1px solid #f3f4f6;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
-  .pf-tbl td{padding:8px 12px;font-size:14px;color:#374151;border-bottom:1px solid #f9fafb;vertical-align:middle}
+  .pf-tbl th{padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-align:left;background:#F9FAFB;border-bottom:1px solid #E5E7EB;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+  .pf-tbl td{padding:8px 12px;font-size:12.5px;color:#374151;border-bottom:1px solid #ECEEF2;vertical-align:middle}
   .pf-tbl tr:last-child td{border-bottom:0}
-  .pf-tbl tbody tr:hover td{background:#f9fafb}
+  .pf-tbl tbody tr:hover td{background:#EFF8FD}
+  html[data-theme="dark"] .pf-tbl tbody tr:hover td{background:#15233c}
   /* DS metric strip */
-  .ds-metric-strip{display:flex;background:var(--brand-050,#eff6ff);border:1px solid var(--brand-100,#dbeafe);border-radius:var(--radius-lg,12px);overflow:hidden}
-  .ds-metric{flex:1;min-width:0;padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--brand-100,#dbeafe)}
+  .ds-metric-strip{display:flex;background:var(--brand-050,#eff8fd);border:1px solid var(--brand-100,#dceffb);border-radius:var(--radius-lg,12px);overflow:hidden}
+  .ds-metric{flex:1;min-width:0;padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--brand-100,#dceffb)}
   .ds-metric:last-child{border-right:0}
-  .ds-metric-label{font-size:12px;font-weight:500;color:var(--text-muted,#6b7280);letter-spacing:.02em;white-space:nowrap}
+  .ds-metric-label{font-size:11px;font-weight:500;color:var(--text-muted,#6b7280);letter-spacing:.02em;white-space:nowrap}
   .ds-metric-value{font-size:24px;font-weight:700;line-height:1;color:var(--brand-700,#0f6aa0);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   /* Stat pills */
-  .spill-blue{display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+  .spill-blue{display:inline-block;background:#DCEFFB;color:#0D5580;font-size:14px;font-weight:600;line-height:1;padding:5px 10px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-variant-numeric:tabular-nums}
   /* Map btn */
   .map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer}
   .map-btn:hover{background:#f3f4f6}
@@ -65,7 +66,7 @@
   /* Card tab dropdown */
   .tab-dd{display:inline-block;min-width:240px;max-width:100%;padding:8px 36px 8px 16px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;font-weight:600;color:#111827;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;background-size:12px;font-family:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
   .tab-dd:hover{border-color:#d1d5db}
-  .tab-dd:focus{outline:none;border-color:var(--brand-600,#2563eb);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
+  .tab-dd:focus{outline:none;border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
   .mobile-tab-select{display:none;width:100%;padding:8px 12px;border:1px solid #e5e7eb;border-radius:9999px;font-size:14px;font-weight:600;color:#374151;background:#f3f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:inherit;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none}
   @media(max-width:1023px){.prd-top-row{grid-template-columns:1fr;height:auto}.prd-top-row>div{height:auto;max-height:none;min-width:0}.prd-top-row>div:has(.leaflet-container){height:360px}}
   @media(max-width:767px){.mobile-tab-select{display:block!important}.tabs-desktop-wrap{display:none!important}}
@@ -76,6 +77,14 @@
   .ds-foot-btn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;text-decoration:none;}
   .ds-foot-btn:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+</style>
+<style>
+/* ── Property Region Details → Skytek DS (last sheet) ── */
+.ds-tab{font-size:13px !important}
+.ds-metric-strip{background:#EFF8FD !important;border-color:#DCEFFB !important}
+.ds-metric{border-right-color:#DCEFFB !important}
+.tab-dd{font-size:13px !important;border-radius:6px !important}
+.ds-foot-btn{border-radius:6px !important;letter-spacing:.06em !important}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -150,8 +159,8 @@ function initMap() {
   ];
   const GEO = (()=>{try{return JSON.parse(sessionStorage.getItem('selectedRegionGeo')||'null')}catch(e){return null}})();
   const oddPoly=(b,seed)=>{const s=b[0][0],w=b[0][1],n=b[1][0],e=b[1][1],cy=(s+n)/2,cx=(w+e)/2,ry=(n-s)/2,rx=(e-w)/2;let h=(seed||1)>>>0;const rnd=()=>{h=(h*9301+49297)%233280;return h/233280;};return Array.from({length:11},(_,i)=>{const a=i/11*6.28318,j=0.55+rnd()*0.6;return [cy+Math.sin(a)*ry*j,cx+Math.cos(a)*rx*j];});};
-  (GEO ? L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#2563eb)', weight:2.5, fillColor:'var(--brand-600,#2563eb)', fillOpacity:0.22 })
-       : L.polygon(regionPoly, { color:'var(--brand-600,#2563eb)', weight:2.5, fillColor:'#1a92d1', fillOpacity:0.22 }))
+  (GEO ? L.polygon(oddPoly(GEO.bounds, (GEO.name||'').length*13+7), { color:'var(--brand-600,#1485c5)', weight:2.5, fillColor:'var(--brand-600,#1485c5)', fillOpacity:0.22 })
+       : L.polygon(regionPoly, { color:'var(--brand-600,#1485c5)', weight:2.5, fillColor:'#1a92d1', fillOpacity:0.22 }))
     .addTo(rMap);
   if (GEO) rMap.fitBounds(GEO.bounds, { padding:[40,40] });
 
@@ -179,8 +188,8 @@ function initMap() {
       <div class="ds-pop-title">${p.name}</div>
     </div>
         <div style="background:#fff;padding:16px">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:14px">Type:</span><span style="font-weight:700;color:#111827;font-size:14px">${p.type}</span></div>
-          <div style="display:flex;justify-content:space-between"><span style="color:#6b7280;font-size:14px">Value:</span><span style="font-weight:700;color:#111827;font-size:14px">${p.value}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#6b7280;font-size:13px">Type</span><span style="font-weight:600;color:#111827;font-size:13px">${p.type}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#6b7280;font-size:13px">Value</span><span style="font-weight:600;color:#111827;font-size:13px">${p.value}</span></div>
         </div>
       </div>`;
     L.marker(p.coord,{icon})
@@ -219,7 +228,7 @@ function initMap() {
     rTile.bringToBack();
     document.querySelectorAll('#prd-layers-menu [data-map-type]').forEach(b => {
       const on=b.dataset.mapType===type, lbl=b.querySelector('[data-label]'), chk=b.querySelector('[data-check]');
-      if (lbl){ lbl.style.color = on?'var(--brand-600,#2563eb)':'#374151'; lbl.style.fontWeight = on?'600':'500'; }
+      if (lbl){ lbl.style.color = on?'var(--brand-700,#0f6aa0)':'#374151'; lbl.style.fontWeight = on?'600':'500'; }
       if (chk) chk.style.opacity = on?'1':'0';
     });
   };
@@ -237,7 +246,7 @@ function initMap() {
 function statCell(label, date, value) {
   return `
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:4px 0">
-    <div style="font-size:12px;font-weight:700;color:#111827">${label}</div>
+    <div style="font-size:12px;color:#6B7280">${label}</div>
     ${date ? `<div style="font-size:12px;color:#b45309;font-weight:600">${date}</div>` : `<div style="height:1px"></div>`}
     <span class="spill-blue">${value}</span>
   </div>`;
@@ -249,7 +258,7 @@ function Content() {
   const pe = PORTFOLIO_EXPOSURE;
   const s = STATS;
   return `
-  <div class="flex-1 min-h-0 overflow-y-auto scroll-thin" style="padding:12px 16px;background:#f3f4f6">
+  <div class="flex-1 min-h-0 overflow-y-auto scroll-thin" style="padding:12px 16px;background:var(--bg-canvas,#F5F7FA)">
 
     <!-- Top row: 3 cards -->
     <div class="prd-top-row">
@@ -257,20 +266,20 @@ function Content() {
       <!-- LEFT: Details -->
       <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column">
         <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:14px;font-weight:700;color:#111827">Details</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">Details</span>
           <div style="display:flex;align-items:center;gap:4px">
             <button class="map-btn" title="Edit" style="width:26px;height:26px">${EDIT_ICO}</button>
             <button class="map-btn" title="Delete" style="width:26px;height:26px">${TRASH_ICO}</button>
           </div>
         </div>
         <div style="padding:8px 16px;flex:1">
-          <div class="det-row"><span class="det-label">Region Type:</span><span class="det-value">${d.type}</span></div>
-          <div class="det-row"><span class="det-label">Created at:</span><span class="det-value">${d.createdAt}</span></div>
-          <div class="det-row"><span class="det-label">Affected Policies:</span><span class="det-value">${d.affectedPolicies}</span></div>
-          <div class="det-row"><span class="det-label">Affected Assets:</span><span class="det-value">${d.affectedAssets}</span></div>
-          <div class="det-row"><span class="det-label">Region Exposure Threshold:</span><span class="det-value">${d.exposureThreshold}</span></div>
-          <div class="det-row"><span class="det-label">Asset Count Threshold:</span><span class="det-value">${d.assetCountThreshold}</span></div>
-          <div class="det-row"><span class="det-label">Country Watchlist:</span><span class="det-value" style="font-size:16px">${d.countries}</span></div>
+          <div class="det-row"><span class="det-label">Region Type</span><span class="det-value">${d.type}</span></div>
+          <div class="det-row"><span class="det-label">Created at</span><span class="det-value">${d.createdAt}</span></div>
+          <div class="det-row"><span class="det-label">Affected Policies</span><span class="det-value">${d.affectedPolicies}</span></div>
+          <div class="det-row"><span class="det-label">Affected Assets</span><span class="det-value">${d.affectedAssets}</span></div>
+          <div class="det-row"><span class="det-label">Region Exposure Threshold</span><span class="det-value">${d.exposureThreshold}</span></div>
+          <div class="det-row"><span class="det-label">Asset Count Threshold</span><span class="det-value">${d.assetCountThreshold}</span></div>
+          <div class="det-row"><span class="det-label">Country Watchlist</span><span class="det-value" style="font-size:16px">${d.countries}</span></div>
         </div>
         <div class="ds-card-foot ds-card-foot--end">
           <a href="#" class="ds-foot-btn">Further Investigate
@@ -282,7 +291,7 @@ function Content() {
       <!-- MIDDLE: Region Exposure by Portfolio -->
       <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;overflow:hidden">
         <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6">
-          <span style="font-size:14px;font-weight:700;color:#111827">Region Exposure by Portfolio</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">Region Exposure by Portfolio</span>
         </div>
         <!-- Total Exposure metric blocks -->
         <div style="padding:12px 16px 4px">
@@ -331,18 +340,18 @@ function Content() {
         <div style="flex:1;min-height:0;display:flex;flex-direction:column">
         <div style="padding:12px 16px 0;flex-shrink:0">
           <!-- Date range + portfolio filter -->
-          <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Date Range:</div>
+          <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:4px">Date range</div>
           <div style="display:grid;grid-template-columns:1fr 14px 1fr 1fr;align-items:center;gap:8px;margin-bottom:12px">
             <div style="position:relative">
-              <input type="text" value="Jan 1st 2025" readonly style="width:100%;height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 28px 0 8px;font-size:14px;color:#374151;background:#f9fafb;outline:none;font-family:inherit" />
+              <input type="text" value="Jan 1st 2025" readonly style="width:100%;height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 28px 0 8px;font-size:13px;color:#111827;background:#fff;outline:none;font-family:inherit" />
               <span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex">${CAL_SVG}</span>
             </div>
             <span style="font-size:12px;color:#6b7280;text-align:center">to</span>
             <div style="position:relative">
-              <input type="text" value="Dec 31st 2025" readonly style="width:100%;height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 28px 0 8px;font-size:14px;color:#374151;background:#f9fafb;outline:none;font-family:inherit" />
+              <input type="text" value="Dec 31st 2025" readonly style="width:100%;height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 28px 0 8px;font-size:13px;color:#111827;background:#fff;outline:none;font-family:inherit" />
               <span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex">${CAL_SVG}</span>
             </div>
-            <select style="height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 24px 0 8px;font-size:14px;color:#374151;background:#fff url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E') no-repeat right 7px center;background-size:10px;font-family:inherit;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer">
+            <select style="height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 24px 0 8px;font-size:13px;color:#111827;background:#fff url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E') no-repeat right 7px center;background-size:10px;font-family:inherit;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer">
               <option>All Portfolios</option>
               <option>Marriott Hotels (US)</option>
               <option>Top 500 yachts</option>
