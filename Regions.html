@@ -11,7 +11,7 @@
       extend: {
         fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
         colors: {
-          brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+          brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
           ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
         },
         boxShadow: {
@@ -50,7 +50,7 @@
   .cat-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 20px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
   .cat-tab:hover{color:#111827}
   .cat-tab[aria-selected="true"]{color:#fff}
-  .cat-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .cat-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .cat-pill.is-init{transition:none}
   .cat-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}
   .rtabs{position:relative;display:flex;width:100%;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px}
@@ -60,9 +60,9 @@
   .rtab-label{position:relative;z-index:1;white-space:nowrap}
   .rtab[aria-selected="true"]{background:var(--brand-500,#1a92d1)}
   .rtabs{align-items:stretch}
-  .rtab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .rtab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .rtab-pill.is-init{transition:none}
-  .rtabs--cov .rtab{font-size:14px;padding:8px 8px}
+  .rtabs--cov .rtab{font-size:13px;padding:8px 8px}
   .rtabs--cov .rtab[aria-selected="true"],.rtabs--view .rtab[aria-selected="true"]{background:transparent}
   .rtabs--view{display:inline-flex;width:auto}
   .rtabs--view .rtab{flex:none;font-size:14px;padding:8px 16px}
@@ -82,12 +82,21 @@
   /* Panel */
   .info-panel{background:#fff;border:1px solid #ECEEF2;border-radius:12px;padding:16px;display:flex;flex-direction:column;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
   /* Region rows */
-  .r-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f9fafb;font-size:14px}
+  .r-row{display:flex;align-items:center;gap:8px;padding:8px 16px;margin:0 -16px;border-bottom:1px solid #ECEEF2;font-size:12.5px;transition:background-color 120ms ease}
+  .r-row span{font-size:12.5px !important}
+  .r-row:hover{background:#EFF8FD}   /* DS compact table row + brand-050 hover */
+  html[data-theme="dark"] .r-row:hover{background:#15233c}
   .r-row:last-child{border-bottom:0}
   /* Coverage tabs */
   .cov-tab{flex:1;padding:8px 8px;font-size:14px;font-weight:600;cursor:pointer;border:0;font-family:inherit;transition:background .15s,color .15s;border-radius:9999px;background:transparent;color:#6b7280}
   .cov-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
   .cov-tab:not(.active):hover{color:#374151}
+  /* DS Metric (summary statistics): 11px muted label, value 20px/700 brand-700 or text-primary */
+  .rg-mlabel{font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px}
+  .rg-mval{font-size:20px;font-weight:700;line-height:1.2;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-bottom:2px}
+  .rg-mval--brand{color:#0F6AA0}
+  .rg-mdate{font-size:12px;color:#4B5563}
+  .ds-tab, .rtab, .cat-tab { font-size:13px; }
   /* Stats table */
   .rg-tbl{width:100%;border-collapse:collapse}
   .rg-tbl th{padding:12px 16px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
@@ -113,7 +122,7 @@
   .ds-card-foot--center{justify-content:center;}
   .mr-group{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#f9fafb;border-bottom:1px solid #eceef2;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
   .mr-group-n{display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:999px;background:#eceef2;color:#4b5563;text-align:center;letter-spacing:0}
-  .ds-foot-btn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;text-decoration:none;}
+  .ds-foot-btn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:6px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;text-decoration:none;}
   .ds-foot-btn:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
   .ds-foot-btn.is-disabled{color:#9ca3af;cursor:not-allowed;background:transparent}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
@@ -121,32 +130,32 @@
   .ar-search{position:relative;max-width:320px;color:#6b7280}
   .ar-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
   .ar-search input{width:100%;height:38px;padding:0 12px 0 34px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:14px;color:#111827;background:#fff}
-  .ar-search input:focus{outline:none;border-color:var(--brand-600,#2d7ffb);box-shadow:0 0 0 3px rgba(45,127,251,.25)}
+  .ar-search input:focus{outline:none;border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .ar-scroll{overflow-x:auto}
-  .ar-tbl{width:100%;min-width:960px;border-collapse:collapse;font-size:14px}
-  .ar-tbl th{padding:10px 12px;font-size:12px;line-height:16px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid #e5e7eb;background:#fff;vertical-align:bottom}
+  .ar-tbl{width:100%;min-width:960px;border-collapse:collapse;font-size:13px}
+  .ar-tbl th{padding:8px 12px;font-size:11px;line-height:16px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid #e5e7eb;background:#F9FAFB;vertical-align:bottom}
   .ar-tbl th .ar-sort{white-space:nowrap}
-  .ar-tbl td{padding:11px 12px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .ar-tbl tbody tr:nth-child(even) td{background:#f9fafb}
-  .ar-tbl tbody tr:hover td{background:#eff6ff}
+  .ar-tbl td{padding:12px 12px;color:#374151;border-bottom:1px solid #ECEEF2;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .ar-tbl tbody tr:hover td{background:#EFF8FD}   /* DS row hover: brand-050 */
+  html[data-theme="dark"] .ar-tbl tbody tr:hover td{background:#15233c}
   .ar-tbl .ar-name{max-width:240px}
-  .ar-link{display:block;max-width:100%;padding:0;border:0;background:none;font:inherit;color:var(--brand-700,#1f5fc7);font-weight:500;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ar-link{display:block;max-width:100%;padding:0;border:0;background:none;font:inherit;color:var(--brand-700,#0f6aa0);font-weight:500;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ar-link:hover{text-decoration:underline}
   .ar-sort{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
   .ar-sort:hover{color:#111827}
   .ar-act{text-align:center!important;width:80px}
-  .ar-del{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6b7280;cursor:pointer}
+  .ar-del{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:#6b7280;cursor:pointer}
   .ar-del:hover{background:#fef2f2;color:#dc2626}
-  .ar-empty{color:#9ca3af}
+  .ar-empty{color:#6b7280}
   .ar-none{text-align:center;color:#6b7280;padding:24px 12px!important}
-  .ar-foot{flex-wrap:wrap;gap:16px;font-size:13px;color:#4b5563}
+  .ar-foot{flex-wrap:wrap;gap:16px;font-size:13px;color:#6B7280;background:#F9FAFB}
   .ar-per{display:inline-flex;align-items:center;gap:8px}
-  .ar-per select{height:32px;padding:0 8px;border:1px solid #d1d5db;border-radius:8px;font:inherit;background:#fff;color:#111827}
+  .ar-per select{height:32px;padding:0 8px;border:1px solid #E5E7EB;border-radius:6px;font:inherit;background:#fff;color:#111827}
   .ar-pager{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
-  .ar-pg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:var(--brand-700,#1f5fc7);cursor:pointer}
-  .ar-pg:hover:not([disabled]){background:#eff6ff;border-color:var(--brand-300,#bfdbfe)}
-  .ar-pg[disabled]{color:#cbd5e1;cursor:not-allowed}
-  :is(.ar-sort,.ar-link,.ar-del,.ar-pg,.ar-per select):focus-visible{outline:2px solid var(--brand-600,#2d7ffb);outline-offset:2px}
+  .ar-pg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid transparent;border-radius:6px;background:transparent;color:#4B5563;cursor:pointer}
+  .ar-pg:hover:not([disabled]){background:#F3F4F6;border-color:#ECEEF2;color:#111827}
+  .ar-pg[disabled]{opacity:.35;cursor:not-allowed}
+  :is(.ar-sort,.ar-link,.ar-del,.ar-pg,.ar-per select):focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   /* Phones: each row becomes a card that keeps its column headings */
   @media(max-width:767px){
     .ar-tbl{min-width:0}
@@ -318,7 +327,7 @@ html[data-theme="dark"] .ds-fdrawer {
 .rf-sub[hidden] { display:none; }
 .rf-row--sub:hover { background:var(--bg-surface); }
 .rf-row--sub .rf-name { color:var(--brand-700,#0f6aa0); }
-html[data-theme="dark"] .rf-row--sub .rf-name { color:var(--brand-300,#93c5fd); }
+html[data-theme="dark"] .rf-row--sub .rf-name { color:var(--brand-300,#84c5ec); }
 .rf-swatch { width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.15); flex-shrink:0; }
 #rg-filter-btn { position:relative; }
 #rg-filter-btn.is-active { color:var(--brand-700,#0f6aa0); }
@@ -667,8 +676,8 @@ function setMapType(type) {
 }
 
 /* ── SVG icons ────────────────────────────────────────────────────────────── */
-const FOLDER_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
-const FOLDER_OPEN_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`;
+const FOLDER_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#1485c5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
+const FOLDER_OPEN_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#1485c5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`;
 const CAL_SVG   = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
 const INFO_SVG  = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
 const MAP_ICO   = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`;
@@ -837,7 +846,7 @@ function initMap() {
           <span style="color:#6b7280;font-size:14px">Risk Level:</span>
           <span style="font-weight:700;font-size:14px;color:${riskColor}">${r.risk}</span>
         </div>
-        <button onclick="window.__regionGo('${r.name.replace(/'/g,"\\'")}')" style="width:100%;padding:0 12px;height:32px;border:1px solid transparent;border-radius:var(--radius-md,8px);background:transparent;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='var(--brand-50,#eff6ff)'" onmouseout="this.style.background='transparent'">View Regional Details</button>
+        <button onclick="window.__regionGo('${r.name.replace(/'/g,"\\'")}')" style="width:100%;padding:0 12px;height:32px;border:1px solid transparent;border-radius:var(--radius-md,8px);background:transparent;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;cursor:pointer;font-family:inherit;transition:background .1s" onmouseover="this.style.background='var(--brand-50,#eff8fd)'" onmouseout="this.style.background='transparent'">View Regional Details</button>
       </div>
     </div>`;
 
@@ -871,7 +880,7 @@ function PanelMyRegions(d) {
   return `
   <div class="info-panel" style="flex:1;min-width:0;padding:0;display:flex;flex-direction:column;overflow:hidden">
     <div style="padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <div style="font-size:14px;font-weight:700;color:#111827">My Monitored Regions</div>
+      <div style="font-size:14px;font-weight:600;color:#111827">My Monitored Regions</div>
     </div>
     <div style="flex:1;min-height:0;overflow-y:auto;max-height:392px" class="scroll-thin">
       <div role="group" aria-labelledby="mr-g-mine">
@@ -918,9 +927,9 @@ function PanelRealWorldRegions(d) {
   return `
   <div class="info-panel" style="flex:1;min-width:0;padding:0;display:flex;flex-direction:column">
     <div style="padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <div style="font-size:14px;font-weight:700;color:#111827">Real World Regions</div>
+      <div style="font-size:14px;font-weight:600;color:#111827">Real World Regions</div>
     </div>
-    <div style="padding:8px 16px;display:flex;justify-content:space-between;font-size:12px;color:#6b7280;border-bottom:1px solid #f3f4f6;flex-shrink:0">
+    <div class="mr-group" style="position:static">
       <span>Name</span><span>Our Exposure</span>
     </div>
     <div style="flex:1;overflow-y:auto;padding:0 16px" class="scroll-thin">
@@ -948,9 +957,9 @@ function PanelStats(d) {
   const s = d.stats[activeCovTab] || Object.values(d.stats)[0];
   return `
   <div class="info-panel" style="flex:1;min-width:0;min-height:0;padding:0;display:flex;flex-direction:column;overflow:hidden">
-    <div style="font-size:14px;font-weight:700;color:#111827;padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">${d.statsTitle}</div>
+    <div style="font-size:14px;font-weight:600;color:#111827;padding:16px 16px;border-bottom:1px solid #ECEEF2;flex-shrink:0">${d.statsTitle}</div>
     <div style="padding:16px 16px 0;flex-shrink:0">
-    <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Date Range:</div>
+    <div class="rg-mlabel">Date Range:</div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
       <input type="text" value="Dec 1st 2024" readonly style="flex:1;height:30px;border:1px solid #e5e7eb;border-radius:8px;padding:0 8px;font-size:14px;color:#374151;background:#f9fafb;outline:none;font-family:inherit;min-width:0" />
       <span style="font-size:12px;color:#6b7280;flex-shrink:0">to</span>
@@ -967,37 +976,37 @@ function PanelStats(d) {
     </div>
     <div class="scroll-thin" style="flex:1;min-height:0;overflow-y:auto;padding:0 16px 16px">
     <!-- Stats grid -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #f3f4f6;border-radius:8px;overflow:hidden;flex-shrink:0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #ECEEF2;border-radius:8px;overflow:hidden;flex-shrink:0">
       <!-- Avg row -->
-      <div style="padding:12px 12px;border-right:1px solid #f3f4f6;border-bottom:1px solid #f3f4f6">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Average Daily Exposure Value:</div>
-        <div style="display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#1d4ed8);font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px">${s.avgExp}</div>
+      <div style="padding:12px 12px;border-right:1px solid #ECEEF2;border-bottom:1px solid #ECEEF2">
+        <div class="rg-mlabel">Average Daily Exposure Value:</div>
+        <div class="rg-mval rg-mval--brand">${s.avgExp}</div>
       </div>
-      <div style="padding:12px 12px;border-bottom:1px solid #f3f4f6">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px;display:flex;align-items:center;gap:4px">${INFO_SVG}Average Daily Asset Count:</div>
-        <div style="display:inline-block;background:#f3f4f6;color:#374151;font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px">${s.avgA}</div>
+      <div style="padding:12px 12px;border-bottom:1px solid #ECEEF2">
+        <div class="rg-mlabel" style="display:flex;align-items:center;gap:4px">${INFO_SVG}Average Daily Asset Count:</div>
+        <div class="rg-mval">${s.avgA}</div>
       </div>
       <!-- High row -->
-      <div style="padding:12px 12px;border-right:1px solid #f3f4f6;border-bottom:1px solid #f3f4f6">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Highest Daily Exposure Value:</div>
-        <div style="display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#1d4ed8);font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px;margin-bottom:4px">${s.hiExp}</div>
-        <div style="font-size:12px;color:#6b7280">${s.hiDate}</div>
+      <div style="padding:12px 12px;border-right:1px solid #ECEEF2;border-bottom:1px solid #ECEEF2">
+        <div class="rg-mlabel">Highest Daily Exposure Value:</div>
+        <div class="rg-mval rg-mval--brand">${s.hiExp}</div>
+        <div class="rg-mdate">${s.hiDate}</div>
       </div>
-      <div style="padding:12px 12px;border-bottom:1px solid #f3f4f6">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px;display:flex;align-items:center;gap:4px">${INFO_SVG}Highest Daily Asset Count:</div>
-        <div style="display:inline-block;background:#f3f4f6;color:#374151;font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px;margin-bottom:4px">${s.hiA}</div>
-        <div style="font-size:12px;color:#6b7280">${s.hiDate}</div>
+      <div style="padding:12px 12px;border-bottom:1px solid #ECEEF2">
+        <div class="rg-mlabel" style="display:flex;align-items:center;gap:4px">${INFO_SVG}Highest Daily Asset Count:</div>
+        <div class="rg-mval">${s.hiA}</div>
+        <div class="rg-mdate">${s.hiDate}</div>
       </div>
       <!-- Low row -->
-      <div style="padding:12px 12px;border-right:1px solid #f3f4f6">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Lowest Daily Exposure Value:</div>
-        <div style="display:inline-block;background:var(--brand-50,#eff6ff);color:var(--brand-700,#1d4ed8);font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px;margin-bottom:4px">${s.loExp}</div>
-        <div style="font-size:12px;color:#6b7280">${s.loDate}</div>
+      <div style="padding:12px 12px;border-right:1px solid #ECEEF2">
+        <div class="rg-mlabel">Lowest Daily Exposure Value:</div>
+        <div class="rg-mval rg-mval--brand">${s.loExp}</div>
+        <div class="rg-mdate">${s.loDate}</div>
       </div>
       <div style="padding:12px 12px">
-        <div style="font-size:12px;color:#6b7280;margin-bottom:4px;display:flex;align-items:center;gap:4px">${INFO_SVG}Lowest Daily Asset Count:</div>
-        <div style="display:inline-block;background:#f3f4f6;color:#374151;font-size:14px;font-weight:700;padding:4px 12px;border-radius:8px;margin-bottom:4px">${s.loA}</div>
-        <div style="font-size:12px;color:#6b7280">${s.loDate}</div>
+        <div class="rg-mlabel" style="display:flex;align-items:center;gap:4px">${INFO_SVG}Lowest Daily Asset Count:</div>
+        <div class="rg-mval">${s.loA}</div>
+        <div class="rg-mdate">${s.loDate}</div>
       </div>
     </div>
     </div>
@@ -1115,7 +1124,7 @@ function arCell(r, c) {
 }
 function arSortIco(k) {
   const on = arSort.key === k, up = on && arSort.dir === 'asc', down = on && arSort.dir === 'desc';
-  return `<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1 9 5H1z" fill="${up?'var(--brand-600,#2d7ffb)':'#cbd5e1'}"/><path d="M5 13 1 9h8z" fill="${down?'var(--brand-600,#2d7ffb)':'#cbd5e1'}"/></svg>`;
+  return `<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1 9 5H1z" fill="${up?'var(--brand-600,#1485c5)':'#cbd5e1'}"/><path d="M5 13 1 9h8z" fill="${down?'var(--brand-600,#1485c5)':'#cbd5e1'}"/></svg>`;
 }
 function AllRegionsBody() {
   const v = arView(), total = v.rows.length;
@@ -1141,7 +1150,7 @@ function AllRegionsBody() {
     </div>
     <div class="ds-card-foot ar-foot">
       <span class="ar-count">${total} result${total===1?'':'s'}${total ? ` (${from}–${to} shown)` : ''}</span>
-      <label class="ar-per">Items per page
+      <label class="ar-per">Rows per page
         <select id="ar-per">${[10,20,50].map(n => `<option value="${n}"${n===arPer?' selected':''}>${n}</option>`).join('')}</select>
       </label>
       <span class="ar-pager">
@@ -1155,7 +1164,7 @@ function AllRegionsCard() {
   return `
   <section class="info-panel ar-card" aria-labelledby="ar-title" style="position:relative;padding:0;display:flex;flex-direction:column;overflow:hidden">
     <div style="padding:16px;border-bottom:1px solid #f3f4f6;flex-shrink:0">
-      <h2 id="ar-title" style="margin:0;font-size:14px;font-weight:700;color:#111827">All Regions</h2>
+      <h2 id="ar-title" style="margin:0;font-family:inherit;font-size:14px;font-weight:600;color:#111827">All Regions</h2>
     </div>
     <div style="padding:12px 16px 4px">
       <div class="ar-search">
@@ -1234,7 +1243,7 @@ function Content() {
       <div style="height:500px;background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column">
         <!-- Card header (the List view moved to the All Regions card below) -->
         <div style="padding:16px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0;background:#fff;">
-          <h2 style="margin:0;font-size:14px;font-weight:700;color:#111827">Region Map</h2>
+          <h2 style="margin:0;font-family:inherit;font-size:14px;font-weight:600;color:#111827">Region Map</h2>
         </div>
         <!-- Body -->
         <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;">
