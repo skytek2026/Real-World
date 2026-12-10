@@ -11,7 +11,7 @@
       extend: {
         fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
         colors: {
-          brand: {50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+          brand: {50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},
           ink:   {900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'},
         },
         boxShadow: {
@@ -49,7 +49,7 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
   .ds-tab:hover{color:#111827;}
   .ds-tab[aria-selected="true"]{color:#fff;}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
   .ds-tab-pill.is-init{transition:none;}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;}
 
@@ -63,7 +63,7 @@
 
   /* Buttons */
   .btn-outline{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border:1.5px solid var(--brand-600,#1485c5);border-radius:8px;background:#fff;color:var(--brand-700,#0f6aa0);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;}
-  .btn-outline:hover{background:var(--brand-50,#eff6ff);}
+  .btn-outline:hover{background:var(--brand-50,#eff8fd);}
   .btn-icon{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:0;background:transparent;color:#6b7280;cursor:pointer;}
   .btn-icon:hover{background:#f3f4f6;color:#374151;}
 
@@ -86,7 +86,7 @@
   .leaflet-control-zoom a svg{width:16px;height:16px;}
   .map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgb(15 23 42 / .05);cursor:pointer;}
   .map-btn:hover{background:#f3f4f6;}
-  .marker-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--brand-600,#2563eb);border:2px solid #fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.25);color:#fff;}
+  .marker-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--brand-600,#1485c5);border:2px solid #fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.25);color:#fff;}
 
   /* Responsive */
   .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;}
@@ -102,7 +102,7 @@
   .prop-popup .leaflet-popup-close-button { color:#fff !important; top:8px !important; right:10px !important; font-size:24px !important; font-weight:300 !important; width:24px !important; height:24px !important; opacity:.85; }
   .prop-popup .leaflet-popup-close-button:hover { background:rgba(255,255,255,.2) !important; color:#fff !important; opacity:1; }
   .pp { background:#fff; color:#111827; }
-  .pp-header { background:var(--brand-600,#2563eb); color:#fff; padding:12px 16px 12px; display:flex; align-items:flex-start; justify-content:space-between; }
+  .pp-header { background:var(--brand-600,#1485c5); color:#fff; padding:12px 16px 12px; display:flex; align-items:flex-start; justify-content:space-between; }
   .pp-title { font-size:14px; font-weight:700; line-height:1.2; }
   .pp-cat { font-size:12px; font-weight:500; opacity:.75; margin-left:4px; }
   .pp-body { padding:4px 0; }
@@ -111,7 +111,7 @@
   .pp-k { color:#6b7280; font-weight:500; }
   .pp-v { font-weight:600; color:#111827; text-align:right; }
   .pp-cta { display:block; width:calc(100% - 28px); margin:4px 12px 12px; background:transparent; color:var(--brand-700,#0f6aa0)!important; border:1px solid transparent; border-radius:8px; padding:0 12px; height:32px; line-height:32px; font-weight:500; font-size:14px; cursor:pointer; text-align:center; transition:background .15s; }
-  .pp-cta:hover { background:var(--brand-50,#eff6ff); }
+  .pp-cta:hover { background:var(--brand-50,#eff8fd); }
     /* DS card footer + Tertiary/Ghost buttons (ALL CAPS) — per Skytek DS */
   .ds-card-foot{padding:12px 16px;border-top:1px solid #ECEEF2;background:#F9FAFB;display:flex;justify-content:flex-end;align-items:center;gap:8px;border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;}
   .ds-card-foot--start{justify-content:flex-start;}
@@ -120,12 +120,44 @@
   .ds-card-foot button{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;}
   .ds-card-foot button:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
 </style>
+<style>
+/* ── Property Portfolio Details → Skytek DS (last sheet; beats late Tailwind) ── */
+.ds-tab{font-size:13px !important}
+/* DS Fact list */
+.field-row{padding:5px 0 !important;border-bottom-color:#ECEEF2 !important}
+.field-label{font-size:13px !important;font-weight:400 !important;color:#6B7280 !important}
+.field-value,.field-value-link{font-size:13px !important;font-weight:400 !important}
+.field-value{color:#111827 !important}
+.field-value-link{font-weight:600 !important}
+/* DS Badge */
+.badge{display:inline-flex !important;align-items:center;font-size:11px !important;font-weight:600 !important;line-height:1;padding:4px 8px !important;border-radius:9999px !important;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.badge-past{color:#374151 !important}
+.risk-tag{font-size:11px !important;font-weight:600 !important;line-height:1;padding:4px 8px !important;border-radius:9999px !important;background:#F3F4F6 !important;color:#374151 !important;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+/* Weather risk list: DS table header strip + row dividers/hover */
+.avp-th{background:#F9FAFB;border-top:1px solid #ECEEF2;border-bottom:1px solid #E5E7EB;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}
+.wr-row{border-bottom:1px solid #ECEEF2}
+.wr-row:hover{background:#EFF8FD}
+html[data-theme="dark"] .wr-row:hover{background:#15233c}
+/* List tab: DS table */
+.pp-list-tbl{border-collapse:collapse}
+.pp-list-tbl thead tr{background:#F9FAFB !important;border-bottom:1px solid #E5E7EB !important}
+.pp-list-tbl th{font-size:11px !important;padding:8px 12px !important;letter-spacing:.04em;color:#6B7280 !important;background:#F9FAFB}
+.pp-list-tbl td{font-size:13px;padding:12px !important;border-bottom:1px solid #ECEEF2}
+.pp-list-tbl tbody tr:hover td{background:#EFF8FD}
+html[data-theme="dark"] .pp-list-tbl tbody tr:hover td{background:#15233c}
+/* Card-foot ghost buttons: Inter, .06em */
+.ds-card-foot button{font-family:'Inter',system-ui,sans-serif !important;letter-spacing:.06em !important;border-radius:6px !important}
+/* Map popup */
+.pp-title{font-weight:600 !important}
+.pp-row{font-size:13px !important;border-bottom-color:#ECEEF2 !important}
+.btn-outline,.btn-icon,.pp-cta{border-radius:6px !important}
+</style>
 </head>
 <body class="bg-gray-100 text-gray-900">
 <div id="app" class="h-screen w-full flex overflow-hidden"></div>
 
 <script>
-window.PAGE = { id:'property', title:'Portfolio Details', crumb:'Portfolio Details' };
+window.PAGE = { id:'property', title:'Property', crumb:'Portfolio Details' };
 window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "density":"compact","accent":"blue","sidebarExpanded":false
 }/*EDITMODE-END*/;
@@ -163,7 +195,7 @@ let state = {
 
 /* Property categories — mirror the Property Dashboard filter */
 const PROPERTY_CATEGORIES = [
-  { k:'Corporate & Office',       color:'#2563eb',
+  { k:'Corporate & Office',       color:'#1a92d1',
     ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>` },
   { k:'Industrial & Logistics',   color:'#ea580c',
     ico:`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>` },
@@ -240,8 +272,8 @@ function PortfolioDetailsCard() {
     <!-- Aggregated exposure tile -->
     <div style="padding:16px 16px 0;" class="shrink-0">
       <div style="display:flex;justify-content:center;">
-        <div style="background:var(--brand-50,#eff6ff);border:1px solid var(--brand-100,#dbeafe);border-radius:8px;padding:16px 40px;text-align:center;min-width:220px;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Our Aggregated Exposure</div>
+        <div style="background:#EFF8FD;border:1px solid #DCEFFB;border-radius:8px;padding:16px 40px;text-align:center;min-width:220px;">
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Our Aggregated Exposure</div>
           <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">${exposure}</div>
         </div>
       </div>
@@ -250,19 +282,19 @@ function PortfolioDetailsCard() {
     <!-- Fields -->
     <div class="flex-1 overflow-y-auto scroll-thin" style="padding:8px 20px;">
       <div class="field-row">
-        <span class="field-label">Name:</span>
+        <span class="field-label">Name</span>
         <span class="field-value">${pf.name}</span>
       </div>
       <div class="field-row">
-        <span class="field-label">Id:</span>
+        <span class="field-label">Id</span>
         <span class="field-value-link">${codeBase}</span>
       </div>
       <div class="field-row">
-        <span class="field-label">Total number of Policies:</span>
+        <span class="field-label">Total number of Policies</span>
         <span class="field-value">${policies.toLocaleString()}</span>
       </div>
       <div class="field-row">
-        <span class="field-label">Number of Active Policies:</span>
+        <span class="field-label">Number of Active Policies</span>
         <span class="field-value">${activePolicies.toLocaleString()}</span>
       </div>
     </div>
@@ -278,7 +310,7 @@ function PortfolioDetailsCard() {
 /* ── Weather Risk card ──────────────────────────────────────────────────── */
 function WeatherRiskCard() {
   const badgeClass = { red:'badge-active', amber:'badge-monitoring', gray:'badge-past' };
-  const dotColor   = { red:'#ea580c', amber:'#eab308', gray:'#9ca3af' };
+  const dotColor   = { red:'#DC2626', amber:'#D97706', gray:'#9CA3AF' };   /* DS danger/warning/neutral marks */
 
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="height:360px;">
@@ -287,7 +319,7 @@ function WeatherRiskCard() {
     </div>
 
     <!-- Column headers -->
-    <div class="px-4 py-2 grid items-center text-xs font-semibold tracking-micro uppercase text-ink-500 shrink-0" style="grid-template-columns:1fr auto auto;gap:0 12px;">
+    <div class="px-4 py-2 grid items-center shrink-0 avp-th" style="grid-template-columns:1fr auto auto;gap:0 12px;">
       <span>Risk Area</span>
       <span>Status</span>
       <span style="width:24px;"></span>
@@ -296,7 +328,7 @@ function WeatherRiskCard() {
     <!-- Rows -->
     <div class="flex-1 overflow-y-auto scroll-thin">
       ${WEATHER_RISKS.map(w => `
-        <div class="px-4 py-3 hover:bg-ink-50 grid items-start border-t border-ink-100" style="grid-template-columns:1fr auto auto;gap:0 12px;">
+        <div class="px-4 py-3 wr-row grid items-start" style="grid-template-columns:1fr auto auto;gap:0 12px;">
           <div class="min-w-0">
             <div class="flex items-center gap-2 mb-1">
               <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotColor[w.tone]};"></span>
@@ -352,7 +384,7 @@ function MapCard() {
             <button id="pp-filters-btn" class="map-btn" title="Filter properties">${Ico.filter}</button>
             <div id="pp-filters-menu" class="hidden absolute top-0 right-[calc(100%+8px)] w-[240px] bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden flex flex-col" style="max-height:420px;">
               <div class="px-3 py-3 border-b border-ink-200 flex items-center justify-between">
-                <div class="text-sm font-bold text-ink-800">Filter Properties</div>
+                <div class="text-sm font-semibold text-ink-800">Filter Properties</div>
                 <div class="flex items-center gap-1">
                   <button id="pf-all"  class="h-6 px-2 rounded-lg border border-ink-200 text-xs font-semibold text-ink-700 hover:bg-ink-50">All</button>
                   <button id="pf-none" class="h-6 px-2 rounded-lg border border-ink-200 text-xs font-semibold text-ink-700 hover:bg-ink-50">None</button>
@@ -374,7 +406,7 @@ function MapCard() {
         </div>
       ` : `
         <div class="overflow-y-auto scroll-thin h-full">
-          <table class="w-full text-sm">
+          <table class="w-full pp-list-tbl">
             <thead>
               <tr class="bg-ink-50/60 border-b border-ink-100">
                 <th class="text-left px-4 py-3 text-xs font-semibold tracking-micro uppercase text-ink-500">Property Name</th>
@@ -384,7 +416,7 @@ function MapCard() {
             </thead>
             <tbody>
               ${PROPERTIES.map(p => `
-              <tr class="border-b border-ink-100 hover:bg-ink-50">
+              <tr>
                 <td class="px-4 py-3">
                   <span class="font-semibold text-brand-700 cursor-pointer hover:underline">${p.name}</span>
                 </td>
