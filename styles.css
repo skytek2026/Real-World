@@ -1189,22 +1189,22 @@ pre.code .n { color: #FDA4AF; }
 .ds-badge--dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; }
 /* Alert-type badges (v4.12.0): one variant per event/alert type, named by type, never by colour.
    Severity is a separate badge (ds-badge--danger / --warning / --neutral); never tint a type badge by severity. */
-.ds-badge--sanctioned { background: var(--event-sanctioned-bg); color: var(--event-sanctioned-fg); border-color: transparent; }
-.ds-badge--ais-silence { background: var(--event-ais-silence-bg); color: var(--event-ais-silence-fg); border-color: transparent; }
-.ds-badge--ais-spoofing { background: var(--event-ais-spoofing-bg); color: var(--event-ais-spoofing-fg); border-color: transparent; }
-.ds-badge--route-dev { background: var(--event-route-dev-bg); color: var(--event-route-dev-fg); border-color: transparent; }
-.ds-badge--drifting { background: var(--event-drifting-bg); color: var(--event-drifting-fg); border-color: transparent; }
-.ds-badge--loitering { background: var(--event-loitering-bg); color: var(--event-loitering-fg); border-color: transparent; }
-.ds-badge--name-flag { background: var(--event-name-flag-bg); color: var(--event-name-flag-fg); border-color: transparent; }
-.ds-badge--unusual { background: var(--event-unusual-bg); color: var(--event-unusual-fg); border-color: transparent; }
-.ds-badge--sts { background: var(--event-sts-bg); color: var(--event-sts-fg); border-color: transparent; }
-.ds-badge--dark-period { background: var(--event-dark-period-bg); color: var(--event-dark-period-fg); border-color: transparent; }
-.ds-badge--route-pattern { background: var(--event-route-pattern-bg); color: var(--event-route-pattern-fg); border-color: transparent; }
-.ds-badge--position-jump { background: var(--event-position-jump-bg); color: var(--event-position-jump-fg); border-color: transparent; }
-.ds-badge--identical-motion { background: var(--event-identical-motion-bg); color: var(--event-identical-motion-fg); border-color: transparent; }
-.ds-badge--course-discrepancy { background: var(--event-course-discrepancy-bg); color: var(--event-course-discrepancy-fg); border-color: transparent; }
-.ds-badge--excessive-speed { background: var(--event-excessive-speed-bg); color: var(--event-excessive-speed-fg); border-color: transparent; }
-.ds-badge--identity-changes { background: var(--event-identity-changes-bg); color: var(--event-identity-changes-fg); border-color: transparent; }
+.ds-badge--sanctioned { background: var(--event-sanctioned-bg); color: var(--event-sanctioned-fg); border-color: color-mix(in srgb, var(--event-sanctioned-fg) 20%, transparent); }
+.ds-badge--ais-silence { background: var(--event-ais-silence-bg); color: var(--event-ais-silence-fg); border-color: color-mix(in srgb, var(--event-ais-silence-fg) 20%, transparent); }
+.ds-badge--ais-spoofing { background: var(--event-ais-spoofing-bg); color: var(--event-ais-spoofing-fg); border-color: color-mix(in srgb, var(--event-ais-spoofing-fg) 20%, transparent); }
+.ds-badge--route-dev { background: var(--event-route-dev-bg); color: var(--event-route-dev-fg); border-color: color-mix(in srgb, var(--event-route-dev-fg) 20%, transparent); }
+.ds-badge--drifting { background: var(--event-drifting-bg); color: var(--event-drifting-fg); border-color: color-mix(in srgb, var(--event-drifting-fg) 20%, transparent); }
+.ds-badge--loitering { background: var(--event-loitering-bg); color: var(--event-loitering-fg); border-color: color-mix(in srgb, var(--event-loitering-fg) 20%, transparent); }
+.ds-badge--name-flag { background: var(--event-name-flag-bg); color: var(--event-name-flag-fg); border-color: color-mix(in srgb, var(--event-name-flag-fg) 20%, transparent); }
+.ds-badge--unusual { background: var(--event-unusual-bg); color: var(--event-unusual-fg); border-color: color-mix(in srgb, var(--event-unusual-fg) 20%, transparent); }
+.ds-badge--sts { background: var(--event-sts-bg); color: var(--event-sts-fg); border-color: color-mix(in srgb, var(--event-sts-fg) 20%, transparent); }
+.ds-badge--dark-period { background: var(--event-dark-period-bg); color: var(--event-dark-period-fg); border-color: color-mix(in srgb, var(--event-dark-period-fg) 20%, transparent); }
+.ds-badge--route-pattern { background: var(--event-route-pattern-bg); color: var(--event-route-pattern-fg); border-color: color-mix(in srgb, var(--event-route-pattern-fg) 20%, transparent); }
+.ds-badge--position-jump { background: var(--event-position-jump-bg); color: var(--event-position-jump-fg); border-color: color-mix(in srgb, var(--event-position-jump-fg) 20%, transparent); }
+.ds-badge--identical-motion { background: var(--event-identical-motion-bg); color: var(--event-identical-motion-fg); border-color: color-mix(in srgb, var(--event-identical-motion-fg) 20%, transparent); }
+.ds-badge--course-discrepancy { background: var(--event-course-discrepancy-bg); color: var(--event-course-discrepancy-fg); border-color: color-mix(in srgb, var(--event-course-discrepancy-fg) 20%, transparent); }
+.ds-badge--excessive-speed { background: var(--event-excessive-speed-bg); color: var(--event-excessive-speed-fg); border-color: color-mix(in srgb, var(--event-excessive-speed-fg) 20%, transparent); }
+.ds-badge--identity-changes { background: var(--event-identity-changes-bg); color: var(--event-identity-changes-fg); border-color: color-mix(in srgb, var(--event-identity-changes-fg) 20%, transparent); }
 
 /* Risk pill (preserves product semantics A–E) */
 .ds-rating {
