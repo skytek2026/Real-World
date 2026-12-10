@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="../shared/ds-host.css" />
 <title>Weekly Fleet Monitoring Report — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -844,7 +846,7 @@ function AlertTypeSummaryCard() {
         <tbody>
           ${ALERT_SUMMARY.map(a => `
           <tr class="${a.flagged ? 'at-flagged' : ''}">
-            <td data-label="Alert Type"><span class="at-name">${a.iconClass ? `<span class="${a.iconClass}"></span>` : `<i data-lucide="${a.icon}"></i>`}${a.label}</span>${a.desc ? `<div class="at-desc">${a.desc}</div>` : ''}</td>
+            <td data-label="Alert Type"><span class="at-name">${a.iconClass ? `<span class="${a.iconClass}"></span>` : `<i data-lucide="${a.icon}"></i>`}${typeBadge(a.label)}</span>${a.desc ? `<div class="at-desc">${a.desc}</div>` : ''}</td>
             <td class="at-count" data-label="№ of Alerts">${a.count}</td>
             <td class="at-count" data-label="№ of Vessels">${a.vessels}</td>
           </tr>`).join('')}
@@ -931,6 +933,14 @@ function deriveAlertLocation(a) {
   const lng = 50 + ((h >>> 3) % 900) / 100;  // 50.000 – 59.000 E
   return `${lat.toFixed(3)}°N, ${lng.toFixed(3)}°E`;
 }
+
+/* Skytek DS v4.12.0: alert types are pill badges named by type (never by colour). */
+const ALERT_KIND = {
+  'Sanctioned Port AIS Declared Destination':'sanctioned', 'Sanctioned Port Call':'sanctioned',
+  'Loitering Activity':'loitering', 'Suspicious STS':'sts', 'Sanctioned Location STS':'sts',
+  'Suspicious Activity':'dark-period',
+};
+const typeBadge = (label) => ALERT_KIND[label] ? `<span class="ds-badge ds-badge--dot ds-badge--${ALERT_KIND[label]}">${label}</span>` : label;
 
 function ActivityRow(a) {
   const ic = a.tone === 'red' ? 'red' : a.tone === 'blue' ? 'blue' : 'amber';

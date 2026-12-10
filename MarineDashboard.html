@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="shared/ds-host.css" />
 <title>Marine — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -165,7 +167,7 @@
   /* list-card column headers = DS Table header (11px/600 uppercase .04em, text-muted, slate-050 band, border-default rule) */
   .tracking-micro.uppercase.text-ink-500 { font-size:11px !important; line-height:16px; padding-top:8px !important; padding-bottom:8px !important; border-bottom:1px solid #E5E7EB !important; }
   /* list rows = DS Table compact density (8px × 12px, 12.5px) */
-  .md-rows .text-xs:not(.event-chip):not(.severity-chip) { font-size:12.5px; }
+  .md-rows .text-xs:not(.severity-chip) { font-size:12.5px; }
   .md-rows > div, .md-rows > a { border-color:#ECEEF2; }
   .divide-ink-50 > :not([hidden]) ~ :not([hidden]) { border-color:#ECEEF2 !important; }
   /* card footer ghost buttons: Inter, ALL CAPS .06em (DS .ds-card-foot .ds-btn) */
@@ -177,12 +179,6 @@
   .md-metric-strip { display:flex; background:#EFF8FD; border:1px solid #DCEFFB; border-radius:8px; overflow:hidden; }
   .md-metric-label { font-size:11px; font-weight:500; color:#6B7280; letter-spacing:.02em; white-space:nowrap; margin-bottom:4px; }
   /* DS Event chip */
-  .event-chip { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; line-height:1; letter-spacing:.03em; text-transform:uppercase; padding:4px 8px; border-radius:4px; white-space:nowrap; }
-  .event-chip::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.8; }
-  .event-chip--sanctioned { color:#B91C1C; background:#FEE2E2; }
-  .event-chip--ais-silence { color:#1D4ED8; background:#DBEAFE; }
-  .event-chip--route-dev { color:#B45309; background:#FEF3C7; }
-  .event-chip--neutral { color:#374151; background:#F3F4F6; }
   /* DS Severity chip */
   .severity-chip { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; line-height:1; padding:4px 12px; border-radius:9999px; white-space:nowrap; }
   .severity-chip .sd { width:7px; height:7px; border-radius:50%; }
@@ -477,15 +473,15 @@ const ALERTS = [
   { cc:'ru', name:'MV Volga Trader',  kind:'Container Ship',
     date:'2024-11-05 08:45 UTC', loc:'Black Sea, 43.8°N 37.2°E',
     body:'Vessel flagged under international sanctions with restricted…',
-    tag:'SANCTIONED', tagTone:'rose' },
+    type:'sanctioned', typeLabel:'Sanctioned', severity:'severe' },
   { cc:'pa', name:'MV Ocean Navigator', kind:'Container Ship',
     date:'2024-11-04 14:23 UTC', loc:'North Atlantic, 45.2°N 28.5°W',
     body:'Vessel AIS signal lost in severe weather zone with 12m waves…',
-    tag:'AIS SILENCE', tagTone:'amber' },
+    type:'ais-silence', typeLabel:'AIS Silence', severity:'moderate' },
   { cc:'mh', name:'MV Arctic Star',   kind:'LNG Carrier',
     date:'2024-11-04 09:12 UTC', loc:'Bering Strait, 65.7°N 169.0°W',
     body:'Deviation from filed route — drift tracking active near ice edge…',
-    tag:'ROUTE DEVIATION', tagTone:'amber' },
+    type:'route-dev', typeLabel:'Route Deviation', severity:'moderate' },
 ];
 
 /* Vessels on the map — varied types scattered across the globe, oriented by heading. */
@@ -895,12 +891,9 @@ function BenchmarkCard() {
 }
 
 function AlertsCard() {
-  // DS Event chip colours by event type (Skytek DS · Event & alert types)
-  const tagCls = (tag) => ({
-    'SANCTIONED':'event-chip--sanctioned',
-    'AIS SILENCE':'event-chip--ais-silence',
-    'ROUTE DEVIATION':'event-chip--route-dev',
-  }[tag]) || 'event-chip--neutral';
+  // DS alert-type badge (named by type) + a separate severity badge (Skytek DS v4.12.0)
+  const SEV = { severe:['danger','Severe'], moderate:['warning','Moderate'], minor:['neutral','Minor'] };
+  const sevBadge = (sv) => { const [tone, label] = SEV[sv] || SEV.minor; return `<span class="ds-badge ds-badge--${tone}">${label}</span>`; };
 
   const row = (a) => `
     <div class="p-3 border-b border-ink-100 last:border-0">
@@ -911,7 +904,7 @@ function AlertsCard() {
             <div class="text-xs text-ink-500">${a.kind}</div>
           </div>
         </div>
-        <span class="event-chip ${tagCls(a.tag)} shrink-0">${a.tag}</span>
+        <span class="flex items-center gap-1 shrink-0"><span class="ds-badge ds-badge--dot ds-badge--${a.type}">${a.typeLabel}</span>${sevBadge(a.severity)}</span>
       </div>
       <div class="mt-2 space-y-0.5 text-xs text-ink-600">
         <div class="flex items-center gap-1"><span class="text-ink-500 inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>${a.date}</div>

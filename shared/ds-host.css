@@ -1,0 +1,13 @@
+/* Skytek DS on Tailwind pages.
+   These pages load the design system stylesheet (styles.css) for its components and tokens
+   (alert-type badges: .ds-badge--<type>, severity: .ds-badge--danger/--warning/--neutral).
+   Load this file straight after styles.css: it keeps the page's own base typography and the
+   few page-level layouts the DS base rules would otherwise change, so loading the DS sheet
+   changes nothing but the components that use it. */
+body { font-size: 16px; line-height: 1.5; text-rendering: auto; }
+body:not(.antialiased) { -webkit-font-smoothing: auto; }
+a:not([class]) { color: inherit; }
+.leaflet-container .leaflet-bottom .leaflet-control-attribution,
+.leaflet-container .leaflet-right .leaflet-control-attribution { margin: 0; }
+.ds-pagination--compact { font-size: inherit; color: inherit; }
+.ds-pagination--compact .page-label { font-variant-numeric: normal; }

@@ -353,15 +353,22 @@
 
   /* Asset event / alert types. Type-of-event hue is its own channel,
      separate from semantic severity. Modules read these tokens, never raw hex. */
-  --event-sanctioned-fg: var(--danger-700);   --event-sanctioned-bg: var(--danger-100);
-  --event-ais-silence-fg: var(--info-700);            --event-ais-silence-bg: var(--info-100);
-  --event-ais-spoofing-fg: #7E22CE;           --event-ais-spoofing-bg: #F3E8FF;
-  --event-route-dev-fg: var(--warning-700);   --event-route-dev-bg: var(--warning-100);
-  --event-drifting-fg: #0E7490;               --event-drifting-bg: #CFFAFE;
-  --event-loitering-fg: #C2410C;              --event-loitering-bg: #FFEDD5;
-  --event-name-flag-fg: #BE185D;              --event-name-flag-bg: #FCE7F3;
-  --event-unusual-fg: var(--warning-700);     --event-unusual-bg: var(--warning-100);
-  --event-sts-fg: #C2410C;                    --event-sts-bg: #FFEDD5;
+  --event-sanctioned-fg: var(--danger-700);        --event-sanctioned-bg: var(--danger-100);
+  --event-ais-silence-fg: #1d4ed8;                 --event-ais-silence-bg: #dbeafe;
+  --event-ais-spoofing-fg: #7e22ce;                --event-ais-spoofing-bg: #f3e8ff;
+  --event-route-dev-fg: var(--warning-700);        --event-route-dev-bg: var(--warning-100);
+  --event-drifting-fg: #0e7490;                    --event-drifting-bg: #cffafe;
+  --event-loitering-fg: #c2410c;                   --event-loitering-bg: #ffedd5;
+  --event-name-flag-fg: #be185d;                   --event-name-flag-bg: #fce7f3;
+  --event-unusual-fg: #4338ca;                     --event-unusual-bg: #e0e7ff;
+  --event-sts-fg: #115e59;                         --event-sts-bg: #ccfbf1;
+  --event-dark-period-fg: #1d4ed8;                 --event-dark-period-bg: #dbeafe;
+  --event-route-pattern-fg: #b45309;               --event-route-pattern-bg: #fef3c7;
+  --event-position-jump-fg: #7e22ce;               --event-position-jump-bg: #f3e8ff;
+  --event-identical-motion-fg: #0e7490;            --event-identical-motion-bg: #cffafe;
+  --event-course-discrepancy-fg: #115e59;          --event-course-discrepancy-bg: #ccfbf1;
+  --event-excessive-speed-fg: #b91c1c;             --event-excessive-speed-bg: #fee2e2;
+  --event-identity-changes-fg: #be185d;            --event-identity-changes-bg: #fce7f3;
 }
 
 /* Smooth theme transition, scoped to properties that flip, so
@@ -1180,6 +1187,24 @@ pre.code .n { color: #FDA4AF; }
 }
 .ds-badge--danger  { background: var(--danger-100); color: var(--danger-700); border-color: var(--border-danger); }
 .ds-badge--dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+/* Alert-type badges (v4.12.0): one variant per event/alert type, named by type, never by colour.
+   Severity is a separate badge (ds-badge--danger / --warning / --neutral); never tint a type badge by severity. */
+.ds-badge--sanctioned { background: var(--event-sanctioned-bg); color: var(--event-sanctioned-fg); border-color: transparent; }
+.ds-badge--ais-silence { background: var(--event-ais-silence-bg); color: var(--event-ais-silence-fg); border-color: transparent; }
+.ds-badge--ais-spoofing { background: var(--event-ais-spoofing-bg); color: var(--event-ais-spoofing-fg); border-color: transparent; }
+.ds-badge--route-dev { background: var(--event-route-dev-bg); color: var(--event-route-dev-fg); border-color: transparent; }
+.ds-badge--drifting { background: var(--event-drifting-bg); color: var(--event-drifting-fg); border-color: transparent; }
+.ds-badge--loitering { background: var(--event-loitering-bg); color: var(--event-loitering-fg); border-color: transparent; }
+.ds-badge--name-flag { background: var(--event-name-flag-bg); color: var(--event-name-flag-fg); border-color: transparent; }
+.ds-badge--unusual { background: var(--event-unusual-bg); color: var(--event-unusual-fg); border-color: transparent; }
+.ds-badge--sts { background: var(--event-sts-bg); color: var(--event-sts-fg); border-color: transparent; }
+.ds-badge--dark-period { background: var(--event-dark-period-bg); color: var(--event-dark-period-fg); border-color: transparent; }
+.ds-badge--route-pattern { background: var(--event-route-pattern-bg); color: var(--event-route-pattern-fg); border-color: transparent; }
+.ds-badge--position-jump { background: var(--event-position-jump-bg); color: var(--event-position-jump-fg); border-color: transparent; }
+.ds-badge--identical-motion { background: var(--event-identical-motion-bg); color: var(--event-identical-motion-fg); border-color: transparent; }
+.ds-badge--course-discrepancy { background: var(--event-course-discrepancy-bg); color: var(--event-course-discrepancy-fg); border-color: transparent; }
+.ds-badge--excessive-speed { background: var(--event-excessive-speed-bg); color: var(--event-excessive-speed-fg); border-color: transparent; }
+.ds-badge--identity-changes { background: var(--event-identity-changes-bg); color: var(--event-identity-changes-fg); border-color: transparent; }
 
 /* Risk pill (preserves product semantics A–E) */
 .ds-rating {

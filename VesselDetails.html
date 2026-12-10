@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="shared/ds-host.css" />
 <title>FRESH BREEZE — Marine — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
@@ -491,14 +493,14 @@
   .hist-range { width:100%; display:flex; align-items:center; gap:10px; padding:10px 10px 10px 12px; background:#fff; border:1px solid var(--border-default,#e5e7eb); border-radius:8px; cursor:pointer; text-align:left; font:inherit; box-shadow:none; transition:border-color 140ms cubic-bezier(.16,1,.3,1), box-shadow 140ms cubic-bezier(.16,1,.3,1), background 140ms; }
   .hist-range:hover { border-color:var(--border-strong,#d1d5db); background:var(--slate-50,#f9fafb); }
   .hist-range:focus-visible, .hist-range[aria-expanded="true"] { outline:none; border-color:var(--brand-600,#1485c5); box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5; }
-  .hist-range-ico { width:32px; height:32px; border-radius:8px; background:var(--brand-050,#eff6ff); color:var(--brand-700,#0f6aa0); display:grid; place-items:center; flex-shrink:0; }
+  .hist-range-ico { width:32px; height:32px; border-radius:8px; background:#eff6ff;   /* pinned: was var(--brand-050,#eff6ff), which now resolves to the DS token */ color:var(--brand-700,#0f6aa0); display:grid; place-items:center; flex-shrink:0; }
   .hist-range-body { flex:1; min-width:0; display:grid; gap:4px; }
   .hist-range-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .hist-range-tag { font-size:12px; font-weight:600; color:var(--brand-700,#0f6aa0); }
   .hist-range-days { font-size:12px; color:var(--text-muted,#6b7280); }
   .hist-range-dates { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .hist-range-v { font-size:13px; font-weight:700; color:var(--text-primary,#111827); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .hist-range-arrow { color:var(--text-muted,#9ca3af); flex-shrink:0; }
+  .hist-range-arrow { color:#9ca3af; flex-shrink:0; }   /* pinned: was var(--text-muted,#9ca3af), which now resolves to the DS token */
   .hist-range-chev { color:var(--text-muted,#6b7280); flex-shrink:0; transition:transform 200ms cubic-bezier(.16,1,.3,1); }
   .hist-range[aria-expanded="true"] .hist-range-chev { transform:rotate(180deg); }
   .hist-cal-btn { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; color:var(--brand-700,#0f6aa0); cursor:pointer; box-shadow:none; flex-shrink:0; position:relative; }
@@ -951,13 +953,13 @@ const INSPECTIONS = [
 ];
 
 const SUSPICIOUS_ACTIVITY = [
-  { start:'2024-11-04 14:23 UTC', end:'2024-11-06 22:48 UTC', duration:'2d 8h 25m', alertType:'Dark Period', alertColor:'background:#DBEAFE;color:#1D4ED8', region:'Sea of Azov', regionFlag:true, desc:'AIS transmissions stopped for 2d 8h 25m inside a high-risk area', more:'Last AIS position 45.12N / 36.48E at 14:23 UTC, heading 212° at 11.4 kn. The signal returned at 22:48 UTC on 6 Nov, 41 nm away and on the opposite heading, so the vessel moved without broadcasting for more than two days. Storm conditions on 4 Nov (12 m waves, 65 kn winds) cannot account for a gap this long inside a sanctions-monitored zone.', src:'Terrestrial AIS, satellite AIS, ERA5 weather' },
-  { start:'2024-11-03 18:42 UTC', end:'2024-11-05 03:10 UTC', duration:'1d 8h 28m', alertType:'Unusual Route Pattern', alertColor:'background:#FEF3C7;color:#B45309', region:'Red Sea', regionFlag:false, desc:'Vessel deviated from its declared route with repeated course reversals', more:'Twenty-three course changes of more than 30° in 32 hours while holding in the northern Red Sea, against a declared northbound passage to Suez. No convoy delay was published for the period; the pattern matches waiting for an unscheduled ship-to-ship meeting.', src:'Terrestrial AIS, Suez Canal Authority schedule' },
-  { start:'2024-11-03 12:30 UTC', end:'2024-11-03 12:54 UTC', duration:'24m', alertType:'Unlikely Position Jump', alertColor:'background:#F3E8FF;color:#7E22CE', region:'Mediterranean Sea', regionFlag:false, desc:'Reported position moved 41 nm between two consecutive reports 6 minutes apart', more:'At 12:30 UTC the broadcast position jumped from off Cap d\'Antibes to 6 km inland, an implied speed of over 400 kn. A Sentinel-1 radar pass at 13:52 UTC detected a vessel of matching length 41 nm further south, so the broadcast positions were almost certainly spoofed.', src:'Satellite AIS, Sentinel-1 SAR detection' },
-  { start:'2024-11-02 21:05 UTC', end:'2024-11-06 01:45 UTC', duration:'3d 4h 40m', alertType:'Identical Speed & Heading', alertColor:'background:#CFFAFE;color:#0E7490', region:'South China Sea', regionFlag:true, desc:'Speed and heading stayed exactly the same across 1,140 consecutive reports', more:'Every report for 3d 4h 40m gave 12.0 kn and heading 087°, with no variation at all, while wind and current in the area changed. Real vessels show small fluctuations; identical values usually mean the AIS unit is replaying data or the position is being generated.', src:'Terrestrial AIS, satellite AIS, Copernicus ocean currents' },
-  { start:'2024-11-02 03:10 UTC', end:'2024-11-02 03:57 UTC', duration:'47m', alertType:'Heading/Course Discrepancy', alertColor:'background:#FFEDD5;color:#C2410C', region:'Arabian Sea', regionFlag:true, desc:'Reported heading differed from course over ground by more than 90°', more:'For 47 minutes the bow heading was reported as 300° while the track moved at 140° over ground at 10 kn. Current and wind cannot account for that difference at this speed, which suggests manually entered or manipulated AIS data.', src:'Terrestrial AIS, satellite AIS' },
-  { start:'2024-11-01 22:00 UTC', end:'2024-11-01 23:12 UTC', duration:'1h 12m', alertType:'Excessive Average Speed', alertColor:'background:#FEE2E2;color:#B91C1C', region:'Black Sea', regionFlag:false, desc:'Average speed between reports was 31 kn, well above the vessel\'s 14.5 kn design speed', more:'The vessel covered 37 nm in 1h 12m according to its positions, an average of 31 kn. Its maximum service speed is 14.5 kn, so at least some of the reported positions are wrong; this often accompanies position spoofing.', src:'Satellite AIS, IHS vessel particulars' },
-  { start:'2024-11-01 16:30 UTC', end:'', duration:'Ongoing', alertType:'Frequent Identity Changes', alertColor:'background:#FCE7F3;color:#BE185D', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
+  { start:'2024-11-04 14:23 UTC', end:'2024-11-06 22:48 UTC', duration:'2d 8h 25m', alertType:'Dark Period', alertKind:'dark-period', region:'Sea of Azov', regionFlag:true, desc:'AIS transmissions stopped for 2d 8h 25m inside a high-risk area', more:'Last AIS position 45.12N / 36.48E at 14:23 UTC, heading 212° at 11.4 kn. The signal returned at 22:48 UTC on 6 Nov, 41 nm away and on the opposite heading, so the vessel moved without broadcasting for more than two days. Storm conditions on 4 Nov (12 m waves, 65 kn winds) cannot account for a gap this long inside a sanctions-monitored zone.', src:'Terrestrial AIS, satellite AIS, ERA5 weather' },
+  { start:'2024-11-03 18:42 UTC', end:'2024-11-05 03:10 UTC', duration:'1d 8h 28m', alertType:'Unusual Route Pattern', alertKind:'route-pattern', region:'Red Sea', regionFlag:false, desc:'Vessel deviated from its declared route with repeated course reversals', more:'Twenty-three course changes of more than 30° in 32 hours while holding in the northern Red Sea, against a declared northbound passage to Suez. No convoy delay was published for the period; the pattern matches waiting for an unscheduled ship-to-ship meeting.', src:'Terrestrial AIS, Suez Canal Authority schedule' },
+  { start:'2024-11-03 12:30 UTC', end:'2024-11-03 12:54 UTC', duration:'24m', alertType:'Unlikely Position Jump', alertKind:'position-jump', region:'Mediterranean Sea', regionFlag:false, desc:'Reported position moved 41 nm between two consecutive reports 6 minutes apart', more:'At 12:30 UTC the broadcast position jumped from off Cap d\'Antibes to 6 km inland, an implied speed of over 400 kn. A Sentinel-1 radar pass at 13:52 UTC detected a vessel of matching length 41 nm further south, so the broadcast positions were almost certainly spoofed.', src:'Satellite AIS, Sentinel-1 SAR detection' },
+  { start:'2024-11-02 21:05 UTC', end:'2024-11-06 01:45 UTC', duration:'3d 4h 40m', alertType:'Identical Speed & Heading', alertKind:'identical-motion', region:'South China Sea', regionFlag:true, desc:'Speed and heading stayed exactly the same across 1,140 consecutive reports', more:'Every report for 3d 4h 40m gave 12.0 kn and heading 087°, with no variation at all, while wind and current in the area changed. Real vessels show small fluctuations; identical values usually mean the AIS unit is replaying data or the position is being generated.', src:'Terrestrial AIS, satellite AIS, Copernicus ocean currents' },
+  { start:'2024-11-02 03:10 UTC', end:'2024-11-02 03:57 UTC', duration:'47m', alertType:'Heading/Course Discrepancy', alertKind:'course-discrepancy', region:'Arabian Sea', regionFlag:true, desc:'Reported heading differed from course over ground by more than 90°', more:'For 47 minutes the bow heading was reported as 300° while the track moved at 140° over ground at 10 kn. Current and wind cannot account for that difference at this speed, which suggests manually entered or manipulated AIS data.', src:'Terrestrial AIS, satellite AIS' },
+  { start:'2024-11-01 22:00 UTC', end:'2024-11-01 23:12 UTC', duration:'1h 12m', alertType:'Excessive Average Speed', alertKind:'excessive-speed', region:'Black Sea', regionFlag:false, desc:'Average speed between reports was 31 kn, well above the vessel\'s 14.5 kn design speed', more:'The vessel covered 37 nm in 1h 12m according to its positions, an average of 31 kn. Its maximum service speed is 14.5 kn, so at least some of the reported positions are wrong; this often accompanies position spoofing.', src:'Satellite AIS, IHS vessel particulars' },
+  { start:'2024-11-01 16:30 UTC', end:'', duration:'Ongoing', alertType:'Frequent Identity Changes', alertKind:'identity-changes', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
 ];
 /* Monitored-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600, DS tooltip "Your monitored region" */
 function saFlagIcon() {
@@ -3891,7 +3893,7 @@ function InspectionTable() {
               <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${r.start}</td>
               <td class="px-3 py-3 text-ink-700 whitespace-nowrap">${saEnd(r)}</td>
               <td class="px-3 py-3 text-ink-700">${r.duration}</td>
-              <td class="px-3 py-3"><span class="vd-badge" style="${r.alertColor}">${r.alertType}</span></td>
+              <td class="px-3 py-3"><span class="ds-badge ds-badge--dot ds-badge--${r.alertKind}">${r.alertType}</span></td>
               <td class="px-3 py-3 text-ink-700">${r.region}${r.regionFlag ? flagIcon : ''}</td>
               <td class="px-3 py-3">
                 <div class="text-ink-700">${r.desc}</div>
@@ -3907,7 +3909,7 @@ function InspectionTable() {
             return `
         <article class="sa-card" role="listitem">
           <div class="sa-card-top">
-            <span class="vd-badge" style="${r.alertColor}">${r.alertType}</span>
+            <span class="ds-badge ds-badge--dot ds-badge--${r.alertKind}">${r.alertType}</span>
             <span class="sa-duration">${r.duration}</span>
           </div>
           <div class="sa-region">${r.region}${r.regionFlag ? flagIcon : ''}</div>
@@ -4702,7 +4704,7 @@ function HistListHtml() {
             ${(() => { const t = MAP_EVENT_TYPES.find(x => x.id === e.type) || MAP_EVENT_TYPES.find(x => x.id === 'ais'); return `<span class="ev-ic" style="background:${t.bg};color:${t.fg};" title="${t.label}" aria-label="${t.label}" role="img">${t.icon}</span>`; })()}
             <div class="flex-1 min-w-0">
               <div class="text-xs text-ink-600 mb-1">${e.ts}</div>
-              <div class="text-xs font-semibold text-ink-900 mb-1">${e.title}</div>
+              ${EV_ALERT_TYPE[e.type] ? `<div class="mb-1">${evTypeBadge(e.type)}</div>` : `<div class="text-xs font-semibold text-ink-900 mb-1">${e.title}</div>`}
               <div class="text-xs text-ink-700 leading-relaxed"><span class="font-semibold">Details:</span> ${e.detail}</div>
             </div>
           </div>
@@ -4995,6 +4997,10 @@ function buildTrackPoints(route) {
   });
 }
 
+/* Alert-type badge for history events that are DS alert types (Skytek DS v4.12.0): named by type, never by colour */
+const EV_ALERT_TYPE = { sts:['sts','STS Transfer'], dark:['dark-period','Dark Period'], loiter:['loitering','Loitering'] };
+function evTypeBadge(type) { const k = EV_ALERT_TYPE[type]; return k ? `<span class="ds-badge ds-badge--dot ds-badge--${k[0]}">${k[1]}</span>` : ''; }
+
 function eventPopupHtml(p, t, note) {
   const pinSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
   const xSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
@@ -5004,7 +5010,7 @@ function eventPopupHtml(p, t, note) {
       <div class="ds-pop-sub">${VESSEL.name} · ${p.ts}</div>
       <div class="ds-pop-acts"><button type="button" class="ds-pop-act" data-ev-pin aria-pressed="false" title="Pin popup" aria-label="Pin popup">${pinSvg}</button><button type="button" class="ds-pop-act" data-ev-close title="Close" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     </div>
-    <div class="ev-pop-b">${p.detail}${note ? `<div class="ev-pop-note">${note}</div>` : ''}</div>
+    <div class="ev-pop-b">${EV_ALERT_TYPE[p.type] ? `<div style="margin-bottom:8px">${evTypeBadge(p.type)}</div>` : ''}${p.detail}${note ? `<div class="ev-pop-note">${note}</div>` : ''}</div>
     ${p.type === 'sts' ? `<div class="trk-f"><button type="button" class="trk-cta" data-sts-analysis>Create Analysis<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>` : ''}
   </div>`;
 }
