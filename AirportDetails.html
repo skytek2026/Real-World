@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Airport Details — Aviation — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
   .bg-ink-100{background:#f3f4f6}.bg-ink-50{background:#f9fafb}
   .border-ink-100{border-color:#f3f4f6}.border-ink-200{border-color:#e5e7eb}
   .shadow-card{box-shadow:0 1px 2px rgba(15,23,42,.05),0 0 0 1px rgba(15,23,42,.02)}
-  .text-brand-700{color:var(--brand-700,#0f6aa0)}.bg-brand-500{background:var(--brand-600,#2563eb)}.bg-brand-050{background:var(--brand-50,#eff6ff)}
+  .text-brand-700{color:var(--brand-700,#0f6aa0)}.bg-brand-500{background:var(--brand-500,#1a92d1)}.bg-brand-050{background:var(--brand-50,#eff8fd)}
   /* Scrollbars — DS Motion spec: 6px thin bar, brand-blue thumb on light-grey track */
   html{scrollbar-width:thin;scrollbar-color:#1a92d1 #f3f4f6}
   html::-webkit-scrollbar,body::-webkit-scrollbar{width:6px;height:6px}
@@ -42,7 +42,7 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 20px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms ease;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
   /* Map */
@@ -65,25 +65,26 @@
   .seg-tab:not(:last-child){border-right:1px solid #e5e7eb}
   .seg-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
   /* Status badges */
-  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-  .badge-parked{background:#f3f4f6;color:#4b5563}
-  .badge-taxiing{background:#fef3c7;color:#991b1b}
-  .badge-boarding{background:var(--brand-100,#dbeafe);color:var(--brand-700,#1d4ed8)}
-  .badge-loading{background:#ffedd5;color:#c2410c}
-  .badge-arrived{background:#dcfce7;color:#15803d}
+  .badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}   /* DS Badge */
+  .badge-parked{background:#F3F4F6;color:#374151}   /* neutral */
+  .badge-taxiing{background:#FEF3C7;color:#B45309}   /* warning */
+  .badge-boarding{background:#DCEFFB;color:#0D5580}   /* info */
+  .badge-loading{background:#DCEFFB;color:#0D5580}   /* info (DS has no orange tone) */
+  .badge-arrived{background:#DCFCE7;color:#15803D}   /* success */
   /* Value chip */
-  .val-chip{display:inline-flex;align-items:center;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--brand-50,#eff6ff);color:var(--brand-700,#0f6aa0)}
+  .val-chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;line-height:1;background:#DCEFFB;color:#0D5580;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
   /* Table */
   .data-table{width:100%;border-collapse:collapse}
-  .data-table th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#6B7280);padding:8px 12px;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
-  .data-table td{padding:12px 12px;font-size:12px;color:#111827;border-bottom:1px solid #f3f4f6}
-  .data-table tbody tr:hover{background:#f9fafb}
+  .data-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#6B7280);padding:8px 12px;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
+  .data-table td{padding:12px 12px;font-size:13px;color:#111827;border-bottom:1px solid #ECEEF2}
+  .data-table tbody tr:hover > td{background:#EFF8FD}   /* DS row hover: brand-050 */
+  html[data-theme="dark"] .data-table tbody tr:hover > td{background:#15233c}
   .data-table td.link{color:var(--brand-700,#0f6aa0);font-weight:600;cursor:pointer}
   .data-table td.link:hover{text-decoration:underline}
   /* Header badge */
-  .hdr-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600}
-  .hdr-badge-gray{background:#f3f4f6;color:#4b5563}
-  .hdr-badge-blue{background:var(--brand-50,#eff6ff);color:var(--brand-700,#0f6aa0)}
+  .hdr-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:1;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+  .hdr-badge-gray{background:#F3F4F6;color:#374151}
+  .hdr-badge-blue{background:#DCEFFB;color:#0D5580}
   /* Mobile responsive */
   .mobile-tab-select{display:none;width:100%;padding:8px 12px;border:1px solid #e5e7eb;border-radius:9999px;font-size:14px;font-weight:600;color:#374151;background:#f3f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:inherit;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;}
   .airport-row1 { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
@@ -91,8 +92,8 @@
   /* Overflow guard: nothing in the page should bleed past the right edge on small viewports */
   .page-col, .page-content { min-width: 0; }
   .exp-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .exp-tot:not(:last-child){border-right:1px solid #dbeafe}
-  @media(max-width:359px){.exp-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-tot:nth-child(2){border-right:0}.exp-tot:nth-child(-n+2){border-bottom:1px solid #dbeafe}}
+  .exp-tot:not(:last-child){border-right:1px solid #DCEFFB}
+  @media(max-width:359px){.exp-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-tot:nth-child(2){border-right:0}.exp-tot:nth-child(-n+2){border-bottom:1px solid #DCEFFB}}
   .ds-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.ds-tabs::-webkit-scrollbar{display:none}
   /* Tablet portrait: stack both rows of cards full width */
   @media(min-width:768px) and (max-width:1023px){
@@ -119,9 +120,9 @@
   }
   .ad-mcard { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
   .ad-mkv { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 16px; margin:0; }
-  .ad-mkv .ad-wide { grid-column:1 / -1; padding-bottom:12px; border-bottom:1px solid #f3f4f6; }
-  .ad-mkv dt { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .ad-mkv dd { margin:4px 0 0; font-size:14px; color:#374151; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .ad-mkv .ad-wide { grid-column:1 / -1; padding-bottom:12px; border-bottom:1px solid #ECEEF2; }
+  .ad-mkv dt { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
+  .ad-mkv dd { margin:4px 0 0; font-size:13px; color:#374151; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
   .ad-mkv dd strong { font-weight:700; color:#111827; }
   .ad-link { color:var(--brand-700,#0f6aa0); font-weight:600; text-decoration:none; }
   a.ad-link:hover { text-decoration:underline; }
@@ -129,7 +130,17 @@
   html[data-theme="dark"] .ad-mkv .ad-wide { border-color:#1f2a3d; }
   html[data-theme="dark"] .ad-mkv dd { color:#c0c9d8; }
   html[data-theme="dark"] .ad-mkv dd strong { color:#e7ecf4; }
-  html[data-theme="dark"] .ad-link { color:var(--brand-300,#93c5fd); }
+  html[data-theme="dark"] .ad-link { color:var(--brand-300,#84c5ec); }
+</style>
+<style>
+/* ── Airport Details → Skytek DS (last sheet; beats late-loading Tailwind) ── */
+body table tbody tr:hover > td { background-color:#EFF8FD !important; }
+html[data-theme="dark"] body table tbody tr:hover > td { background-color:#15233c !important; }
+body table thead th { font-size:11px !important; }
+body table tbody td { border-bottom-color:#ECEEF2 !important; }
+/* DS compact density for the small tables inside the top cards */
+body .data-table.is-compact td { font-size:12.5px !important; padding:8px 12px !important; }
+body .data-table.is-compact th { padding:8px 12px !important; }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased" data-density="compact">
@@ -346,8 +357,8 @@ function CardPortfolioGround() {
       </div>
     </div>
     <div class="px-4 py-3 shrink-0 flex justify-center">
-      <div class="rounded-lg border border-blue-100 bg-blue-50 px-8 py-3 text-center" style="min-width:180px">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Total Exposure</div>
+      <div class="rounded-lg px-8 py-3" style="background:#EFF8FD;border:1px solid #DCEFFB;min-width:180px" data-x=" text-center" style="min-width:180px">
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Total Exposure</div>
         <div style="font-size:24px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">$1.5B</div>
       </div>
     </div>
@@ -365,7 +376,7 @@ const linkTxt = s => `<span class="ad-link">${s}</span>`;
 
 function groundBody() {
   return `
-      <table class="data-table ad-tbl">
+      <table class="data-table ad-tbl is-compact">
         <thead><tr>
           ${sortTh('Portfolio','portfolio',false,groundSort)}${sortTh('Terminal','terminal',false,groundSort)}${sortTh('Reg No','reg',false,groundSort)}${sortTh('Type','type',false,groundSort)}${sortTh('Value','value',true,groundSort)}
         </tr></thead>
@@ -385,7 +396,7 @@ function groundBody() {
 }
 
 function CardExposure() {
-  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-600,#2563eb)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
+  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-500,#1a92d1)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-500,#1a92d1)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="height:100%;">
     <div class="px-4 py-3 border-b border-ink-100 flex items-center justify-between shrink-0">
@@ -395,15 +406,15 @@ function CardExposure() {
         <span class="hdr-badge hdr-badge-blue">$3.2B</span>
       </div>
     </div>
-    <div style="margin:8px 12px 12px;background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;" class="shrink-0 exp-totals">
+    <div style="margin:8px 12px 12px;background:#EFF8FD;border:1px solid #DCEFFB;border-radius:8px;overflow:hidden;" class="shrink-0 exp-totals">
       ${[['Total Hull','$3.2B'],['Total CHW','$2.4B'],['Total HULLW','$582M'],['Total TLOHW','$280M']].map(([l,v],i)=>`
         <div class="exp-tot" style="min-width:0;padding:12px 8px;text-align:center;">
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">${l}</div>
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">${l}</div>
           <div style="font-size:clamp(16px,1.6vw,22px);font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">${v}</div>
         </div>`).join('')}
     </div>
     <div class="flex-1 overflow-auto scroll-thin">
-      <table class="data-table ad-tbl">
+      <table class="data-table ad-tbl is-compact">
         <thead><tr>
           <th>Name</th><th class="text-right">Hull</th>
           <th class="text-right"><span class="inline-flex items-center gap-1">${infoIco} CHW</span></th>
@@ -437,7 +448,7 @@ function CardSummary() {
   };
   const s = stats[statsTab];
   const calIco = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
-  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-600,#2563eb)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
+  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-500,#1a92d1)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-500,#1a92d1)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="height:100%;">
     <div class="px-4 py-3 border-b border-ink-100 shrink-0">
@@ -470,7 +481,7 @@ function summaryBody() {
     TLOHW: { avg:'$44.0M',  avgC:211, hiV:'$58.5M',  hiD:'Dec 12th 2024', hiC:260, loV:'$30.0M',  loD:'Dec 28th 2024', loC:110 },
   };
   const s = stats[statsTab] || stats.HULL;
-  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-600,#2563eb)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
+  const infoIco = `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="var(--brand-500,#1a92d1)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="5.5" r=".6" fill="var(--brand-500,#1a92d1)"/><path d="M8 7.5v4" stroke-linecap="round"/></svg>`;
   return `
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -524,11 +535,11 @@ function CardGeneralInfo() {
       <div class="text-sm font-semibold text-ink-900">General Information</div>
     </div>
     <div class="flex-1 overflow-y-auto scroll-thin p-4">
-      <div style="background:#eff6ff;border:1px solid #dbeafe;border-radius:8px;overflow:hidden;display:flex;" class="mb-4">
+      <div style="background:#EFF8FD;border:1px solid #DCEFFB;border-radius:8px;overflow:hidden;display:flex;" class="mb-4">
         ${[['Terminals',terminals,iconTerminal],['Gates',gates,iconGate],['Runways',runways,iconRunway]].map(([l,v,ic],i)=>`
-        <div style="flex:1;padding:12px 8px;text-align:center;${i<2?'border-right:1px solid #dbeafe;':''}">
+        <div style="flex:1;padding:12px 8px;text-align:center;${i<2?'border-right:1px solid #DCEFFB;':''}">
           <div class="flex justify-center mb-1">${ic}</div>
-          <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">${l}</div>
+          <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">${l}</div>
           <div style="font-size:20px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">${v}</div>
         </div>`).join('')}
       </div>
@@ -543,7 +554,7 @@ function CardGeneralInfo() {
         </div>
         <div>
           <div class="text-xs text-ink-500 font-medium uppercase tracking-micro mb-0.5">Elevation</div>
-          <div class="font-semibold text-ink-900">${AIRPORT.elev || 'N/A'}</div>
+          <div class="font-semibold text-ink-900">${AIRPORT.elev || '<span style="color:#6B7280;font-weight:400">—</span>'}</div>
         </div>
         <div class="col-span-2 min-w-0">
           <div class="text-xs text-ink-500 font-medium uppercase tracking-micro mb-0.5">Location</div>
@@ -551,7 +562,7 @@ function CardGeneralInfo() {
         </div>
         <div>
           <div class="text-xs text-ink-500 font-medium uppercase tracking-micro mb-0.5">Area</div>
-          <div class="font-semibold text-ink-900">N/A</div>
+          <div class="font-semibold" style="color:#6B7280;font-weight:400">—<span class="sr-only">Not available</span></div>
         </div>
       </div>
       <div class="border-t border-ink-100 mt-4 pt-3">
@@ -666,7 +677,7 @@ function sortTh(label, key, right, state) {
   let ico;
   if (active) {
     const dir = state.dir === 1 ? '<path d="m18 15-6-6-6 6"/>' : '<path d="m6 9 6 6 6-6"/>';
-    ico = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#2563eb)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">${dir}</svg>`;
+    ico = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--brand-500,#1a92d1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">${dir}</svg>`;
   } else {
     ico = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4;flex-shrink:0"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>`;
   }
@@ -775,7 +786,7 @@ function setAirportMapType(type) {
     const isOn  = b.dataset.mapType === type;
     const lbl   = b.querySelector('[data-label]');
     const check = b.querySelector('[data-check]');
-    if (lbl)   { lbl.style.color = isOn ? 'var(--brand-600,#2563eb)' : '#374151'; lbl.style.fontWeight = isOn ? '600' : '500'; }
+    if (lbl)   { lbl.style.color = isOn ? 'var(--brand-700,#0f6aa0)' : '#374151'; lbl.style.fontWeight = isOn ? '600' : '500'; }
     if (check) { check.style.opacity = isOn ? '1' : '0'; }
   });
 }
@@ -955,7 +966,7 @@ async function loadWeather() {
       const temps = hr.temperature_2m.slice(1, n).map(t => Math.round(t));
       const lo = Math.min.apply(null, temps), hi = Math.max.apply(null, temps), span = (hi - lo) || 1;
       const pts = temps.map((t, i) => (i / ((temps.length - 1) || 1) * 100).toFixed(1) + ',' + (22 - (t - lo) / span * 18).toFixed(1)).join(' ');
-      strip = '<div style="margin-top:8px;padding-top:8px;border-top:1px solid ' + (day ? '#dbeafe' : '#dde3ec') + ';">'
+      strip = '<div style="margin-top:8px;padding-top:8px;border-top:1px solid ' + (day ? '#DCEFFB' : '#dde3ec') + ';">'
         + '<div class="text-xs font-semibold uppercase tracking-micro" style="color:#6b7280;margin-bottom:4px;">Next 6 hours</div>'
         + '<svg viewBox="0 0 100 26" preserveAspectRatio="none" style="width:100%;height:20px;display:block;color:var(--brand-700,#0f6aa0);overflow:visible;"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
         + '<div style="display:flex;justify-content:space-between;gap:2px;margin-top:4px;">'
@@ -973,7 +984,7 @@ async function loadWeather() {
       + '<div class="text-[12px] font-semibold text-ink-900" style="line-height:1.35;text-wrap:pretty;">' + v + '</div></div>';
 
     el.style.background = day ? 'linear-gradient(180deg,#f0f7ff,#f9fafb)' : 'linear-gradient(180deg,#eef1f6,#f9fafb)';
-    el.style.border = '1px solid ' + (day ? '#dbeafe' : '#dde3ec');
+    el.style.border = '1px solid ' + (day ? '#DCEFFB' : '#dde3ec');
     el.innerHTML = '<div style="display:flex;align-items:center;gap:8px;">'
       + '<div style="color:' + (day ? '#1485c5' : '#4b5563') + ';flex-shrink:0;">' + wxIcon(c.weather_code, day, 36) + '</div>'
       + '<div style="min-width:0;">'
