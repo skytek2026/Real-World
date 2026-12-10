@@ -26,10 +26,21 @@
   .badge-inactive{background:#f3f4f6;color:#4B5563}
   .badge-pending {background:#fffbeb;color:#ea580c}
   /* Tabs */
-  .utab{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;border:0;font-family:inherit;transition:background .15s,color .15s}
-  .utab.active{background:#1a92d1;color:#fff}
-  .utab:not(.active){background:transparent;color:#6b7280;border:1px solid #e5e7eb}
-  .utab:not(.active):hover{background:#f9fafb}
+  /* DS Tabs: segmented pill group (same as ds-tabs on the other pages) */
+  .utabs{display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .utabs::-webkit-scrollbar{display:none}
+  .utab{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 20px;border-radius:9999px;font-size:13px;font-weight:600;cursor:pointer;border:0;background:transparent;color:#6b7280;font-family:inherit;white-space:nowrap;transition:background 140ms ease,color 140ms ease}
+  .utab:hover{color:#111827}
+  .utab.active{background:var(--brand-500,#1a92d1);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  .utab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  html[data-theme="dark"] .utabs{background:#0b1220;border-color:#2a374d}
+  @media(max-width:639px){
+    .utabs-wrap{flex:1 1 100% !important}
+    .utabs{display:flex;width:100%}
+    .utab{flex:1;padding:8px 12px}
+    .utabs-wrap + .srch-wrap{flex:1 1 100%}
+    .utabs-wrap + .srch-wrap input{width:100% !important}
+  }
   /* Pagination */
   .pgbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#374151;cursor:pointer;font-size:14px;font-weight:600;transition:background .1s}
   .pgbtn:hover:not([disabled]):not(.pactive){background:#f3f4f6}
@@ -55,7 +66,6 @@ html[data-theme="dark"] .adm-tbl tbody tr:hover td{background:#15233c !important
 .badge-yes,.badge-active{background:#DCFCE7 !important;color:#15803D !important}
 .badge-inactive{background:#F3F4F6 !important;color:#374151 !important}
 .badge-pending{background:#FEF3C7 !important;color:#B45309 !important}
-.utab{font-size:13px !important}
 .srch-wrap input{height:36px !important;border:1px solid #9CA3AF !important;border-radius:6px !important;font-size:13px !important;background:#fff !important}
 .dots-btn{border-radius:6px !important}
 </style>
@@ -208,10 +218,10 @@ function userSection() {
     <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden">
       <!-- Tabs + search -->
       <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;gap:4px;flex:1">
-          <button class="utab ${ST.userTab==='registered'?'active':''}" data-utab="registered">${USER_ICO} Registered Users</button>
-          <button class="utab ${ST.userTab==='pending'?'active':''}"     data-utab="pending">${EMAIL_ICO} Pending Invitations</button>
-        </div>
+        <div class="utabs-wrap" style="flex:1;min-width:0"><div class="utabs" role="tablist" aria-label="Users">
+          <button class="utab ${ST.userTab==='registered'?'active':''}" role="tab" aria-selected="${ST.userTab==='registered'}" data-utab="registered">${USER_ICO} Registered Users</button>
+          <button class="utab ${ST.userTab==='pending'?'active':''}" role="tab" aria-selected="${ST.userTab==='pending'}" data-utab="pending">${EMAIL_ICO} Pending Invitations</button>
+        </div></div>
         <div class="srch-wrap">
           <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex">${SRCH_ICO}</span>
           <input id="user-search" type="text" placeholder="Search users..." value="${ST.userSearch.replace(/"/g,'&quot;')}" style="width:200px" />
