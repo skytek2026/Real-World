@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Offshore Portfolio Details — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
-  .tracking-micro{letter-spacing:.08em;font-family:'Exo','Inter',sans-serif;}
+  .tracking-micro{letter-spacing:.06em;}   /* DS: Inter; card-foot buttons .06em */
   .bg-ink-100{background:#f3f4f6}.bg-ink-50{background:#f9fafb}
   .border-ink-100{border-color:#f3f4f6}.border-ink-200{border-color:#e5e7eb}
   .scroll-thin::-webkit-scrollbar{width:6px;height:6px}
@@ -25,7 +25,7 @@
   .ds-tab{position:relative;font:inherit;font-size:12px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .ds-tab:hover{color:#111827}
   .ds-tab[aria-selected="true"]{color:#fff}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 300ms cubic-bezier(.34,1.2,.64,1),width 300ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .ds-tab-pill.is-init{transition:none}
   .ds-tab-label{position:relative;z-index:1}
   /* Map */
@@ -60,22 +60,22 @@
   .asset-popup .leaflet-popup-close-button { color:#fff !important; top:8px !important; right:10px !important; font-size:24px !important; font-weight:300 !important; width:24px !important; height:24px !important; line-height:22px !important; border-radius:8px !important; }
   .asset-popup .leaflet-popup-close-button:hover { background:rgba(255,255,255,.2) !important; color:#fff !important; }
   /* Policy table */
-  .pol-table{width:100%;border-collapse:collapse;font-size:12px}
+  .pol-table{width:100%;border-collapse:collapse;font-size:13px}
   .pol-table th{padding:8px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);border-bottom:1px solid var(--border-default,#E5E7EB);white-space:nowrap;background:var(--slate-50,#F9FAFB);cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
   .pol-table th:hover{color:var(--brand-700,#0f6aa0)}
   /* Mobile policy cards */
   @media (min-width:768px){ .pol-cards{display:none} }   /* phones show the cards (rule above); must not override it */
-  .pcard{padding:16px 16px;border-bottom:1px solid #f3f4f6;display:flex;flex-direction:column;gap:12px}
+  .pcard{padding:16px 16px;border-bottom:1px solid #ECEEF2;display:flex;flex-direction:column;gap:12px}
   .pcard:last-child{border-bottom:0}
   .pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .pcard-id{min-width:0;display:flex;flex-direction:column;gap:4px}
-  .pcard-title{font-size:16px;font-weight:700;line-height:1.25;color:var(--brand-700,#0f6aa0);text-decoration:none;word-break:break-word;cursor:pointer}
-  .pcard-sub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:14px;color:#6b7280}
+  .pcard-title{font-size:15px;font-weight:600;line-height:1.25;color:var(--brand-700,#0f6aa0);text-decoration:none;word-break:break-word;cursor:pointer}
+  .pcard-sub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;color:#6b7280}
   .pcard-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
   .pcard-kv{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .pcard-k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7280}
-  .pcard-v{font-size:14px;font-weight:500;color:#374151;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .pcard-v.is-strong{font-size:14px;font-weight:700;color:#111827}
+  .pcard-k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6b7280}
+  .pcard-v{font-size:13px;font-weight:500;color:#111827;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .pcard-v.is-strong{font-size:13px;font-weight:600;color:#111827}
   .pcard-v.is-muted{color:#6b7280}
   .pcard-more{display:none}
   .pcard.open .pcard-more{display:block;padding-top:12px;border-top:1px dashed #e5e7eb;animation:pcardIn .22s ease}
@@ -83,12 +83,13 @@
   .pcard-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 2px;border:0;background:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:var(--brand-700,#0f6aa0)}
   .pcard-chev{transition:transform .2s ease}
   .pcard.open .pcard-chev{transform:rotate(180deg)}
-  .pol-table td{padding:12px 12px;border-bottom:1px solid #f3f4f6;color:#374151;white-space:nowrap;vertical-align:middle}
+  .pol-table td{padding:12px 12px;border-bottom:1px solid #ECEEF2;color:#374151;white-space:nowrap;vertical-align:middle}
   .pol-table tbody tr:last-child td{border-bottom:0}
-  .pol-table tbody tr:hover td{background:#f9fafb}
+  .pol-table tbody tr:hover td{background:#EFF8FD}
+  html[data-theme="dark"] .pol-table tbody tr:hover td{background:#15233c}
   .pol-table td.lnk{color:var(--brand-700,#0f6aa0);font-weight:600;cursor:pointer}
   .pol-table td.lnk:hover{color:var(--brand-800,#0d5580)}
-  .pol-table td.type-cell{color:var(--brand-700,#0f6aa0);font-size:12px}
+  .pol-table td.type-cell{color:var(--brand-700,#0f6aa0)}
   .pol-table td.muted{color:#6b7280}
   .sort-ico{display:inline-flex;flex-direction:column;gap:1px;margin-left:4px;vertical-align:middle;opacity:.5}
   .sort-ico svg{width:7px;height:7px}
@@ -101,6 +102,18 @@
   .ds-card-foot button{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.01em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;}
   .ds-card-foot button:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
+</style>
+<style>
+/* ── Offshore Portfolio Details → Skytek DS (last sheet; beats late Tailwind) ── */
+.ds-tab{font-size:13px !important}
+.pol-table th,.pol-table th *{font-size:11px !important}
+.opd-fact{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ECEEF2;font-size:13px;line-height:18px}
+.opd-fact:last-child{border-bottom:0}
+.opd-fact-k{color:#6B7280}
+.opd-fact-v{color:#111827;text-align:right;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .opd-fact{border-color:#2a374d} html[data-theme="dark"] .opd-fact-v{color:#e7ecf4}
+.ds-card-foot button{font-family:'Inter',system-ui,sans-serif !important;letter-spacing:.06em !important;border-radius:6px !important}
+.sel{border-color:#9CA3AF !important;border-radius:6px !important;font-size:13px !important}
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900">
@@ -185,7 +198,7 @@ function mapAssetType(t) {
 
 const MAP_TYPES = {
   satellite: { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', bg:'#111827' },
-  street:    { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',                                              bg:'var(--brand-100,#dbeafe)' },
+  street:    { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',                                              bg:'var(--brand-100,#dceffb)' },
   dark:      { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',                                  bg:'#111827' },
   light:     { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',                                 bg:'#f9fafb' },
 };
@@ -230,8 +243,8 @@ function PanelDetailsContent() {
   return `
     <!-- Exposure banner -->
     <div style="display:flex;justify-content:center;padding:16px 16px 8px;">
-      <div style="background:var(--brand-50,#eff6ff);border:1px solid var(--brand-100,#dbeafe);border-radius:8px;padding:12px 32px;text-align:center;min-width:180px;">
-        <div style="font-size:12px;font-weight:500;color:#4B5563;margin-bottom:4px;">Our Aggregated Exposure</div>
+      <div style="background:#EFF8FD;border:1px solid #DCEFFB;border-radius:8px;padding:12px 32px;text-align:center;min-width:180px;">
+        <div style="font-size:11px;font-weight:500;color:#6B7280;letter-spacing:.02em;margin-bottom:4px;">Our Aggregated Exposure</div>
         <div style="font-size:20px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;">${PF.exposure || '$148.5B'}</div>
       </div>
     </div>
@@ -240,12 +253,12 @@ function PanelDetailsContent() {
       ${[
         ['Name', PF.name],
         ['Id', '0'],
-        ['Total number of Policies:', '2,475'],
-        ['Number of Active Policies:', '2,475'],
+        ['Total number of policies', '2,475'],
+        ['Number of active policies', '2,475'],
       ].map(([k,v]) => `
-        <div class="flex items-center justify-between py-3 border-b border-ink-50 last:border-0 text-xs">
-          <span class="text-ink-500">${k}</span>
-          <span class="font-semibold text-ink-800">${v}</span>
+        <div class="opd-fact">
+          <span class="opd-fact-k">${k}</span>
+          <span class="opd-fact-v">${v}</span>
         </div>`).join('')}
     </div>
     <!-- Action footer -->
@@ -318,7 +331,7 @@ function PanelMap() {
   return `
   <div class="bg-white rounded-xl border border-ink-200 flex flex-col overflow-hidden" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);">
     <div class="px-4 py-3 border-b border-ink-100 flex items-center justify-between">
-      <span class="text-sm font-bold text-ink-900">Asset Locations</span>
+      <span class="text-sm font-semibold text-ink-900">Asset Locations</span>
     </div>
     <div class="relative flex-1" id="asset-map-wrap" style="min-height:453px;">
       <div id="asset-map" class="absolute inset-0"></div>
@@ -343,7 +356,7 @@ function PanelMap() {
           <button id="map-filters-btn" class="map-btn" title="Filter assets">${Ico.filter}</button>
           <div id="map-filters-menu" class="hidden absolute top-0 right-[calc(100%+8px)] w-[260px] bg-white border border-ink-200 rounded-xl shadow-card overflow-hidden flex flex-col" style="max-height:420px">
             <div class="px-3 py-3 border-b border-ink-200 flex items-center justify-between">
-              <div class="text-sm font-bold text-ink-800">Filter Assets</div>
+              <div class="text-sm font-semibold text-ink-800">Filter Assets</div>
               <div class="flex items-center gap-1">
                 <button id="af-all"  class="h-6 px-2 rounded-lg border border-ink-200 text-xs font-semibold text-ink-700 hover:bg-ink-50">All</button>
                 <button id="af-none" class="h-6 px-2 rounded-lg border border-ink-200 text-xs font-semibold text-ink-700 hover:bg-ink-50">None</button>
@@ -364,7 +377,7 @@ function PanelMap() {
           <button id="map-labels-btn" class="map-btn" title="Asset labels">${Ico.tag}</button>
           <div id="map-labels-menu" class="hidden absolute top-0 right-[calc(100%+8px)] w-[260px] bg-white border border-ink-200 rounded-xl shadow-card overflow-hidden p-3">
             <div class="flex items-center justify-between gap-3">
-              <div class="text-sm font-bold text-ink-900">Show Labels</div>
+              <div class="text-sm font-semibold text-ink-900">Show Labels</div>
               <button id="labels-toggle" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 items-center rounded-full bg-ink-300 transition-colors">
                 <span class="inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform translate-x-0.5"></span>
               </button>
@@ -384,7 +397,7 @@ function PolicyTable() {
   <div class="bg-white rounded-xl border border-ink-200" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;">
     <!-- Header bar -->
     <div class="policy-header flex items-center justify-between px-4 py-3 border-b border-ink-100">
-      <span class="text-sm font-bold text-ink-900">Policy Details</span>
+      <span class="text-sm font-semibold text-ink-900">Policy Details</span>
       <div class="policy-header-tools flex items-center gap-2">
         <div class="relative">
           <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500 pointer-events-none" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -420,16 +433,16 @@ function PolicyTable() {
               <td class="lnk">${a.id}</td>
               <td class="lnk" data-asset-idx="${i}">${a.name}</td>
               <td class="type-cell">${a.type}</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
               <td style="font-weight:600;color:#111827;">${a.exposure}</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
-              <td class="muted">-</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
             </tr>`).join('')}
         </tbody>
       </table>
@@ -442,22 +455,22 @@ function PolicyTable() {
               <span class="pcard-title" data-asset-idx="${i}">${a.name}</span>
               <div class="pcard-sub">${a.id}</div>
             </div>
-            <span style="background:var(--brand-50,#eff6ff);color:var(--brand-700,#1d4ed8);font-size:12px;padding:1px 8px;border-radius:999px;font-weight:700;white-space:nowrap;">${a.type}</span>
+            <span style="display:inline-flex;align-items:center;background:#DCEFFB;color:#0D5580;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);white-space:nowrap;">${a.type}</span>
           </div>
           <div class="pcard-key">
             <div class="pcard-kv"><span class="pcard-k">Exposure</span><span class="pcard-v is-strong">${a.exposure}</span></div>
-            <div class="pcard-kv"><span class="pcard-k">Total Insured Value</span><span class="pcard-v is-muted">-</span></div>
-            <div class="pcard-kv" style="grid-column:1/-1;"><span class="pcard-k">Coverage Period</span><span class="pcard-v is-muted">-</span></div>
+            <div class="pcard-kv"><span class="pcard-k">Total Insured Value</span><span class="pcard-v is-muted">—</span></div>
+            <div class="pcard-kv" style="grid-column:1/-1;"><span class="pcard-k">Coverage Period</span><span class="pcard-v is-muted">—</span></div>
           </div>
           <div class="pcard-more" id="pcard-more-${i}">
             <div class="pcard-key">
-              <div class="pcard-kv"><span class="pcard-k">Policy Ref</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv"><span class="pcard-k">Contract Details Ref</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv"><span class="pcard-k">Signed Line</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv"><span class="pcard-k">Year Exposure</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv"><span class="pcard-k">Year Total Insured Value</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv"><span class="pcard-k">Premium Details</span><span class="pcard-v is-muted">-</span></div>
-              <div class="pcard-kv" style="grid-column:1/-1;"><span class="pcard-k">Policy</span><span class="pcard-v is-muted">-</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Policy Ref</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Contract Details Ref</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Signed Line</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Year Exposure</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Year Total Insured Value</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv"><span class="pcard-k">Premium Details</span><span class="pcard-v is-muted">—</span></div>
+              <div class="pcard-kv" style="grid-column:1/-1;"><span class="pcard-k">Policy</span><span class="pcard-v is-muted">—</span></div>
             </div>
           </div>
           <button type="button" class="pcard-toggle" aria-expanded="false" aria-controls="pcard-more-${i}"><span class="pcard-toggle-txt">Show more</span><svg class="pcard-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -468,10 +481,10 @@ function PolicyTable() {
 
 /* ── Asset popup ── */
 function buildPopupHTML(m) {
-  const statusColor = m.status === 'Operational' ? '#16a34a' :
-                      m.status === 'Under Maintenance' ? '#eab308' : '#9ca3af';
+  const statusColor = m.status === 'Operational' ? '#15803d' :
+                      m.status === 'Under Maintenance' ? '#b45309' : '#6b7280';   /* DS text tones (700) */
   const row = (label, val, color) =>
-    `<div><div style="font-size:12px;color:#6b7280;margin-bottom:2px;">${label}:</div><div style="font-size:14px;font-weight:600;color:${color||'#111827'};">${val ?? '—'}</div></div>`;
+    `<div><div style="font-size:12px;color:#6b7280;margin-bottom:2px;">${label}</div><div style="font-size:13px;font-weight:600;color:${color||'#111827'};">${val ?? '—'}</div></div>`;
   return `
     <div class="ds-pop-hd">
       <div class="ds-pop-title">${m.fullName || m.name}</div>
@@ -627,7 +640,7 @@ function initMap() {
     if (!labelsSw) return;
     const on = !!mapState.showLabels;
     labelsSw.setAttribute('aria-checked', on ? 'true' : 'false');
-    labelsSw.style.backgroundColor = on ? 'var(--brand-600,#2563eb)' : '#d1d5db';
+    labelsSw.style.backgroundColor = on ? 'var(--brand-500,#1a92d1)' : '#d1d5db';
     const knob = labelsSw.querySelector('span');
     if (knob) knob.style.transform = on ? 'translateX(22px)' : 'translateX(2px)';
   }
