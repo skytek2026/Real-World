@@ -283,7 +283,7 @@
 
           const pinHtml = `
             <svg width="32" height="40" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));">
-              <path d="M16 0C7.16 0 0 7.16 0 16c0 12 16 24 16 24s16-12 16-24C32 7.16 24.84 0 16 0z" fill="var(--brand-600,#2563eb)"/>
+              <path d="M16 0C7.16 0 0 7.16 0 16c0 12 16 24 16 24s16-12 16-24C32 7.16 24.84 0 16 0z" fill="var(--brand-600,#1485c5)"/>
               <circle cx="16" cy="16" r="6" fill="#fff"/>
             </svg>`;
           const icon = L.divIcon({ html:pinHtml, className:'', iconSize:[32,40], iconAnchor:[16,40] });

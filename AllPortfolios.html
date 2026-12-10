@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Portfolios — Real World</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,7 +32,7 @@
   .cat-tab { position:relative; font:inherit; font-size:14px; font-weight:600; padding:8px 20px; background:transparent; border:0; border-radius:9999px; color:#6b7280; cursor:pointer; transition:color 140ms; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
   .cat-tab:hover { color:#111827; }
   .cat-tab[aria-selected="true"] { color:#fff; }
-  .cat-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:var(--brand-600,#2563eb); border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transition:transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
+  .cat-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:var(--brand-500,#1a92d1); border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transition:transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
   .cat-pill.is-init { transition:none; }
   .cat-tab-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; }
 
@@ -43,7 +43,7 @@
   .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
   .ds-tab:hover{color:#111827;}
   .ds-tab[aria-selected="true"]{color:#fff;}
-  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-600,#2563eb);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none;}
   .ds-tab-pill.is-init{transition:none;}
   .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;}
 
@@ -64,8 +64,8 @@
   @media (max-width:767px) { .pf-cards.pf-cards--all { grid-template-columns:1fr; gap:8px; padding:12px; } }
   .pf-card { background:#fff; border:1px solid #ECEEF2; border-radius:8px; padding:12px 16px; box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06); }
   .pf-kv { margin:0; }
-  .pf-kv dt, .pf-label { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6b7280; }
-  .pf-kv dd { margin:4px 0 0; font-size:14px; color:#374151; }
+  .pf-kv dt, .pf-label { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6b7280; }
+  .pf-kv dd { margin:4px 0 0; font-size:14px; font-weight:500; color:#4B5563; }
   .pf-kv--stack { display:flex; flex-direction:column; gap:8px; }
   .pf-kv--grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 16px; margin-top:12px; padding-top:12px; border-top:1px solid #f3f4f6; }
   .pf-card-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:8px; border-top:1px solid #f3f4f6; }
@@ -74,20 +74,21 @@
   .pg-cards .group-toggle:hover { background:#f3f4f6; }
   .pg-name .porto-name { align-items:center; }
   .pg-kids { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-  .pg-kid { background:var(--brand-50,#eff6ff); border-left:2px solid var(--brand-100,#dbeafe); border-radius:8px; padding:12px 12px; }
-  .pg-kid .pf-kv--grid, .pg-kid .pf-card-foot { border-top-color:var(--brand-100,#dbeafe); }
+  .pg-kid { background:var(--brand-50,#eff8fd); border-left:2px solid var(--brand-100,#dceffb); border-radius:8px; padding:12px 12px; }
+  .pg-kid .pf-kv--grid, .pg-kid .pf-card-foot { border-top-color:var(--brand-100,#dceffb); }
   .porto-table { width:100%; border-collapse:collapse; }
-  .porto-table th { padding:12px 16px; font-size:12px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
-  .porto-table td { padding:12px 16px; font-size:14px; color:#374151; border-bottom:1px solid #f3f4f6; vertical-align:middle; }
+  .porto-table th { padding:8px 12px; font-size:11px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
+  .porto-table td { padding:12px 12px; font-size:13px; color:#374151; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
   .porto-table tr:last-child td { border-bottom:0; }
-  .porto-table tr:hover td { background:#f9fafb; }
+  .porto-table tbody tr:hover td { background:#EFF8FD; }   /* DS row hover: brand-050 */
+  html[data-theme="dark"] .porto-table tbody tr:hover td { background:#15233c; }
   /* Sticky first column (Name) */
   .porto-table th:first-child,
   .porto-table td:first-child { position:sticky; left:0; z-index:2; background:#fff; box-shadow:1px 0 0 #e5e7eb; }
-  .porto-table thead th:first-child { z-index:3; }
-  .porto-table tbody tr:hover td:first-child { background:#f9fafb; }
-  .porto-table .group-child td:first-child { background:var(--brand-50,#eff6ff); }
-  .porto-table .group-child:hover td:first-child { background:var(--brand-100,#dbeafe) !important; }
+  .porto-table thead th:first-child { z-index:3; background:var(--slate-050,#F9FAFB); }   /* match the DS header band */
+  .porto-table tbody tr:hover td:first-child { background:#EFF8FD; }
+  .porto-table .group-child td:first-child { background:var(--brand-50,#eff8fd); }
+  .porto-table .group-child:hover td:first-child { background:var(--brand-100,#dceffb) !important; }
   .uap-primary:hover { background:var(--brand-600,#1485c5) !important; }
   .porto-name { color:var(--brand-700,#0f6aa0); font-weight:600; cursor:pointer; display:flex; align-items:flex-start; gap:8px; }
   .porto-name svg { width:14px; height:14px; flex-shrink:0; margin-top:2px; }
@@ -96,20 +97,28 @@
   .group-row td:first-child > .flex { align-items:flex-start; }
   .group-row .group-toggle, .group-row .folder-ico { margin-top:-1px; }
   .porto-name:hover { color:var(--brand-800,#0d5580); }
-  .porto-desc { color:#6b7280; font-size:14px; }
+  .porto-desc { color:#6b7280; font-size:13px; }
   .risk-score { font-weight:700; }
   .risk-low    { color:#15803d; }
   .risk-mid    { color:#b45309; }
   .risk-high   { color:#b91c1c; }
 
+  /* DS Button (md): primary brand-500 / secondary white + border-default; 36px, 13px/600, radius-md */
+  .ap-btn { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 16px; border-radius:6px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background-color 120ms ease, border-color 120ms ease; }
+  .ap-btn--primary { background:#1a92d1; color:#fff; border:0; }
+  .ap-btn--primary:hover { background:#1485c5; } .ap-btn--primary:active { background:#0f6aa0; }
+  .ap-btn--secondary { background:#fff; color:#1F2937; border:1px solid #E5E7EB; }
+  .ap-btn--secondary:hover { background:#F9FAFB; border-color:#D1D5DB; } .ap-btn--secondary:active { background:#F3F4F6; }
+  .ap-btn:focus-visible, .action-btn:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .cat-tab, .ds-tab { font-size:13px; }
   /* Badges */
-  .badge { display:inline-flex; align-items:center; padding:2px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+  .badge { display:inline-flex; align-items:center; padding:4px 8px; border-radius:9999px; font-size:11px; font-weight:600; line-height:1; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; }   /* DS Badge */
   .badge-ok         { background:#dcfce7; color:#15803d; }
   .badge-warning    { background:#fef3c7; color:#b45309; }
   .badge-sanctioned { background:#fee2e2; color:#b91c1c; }
 
   /* Search */
-  .search-input { display:flex; align-items:center; gap:4px; border:1px solid #e5e7eb; border-radius:8px; padding:8px 12px; background:#fff; }
+  .search-input { display:flex; align-items:center; gap:4px; border:1px solid #e5e7eb; border-radius:6px; padding:8px 12px; background:#fff; }
   .search-input input { border:0; outline:0; font:inherit; font-size:14px; color:#111827; background:transparent; width:160px; }
   .search-input input::placeholder { color:#6b7280; }
 
@@ -117,19 +126,19 @@
   .porto-table .group-toggle { width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; border:0; background:transparent; color:#6b7280; cursor:pointer; border-radius:4px; padding:0; }
   .porto-table .group-toggle:hover { background:#f3f4f6; color:#374151; }
   .porto-table .group-row td { font-weight:600; }
-  .porto-table .group-child td { padding-top:8px; padding-bottom:8px; font-size:14px; border-bottom:2px solid #fff; }
-  .porto-table .group-child:last-child td { border-bottom:1px solid #f3f4f6; }
-  .porto-table .group-child:hover td { background:#dbeafe !important; }
+  .porto-table .group-child td { padding-top:8px; padding-bottom:8px; font-size:13px; border-bottom:2px solid #fff; }
+  .porto-table .group-child:last-child td { border-bottom:1px solid #ECEEF2; }
+  .porto-table .group-child:hover td { background:#dceffb !important; }   /* nested rows sit on brand-050, so they hover one step darker (brand-100) */
 
   /* Pagination footer */
-  .table-footer { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid #f3f4f6; font-size:12px; color:#6b7280; }
-  .per-page-select { border:1px solid #e5e7eb; border-radius:8px; padding:4px 24px 4px 8px; font:inherit; font-size:12px; color:#374151; background:#fff; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 6px center; }
+  .table-footer { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid #ECEEF2; background:#F9FAFB; font-size:13px; color:#6b7280; }   /* DS Pagination */
+  .per-page-select { border:1px solid #e5e7eb; border-radius:6px; padding:4px 24px 4px 8px; font:inherit; font-size:13px; color:#374151; background:#fff; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 6px center; }
 
   /* Action btns */
-  .action-btn { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; border:0; background:transparent; color:#6b7280; cursor:pointer; }
+  .action-btn { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; border:0; background:transparent; color:#6b7280; cursor:pointer; }
   .action-btn:hover { background:#f3f4f6; color:#374151; }
   .action-btn.is-edit { color:var(--brand-700,#0f6aa0); }
-  .action-btn.is-edit:hover { background:var(--brand-50,#eff6ff); color:var(--brand-800,#0d5580); }
+  .action-btn.is-edit:hover { background:var(--brand-50,#eff8fd); color:var(--brand-800,#0d5580); }
   .action-btn.is-delete { color:#b91c1c; }
   .action-btn.is-delete:hover { background:#fef2f2; color:#b91c1c; }
   /* Mobile responsive */
@@ -405,16 +414,16 @@ function groupNameHTML(g, isOpen) {
 function GroupsTable(groups) {
   const childRow = (c) => `
     <tr class="group-child">
-      <td style="padding-left:44px;background:var(--brand-50,#eff6ff);">
+      <td style="padding-left:44px;background:var(--brand-50,#eff8fd);">
         <span class="porto-name" data-pf-child-cat="${catTab}" data-pf-child-name="${encodeURIComponent(c.name)}" data-pf-child-policies="${c.policies}" data-pf-child-exposure="${escapeAttr(c.exposure)}">${PORTFOLIO_ICO} ${c.name}</span>
       </td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff6ff);">${c.policies.toLocaleString()}</td>
-      <td class="tabular-nums font-semibold text-ink-900" style="background:var(--brand-50,#eff6ff);">${c.exposure}</td>
-      <td style="background:var(--brand-50,#eff6ff);"><span class="risk-score ${riskClass(c.risk)}">${c.risk}</span></td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff6ff);">${c.eemi}</td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff6ff);">${c.cii}</td>
-      <td style="background:var(--brand-50,#eff6ff);">${statusBadge(c.status)}</td>
-      <td style="background:var(--brand-50,#eff6ff);">
+      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.policies.toLocaleString()}</td>
+      <td class="tabular-nums font-semibold text-ink-900" style="background:var(--brand-50,#eff8fd);">${c.exposure}</td>
+      <td style="background:var(--brand-50,#eff8fd);"><span class="risk-score ${riskClass(c.risk)}">${c.risk}</span></td>
+      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.eemi}</td>
+      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.cii}</td>
+      <td style="background:var(--brand-50,#eff8fd);">${statusBadge(c.status)}</td>
+      <td style="background:var(--brand-50,#eff8fd);">
         <div class="flex items-center gap-1">
           <button class="action-btn is-edit" title="Edit" data-pf-edit data-pf-name="${escapeAttr(c.name)}" data-pf-desc="" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
           <button class="action-btn is-delete" title="Delete" data-pf-delete data-pf-name="${escapeAttr(c.name)}">${DEL_ICO}</button>
@@ -526,10 +535,10 @@ function Content() {
   <div class="flex-1 flex flex-col overflow-hidden">
     <!-- Top bar with Add button -->
     <div class="flex items-center justify-end gap-2 px-6 py-3 ap-actions">
-      <button class="inline-flex items-center gap-2 bg-brand-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors uap-primary" style="background:var(--brand-600,#2563eb);">
+      <button class="ap-btn ap-btn--primary uap-primary">
         ${PLUS_ICO} Add Portfolio
       </button>
-      <button data-uap-open class="inline-flex items-center gap-2 bg-white text-gray-700 text-sm font-semibold px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors">
+      <button data-uap-open class="ap-btn ap-btn--secondary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg> Update All Portfolios
       </button>
     </div>
@@ -579,7 +588,7 @@ function Content() {
         <!-- Footer -->
         <div class="table-footer">
           <div class="flex items-center gap-2">
-            <span>Items per page:</span>
+            <span>Rows per page</span>
             <select class="per-page-select" id="per-page">
               <option value="10" ${perPage===10?'selected':''}>10</option>
               <option value="25" ${perPage===25?'selected':''}>25</option>
