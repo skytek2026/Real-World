@@ -122,6 +122,11 @@ html[data-theme="dark"] .rs-tbl tbody tr:hover td{background:#15233c !important}
 }
 .rs-mcard{padding:12px 16px;border-bottom:1px solid #ECEEF2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
 .rs-mcard:last-child{border-bottom:0}
+.rs-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;background:#F3F4F6;color:#374151;border:1px solid #ECEEF2;white-space:nowrap}
+.rs-rules-cell{display:inline-flex;flex-wrap:wrap;gap:4px}
+.rs-tbl .rs-rules-cell{min-width:310px}
+.rs-tbl .rs-link{display:inline-block;min-width:200px}
+.rs-mcard-rules{grid-column:1 / -1;padding-left:32px}
 .rs-mcard-regions{grid-column:1 / -1;font-size:13px;line-height:20px;color:#6B7280;padding-left:32px}
 </style>
 </head>
@@ -198,11 +203,17 @@ const SVG = {
   plus:      `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
 };
 
+/* Rules applied to a rule set: DS neutral badges */
+function rulesCell(rs) {
+  const r = rs.rules || [];
+  return r.length ? `<span class="rs-rules-cell">${r.map(t => `<span class="rs-badge">${t}</span>`).join('')}</span>` : '<span style="color:#9CA3AF">—</span>';
+}
+
 /* ── Filter / sort ────────────────────────────────────────────────────────── */
 function getFiltered() {
   let rows = [...RULESETS];
   const q = ST.query.trim().toLowerCase();
-  if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.regions.join(' ').toLowerCase().includes(q));
+  if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.regions.join(' ').toLowerCase().includes(q) || (r.rules || []).join(' ').toLowerCase().includes(q));
   rows.sort((a, b) => {
     let va = ST.sortCol === 'name' ? a.name.toLowerCase() : a.regions.join(',').toLowerCase();
     let vb = ST.sortCol === 'name' ? b.name.toLowerCase() : b.regions.join(',').toLowerCase();
@@ -252,19 +263,21 @@ function renderPage() {
               <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}" data-edit="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.edit}</button>
               <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}" data-del="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.trash}</button>
             </div>
+            <div class="rs-mcard-rules">${rulesCell(rs)}</div>
             <div class="rs-mcard-regions">${rs.regions.length ? '' : '<span style="color:#9CA3AF">—</span>'}${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</div>
           </div>`).join('')}</div>
         <table class="rs-tbl rs-tbl-wrap">
           <thead>
             <tr>
-              <th class="sortable ${ST.sortCol==='name'?'sorted':''}" data-sort="name" tabindex="0" aria-sort="${ST.sortCol==='name'?(ST.sortDir==='asc'?'ascending':'descending'):'none'}" style="min-width:220px">Name${sortArrow('name')}</th>
+              <th class="sortable ${ST.sortCol==='name'?'sorted':''}" data-sort="name" tabindex="0" aria-sort="${ST.sortCol==='name'?(ST.sortDir==='asc'?'ascending':'descending'):'none'}" style="min-width:240px">Name${sortArrow('name')}</th>
+              <th style="min-width:300px">Rules</th>
               <th class="sortable ${ST.sortCol==='regions'?'sorted':''}" data-sort="regions" tabindex="0" aria-sort="${ST.sortCol==='regions'?(ST.sortDir==='asc'?'ascending':'descending'):'none'}">Regions${sortArrow('regions')}</th>
               <th style="width:96px;text-align:right">Actions</th>
             </tr>
           </thead>
           <tbody>
             ${pageRows.length === 0 ? `
-              <tr><td colspan="3" style="text-align:center;padding:64px 0;color:#6b7280;font-size:14px">No rule sets match your filter.</td></tr>
+              <tr><td colspan="4" style="text-align:center;padding:64px 0;color:#6b7280;font-size:14px">No rule sets match your filter.</td></tr>
             ` : pageRows.map(rs => `
             <tr>
               <td>
@@ -273,6 +286,7 @@ function renderPage() {
                   <a href="#" class="rs-link" onclick="return false">${rs.name}</a>
                 </div>
               </td>
+              <td>${rulesCell(rs)}</td>
               <td style="color:#6b7280">${rs.regions.length ? '' : '<span style="color:#9CA3AF">—</span>'}${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</td>
               <td style="text-align:right">
                 <div style="display:inline-flex;align-items:center;gap:1px">
