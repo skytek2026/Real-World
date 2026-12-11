@@ -101,6 +101,7 @@
   html[data-theme="dark"] .pol-tbl tbody tr:hover td{background:#15233c}
   .pol-link{color:var(--brand-700,#0f6aa0);font-weight:500;cursor:pointer}
   .pol-link:hover{text-decoration:underline}
+  @media (max-width:640px){ .rvh-head .pol-search{ flex:1 1 100% !important; } }
   .rvh-dl{display:inline-flex;align-items:center;gap:4px;text-decoration:none;border-radius:4px}
   .rvh-dl:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .pol-flags{display:inline-flex;align-items:center;gap:12px}
@@ -1282,8 +1283,7 @@ function Content() {
         </div>
       </div>` : mapTab === 'voyages' ? `
       <div style="display:flex;flex-direction:column;flex:1;min-height:0">
-        <div class="notif-head">
-          <span class="notif-title">Region Voyage Reports</span>
+        <div class="notif-head rvh-head" style="justify-content:flex-end">
           <div class="pol-search" style="flex:0 0 260px;min-width:0">
             ${SC.I.search}
             <input id="rvh-search-input" type="search" placeholder="Search" aria-label="Search voyage reports" value="${rvhQuery.replace(/"/g,'&quot;')}" />
