@@ -956,13 +956,9 @@ window.render = function() {
       t.querySelector('.pcard-toggle-txt').textContent = open ? 'Show less' : 'Show more';
     });
   }
-  /* Details card: Manage Policy Limits opens the Policy Limits view of the Policies card */
+  /* Details card: Manage Policy Limits opens the Manage Policy Limits page */
   const ml = document.getElementById('avp-manage-limits');
-  if (ml) ml.addEventListener('click', () => {
-    policyView = 'limits'; policyPage = 1; window.render();
-    const t = document.querySelector('[data-pvw="limits"]');
-    if (t) { t.scrollIntoView({ behavior:'smooth', block:'start' }); t.focus({ preventScroll:true }); }
-  });
+  if (ml) ml.addEventListener('click', () => { window.location.href = 'ManageAviationPolicyLimits.html'; });
   /* Sortable policy headers: click, Enter or Space; focus stays on the header after re-render */
   document.querySelectorAll('.pol-table th[data-psort]').forEach(th => {
     const go = () => {

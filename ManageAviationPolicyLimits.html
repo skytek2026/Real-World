@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manage Policy Limits — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#b8ddf5',300:'#84c5ec',400:'#43a8df',500:'#1a92d1',600:'#1485c5',700:'#0f6aa0',800:'#0d5580'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  html,.scroll-thin{scrollbar-width:thin;scrollbar-color:#1a92d1 #f3f4f6}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Card (DS) */
+  .mpl-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .mpl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:57px;border-bottom:1px solid #ECEEF2}
+  .mpl-title{font-size:14px;font-weight:600;line-height:20px;color:#111827;margin:0}
+  .mpl-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#0f6aa0;text-decoration:none;border-radius:4px;margin-bottom:12px}
+  .mpl-back:hover{text-decoration:underline}
+  .mpl-back:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+
+  /* Buttons (DS) */
+  .btn{height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+  .btn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .btn--primary{background:#1a92d1;border-color:#1a92d1;color:#fff}
+  .btn--primary:hover{background:#1485c5;border-color:#1485c5}
+  .btn--primary:active{background:#0f6aa0;border-color:#0f6aa0}
+  .btn--secondary{background:#fff;border-color:#E5E7EB;color:#1F2937;font-weight:500}
+  .btn--secondary:hover{background:#F9FAFB;border-color:#D1D5DB}
+  .btn--secondary[aria-expanded="true"]{background:#F3F4F6}
+
+  /* Toolbar: search + Edit Columns */
+  .mpl-toolbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #ECEEF2;flex-wrap:wrap}
+  .mpl-search{flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;transition:border-color .12s,box-shadow .12s}
+  .mpl-search:hover{border-color:#4B5563}
+  .mpl-search:focus-within{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .mpl-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:#111827}
+  .mpl-search input::placeholder{color:#6B7280}
+  .mpl-cols{position:relative}
+  .mpl-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;padding:4px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 10px 24px -6px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.06)}
+  .mpl-menu[hidden]{display:none}
+  .mpl-menu-h{padding:8px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}
+  .mpl-opt{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;font-size:13px;color:#111827;cursor:pointer;user-select:none}
+  .mpl-opt:hover{background:#F3F4F6}
+  .mpl-opt input{width:16px;height:16px;accent-color:#1485c5;margin:0}
+  .mpl-opt.is-locked{color:#9CA3AF;cursor:not-allowed}
+
+  /* Table (DS) */
+  .mpl-scroll{flex:1;min-height:0;overflow:auto}
+  .mpl-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  .mpl-tbl th{position:sticky;top:0;z-index:1;padding:0;background:#F9FAFB;border-bottom:1px solid #E5E7EB;text-align:left;white-space:nowrap}
+  .mpl-tbl th.plain{padding:8px 12px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}
+  .mpl-th{display:flex;align-items:center;gap:4px;width:100%;padding:8px 12px;background:transparent;border:0;font:inherit;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;cursor:pointer;white-space:nowrap;text-align:left;transition:background .12s,color .12s}
+  .mpl-th.is-num{justify-content:flex-end}
+  .mpl-th:hover{background:#F3F4F6;color:#4B5563}
+  .mpl-th:hover .ds-sort-ind{opacity:.7}
+  .mpl-th.is-on,.mpl-th.is-on:hover{color:#111827}
+  .mpl-th:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  .mpl-tbl td{padding:12px;color:#374151;border-bottom:1px solid #ECEEF2;white-space:nowrap;vertical-align:middle;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  .mpl-tbl tbody tr:hover td{background:#EFF8FD}
+  .mpl-tbl tbody tr:last-child td{border-bottom:0}
+  .mpl-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+  .mpl-tbl td.act{width:1%;text-align:right;overflow:visible}
+  /* Actions stay visible when the table scrolls sideways */
+  .mpl-tbl td.act,.mpl-tbl th.plain{position:sticky;right:0;background:#fff;box-shadow:inset 1px 0 0 #ECEEF2}
+  .mpl-tbl th.plain{background:#F9FAFB;z-index:2}
+  .mpl-tbl tbody tr:hover td.act{background:#EFF8FD}
+  .mpl-tbl td[title]{max-width:200px}
+  .mpl-link{color:#0f6aa0;font-weight:600;text-decoration:none;border-radius:4px}
+  .mpl-link:hover{text-decoration:underline}
+  .mpl-link:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .mpl-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;background:#F3F4F6;color:#374151;border:1px solid #ECEEF2}
+  .actbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:0;background:transparent;cursor:pointer;color:#6B7280;transition:background .12s,color .12s}
+  .actbtn:hover{background:#F3F4F6;color:#0f6aa0}
+  .actbtn.danger:hover{background:#FEF2F2;color:#B91C1C}
+  .actbtn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .mpl-empty{padding:48px 16px !important;text-align:center !important;color:#6B7280 !important;white-space:normal !important}
+
+  /* Phones: rows become cards */
+  .mpl-cards{display:none}
+  .mpl-mcard{padding:12px 16px;border-bottom:1px solid #ECEEF2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}
+  .mpl-mcard dl{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0}
+  .mpl-mcard dt{font-size:11px;color:#6B7280}
+  .mpl-mcard dd{font-size:13px;color:#111827;margin:0;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .mpl-tbl{display:none}
+    .mpl-cards{display:block}
+    .mpl-head{flex-wrap:wrap}
+    .mpl-search input{font-size:16px}
+    .mpl-cols{display:none}
+  }
+
+  /* Modal form */
+  .f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .f-field{display:grid;gap:4px;min-width:0}
+  .f-wide{grid-column:1 / -1}
+  .f-label{font-size:12px;font-weight:600;color:#111827}
+  .f-input,.f-select{width:100%;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:6px;font:inherit;font-size:13px;color:#111827;background:#fff;outline:0;transition:border-color .12s,box-shadow .12s}
+  .f-select{appearance:none;-webkit-appearance:none;padding-right:28px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>") no-repeat right 10px center}
+  .f-input:hover,.f-select:hover{border-color:#4B5563}
+  .f-input:focus,.f-select:focus{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .f-input[aria-invalid="true"]{border-color:#DC2626}
+  .f-input[aria-invalid="true"]:focus{box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626}
+  .f-err{font-size:12px;color:#B91C1C}
+  .f-err[hidden]{display:none}
+  .f-help{font-size:12px;color:#6B7280}
+  .f-money{position:relative}
+  .f-money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#6B7280;pointer-events:none}
+  .f-money .f-input{padding-left:24px}
+  .f-checks{display:flex;flex-wrap:wrap;gap:8px}
+  .f-check{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #E5E7EB;border-radius:9999px;font-size:13px;color:#111827;cursor:pointer;user-select:none}
+  .f-check:has(input:checked){background:#EFF8FD;border-color:rgba(20,133,197,.35);color:#0f6aa0}
+  .f-check input{width:16px;height:16px;accent-color:#1485c5;margin:0}
+  @media (max-width:640px){ .f-grid{grid-template-columns:1fr} .f-input,.f-select{font-size:16px} }
+</style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+<div id="app" class="h-screen w-full flex overflow-hidden"></div>
+
+<script>
+window.PAGE = { id:'aviation', title:'Aviation', crumb:'Manage Policy Limits' };
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "compact",
+  "accent": "blue",
+  "sidebarExpanded": false,
+  "showSparklines": true
+}/*EDITMODE-END*/;
+</script>
+<script src="shared/lucide-local.js?v=5"></script>
+<script src="shared/chrome.js?v=61"></script>
+<link rel="stylesheet" href="shared/pagination.css" />
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
+<script src="shared/pagination.js"></script>
+<script>
+const SC = window.sharedChrome;
+
+/* ── Data ── */
+const COV_IDS = ['HULL', 'HULLW', 'TLOHW'];
+const COVERAGES = ['Hull War (All Risk – War & Allied Perils)', 'Hull All Risk', 'Total Loss Only – Hull War'];
+const PERILS = ['Aviation/War', 'Confiscation', 'Aviation/War, Confiscation'];
+const LIMIT_TYPES = [['EEL', 'Each and every loss'], ['AOE', 'Any one event'], ['AGG', 'Annual aggregate']];
+const PORTFOLIOS = ['Commercial Aviation', 'Business Aviation', 'Cargo Aviation'];
+const W = 'Hull War (All Risk – War & Allied Perils)';
+let LIMITS = [
+  { hdr:'30186687', name:'Policy Limit',                                  type:'EEL', value:300e6,  peril:'Aviation/War, Confiscation', covIds:['HULLW','TLOHW','HULL'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186688', name:'Confiscation Annual Agg – Air France',          type:'AOE', value:300e6,  peril:'Confiscation', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186689', name:'Confiscation Annual Agg – Transavia',           type:'AOE', value:1e9,    peril:'Confiscation', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186690', name:'Confiscation Annual Agg – HOP',                 type:'AOE', value:50e6,   peril:'Confiscation', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186692', name:'Confiscation Annual Agg – KLM Cityhopper',      type:'AOE', value:75e6,   peril:'Confiscation', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186693', name:'Confiscation Annual Agg – Transavia France',    type:'AOE', value:100e6,  peril:'Confiscation', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186696', name:'Annual Agg Limit – Envoy Air',                  type:'AOE', value:750e6,  peril:'Aviation/War', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186697', name:'Annual Agg Limit – PSA Airlines',               type:'AOE', value:750e6,  peril:'Aviation/War', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186699', name:'Annual Agg Limit – Envoy Air (Regional)',       type:'AOE', value:1e9,    peril:'Aviation/War', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+  { hdr:'30186701', name:'Annual Agg Limit – American Airlines',          type:'AOE', value:1.5e9,  peril:'Aviation/War', covIds:['HULLW','TLOHW'], cov:W, port:'Commercial Aviation' },
+];
+
+const fmtMoney = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + (v / 1e6).toFixed(1) + 'M';
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+/* Columns: key, label, numeric?, can hide? */
+const COLS = [
+  ['hdr',    'Limit Header Id',       false, false],
+  ['name',   'Name',                  false, true ],
+  ['type',   'Limit Type Id',         false, true ],
+  ['value',  'Limit Value',           true,  true ],
+  ['peril',  'Peril Id',              false, true ],
+  ['covIds', 'Aviation Coverage IDs', false, true ],
+  ['cov',    'Aviation Coverage',     false, true ],
+  ['port',   'AV Portfolio',          false, true ],
+];
+const ST = { q:'', sort:{ key:'hdr', dir:1 }, page:1, perPage:25, hidden:new Set(), colsOpen:false };
+const VAL = { hdr:r => r.hdr, name:r => r.name.toLowerCase(), type:r => r.type, value:r => r.value, peril:r => r.peril.toLowerCase(), covIds:r => r.covIds.join(','), cov:r => r.cov.toLowerCase(), port:r => r.port.toLowerCase() };
+
+function filtered() {
+  const q = ST.q.trim().toLowerCase();
+  const rows = LIMITS.filter(r => !q || [r.hdr, r.name, r.type, fmtMoney(r.value), r.peril, r.covIds.join(' '), r.cov, r.port].join(' ').toLowerCase().includes(q));
+  const f = VAL[ST.sort.key];
+  return rows.map((r, i) => [r, i]).sort((a, b) => { const x = f(a[0]), y = f(b[0]); const c = x < y ? -1 : x > y ? 1 : 0; return c ? c * ST.sort.dir : a[1] - b[1]; }).map(x => x[0]);
+}
+const cell = (r, k) => k === 'hdr' ? `<a href="#" class="mpl-link" data-edit="${r.hdr}">${r.hdr}</a>`
+  : k === 'value' ? fmtMoney(r.value)
+  : k === 'type' ? `<span class="mpl-badge" title="${esc((LIMIT_TYPES.find(t => t[0] === r.type) || [,''])[1])}">${r.type}</span>`
+  : k === 'covIds' ? esc(r.covIds.join(', '))
+  : esc(r[k]);
+const ICON = {
+  search:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  plus:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  cols:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>',
+  chev:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5l3 3 3-3"/></svg>',
+  back:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+};
+const actions = r => `<button type="button" class="actbtn" data-edit="${r.hdr}" title="Edit" aria-label="Edit limit ${r.hdr}">${ICON.edit}</button><button type="button" class="actbtn danger" data-del="${r.hdr}" title="Delete" aria-label="Delete limit ${r.hdr}">${ICON.trash}</button>`;
+
+function tableHTML(rows) {
+  const cols = COLS.filter(c => !ST.hidden.has(c[0]));
+  const head = cols.map(([k, label, num]) => {
+    const on = ST.sort.key === k;
+    return `<th aria-sort="${on ? (ST.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="mpl-th${num ? ' is-num' : ''}${on ? ' is-on' : ''}" data-sort="${k}">${label} ${window.dsSortInd(on, ST.sort.dir > 0)}</button></th>`;
+  }).join('') + '<th class="plain" style="text-align:right">Actions</th>';
+  const body = rows.length ? rows.map(r => `<tr>${cols.map(([k, , num]) => `<td${num ? ' class="num"' : ''}${['name','cov','peril'].includes(k) ? ` title="${esc(k === 'covIds' ? r.covIds.join(', ') : r[k])}"` : ''}>${cell(r, k)}</td>`).join('')}<td class="act">${actions(r)}</td></tr>`).join('')
+    : `<tr><td class="mpl-empty" colspan="${cols.length + 1}">No policy limits match your search.</td></tr>`;
+  const cards = rows.length ? rows.map(r => `
+    <article class="mpl-mcard">
+      <div><a href="#" class="mpl-link" data-edit="${r.hdr}">${r.hdr}</a><div style="font-size:13px;color:#111827;margin-top:2px">${esc(r.name)}</div></div>
+      <div style="display:flex;gap:2px">${actions(r)}</div>
+      <dl>
+        <div><dt>Limit value</dt><dd><strong>${fmtMoney(r.value)}</strong></dd></div>
+        <div><dt>Limit type</dt><dd>${r.type}</dd></div>
+        <div><dt>Peril</dt><dd>${esc(r.peril)}</dd></div>
+        <div><dt>Coverage IDs</dt><dd>${esc(r.covIds.join(', '))}</dd></div>
+        <div style="grid-column:1/-1"><dt>Aviation coverage</dt><dd>${esc(r.cov)}</dd></div>
+        <div style="grid-column:1/-1"><dt>AV portfolio</dt><dd>${esc(r.port)}</dd></div>
+      </dl>
+    </article>`).join('') : '<div class="mpl-empty" style="padding:48px 16px;text-align:center;color:#6B7280">No policy limits match your search.</div>';
+  return `<table class="mpl-tbl"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><div class="mpl-cards" role="list" aria-label="Policy limits">${cards}</div>`;
+}
+
+function bodyHTML() {
+  const all = filtered(), pages = Math.max(1, Math.ceil(all.length / ST.perPage));
+  if (ST.page > pages) ST.page = pages;
+  const rows = all.slice((ST.page - 1) * ST.perPage, ST.page * ST.perPage);
+  return `<div class="mpl-scroll scroll-thin" id="mpl-scroll">${tableHTML(rows)}</div>
+    ${dsPagination({ page:ST.page, totalPages:pages, totalItems:all.length, perPage:ST.perPage, perPageOptions:[10, 25, 50], label:'policy limits' })}`;
+}
+
+function pageHTML() {
+  return `
+    <div style="padding:16px;display:flex;flex-direction:column;min-height:100%">
+      <a href="AviationPortfolioDetails.html" class="mpl-back">${ICON.back}Back to Portfolio Details</a>
+      <section class="mpl-card" aria-labelledby="mpl-title" style="flex:1">
+        <div class="mpl-head">
+          <h1 class="mpl-title" id="mpl-title">Policy Limits</h1>
+          <button type="button" class="btn btn--primary" id="mpl-add">${ICON.plus}Add Policy Limit</button>
+        </div>
+        <div class="mpl-toolbar">
+          <label class="mpl-search">${ICON.search}<span class="sr-only">Search policy limits</span><input id="mpl-q" type="search" placeholder="Search" value="${esc(ST.q)}" /></label>
+          <div class="mpl-cols">
+            <button type="button" class="btn btn--secondary" id="mpl-cols-btn" aria-haspopup="true" aria-expanded="${ST.colsOpen}" aria-controls="mpl-cols-menu">${ICON.cols}Edit Columns ${ICON.chev}</button>
+            <div class="mpl-menu" id="mpl-cols-menu" role="group" aria-label="Visible columns"${ST.colsOpen ? '' : ' hidden'}>
+              <div class="mpl-menu-h">Show columns</div>
+              ${COLS.map(([k, label, , canHide]) => `<label class="mpl-opt${canHide ? '' : ' is-locked'}"><input type="checkbox" data-col="${k}"${ST.hidden.has(k) ? '' : ' checked'}${canHide ? '' : ' disabled'} />${label}</label>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div id="mpl-body" style="display:flex;flex-direction:column;flex:1;min-height:0">${bodyHTML()}</div>
+      </section>
+    </div>`;
+}
+
+const announce = t => { const l = document.getElementById('mpl-live'); if (l) l.textContent = t; };
+function refresh(focusSel) {
+  document.getElementById('mpl-body').innerHTML = bodyHTML();
+  wireBody();
+  if (focusSel) { const f = document.querySelector(focusSel); if (f) f.focus(); }
+}
+function wireBody() {
+  dsWirePagination(document.querySelector('#mpl-body .ds-pagination-wrap'), {
+    onPage:    p => { ST.page = p; refresh(); },
+    onPerPage: n => { ST.perPage = n; ST.page = 1; refresh(); },
+  });
+}
+
+/* ── Add / Edit modal ── */
+function openLimitModal(hdr) {
+  const r = hdr ? LIMITS.find(x => x.hdr === hdr) : null;
+  const isNew = !r;
+  RWModal.open({
+    size: 'lg',
+    title: isNew ? 'Add policy limit' : 'Edit policy limit',
+    subtitle: isNew ? 'Commercial Aviation portfolio' : `Limit header ${r.hdr}`,
+    initialFocus: '#f-name',
+    body: el => {
+      el.innerHTML = `
+        <div class="f-grid">
+          <div class="f-field f-wide">
+            <label class="f-label" for="f-name">Name <span style="color:#DC2626" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+            <input class="f-input" id="f-name" value="${r ? esc(r.name) : ''}" placeholder="e.g. Annual Agg Limit – Air France" autocomplete="off" />
+            <div class="f-err" id="f-name-err" hidden>Enter a name for this limit.</div>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="f-type">Limit type</label>
+            <select class="f-select" id="f-type">${LIMIT_TYPES.map(([v, l]) => `<option value="${v}"${r && r.type === v ? ' selected' : ''}>${v} – ${l}</option>`).join('')}</select>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="f-value">Limit value (USD, millions) <span style="color:#DC2626" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+            <div class="f-money"><span>$</span><input class="f-input" id="f-value" inputmode="decimal" value="${r ? (r.value / 1e6) : ''}" placeholder="300" /></div>
+            <div class="f-err" id="f-value-err" hidden>Enter a limit value greater than 0.</div>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="f-peril">Peril</label>
+            <select class="f-select" id="f-peril">${PERILS.map(p => `<option${r && r.peril === p ? ' selected' : ''}>${p}</option>`).join('')}</select>
+          </div>
+          <div class="f-field">
+            <label class="f-label" for="f-port">AV portfolio</label>
+            <select class="f-select" id="f-port">${PORTFOLIOS.map(p => `<option${(r ? r.port : 'Commercial Aviation') === p ? ' selected' : ''}>${p}</option>`).join('')}</select>
+          </div>
+          <div class="f-field f-wide">
+            <label class="f-label" for="f-cov">Aviation coverage</label>
+            <select class="f-select" id="f-cov">${COVERAGES.map(c => `<option${(r ? r.cov : W) === c ? ' selected' : ''}>${c}</option>`).join('')}</select>
+          </div>
+          <fieldset class="f-field f-wide" style="border:0">
+            <legend class="f-label" style="margin-bottom:4px">Aviation coverage IDs <span style="color:#DC2626" aria-hidden="true">*</span><span class="sr-only"> (at least one)</span></legend>
+            <div class="f-checks">${COV_IDS.map(c => `<label class="f-check"><input type="checkbox" value="${c}"${(r ? r.covIds.includes(c) : c !== 'HULL') ? ' checked' : ''} />${c}</label>`).join('')}</div>
+            <div class="f-err" id="f-cov-err" hidden>Select at least one coverage ID.</div>
+          </fieldset>
+        </div>`;
+    },
+    footer: [
+      { label:'Cancel', variant:'secondary', closeOnClick:true },
+      { label: isNew ? 'Add policy limit' : 'Save changes', variant:'primary', onClick: m => {
+          const name = m.query('#f-name').value.trim();
+          const val = parseFloat(String(m.query('#f-value').value).replace(/[^\d.]/g, ''));
+          const ids = [...document.querySelectorAll('#rw-modal-root .f-check input:checked')].map(i => i.value);
+          const bad = { name:!name, value:!(val > 0), cov:!ids.length };
+          m.query('#f-name').toggleAttribute('aria-invalid', bad.name); m.query('#f-name-err').hidden = !bad.name;
+          m.query('#f-value').toggleAttribute('aria-invalid', bad.value); m.query('#f-value-err').hidden = !bad.value;
+          m.query('#f-cov-err').hidden = !bad.cov;
+          if (bad.name) { m.query('#f-name').focus(); return false; }
+          if (bad.value) { m.query('#f-value').focus(); return false; }
+          if (bad.cov) { document.querySelector('#rw-modal-root .f-check input').focus(); return false; }
+          const rec = { name, type:m.query('#f-type').value, value:val * 1e6, peril:m.query('#f-peril').value, covIds:ids, cov:m.query('#f-cov').value, port:m.query('#f-port').value };
+          if (isNew) {
+            rec.hdr = String(Math.max(...LIMITS.map(x => +x.hdr)) + 1);
+            LIMITS.push(rec); ST.q = ''; ST.sort = { key:'hdr', dir:-1 }; ST.page = 1;
+            const qi = document.getElementById('mpl-q'); if (qi) qi.value = '';
+          } else Object.assign(r, rec);
+          m.close(); refresh();
+          announce(isNew ? `Policy limit ${rec.hdr} added.` : `Policy limit ${r.hdr} saved.`);
+          const row = document.querySelector(`.mpl-tbl [data-edit="${isNew ? rec.hdr : r.hdr}"].actbtn`); if (row) row.focus();
+          return false;
+        } },
+    ],
+  });
+}
+
+/* ── Wiring ── */
+function wirePage() {
+  const main = document.getElementById('mpl-main');
+  document.getElementById('mpl-add').addEventListener('click', () => openLimitModal(null));
+  document.getElementById('mpl-q').addEventListener('input', e => { ST.q = e.target.value; ST.page = 1; refresh(); });
+  const cb = document.getElementById('mpl-cols-btn'), menu = document.getElementById('mpl-cols-menu');
+  const setOpen = o => { ST.colsOpen = o; cb.setAttribute('aria-expanded', o); menu.hidden = !o; };
+  cb.addEventListener('click', e => { e.stopPropagation(); setOpen(!ST.colsOpen); if (ST.colsOpen) { const f = menu.querySelector('input:not([disabled])'); if (f) f.focus(); } });
+  menu.addEventListener('click', e => e.stopPropagation());
+  menu.addEventListener('change', e => { const k = e.target.dataset.col; if (!k) return; if (e.target.checked) ST.hidden.delete(k); else ST.hidden.add(k); refresh(); });
+  document.addEventListener('click', () => { if (ST.colsOpen) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ST.colsOpen) { setOpen(false); cb.focus(); } });
+  main.addEventListener('click', async e => {
+    const s = e.target.closest('[data-sort]');
+    if (s) {
+      const k = s.dataset.sort; ST.sort = ST.sort.key === k ? { key:k, dir:-ST.sort.dir } : { key:k, dir:1 }; ST.page = 1;
+      refresh(`.mpl-tbl [data-sort="${k}"]`); return;
+    }
+    const ed = e.target.closest('[data-edit]');
+    if (ed) { e.preventDefault(); openLimitModal(ed.dataset.edit); return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const r = LIMITS.find(x => x.hdr === del.dataset.del); if (!r) return;
+      const ok = await RWModal.confirm({ title:'Delete policy limit?', message:`Limit ${r.hdr} (${r.name}) will be removed from this portfolio. This can’t be undone.`, confirmLabel:'Delete policy limit', danger:true });
+      if (!ok) { del.focus(); return; }
+      LIMITS = LIMITS.filter(x => x !== r); refresh('#mpl-q'); announce(`Policy limit ${r.hdr} deleted.`);
+    }
+  });
+  wireBody();
+}
+
+window.render = function() {
+  document.getElementById('app').innerHTML = `
+    ${SC.Sidebar()}
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      ${SC.Topbar()}
+      <main id="mpl-main" class="flex-1 min-h-0 overflow-auto scroll-thin bg-gray-100">${pageHTML()}</main>
+      <div id="mpl-live" class="sr-only" aria-live="polite"></div>
+    </div>
+    ${SC.TweaksPanel()}
+  `;
+  SC.wireChrome();
+  wirePage();
+};
+window.render();
+</script>
+</body>
+</html>
