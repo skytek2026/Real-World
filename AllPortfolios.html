@@ -111,6 +111,25 @@
   .ap-btn--secondary:hover { background:#F9FAFB; border-color:#D1D5DB; } .ap-btn--secondary:active { background:#F3F4F6; }
   .ap-btn:focus-visible, .action-btn:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   .cat-tab, .ds-tab { font-size:13px; }
+  /* ── DS conformance ── */
+  .cat-tab, .ds-tab { color:#4B5563; }                       /* text-secondary */
+  .cat-tab:focus-visible, .ds-tab:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  /* Sortable headers (DS .ds-th-sort): hover = slate-100 fill + text-secondary; sorted column = text-primary */
+  .porto-table th.ap-th-sort { cursor:pointer; user-select:none; transition:background .12s, color .12s; }
+  .porto-table th.ap-th-sort:hover, .porto-table thead th.ap-th-sort:first-child:hover { background:#F3F4F6; color:#4B5563; }
+  .porto-table th.ap-th-sort:hover .ds-sort-ind { opacity:.7; }
+  .porto-table th[aria-sort="ascending"], .porto-table th[aria-sort="descending"] { color:#111827; }
+  .porto-table th.ap-th-sort:focus-visible { outline:0; box-shadow:inset 0 0 0 2px #1485c5; }
+  html[data-theme="dark"] .porto-table th.ap-th-sort:hover { background-color:#1e293b !important; }
+  .ap-th-in { display:inline-flex; align-items:center; gap:4px; }
+  /* DS table header stays in view while the rows scroll */
+  .porto-table thead th { position:sticky; top:0; z-index:2; }
+  .porto-table thead th:first-child { left:0; z-index:4; }
+  .porto-table th.num .ap-th-in { justify-content:flex-end; }
+  .porto-table .num { text-align:right; font-variant-numeric:tabular-nums; }
+  /* Icon buttons: neutral at rest; the action's colour shows on hover */
+  .action-btn.is-edit:not(:hover), .action-btn.is-delete:not(:hover) { color:#6B7280; }
+  .porto-name:focus-visible, .group-toggle:focus-visible { outline:0; border-radius:4px; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   /* Badges */
   .badge { display:inline-flex; align-items:center; padding:4px 8px; border-radius:9999px; font-size:11px; font-weight:600; line-height:1; border:1px solid color-mix(in srgb, currentColor 20%, transparent); white-space:nowrap; }   /* DS Badge */
   .badge-ok         { background:#dcfce7; color:#15803d; }
@@ -118,8 +137,11 @@
   .badge-sanctioned { background:#fee2e2; color:#b91c1c; }
 
   /* Search */
-  .search-input { display:flex; align-items:center; gap:4px; border:1px solid #e5e7eb; border-radius:6px; padding:8px 12px; background:#fff; }
-  .search-input input { border:0; outline:0; font:inherit; font-size:14px; color:#111827; background:transparent; width:160px; }
+  .search-input { display:flex; align-items:center; gap:8px; height:36px; border:1px solid #9CA3AF; border-radius:6px; padding:0 12px; background:#fff; transition:border-color .12s, box-shadow .12s; }
+  .search-input:hover { border-color:#4B5563; }
+  .search-input:focus-within { border-color:#1485c5; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .search-input input { border:0; outline:0; font:inherit; font-size:13px; color:#111827; background:transparent; width:180px; }
+  @media (max-width:767px) { .search-input input { font-size:16px; } }
   .search-input input::placeholder { color:#6b7280; }
 
   /* Group rows */
@@ -192,6 +214,8 @@ let catTab    = 'Marine';
 let subTab    = 'Portfolios';
 let searchVal = '';
 let perPage   = 10;
+let curPage   = 1;
+let sortKey   = null, sortDir = 1;   /* null = original order */
 const expandedGroups = new Set(); // all collapsed by default
 
 /* ---- Data ---- */
@@ -257,7 +281,7 @@ const TAB_PORTFOLIOS_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill
 const TAB_GROUPS_ICO     = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
 const EDIT_ICO      = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
 const DEL_ICO       = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
-const SEARCH_ICO    = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+const SEARCH_ICO    = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
 const PLUS_ICO      = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
 
 function riskClass(r) {
@@ -340,38 +364,55 @@ const PORTFOLIO_GROUPS = {
   ],
 };
 
+/* ── Sorting (DS sortable headers) ── */
+const money = v => { const m = /([\d.]+)\s*([BMK]?)/.exec(v || ''); if (!m) return 0; return parseFloat(m[1]) * ({B:1e9,M:1e6,K:1e3}[m[2]] || 1); };
+const STATUS_RANK = { 'OK':0, 'Warning':1, 'Sanctioned':2 };
+const SORT_VAL = {
+  name:r => r.name.toLowerCase(), desc:r => (r.desc || '').toLowerCase(), policies:r => r.policies, exposure:r => money(r.exposure),
+  risk:r => r.risk, eemi:r => +r.eemi, cii:r => +r.cii, status:r => STATUS_RANK[r.status] ?? 9,
+};
+function sortRows(rows) {
+  if (!sortKey || !SORT_VAL[sortKey]) return rows;
+  const f = SORT_VAL[sortKey];
+  return rows.slice().sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
+}
+function thS(key, label, width, num) {
+  const on = sortKey === key;
+  return `<th class="ap-th-sort${num ? ' num' : ''}" data-sort="${key}" tabindex="0" aria-sort="${on ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}"${width ? ` style="width:${width}px;"` : ''}><span class="ap-th-in">${label} ${window.dsSortInd ? window.dsSortInd(on, sortDir > 0) : ''}</span></th>`;
+}
+
 /* Portfolios tab: table on desktop; one card per portfolio on tablets and phones */
 function PortfoliosTable(rows) {
   return `
     <table class="porto-table pf-table">
       <thead>
         <tr>
-          <th style="width:180px;">Name</th>
-          <th style="width:248px;">Description</th>
-          <th style="width:90px;">Policies</th>
-          <th style="width:120px;">Our Exposure</th>
-          <th style="width:100px;">Risk Score</th>
-          <th style="width:80px;">EEMI</th>
-          <th style="width:70px;">CII</th>
-          <th style="width:160px;">Sanctions/Compliance</th>
+          ${thS('name','Name',190)}
+          ${thS('desc','Description',248)}
+          ${thS('policies','Policies',100,true)}
+          ${thS('exposure','Our Exposure',130,true)}
+          ${thS('risk','Risk Score',110,true)}
+          ${thS('eemi','EEMI',80,true)}
+          ${thS('cii','CII',70,true)}
+          ${thS('status','Sanctions/Compliance',180)}
           <th style="width:80px;">Actions</th>
         </tr>
       </thead>
       <tbody>
         ${rows.map(p => `
           <tr>
-            <td><span class="porto-name" data-pf-cat="${catTab}" data-pf-name="${encodeURIComponent(p.name)}">${PORTFOLIO_ICO} ${p.name}</span></td>
+            <td><a href="#" class="porto-name" data-pf-cat="${catTab}" data-pf-name="${encodeURIComponent(p.name)}">${PORTFOLIO_ICO} ${p.name}</a></td>
             <td><span class="porto-desc">${p.desc}</span></td>
-            <td class="tabular-nums">${p.policies.toLocaleString()}</td>
-            <td class="tabular-nums font-semibold text-ink-900">${p.exposure}</td>
-            <td><span class="risk-score ${riskClass(p.risk)}">${p.risk}</span></td>
-            <td class="tabular-nums">${p.eemi}</td>
-            <td class="tabular-nums">${p.cii}</td>
+            <td class="num tabular-nums">${p.policies.toLocaleString()}</td>
+            <td class="num tabular-nums font-semibold text-ink-900">${p.exposure}</td>
+            <td class="num"><span class="risk-score ${riskClass(p.risk)}">${p.risk}</span></td>
+            <td class="num tabular-nums">${p.eemi}</td>
+            <td class="num tabular-nums">${p.cii}</td>
             <td>${statusBadge(p.status)}</td>
             <td>
               <div class="flex items-center gap-1">
-                <button class="action-btn is-edit" title="Edit" data-pf-edit data-pf-name="${escapeAttr(p.name)}" data-pf-desc="${escapeAttr(p.desc)}" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
-                <button class="action-btn is-delete" title="Delete" data-pf-delete data-pf-name="${escapeAttr(p.name)}">${DEL_ICO}</button>
+                <button class="action-btn is-edit" title="Edit" aria-label="Edit ${escapeAttr(p.name)}" data-pf-edit data-pf-name="${escapeAttr(p.name)}" data-pf-desc="${escapeAttr(p.desc)}" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
+                <button class="action-btn is-delete" title="Delete" aria-label="Delete ${escapeAttr(p.name)}" data-pf-delete data-pf-name="${escapeAttr(p.name)}">${DEL_ICO}</button>
               </div>
             </td>
           </tr>`).join('')}
@@ -381,7 +422,7 @@ function PortfoliosTable(rows) {
       ${rows.map(p => `
       <article class="pf-card" role="listitem">
         <dl class="pf-kv pf-kv--stack">
-          <div><dt>Name</dt><dd><span class="porto-name" data-pf-cat="${catTab}" data-pf-name="${encodeURIComponent(p.name)}">${PORTFOLIO_ICO} ${p.name}</span></dd></div>
+          <div><dt>Name</dt><dd><a href="#" class="porto-name" data-pf-cat="${catTab}" data-pf-name="${encodeURIComponent(p.name)}">${PORTFOLIO_ICO} ${p.name}</a></dd></div>
           <div><dt>Description</dt><dd><span class="porto-desc">${p.desc}</span></dd></div>
         </dl>
         <dl class="pf-kv pf-kv--grid">
@@ -417,16 +458,16 @@ function GroupsTable(groups) {
       <td style="padding-left:44px;background:var(--brand-50,#eff8fd);">
         <span class="porto-name" data-pf-child-cat="${catTab}" data-pf-child-name="${encodeURIComponent(c.name)}" data-pf-child-policies="${c.policies}" data-pf-child-exposure="${escapeAttr(c.exposure)}">${PORTFOLIO_ICO} ${c.name}</span>
       </td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.policies.toLocaleString()}</td>
-      <td class="tabular-nums font-semibold text-ink-900" style="background:var(--brand-50,#eff8fd);">${c.exposure}</td>
-      <td style="background:var(--brand-50,#eff8fd);"><span class="risk-score ${riskClass(c.risk)}">${c.risk}</span></td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.eemi}</td>
-      <td class="tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.cii}</td>
+      <td class="num tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.policies.toLocaleString()}</td>
+      <td class="num tabular-nums font-semibold text-ink-900" style="background:var(--brand-50,#eff8fd);">${c.exposure}</td>
+      <td class="num" style="background:var(--brand-50,#eff8fd);"><span class="risk-score ${riskClass(c.risk)}">${c.risk}</span></td>
+      <td class="num tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.eemi}</td>
+      <td class="num tabular-nums" style="background:var(--brand-50,#eff8fd);">${c.cii}</td>
       <td style="background:var(--brand-50,#eff8fd);">${statusBadge(c.status)}</td>
       <td style="background:var(--brand-50,#eff8fd);">
         <div class="flex items-center gap-1">
-          <button class="action-btn is-edit" title="Edit" data-pf-edit data-pf-name="${escapeAttr(c.name)}" data-pf-desc="" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
-          <button class="action-btn is-delete" title="Delete" data-pf-delete data-pf-name="${escapeAttr(c.name)}">${DEL_ICO}</button>
+          <button class="action-btn is-edit" title="Edit" aria-label="Edit ${escapeAttr(c.name)}" data-pf-edit data-pf-name="${escapeAttr(c.name)}" data-pf-desc="" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
+          <button class="action-btn is-delete" title="Delete" aria-label="Delete ${escapeAttr(c.name)}" data-pf-delete data-pf-name="${escapeAttr(c.name)}">${DEL_ICO}</button>
         </div>
       </td>
     </tr>`;
@@ -435,13 +476,13 @@ function GroupsTable(groups) {
     <table class="porto-table groups-table pg-table">
       <thead>
         <tr>
-          <th>Name</th>
-          <th style="width:90px;">Policies</th>
-          <th style="width:120px;">Our Exposure</th>
-          <th style="width:100px;">Risk Score</th>
-          <th style="width:80px;">EEMI</th>
-          <th style="width:70px;">CII</th>
-          <th style="width:160px;">Sanctions/Compliance</th>
+          ${thS('name','Name')}
+          ${thS('policies','Policies',100,true)}
+          ${thS('exposure','Our Exposure',130,true)}
+          ${thS('risk','Risk Score',110,true)}
+          ${thS('eemi','EEMI',80,true)}
+          ${thS('cii','CII',70,true)}
+          ${thS('status','Sanctions/Compliance',180)}
           <th style="width:80px;">Actions</th>
         </tr>
       </thead>
@@ -458,16 +499,16 @@ function GroupsTable(groups) {
                 ${groupNameHTML(g, isOpen)}
               </div>
             </td>
-            <td class="tabular-nums">${g.policies.toLocaleString()}</td>
-            <td class="tabular-nums font-semibold text-ink-900">${g.exposure}</td>
-            <td><span class="risk-score ${riskClass(g.risk)}">${g.risk}</span></td>
-            <td class="tabular-nums">${g.eemi}</td>
-            <td class="tabular-nums">${g.cii}</td>
+            <td class="num tabular-nums">${g.policies.toLocaleString()}</td>
+            <td class="num tabular-nums font-semibold text-ink-900">${g.exposure}</td>
+            <td class="num"><span class="risk-score ${riskClass(g.risk)}">${g.risk}</span></td>
+            <td class="num tabular-nums">${g.eemi}</td>
+            <td class="num tabular-nums">${g.cii}</td>
             <td>${statusBadge(g.status)}</td>
             <td>
               <div class="flex items-center gap-1">
-                <button class="action-btn is-edit" title="Edit" data-pf-edit data-pf-name="${escapeAttr(g.name)}" data-pf-desc="" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
-                <button class="action-btn is-delete" title="Delete" data-pf-delete data-pf-name="${escapeAttr(g.name)}">${DEL_ICO}</button>
+                <button class="action-btn is-edit" title="Edit" aria-label="Edit ${escapeAttr(g.name)}" data-pf-edit data-pf-name="${escapeAttr(g.name)}" data-pf-desc="" data-pf-cat-key="${catTab}">${EDIT_ICO}</button>
+                <button class="action-btn is-delete" title="Delete" aria-label="Delete ${escapeAttr(g.name)}" data-pf-delete data-pf-name="${escapeAttr(g.name)}">${DEL_ICO}</button>
               </div>
             </td>
           </tr>
@@ -525,11 +566,15 @@ function GroupsTable(groups) {
 
 function Content() {
   const isGroups = subTab === 'Portfolio Groups';
-  const rows = isGroups
+  const allRows = isGroups
     ? (PORTFOLIO_GROUPS[catTab] || []).filter(g => !searchVal || g.name.toLowerCase().includes(searchVal.toLowerCase()))
     : (PORTFOLIOS[catTab] || []).filter(p =>
         !searchVal || p.name.toLowerCase().includes(searchVal.toLowerCase()) || p.desc.toLowerCase().includes(searchVal.toLowerCase())
       );
+  const sorted = sortRows(allRows);
+  const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+  if (curPage > totalPages) curPage = totalPages;
+  const rows = sorted.slice((curPage - 1) * perPage, curPage * perPage);
 
   return `
   <div class="flex-1 flex flex-col overflow-hidden">
@@ -546,10 +591,10 @@ function Content() {
     <!-- Category tabs (centered) -->
     <div class="px-6 pb-4">
       <div class="flex justify-center cat-tabs-desktop">
-        <div class="cat-tabs" id="cat-tabs">
+        <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Portfolio category">
           <span class="cat-pill is-init" id="cat-pill"></span>
           ${Object.keys(PORTFOLIOS).map(cat => `
-            <button class="cat-tab" aria-selected="${cat === catTab}" data-cat="${cat}">
+            <button type="button" role="tab" class="cat-tab" aria-selected="${cat === catTab}" tabindex="${cat === catTab ? 0 : -1}" data-cat="${cat}">
               <span class="cat-tab-label">${CAT_ICONS[cat]} ${cat}</span>
             </button>`).join('')}
         </div>
@@ -565,18 +610,18 @@ function Content() {
 
         <!-- Sub tabs + search -->
         <div class="card-subtabs-row flex items-center justify-between px-4 py-3 border-b border-ink-100">
-          <div class="ds-tabs" id="sub-tabs">
+          <div class="ds-tabs" id="sub-tabs" role="tablist" aria-label="Portfolio view">
             <span class="ds-tab-pill is-init" id="sub-pill"></span>
-            <button class="ds-tab" aria-selected="${subTab==='Portfolios'}" data-sub="Portfolios">
+            <button type="button" role="tab" class="ds-tab" aria-selected="${subTab==='Portfolios'}" tabindex="${subTab==='Portfolios' ? 0 : -1}" data-sub="Portfolios">
               <span class="ds-tab-label">${TAB_PORTFOLIOS_ICO} Portfolios</span>
             </button>
-            <button class="ds-tab" aria-selected="${subTab==='Portfolio Groups'}" data-sub="Portfolio Groups">
+            <button type="button" role="tab" class="ds-tab" aria-selected="${subTab==='Portfolio Groups'}" tabindex="${subTab==='Portfolio Groups' ? 0 : -1}" data-sub="Portfolio Groups">
               <span class="ds-tab-label">${TAB_GROUPS_ICO} Portfolio Groups</span>
             </button>
           </div>
           <div class="search-input">
             ${SEARCH_ICO}
-            <input id="search-input" type="text" placeholder="Search" value="${searchVal}" />
+            <input id="search-input" type="search" placeholder="Search" aria-label="Search ${isGroups ? 'portfolio groups' : 'portfolios'}" value="${searchVal.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" />
           </div>
         </div>
 
@@ -585,18 +630,8 @@ function Content() {
           ${isGroups ? GroupsTable(rows) : PortfoliosTable(rows)}
         </div>
 
-        <!-- Footer -->
-        <div class="table-footer">
-          <div class="flex items-center gap-2">
-            <span>Rows per page</span>
-            <select class="per-page-select" id="per-page">
-              <option value="10" ${perPage===10?'selected':''}>10</option>
-              <option value="25" ${perPage===25?'selected':''}>25</option>
-              <option value="50" ${perPage===50?'selected':''}>50</option>
-            </select>
-          </div>
-          <div>${rows.length} total items</div>
-        </div>
+        <!-- Footer: DS pagination -->
+        ${dsPagination({ page: curPage, totalPages, totalItems: sorted.length, perPage, perPageOptions: [10, 25, 50], label: isGroups ? 'portfolio groups' : 'portfolios' })}
       </div>
     </div>
   </div>`;
@@ -642,7 +677,7 @@ window.render = function() {
   /* Cat tab clicks */
   document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
     if (catTab === b.dataset.cat) return;
-    catTab = b.dataset.cat;
+    catTab = b.dataset.cat; curPage = 1;
     document.querySelectorAll('[data-cat]').forEach(t => t.setAttribute('aria-selected', String(t === b)));
     requestAnimationFrame(positionCatPill);
     setTimeout(() => render(), 240);
@@ -650,12 +685,12 @@ window.render = function() {
   requestAnimationFrame(positionCatPill);
   requestAnimationFrame(positionSubPill);
   const catMobileSel = document.getElementById('cat-tab-mobile-sel');
-  if (catMobileSel) catMobileSel.onchange = () => { catTab = catMobileSel.value; render(); };
+  if (catMobileSel) catMobileSel.onchange = () => { catTab = catMobileSel.value; curPage = 1; render(); };
 
   /* Sub tab clicks */
   document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => {
     if (subTab === b.dataset.sub) return;
-    subTab = b.dataset.sub;
+    subTab = b.dataset.sub; curPage = 1;
     document.querySelectorAll('[data-sub]').forEach(t => t.setAttribute('aria-selected', String(t === b)));
     requestAnimationFrame(positionSubPill);
     setTimeout(() => render(), 240);
@@ -664,11 +699,29 @@ window.render = function() {
 
   /* Search */
   const si = document.getElementById('search-input');
-  if (si) si.addEventListener('input', e => { searchVal = e.target.value; render(); });
+  if (si) si.addEventListener('input', e => {
+    searchVal = e.target.value; curPage = 1;
+    const pos = e.target.selectionStart; render();
+    const n = document.getElementById('search-input'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
+  });
 
-  /* Per page */
-  const pp = document.getElementById('per-page');
-  if (pp) pp.addEventListener('change', e => { perPage = parseInt(e.target.value); render(); });
+  /* Pagination (shared DS component) */
+  dsWirePagination(document.querySelector('.ds-pagination-wrap'), {
+    onPage:    (p) => { curPage = p; render(); },
+    onPerPage: (n) => { perPage = n; curPage = 1; render(); },
+  });
+
+  /* Sortable headers: click, Enter or Space; focus stays on the header */
+  document.querySelectorAll('.porto-table th[data-sort]').forEach(th => {
+    const go = () => {
+      const k = th.dataset.sort;
+      if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+      curPage = 1; render();
+      const again = document.querySelector('.porto-table th[data-sort="' + k + '"]'); if (again) again.focus();
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
 
   /* Group expand/collapse */
   /* Marine group name → Portfolio Group Overview (group also passed in the URL) */
@@ -699,7 +752,8 @@ window.render = function() {
     Property: { key:'selectedPropertyPortfolio',   url:'PropertyPortfolioDetails.html' },
   };
   document.querySelectorAll('[data-pf-cat]').forEach(el => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
       const cat  = el.dataset.pfCat;
       const name = decodeURIComponent(el.dataset.pfName);
       const dest = DEST[cat];
@@ -768,7 +822,12 @@ window.render = function() {
       e.stopPropagation();
       window.DeletePortfolioModal && window.DeletePortfolioModal.open({
         name: btn.dataset.pfName || '',
-        onDelete: () => { console.log('Portfolio deleted:', btn.dataset.pfName); },
+        onDelete: () => {
+          const name = btn.dataset.pfName || '';
+          const drop = list => { const i = (list || []).findIndex(x => x.name === name); if (i > -1) { list.splice(i, 1); return true; } return false; };
+          if (!drop(PORTFOLIOS[catTab]) && !drop(PORTFOLIO_GROUPS[catTab])) (PORTFOLIO_GROUPS[catTab] || []).some(g => drop(g.children));
+          render();
+        },
       });
     });
   });
