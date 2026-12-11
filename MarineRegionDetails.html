@@ -88,7 +88,13 @@
   .pol-btn-primary:hover{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}
   .pol-tbl{width:100%;border-collapse:collapse}
   .pol-tbl th{position:sticky;top:0;z-index:1;background:#fff;padding:12px 16px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);white-space:nowrap;cursor:pointer;user-select:none}
-  .pol-tbl th:hover{color:var(--text-primary,#111827)}
+  /* DS sortable header (.ds-th-sort): hover = slate-100 fill + text-secondary; sorted column = text-primary */
+  .pol-tbl th[aria-sort]{cursor:pointer;user-select:none;transition:background .12s,color .12s}
+  .pol-tbl th[aria-sort]:hover{background:#F3F4F6 !important;color:var(--text-secondary,#4B5563)}
+  .pol-tbl th[aria-sort]:hover .ds-sort-ind{opacity:.7}
+  .pol-tbl th[aria-sort="ascending"],.pol-tbl th[aria-sort="descending"],
+  .pol-tbl th[aria-sort="ascending"]:hover,.pol-tbl th[aria-sort="descending"]:hover{color:var(--text-primary,#111827)}
+  .pol-tbl th[aria-sort]:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
   .pol-tbl th .th-in{display:inline-flex;align-items:center;gap:4px}
   .pol-tbl td{padding:12px 16px;font-size:14px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:middle;white-space:nowrap}
     .pol-tbl tbody tr:hover td{background:#EFF8FD}
@@ -344,10 +350,45 @@ const CASUALTIES = [
   { date:'2018-09-01', vessel:'Britta K.',         place:'W Mediterranean',           type:'Hull Mchy Damage',  severity:'Serious',     loc:'At Sea',                  desc:'' },
   { date:'2017-10-08', vessel:'ALFA WATAN',        place:'E Mediterranean Black Sea', type:'Collision',         severity:'Not Serious', loc:'Restricted Waters',       desc:'' },
 ];
+/* Sortable headers for Policies and Notifications (same model as Casualties) */
+const money = v => { const m = /([\d.]+)\s*([MK]?)/.exec(v || ''); if (!m) return -1; return parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : m[2] === 'K' ? 1e3 : 1); };
+const POL_COLS = [['date','Date'],['asset','Asset'],['countries','Country Watchlist'],['exp','Exposure'],['war','War Exposure'],['pf','Portfolio']];
+const POL_VAL = { date:p => p.date, asset:p => p.asset.toLowerCase(), countries:p => p.countries.join(','), exp:p => money(p.exp), war:p => money(p.war), pf:p => p.pf.toLowerCase() };
+let polSort = { key:'date', dir:-1 };
+const NOTIF_COLS = [['time','Time'],['type','Type'],['msg','Message']];
+const NOTIF_VAL = { time:n => Date.parse(n.time) || 0, type:n => n.type.toLowerCase(), msg:n => n.vessel.toLowerCase() };
+let notifSort = { key:'time', dir:-1 };
+function sortHead(cols, st, attr) {
+  return cols.map(([k,l]) => { const on = st.key === k; return `<th aria-sort="${on ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}" ${attr}="${k}" tabindex="0"><span class="th-in">${l} ${window.dsSortInd(on, st.dir > 0)}</span></th>`; }).join('');
+}
+function sortBy(rows, val, st) { const f = val[st.key]; return rows.slice().sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * st.dir; }); }
+function polHead() { return sortHead(POL_COLS, polSort, 'data-pol-sort'); }
+function polRows() {
+  const q = policyQuery.toLowerCase();
+  return sortBy(POLICIES.filter(p => !q || (p.asset + ' ' + p.pf).toLowerCase().includes(q)), POL_VAL, polSort).map(p => `
+      <tr>
+        <td style="color:#4b5563">${p.date}</td>
+        <td><span class="pol-link">${p.asset}</span></td>
+        <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">—</span>'}</td>
+        <td style="font-weight:600;color:#111827">${p.exp}</td>
+        <td>${p.war === '-' ? '<span style="color:#6b7280">—</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
+        <td><span class="pol-link">${p.pf}</span></td>
+      </tr>`).join('');
+}
+function notifHead() { return sortHead(NOTIF_COLS, notifSort, 'data-notif-sort'); }
+function notifRows() {
+  const q = notifQuery.toLowerCase();
+  return sortBy(NOTIFICATIONS.filter(n => !q || (n.vessel + ' ' + n.type).toLowerCase().includes(q)), NOTIF_VAL, notifSort).map(n => `
+      <tr>
+        <td style="color:#4b5563;white-space:nowrap">${n.time}</td>
+        <td style="white-space:nowrap">${n.type}</td>
+        <td style="white-space:normal">Vessel: <span class="pol-link">${n.vessel}</span> ${n.action} <span class="pol-link">${NOTIF_REGION}</span></td>
+      </tr>`).join('');
+}
 const CAS_COLS = [['date','Date'],['vessel','Vessel'],['place','Place of Incident'],['type','Casualty Type'],['severity','Severity'],['loc','Location Type'],['desc','Description']];
 let casQuery = '', casSort = { key:'date', dir:-1 };
 function casHead() {
-  return CAS_COLS.map(([k,l]) => { const on = casSort.key === k; return `<th aria-sort="${on ? (casSort.dir > 0 ? 'ascending' : 'descending') : 'none'}" data-cas-sort="${k}" style="cursor:pointer"><span class="th-in">${l} ${window.dsSortInd(on, casSort.dir > 0)}</span></th>`; }).join('');
+  return CAS_COLS.map(([k,l]) => { const on = casSort.key === k; return `<th aria-sort="${on ? (casSort.dir > 0 ? 'ascending' : 'descending') : 'none'}" data-cas-sort="${k}" tabindex="0"><span class="th-in">${l} ${window.dsSortInd(on, casSort.dir > 0)}</span></th>`; }).join('');
 }
 function casRows() {
   const q = casQuery.trim().toLowerCase();
@@ -1186,25 +1227,8 @@ function Content() {
         <!-- Table -->
         <div style="flex:1;overflow:auto" class="scroll-thin">
           <table class="pol-tbl">
-            <thead><tr>
-              <th><span class="th-in">Date ${window.dsSortInd(true,false)}</span></th>
-              <th><span class="th-in">Asset ${window.dsSortInd(false,true)}</span></th>
-              <th><span class="th-in">Country Watchlist ${window.dsSortInd(false,true)}</span></th>
-              <th><span class="th-in">Exposure ${window.dsSortInd(false,true)}</span></th>
-              <th><span class="th-in">War Exposure ${window.dsSortInd(false,true)}</span></th>
-              <th><span class="th-in">Portfolio ${window.dsSortInd(false,true)}</span></th>
-            </tr></thead>
-            <tbody>
-              ${POLICIES.filter(p => !policyQuery || (p.asset + ' ' + p.pf).toLowerCase().includes(policyQuery.toLowerCase())).map(p => `
-              <tr>
-                <td style="color:#4b5563">${p.date}</td>
-                <td><span class="pol-link">${p.asset}</span></td>
-                <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">—</span>'}</td>
-                <td style="font-weight:600;color:#111827">${p.exp}</td>
-                <td>${p.war === '-' ? '<span style="color:#6b7280">—</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
-                <td><span class="pol-link">${p.pf}</span></td>
-              </tr>`).join('')}
-            </tbody>
+            <thead><tr>${polHead()}</tr></thead>
+            <tbody>${polRows()}</tbody>
           </table>
         </div>
       </div>` : mapTab === 'notif' ? `
@@ -1220,19 +1244,8 @@ function Content() {
         <!-- Table -->
         <div style="flex:1;overflow:auto" class="scroll-thin">
           <table class="pol-tbl notif-tbl">
-            <thead><tr>
-              <th><span class="th-in">Time ${window.dsSortInd(true,false)}</span></th>
-              <th><span class="th-in">Type ${window.dsSortInd(false,true)}</span></th>
-              <th><span class="th-in">Message ${window.dsSortInd(false,true)}</span></th>
-            </tr></thead>
-            <tbody>
-              ${NOTIFICATIONS.filter(n => !notifQuery || (n.vessel + ' ' + n.type).toLowerCase().includes(notifQuery.toLowerCase())).map(n => `
-              <tr>
-                <td style="color:#4b5563;white-space:nowrap">${n.time}</td>
-                <td style="white-space:nowrap">${n.type}</td>
-                <td style="white-space:normal">Vessel: <span class="pol-link">${n.vessel}</span> ${n.action} <span class="pol-link">${NOTIF_REGION}</span></td>
-              </tr>`).join('')}
-            </tbody>
+            <thead><tr>${notifHead()}</tr></thead>
+            <tbody>${notifRows()}</tbody>
           </table>
         </div>
       </div>` : mapTab === 'casualties' ? `
@@ -1317,42 +1330,39 @@ function wire() {
   const polSearch = document.getElementById('pol-search-input');
   if (polSearch) polSearch.addEventListener('input', () => {
     policyQuery = polSearch.value;
-    const tbody = document.querySelector('.pol-tbl tbody');
-    if (!tbody) return;
-    const q = policyQuery.toLowerCase();
-    const rows = POLICIES.filter(p => !q || (p.asset + ' ' + p.pf).toLowerCase().includes(q));
-    tbody.innerHTML = rows.map(p => `
-      <tr>
-        <td style="color:#4b5563">${p.date}</td>
-        <td><span class="pol-link">${p.asset}</span></td>
-        <td>${p.countries.length ? `<span class="pol-flags">${p.countries.map(mrdFlag).join('')}</span>` : '<span style="color:#6b7280">—</span>'}</td>
-        <td style="font-weight:600;color:#111827">${p.exp}</td>
-        <td>${p.war === '-' ? '<span style="color:#6b7280">—</span>' : `<span style="font-weight:600;color:#b91c1c">${p.war}</span>`}</td>
-        <td><span class="pol-link">${p.pf}</span></td>
-      </tr>`).join('');
+    const tbody = document.querySelector('.pol-tbl:not(.notif-tbl):not(.cas-tbl) tbody'); if (tbody) tbody.innerHTML = polRows();
   });
   const polReset = document.getElementById('pol-reset');
   if (polReset) polReset.addEventListener('click', () => { policyQuery = ''; rc(); });
   const notifSearch = document.getElementById('notif-search-input');  if (notifSearch) notifSearch.addEventListener('input', () => {
     notifQuery = notifSearch.value;
-    const tbody = document.querySelector('.notif-tbl tbody');
-    if (!tbody) return;
-    const q = notifQuery.toLowerCase();
-    const rows = NOTIFICATIONS.filter(n => !q || (n.vessel + ' ' + n.type).toLowerCase().includes(q));
-    tbody.innerHTML = rows.map(n => `
-      <tr>
-        <td style="color:#4b5563;white-space:nowrap">${n.time}</td>
-        <td style="white-space:nowrap">${n.type}</td>
-        <td style="white-space:normal">Vessel: <span class="pol-link">${n.vessel}</span> ${n.action} <span class="pol-link">${NOTIF_REGION}</span></td>
-      </tr>`).join('');
+    const tbody = document.querySelector('.notif-tbl tbody'); if (tbody) tbody.innerHTML = notifRows();
   });
   const casSearch = document.getElementById('cas-search-input');
   if (casSearch) casSearch.addEventListener('input', () => { casQuery = casSearch.value; const tb = document.querySelector('.cas-tbl tbody'); if (tb) tb.innerHTML = casRows(); });
+  /* Sortable headers: click, Enter or Space; focus stays on the header */
+  const wireSort = (tbl, attr, get, set, head, rows) => {
+    if (!tbl) return;
+    const go = th => {
+      const k = th.getAttribute(attr), st = get();
+      set(st.key === k ? { key:k, dir:-st.dir } : { key:k, dir:1 });
+      tbl.querySelector('thead tr').innerHTML = head(); tbl.querySelector('tbody').innerHTML = rows();
+      const again = tbl.querySelector('[' + attr + '="' + k + '"]'); if (again) again.focus();
+    };
+    tbl.addEventListener('click', e => { const th = e.target.closest('[' + attr + ']'); if (th) go(th); });
+    tbl.addEventListener('keydown', e => { const th = e.target.closest('[' + attr + ']'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(th); } });
+  };
+  wireSort(document.querySelector('.pol-tbl:not(.notif-tbl):not(.cas-tbl)'), 'data-pol-sort', () => polSort, v => { polSort = v; }, polHead, polRows);
+  wireSort(document.querySelector('.notif-tbl'), 'data-notif-sort', () => notifSort, v => { notifSort = v; }, notifHead, notifRows);
   const casTbl = document.querySelector('.cas-tbl');
   if (casTbl) casTbl.addEventListener('click', e => {
     const th = e.target.closest('[data-cas-sort]'); if (!th) return;
     const k = th.dataset.casSort; casSort = casSort.key === k ? { key:k, dir:-casSort.dir } : { key:k, dir:1 };
     casTbl.querySelector('thead tr').innerHTML = casHead(); casTbl.querySelector('tbody').innerHTML = casRows();
+    const again = casTbl.querySelector('[data-cas-sort="' + k + '"]'); if (again) again.focus();
+  });
+  if (casTbl) casTbl.addEventListener('keydown', e => {
+    const th = e.target.closest('[data-cas-sort]'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); th.click(); }
   });
   wireHistoryControls();
   mountHistoryChart();
