@@ -188,6 +188,28 @@
   .sample-sort:hover .ds-sort-ind{opacity:.7}
   .sample-sort.on,.sample-sort.on:hover{color:var(--text-primary,#111827)}
   .sample-sort:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  /* Competitor Analysis cards (DS card, key/value rows, badges, icon button) */
+  .ca-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column}
+  .ca-head{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;min-height:57px;border-bottom:1px solid #ECEEF2}
+  .ca-head>svg{flex-shrink:0}
+  .ca-title{flex:1;min-width:0;margin:0;font-size:14px;font-weight:600;line-height:20px;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ca-remove{width:28px;height:28px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:#6B7280;cursor:pointer;transition:background .12s,color .12s}
+  .ca-remove:hover{background:#F3F4F6;color:#111827}
+  .ca-remove:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ca-sec{padding:8px 16px;border-bottom:1px solid #ECEEF2}
+  .ca-sec--gauge{padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .ca-sec--last{border-bottom:0;padding-bottom:12px}
+  .ca-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ECEEF2}
+  .ca-row--plain,.ca-row--last{border-bottom:0}
+  .ca-key{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#6B7280;flex-shrink:0}
+  .ca-key svg{flex-shrink:0}
+  .ca-val{font-size:13px;font-weight:600;color:#111827;text-align:right;min-width:0;overflow-wrap:anywhere}
+  .ca-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;background:#F3F4F6;color:#374151;border:1px solid #ECEEF2;white-space:nowrap}
+  .ca-badge--success{background:#DCFCE7;color:#15803D;border-color:color-mix(in srgb,#15803D 20%,transparent)}
+  .ca-badge--danger{background:#FEE2E2;color:#B91C1C;border-color:color-mix(in srgb,#B91C1C 20%,transparent)}
+  .ca-link{font-size:13px;font-weight:600;color:var(--brand-700,#0f6aa0);text-decoration:none;border-radius:4px;overflow-wrap:anywhere;text-align:right}
+  .ca-link:hover{color:var(--brand-800,#0d5580);text-decoration:underline}
+  .ca-link:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .sample-th{padding:0 !important}
   .fleet-table thead th{position:sticky;top:0;z-index:1}
   .sample-th--first .sample-sort{padding-left:20px}
@@ -1013,10 +1035,10 @@ let __caGaugeId = 0;
 function riskDonut(r) {
   const rsScore = Math.min(100, Math.max(0, r));
   const risk = rsScore <= 25
-    ? { label:'GOOD', c:'#16a34a', glow:'#16a34a' }
+    ? { label:'GOOD', c:'#16a34a', t:'#15803D', glow:'#16a34a' }   /* t = 700 shade for text (AA) */
     : rsScore <= 50
-    ? { label:'AVERAGE RISK', c:'#d97706', glow:'#fef3c7' }
-    : { label:'BELOW AVERAGE', c:'#dc2626', glow:'#fee2e2' };
+    ? { label:'AVERAGE RISK', c:'#d97706', t:'#B45309', glow:'#fef3c7' }
+    : { label:'BELOW AVERAGE', c:'#dc2626', t:'#B91C1C', glow:'#fee2e2' };
   // Gauge geometry: 270° arc, start=135°, sweep clockwise
   const CX = 100, CY = 108, R = 80, RO = 95, SW = 11;
   const toRad = d => d * Math.PI / 180;
@@ -1065,41 +1087,41 @@ function riskDonut(r) {
       </svg>
     </div>
     <div style="display:flex;align-items:center;gap:4px;margin-top:-8px;">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${risk.c}" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8" fill="${risk.c}"/></svg>
-      <span style="font-size:12px;font-weight:700;color:${risk.c};letter-spacing:0.06em;">${risk.label}</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${risk.t}" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8" fill="${risk.t}"/></svg>
+      <span style="font-size:12px;font-weight:700;color:${risk.t};letter-spacing:0.06em;">${risk.label}</span>
     </div>`;
 }
 
 const CA_ICONS = {
-  type:        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,#1485c5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
-  hq:          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  reg:         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>`,
-  established: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-  countryReg:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  countryCtl:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#43a8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>`,
-  countryDom:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  website:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>`,
-  building:    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-600,var(--brand-600,#1485c5))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01M12 6h.01M12 10h.01M12 14h.01"/></svg>`,
+  type:        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+  hq:          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  reg:         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>`,
+  established: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  countryReg:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  countryCtl:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>`,
+  countryDom:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  website:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>`,
+  building:    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1485c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01M12 6h.01M12 10h.01M12 14h.01"/></svg>`,
 };
 
 function competitorCard(c) {
   const compOk = (c.compliance || 'Not Sanctioned') === 'Not Sanctioned';
   const compPill = compOk
-    ? `<span style="display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:#dcfce7;color:#15803d;font-size:12px;font-weight:600">Not Sanctioned</span>`
-    : `<span style="display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:#fee2e2;color:#b91c1c;font-size:12px;font-weight:600">Sanctioned</span>`;
+    ? `<span class="ca-badge ca-badge--success">Not Sanctioned</span>`
+    : `<span class="ca-badge ca-badge--danger">Sanctioned</span>`;
   const row = (icon, label, value) => `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3f4f6">
-      <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#6b7280">${icon}<span>${label}</span></span>
-      <span style="font-size:14px;font-weight:600;color:#111827;text-align:right">${value}</span>
+    <div class="ca-row">
+      <span class="ca-key">${icon}<span>${label}</span></span>
+      <span class="ca-val">${value}</span>
     </div>`;
   return `
-  <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column">
-    <div style="display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid #f3f4f6">
+  <article class="ca-card" aria-label="${c.name.replace(/"/g,'&quot;')}">
+    <div class="ca-head">
       ${CA_ICONS.building}
-      <span style="flex:1;font-size:14px;font-weight:700;color:#111827;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</span>
-      <button onclick="window.__compRemove('${c.name.replace(/'/g,"\\'")}')" title="Remove" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0;background:transparent;color:#ea580c;cursor:pointer;font-family:inherit;font-size:20px;line-height:1;flex-shrink:0">×</button>
+      <h3 class="ca-title" title="${c.name.replace(/"/g,'&quot;')}">${c.name}</h3>
+      <button type="button" class="ca-remove" onclick="window.__compRemove(this.dataset.name)" data-name="${c.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" title="Remove from comparison" aria-label="Remove ${c.name.replace(/"/g,'&quot;')} from comparison"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;border-bottom:1px solid #f3f4f6">
+    <div class="ca-sec ca-sec--gauge">
       ${riskDonut(c.risk)}
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;width:100%;">
         <div style="background:#f0fdf4;border:1px solid #dcfce7;border-radius:8px;padding:8px 8px;">
@@ -1137,34 +1159,34 @@ function competitorCard(c) {
         </div>
       </div>
     </div>
-    <div style="padding:16px 20px;border-bottom:1px solid #f3f4f6">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
-        <span style="font-size:14px;color:#6b7280">Total Assets</span>
-        <span style="display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:#f3f4f6;color:#111827;font-size:12px;font-weight:600">${c.fleet} assets</span>
+    <div class="ca-sec">
+      <div class="ca-row ca-row--plain">
+        <span class="ca-key">Total assets</span>
+        <span class="ca-badge">${c.fleet} assets</span>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
-        <span style="font-size:14px;color:#6b7280">Total Asset Value</span>
-        <span style="font-size:14px;font-weight:700;color:#111827">${c.fleetVal}</span>
+      <div class="ca-row ca-row--plain">
+        <span class="ca-key">Total asset value</span>
+        <span class="ca-val">${c.fleetVal}</span>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
-        <span style="font-size:14px;color:#6b7280">Compliance</span>
+      <div class="ca-row ca-row--plain">
+        <span class="ca-key">Compliance</span>
         ${compPill}
       </div>
     </div>
-    <div style="padding:8px 20px 16px">
+    <div class="ca-sec ca-sec--last">
       ${row(CA_ICONS.type,        'Type',                 c.type)}
       ${row(CA_ICONS.hq,          'Headquarters',         c.hq)}
       ${row(CA_ICONS.reg,         'Registration',         c.code)}
       ${row(CA_ICONS.established, 'Established',          c.established)}
-      ${row(CA_ICONS.countryReg,  'Country Registration', c.country)}
-      ${row(CA_ICONS.countryCtl,  'Country Control',      c.countryControl)}
-      ${row(CA_ICONS.countryDom,  'Country Domicile',     c.countryDomicile)}
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
-        <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#6b7280">${CA_ICONS.website}<span>Website</span></span>
-        <a href="https://${c.website}" target="_blank" rel="noopener" style="font-size:14px;font-weight:600;color:var(--brand-600,var(--brand-600,#1485c5));text-decoration:none">${c.website}</a>
+      ${row(CA_ICONS.countryReg,  'Country registration', c.country)}
+      ${row(CA_ICONS.countryCtl,  'Country control',      c.countryControl)}
+      ${row(CA_ICONS.countryDom,  'Country domicile',     c.countryDomicile)}
+      <div class="ca-row ca-row--last">
+        <span class="ca-key">${CA_ICONS.website}<span>Website</span></span>
+        <a class="ca-link" href="https://${c.website}" target="_blank" rel="noopener noreferrer">${c.website}<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
-  </div>`;
+  </article>`;
 }
 
 /* ── My Reports ───────────────────────────────────────────────────────── */
@@ -1485,7 +1507,7 @@ function wireCompetitorTab() {
       search.style.borderColor = 'var(--brand-300,#84c5ec)';
       search.style.boxShadow = '0 0 0 3px rgba(20,133,197,.12)';
       search.style.background = '#fff';
-      if (compQuery) { compDropdownOpen = true; rerenderCompTab(true); }
+      if (compQuery && !compDropdownOpen) { compDropdownOpen = true; rerenderCompTab(true); }   /* guard: re-focusing after a re-render must not loop */
     };
     search.onblur = () => {
       search.style.borderColor = '#e5e7eb';
