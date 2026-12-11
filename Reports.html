@@ -69,6 +69,26 @@
   .rcat-list{display:flex;flex-direction:column;gap:0;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
   .rcat-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:100%;padding:12px 12px;background:#fff;border:0;border-bottom:1px solid #f3f4f6;font-family:inherit;font-size:14px;font-weight:600;color:#111827;text-align:left;cursor:pointer;transition:background .14s,box-shadow .14s;min-height:44px}
   .rcat-row:last-child{border-bottom:0}
+  /* ── Create New Report catalogue: DS conformance ── */
+  .rcat-title{color:#111827 !important}                                   /* card title = text-primary; the icon tile carries the family colour */
+  .rcat-count{height:auto;min-width:0;padding:4px 8px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1;background:#F3F4F6 !important;color:#374151 !important;border:1px solid #ECEEF2 !important}
+  .rcat-list{border-color:#ECEEF2;border-radius:8px}
+  .rcat-row{border-bottom-color:#ECEEF2;font-size:13px;color:#111827 !important;transition:background .12s}
+  .rcat-row:hover{background:#EFF8FD}
+  .rcat-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5;position:relative;z-index:1}
+  .rcat-radio{border:1px solid #9CA3AF !important;background:#fff !important}
+  .rcat-row:hover .rcat-radio{border-color:#4B5563 !important}
+  .rcat-row.is-sel{background:#EFF8FD !important;box-shadow:inset 2px 0 0 #1485c5;color:#0f6aa0 !important}
+  .rcat-row.is-sel .rcat-radio{border-color:#1485c5 !important;background:#1485c5 !important}
+  .rcat-row.is-sel .rcat-radio::after{background:#fff !important;inset:4px}
+  .rcat-row.is-sel:focus-visible{box-shadow:inset 0 0 0 2px #1485c5}
+  .rcat-next{height:36px;padding:0 16px;gap:4px;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;background:#1a92d1;border-color:#1a92d1;color:#fff}
+  .rcat-next:hover:not(:disabled){background:#1485c5;border-color:#1485c5}
+  .rcat-next:active:not(:disabled){background:#0f6aa0;border-color:#0f6aa0}
+  .rcat-next:disabled{background:#E5E7EB;border-color:#E5E7EB;color:#9CA3AF}
+  .rcat-next:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .rcat-bar{border-top-color:#ECEEF2}
+
   .rcat-row:hover{background:#f9fafb}
   .rcat-row-name{min-width:0}
   .rcat-row-end{display:flex;align-items:center;color:#d1d5db;flex-shrink:0}
@@ -297,6 +317,37 @@
   #cnr-host .cnr-btn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   #cnr-host .cnr-btn.primary{background:var(--brand-500,#1a92d1);border-color:var(--brand-500,#1a92d1);color:#fff}
   #cnr-host .cnr-btn.primary:disabled{opacity:.5;cursor:not-allowed}
+
+  /* ── Create Report modal: DS conformance + fixes ── */
+  #cnr-host .cnr-body>*{flex-shrink:0}
+  #cnr-host .cnr-scope{display:flex;flex-direction:column;gap:16px}         /* fix: the report-specific sections had no spacing between them */
+  #cnr-host .cnr-lbl{color:#111827}
+  #cnr-host .cnr-box{border-color:#9CA3AF}
+  #cnr-host .cnr-sec.on .cnr-box{background:var(--brand-600,#1485c5);border-color:var(--brand-600,#1485c5)}   /* fix: ticked sections showed an empty box */
+  #cnr-host .cnr-sec{border-color:#E5E7EB;font-size:13px}
+  #cnr-host .cnr-sec:focus-visible,#cnr-host .cnr-item:focus-visible,#cnr-host .cnr-preset:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  #cnr-host .cnr-typeval{border-radius:6px;font-size:13px}
+  #cnr-host .cnr-search{height:36px;border-color:#9CA3AF;border-radius:6px}
+  #cnr-host .cnr-search input{font-size:13px}
+  #cnr-host .cnr-list{border-color:#ECEEF2}
+  #cnr-host .cnr-item{border-bottom-color:#ECEEF2}
+  #cnr-host .cnr-item:hover{background:#EFF8FD}
+  #cnr-host .cnr-item-name{font-size:13px}
+  #cnr-host .cnr-date input{height:36px;border-color:#9CA3AF;border-radius:6px;font-size:13px}
+  #cnr-host .cnr-date>span{color:#111827}
+  #cnr-host .cnr-preset{height:28px}
+  #cnr-host .cnr-input.has-err,#cnr-host .cnr-date.has-err input{border-color:#DC2626;box-shadow:none}
+  #cnr-host .cnr-input.has-err:focus,#cnr-host .cnr-date.has-err input:focus{box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626}
+  #cnr-host .cnr-list.has-err{border-color:#DC2626;box-shadow:none}
+  #cnr-host .cnr-err{font-weight:500}
+  #cnr-host .cnr-head{border-bottom-color:#ECEEF2}
+  #cnr-host .cnr-foot{border-top-color:#ECEEF2;background:#F9FAFB;padding:12px 20px}
+  #cnr-host .cnr-btn{height:36px;border-color:#E5E7EB;color:#1F2937}
+  #cnr-host .cnr-btn:hover{background:#F9FAFB;border-color:#D1D5DB}
+  #cnr-host .cnr-btn.primary{color:#fff}
+  #cnr-host .cnr-btn.primary:active:not(:disabled){background:#0f6aa0;border-color:#0f6aa0}
+  #cnr-host .cnr-btn.primary:disabled{opacity:1;background:#E5E7EB;border-color:#E5E7EB;color:#9CA3AF}
+  @media (max-width:640px){#cnr-host .cnr-input,#cnr-host .cnr-search input,#cnr-host .cnr-date input{font-size:16px}}
   @media (max-width:560px){#cnr-host .cnr-scrim{padding:0}#cnr-host .cnr-modal{max-width:none;max-height:100vh;height:100vh;border-radius:0}#cnr-host .cnr-dates{grid-template-columns:1fr}}
   .reports-tabs-row::-webkit-scrollbar{display:none}
   /* My Reports / Create New Report / Competitor Analysis: a dropdown on phones */
