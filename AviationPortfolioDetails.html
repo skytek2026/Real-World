@@ -48,7 +48,13 @@
   .pol-table{width:100%;border-collapse:collapse;font-size:13px}
   .pol-table th{padding:8px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);border-bottom:1px solid var(--border-default,#E5E7EB);white-space:nowrap;background:var(--slate-50,#F9FAFB);cursor:default;text-transform:uppercase;letter-spacing:.04em}
   .pol-table th.sortable{cursor:pointer}
-  .pol-table th.sortable:hover{color:var(--brand-700,#0f6aa0)}
+  /* DS sortable header: hover = slate-100 fill + text-secondary; sorted column = text-primary */
+  .pol-table th.sortable{user-select:none;transition:background .12s,color .12s}
+  #main-content .pol-table thead th.sortable:hover{background:#F3F4F6 !important;color:#4B5563 !important}
+  #main-content .pol-table thead th.sortable:hover .ds-sort-ind{opacity:.7}
+  #main-content .pol-table thead th[aria-sort="ascending"],#main-content .pol-table thead th[aria-sort="descending"]{color:#111827 !important}
+  .pol-table th.sortable:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  html[data-theme="dark"] #main-content .pol-table thead th.sortable:hover{background:#273449 !important;color:#cbd5e1 !important}
   .pol-table td{padding:12px 12px;border-bottom:1px solid #ECEEF2;color:#374151;white-space:nowrap;vertical-align:middle}
   .pol-table tbody tr:last-child td{border-bottom:0}
   .pol-table tbody tr:hover td{background:#EFF8FD}   /* DS row hover: brand-050 */
@@ -270,6 +276,32 @@ const LIST_POLICIES = [
 /* ── Sort icon ── */
 function sortIcon() {
   return window.dsSortInd(false);
+}
+
+/* ── Sortable policy tables (Details, Limits and List views) ── */
+let polSort = { view:null, key:null, dir:1 };
+const psNum = v => {
+  if (typeof v === 'number') return v;
+  const m = /^\$?\s*([\d.,]+)\s*([BMK]?)\s*%?$/.exec(String(v).trim());
+  return m ? parseFloat(m[1].replace(/,/g, '')) * ({B:1e9,M:1e6,K:1e3}[m[2]] || 1) : null;
+};
+const PS_VAL = {
+  seating: p => (p.seating.first || 0) + (p.seating.business || 0) + (p.seating.economy || 0),
+  cc:      p => p.cc === 'fr' ? 'France' : p.cc === 'nl' ? 'Netherlands' : p.cc.toUpperCase(),
+  period:  p => p.start,
+};
+function psSorted(rows) {
+  if (polSort.view !== policyView || !polSort.key) return rows;
+  const k = polSort.key, get = PS_VAL[k] && polSort.view === 'list' ? PS_VAL[k] : (r => r[k]);
+  return rows.map((r, i) => [r, i]).sort((a, b) => {
+    const x = get(a[0]), y = get(b[0]), nx = psNum(x), ny = psNum(y);
+    const c = (nx !== null && ny !== null) ? nx - ny : String(x).localeCompare(String(y), undefined, { numeric:true, sensitivity:'base' });
+    return c ? c * polSort.dir : a[1] - b[1];
+  }).map(x => x[0]);
+}
+function psTh(key, label) {
+  const on = polSort.view === policyView && polSort.key === key, asc = polSort.dir > 0;
+  return `<th class="sortable" data-psort="${key}" tabindex="0" aria-sort="${on ? (asc ? 'ascending' : 'descending') : 'none'}">${label} ${window.dsSortInd(on, asc)}</th>`;
 }
 
 /* ── Flag helper ── */
@@ -540,18 +572,18 @@ function PolicySection() {
       <table class="pol-table" style="min-width:1400px;">
         <thead>
           <tr>
-            <th class="sortable">Limit Header Id ${sortIcon()}</th>
-            <th class="sortable">Name ${sortIcon()}</th>
-            <th class="sortable">Limit Type Id ${sortIcon()}</th>
-            <th class="sortable">Limit Value ${sortIcon()}</th>
-            <th class="sortable">Peril Id ${sortIcon()}</th>
-            <th class="sortable">Aviation Coverage IDs ${sortIcon()}</th>
-            <th class="sortable">Aviation Coverage ${sortIcon()}</th>
-            <th class="sortable">AVPORTFOLIO ${sortIcon()}</th>
+            ${psTh('hdr','Limit Header Id')}
+            ${psTh('name','Name')}
+            ${psTh('type','Limit Type Id')}
+            ${psTh('value','Limit Value')}
+            ${psTh('peril','Peril Id')}
+            ${psTh('covIds','Aviation Coverage IDs')}
+            ${psTh('cov','Aviation Coverage')}
+            ${psTh('port','AVPORTFOLIO')}
           </tr>
         </thead>
         <tbody>
-          ${LIMIT_POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(l => `
+          ${psSorted(LIMIT_POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(l => `
             <tr>
               <td><a href="#" style="color:var(--brand-700,#0f6aa0);font-weight:600;text-decoration:none;">${l.hdr}</a></td>
               <td>${l.name}</td>
@@ -566,7 +598,7 @@ function PolicySection() {
       </table>
     </div>
     <div class="pol-cards">
-      ${LIMIT_POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((l, i) => `
+      ${psSorted(LIMIT_POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((l, i) => `
         <article class="pcard">
           <div class="pcard-top">
             <div class="pcard-id">
@@ -601,28 +633,28 @@ function PolicySection() {
       <table class="pol-table" style="min-width:2200px;">
         <thead>
           <tr>
-            <th style="width:36px;"><input type="checkbox" class="h-3.5 w-3.5 rounded accent-blue-600" /></th>
-            <th class="sortable">Skytek ID ${sortIcon()}</th>
-            <th class="sortable">Asset ${sortIcon()}</th>
-            <th class="sortable">Seating Plan ${sortIcon()}</th>
-            <th class="sortable">Policy Ref ${sortIcon()}</th>
-            <th class="sortable">Schedule Item ${sortIcon()}</th>
-            <th class="sortable">Coverage Period ${sortIcon()}</th>
-            <th class="sortable">Signed Line ${sortIcon()}</th>
-            <th class="sortable">Aircraft Model ${sortIcon()}</th>
-            <th class="sortable">Airline ${sortIcon()}</th>
-            <th class="sortable">Country Registration ${sortIcon()}</th>
-            <th class="sortable">Aircraft Registration ${sortIcon()}</th>
-            <th class="sortable">Hex Identifier ${sortIcon()}</th>
-            <th class="sortable">Year Built ${sortIcon()}</th>
-            <th class="sortable">Hull Insurance ${sortIcon()}</th>
-            <th class="sortable">Asset Type ${sortIcon()}</th>
-            <th class="sortable">Lessor ${sortIcon()}</th>
-            <th class="sortable">AV Base Operations ${sortIcon()}</th>
+            <th style="width:36px;"><input type="checkbox" class="h-3.5 w-3.5 rounded accent-blue-600" aria-label="Select all policies on this page" /></th>
+            ${psTh('id','Skytek ID')}
+            ${psTh('asset','Asset')}
+            ${psTh('seating','Seating Plan')}
+            ${psTh('ref','Policy Ref')}
+            ${psTh('item','Schedule Item')}
+            ${psTh('period','Coverage Period')}
+            ${psTh('line','Signed Line')}
+            ${psTh('model','Aircraft Model')}
+            ${psTh('airline','Airline')}
+            ${psTh('cc','Country Registration')}
+            ${psTh('reg','Aircraft Registration')}
+            ${psTh('hex','Hex Identifier')}
+            ${psTh('year','Year Built')}
+            ${psTh('hull','Hull Insurance')}
+            ${psTh('type','Asset Type')}
+            ${psTh('lessor','Lessor')}
+            ${psTh('base','AV Base Operations')}
           </tr>
         </thead>
         <tbody>
-          ${LIST_POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(p => {
+          ${psSorted(LIST_POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(p => {
             const seatChip = (color, n, ico) => n ? `<span style="display:inline-flex;align-items:center;gap:4px;color:${color};font-size:12px;">${ico}<span style="color:#4b5563">${n}</span></span>` : '';
             const armchair = lico('Armchair', 12);
             const ico = { first: armchair, business: armchair, economy: armchair };
@@ -659,7 +691,7 @@ function PolicySection() {
       </table>
     </div>
     <div class="pol-cards">
-      ${LIST_POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((p, i) => {
+      ${psSorted(LIST_POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((p, i) => {
         const cname = p.cc === 'fr' ? 'France' : p.cc === 'nl' ? 'Netherlands' : p.cc.toUpperCase();
         const seats = [p.seating.first, p.seating.business, p.seating.economy].filter(Boolean).join(' / ') || '—';
         return `
@@ -715,24 +747,24 @@ function PolicySection() {
       <table class="pol-table">
         <thead>
           <tr>
-            <th style="width:36px;"><input type="checkbox" class="h-3.5 w-3.5 rounded accent-blue-600" /></th>
-            <th class="sortable">Skytek ID ${sortIcon()}</th>
-            <th class="sortable">Policy Ref ${sortIcon()}</th>
-            <th class="sortable">TIV ${sortIcon()}</th>
-            <th class="sortable">Hull ${sortIcon()}</th>
-            <th class="sortable">CHW ${sortIcon()}</th>
-            <th class="sortable">HULLW ${sortIcon()}</th>
-            <th class="sortable">TLOHW ${sortIcon()}</th>
-            <th class="sortable">Applicable Limits Headers Liability ${sortIcon()}</th>
-            <th class="sortable">Passenger Liability ${sortIcon()}</th>
-            <th class="sortable">Baggage Liability ${sortIcon()}</th>
-            <th class="sortable">Cargo Liability ${sortIcon()}</th>
-            <th class="sortable">Crew Liability ${sortIcon()}</th>
-            <th class="sortable">Hangar keepers Liability ${sortIcon()}</th>
+            <th style="width:36px;"><input type="checkbox" class="h-3.5 w-3.5 rounded accent-blue-600" aria-label="Select all policies on this page" /></th>
+            ${psTh('id','Skytek ID')}
+            ${psTh('ref','Policy Ref')}
+            ${psTh('tiv','TIV')}
+            ${psTh('hull','Hull')}
+            ${psTh('chw','CHW')}
+            ${psTh('hullw','HULLW')}
+            ${psTh('tlohw','TLOHW')}
+            ${psTh('appLim','Applicable Limits Headers Liability')}
+            ${psTh('pass','Passenger Liability')}
+            ${psTh('bag','Baggage Liability')}
+            ${psTh('cargo','Cargo Liability')}
+            ${psTh('crew','Crew Liability')}
+            ${psTh('hang','Hangar keepers Liability')}
           </tr>
         </thead>
         <tbody>
-          ${POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(p => `
+          ${psSorted(POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map(p => `
             <tr>
               <td><input type="checkbox" class="h-3.5 w-3.5 rounded accent-blue-600" /></td>
               <td class="id-cell">${p.id}</td>
@@ -753,7 +785,7 @@ function PolicySection() {
       </table>
     </div>
     <div class="pol-cards">
-      ${POLICIES.slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((p, i) => `
+      ${psSorted(POLICIES).slice((policyPage-1)*policyPerPage, policyPage*policyPerPage).map((p, i) => `
         <article class="pcard">
           <div class="pcard-top">
             <div class="pcard-id">
@@ -924,6 +956,18 @@ window.render = function() {
       t.querySelector('.pcard-toggle-txt').textContent = open ? 'Show less' : 'Show more';
     });
   }
+  /* Sortable policy headers: click, Enter or Space; focus stays on the header after re-render */
+  document.querySelectorAll('.pol-table th[data-psort]').forEach(th => {
+    const go = () => {
+      const k = th.dataset.psort;
+      if (polSort.view === policyView && polSort.key === k) polSort.dir = -polSort.dir;
+      else polSort = { view:policyView, key:k, dir:1 };
+      policyPage = 1; window.render();
+      const again = document.querySelector('.pol-table th[data-psort="' + k + '"]'); if (again) again.focus();
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
   dsWirePagination(document.querySelector('.ds-pagination-wrap'), {
     onPage:    (p) => { policyPage = p; window.render(); },
     onPerPage: (n) => { policyPerPage = n; policyPage = 1; window.render(); },
