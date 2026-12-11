@@ -350,8 +350,8 @@ function PanelDetails() {
       <button class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-800 tracking-micro">
         <span>ADD POLICY</span>
       </button>
-      <button class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-800 tracking-micro">
-        <span>DOWNLOAD</span>
+      <button type="button" id="avp-manage-limits" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-800 tracking-micro">
+        <span>MANAGE POLICY LIMITS</span>
       </button>
     </div>
   </div>`;
@@ -956,6 +956,13 @@ window.render = function() {
       t.querySelector('.pcard-toggle-txt').textContent = open ? 'Show less' : 'Show more';
     });
   }
+  /* Details card: Manage Policy Limits opens the Policy Limits view of the Policies card */
+  const ml = document.getElementById('avp-manage-limits');
+  if (ml) ml.addEventListener('click', () => {
+    policyView = 'limits'; policyPage = 1; window.render();
+    const t = document.querySelector('[data-pvw="limits"]');
+    if (t) { t.scrollIntoView({ behavior:'smooth', block:'start' }); t.focus({ preventScroll:true }); }
+  });
   /* Sortable policy headers: click, Enter or Space; focus stays on the header after re-render */
   document.querySelectorAll('.pol-table th[data-psort]').forEach(th => {
     const go = () => {
