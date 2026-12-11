@@ -236,6 +236,8 @@
     .mrd-left-panel{width:100%!important;flex-shrink:unset;}
     .mrd-top-row>div:has(.leaflet-container){height:360px!important;}
   }
+  .map-tabs-hdr.is-compact .tabs-desktop-wrap{display:none!important;}
+  .map-tabs-hdr.is-compact .mobile-tab-select{display:block!important;}
   @media(max-width:767px){
     .mobile-tab-select{display:block!important;}
     .tabs-desktop-wrap{display:none!important;}
@@ -1199,9 +1201,9 @@ function Content() {
     <!-- Bottom: tab bar + map -->
     <div style="background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column;height:840px;flex-shrink:0">
       <!-- Tab selector -->
-      <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0;">
+      <div class="map-tabs-hdr" style="padding:12px 16px;border-bottom:1px solid #f3f4f6;flex-shrink:0;">
         <div class="tabs-desktop-wrap">
-          <div class="ds-tabs" id="map-view-tabs" style="display:inline-flex;flex-wrap:wrap;max-width:100%">
+          <div class="ds-tabs" id="map-view-tabs" style="display:inline-flex;flex-wrap:nowrap;max-width:100%">
             <span class="ds-tab-pill is-init" data-tab-pill></span>
             <button class="ds-tab" aria-selected="${mapTab==='map'}"        data-mtab="map"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 6.1 9.9 3.9a2 2 0 0 0-1.8 0L3.6 6.2A1 1 0 0 0 3 7.1v12.3a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.2a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V5.1a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0Z"/><path d="M15 6.8v14"/><path d="M9 3.2v14"/></svg>Map</span></button>
             <button class="ds-tab" aria-selected="${mapTab==='policies'}"   data-mtab="policies"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Policies</span></button>
@@ -1325,6 +1327,17 @@ function Content() {
 
 /* ── Wire ─────────────────────────────────────────────────────────────────── */
 let _main = null;
+/* Six tabs need ~880px. When they don't fit on one row (tablets, or a narrow window),
+   show the view drop-down instead of letting the tabs wrap into two rows. */
+function fitMapTabs() {
+  const t = document.getElementById('map-view-tabs'); if (!t) return;
+  const hdr = t.closest('.map-tabs-hdr'); if (!hdr) return;
+  hdr.classList.remove('is-compact');
+  const wrap = t.parentElement;
+  const over = t.scrollWidth > wrap.clientWidth + 1;
+  hdr.classList.toggle('is-compact', over);
+  if (!over) positionTabPills();
+}
 function positionTabPills() {
   requestAnimationFrame(() => {
     document.querySelectorAll('.ds-tabs').forEach(group => {
@@ -1365,6 +1378,8 @@ function rc() {
   _main.innerHTML = Content();
   wire();
   positionTabPills();
+  fitMapTabs();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMapTabs);
   if (mapTab === 'map') setTimeout(initMap, 50);
 }
 function wire() {
@@ -1427,6 +1442,7 @@ function wire() {
   wireHistoryControls();
   mountHistoryChart();
   window.addEventListener('resize', positionTabPills, { passive: true });
+  window.addEventListener('resize', fitMapTabs, { passive: true });
   const mapTabSel = document.getElementById('map-tab-sel');
   if (mapTabSel) mapTabSel.onchange = () => { mapTab = mapTabSel.value; rc(); };
 }
