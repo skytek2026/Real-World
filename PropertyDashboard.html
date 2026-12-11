@@ -164,6 +164,23 @@
     .pd-th:first-child, .pd-td:first-child { padding-left:12px; }
     .pd-th:last-child, .pd-td:last-child { padding-right:12px; }
   }
+  /* Property list (List tab) */
+  .pl-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid #ECEEF2; flex-wrap:wrap; }
+  .pl-count { font-size:13px; color:#6B7280; }
+  .pl-search { display:flex; align-items:center; gap:8px; height:36px; width:260px; max-width:100%; padding:0 12px; border:1px solid #9CA3AF; border-radius:6px; background:#fff; }
+  .pl-search:hover { border-color:#4B5563; }
+  .pl-search:focus-within { border-color:#1485c5; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .pl-search input { flex:1; min-width:0; border:0; outline:0; font:inherit; font-size:13px; color:#111827; background:transparent; }
+  .pl-tbl { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+  .pl-tbl th { position:sticky; top:0; z-index:1; padding:0; background:#F9FAFB; border-bottom:1px solid #E5E7EB; text-align:left; }
+  .pl-tbl td { padding:12px; color:#374151; border-bottom:1px solid #ECEEF2; white-space:nowrap; vertical-align:middle; }
+  .pl-tbl tbody tr:hover td { background:#EFF8FD; }
+  .pl-tbl .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .pl-link { color:#0f6aa0; font-weight:600; text-decoration:none; border-radius:4px; }
+  .pl-link:hover { text-decoration:underline; }
+  .pl-link:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .pl-badge { display:inline-flex; align-items:center; font-size:11px; font-weight:600; line-height:1; padding:4px 8px; border-radius:9999px; border:1px solid color-mix(in srgb,currentColor 20%,transparent); white-space:nowrap; }
+  @media (max-width:640px) { .pl-search { width:100%; } .pl-search input { font-size:16px; } }
   .pd-group { padding:8px 12px 4px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:#6B7280; }
   .pd-hv { color:#B45309; }   /* warning-700: high-value market */
   /* DS Badge */
@@ -512,6 +529,85 @@ function wirePdSort(listId, attr, key, html) {
     const again = box.querySelector('[' + attr + '="' + k + '"]'); if (again) again.focus();
   };
   box.addEventListener('click', e => { const th = e.target.closest('[' + attr + ']'); if (th) go(th); });
+}
+
+/* ----------- PROPERTY LIST (Map / List tab) ----------- */
+state.plSort = { key:null, dir:1 }; state.plQuery = '';
+const RISK_RANK = { Low:0, Medium:1, High:2 };
+const PL_COLS = [['name','Property'],['cat','Category'],['location','Location'],['value','Value',1],['occupancy','Occupancy',1],['size','Size',1],['risk','Risk'],['status','Status'],['inspection','Last Inspection']];
+const PL_VAL = {
+  name:p => p.name.toLowerCase(), cat:p => p.cat.toLowerCase(), location:p => p.location.toLowerCase(),
+  value:p => pdMoney(p.value), occupancy:p => parseFloat(p.occupancy) || 0, size:p => parseFloat(String(p.size).replace(/,/g, '')) || 0,
+  risk:p => RISK_RANK[p.risk] ?? 9, status:p => p.status.toLowerCase(), inspection:p => p.inspection,
+};
+const plBadge = (txt, kind) => {
+  const t = { Low:'success', Medium:'warning', High:'danger', Operational:'success', 'Under Review':'warning' }[txt] || kind || 'neutral';
+  const c = { success:['#DCFCE7','#15803D'], warning:['#FEF3C7','#B45309'], danger:['#FEE2E2','#B91C1C'], neutral:['#F3F4F6','#374151'] }[t];
+  return `<span class="pl-badge" style="background:${c[0]};color:${c[1]}">${txt}</span>`;
+};
+function plRows() {
+  const q = state.plQuery.trim().toLowerCase();
+  const rows = pdSorted(MAP_MARKERS.filter(p => !q || (p.name + ' ' + p.cat + ' ' + p.location + ' ' + p.status).toLowerCase().includes(q)), state.plSort, PL_VAL);
+  if (!rows.length) return `<tr><td colspan="${PL_COLS.length}" style="padding:48px 16px;text-align:center;color:#6b7280">No properties match your search.</td></tr>`;
+  return rows.map(p => `
+    <tr>
+      <td><a href="PropertyDetails.html" class="pl-link" data-pl-idx="${MAP_MARKERS.indexOf(p)}">${p.name}</a></td>
+      <td>${p.cat}</td>
+      <td>${p.location}</td>
+      <td class="num" style="font-weight:600;color:#111827">${p.value}</td>
+      <td class="num">${p.occupancy}</td>
+      <td class="num">${p.size}</td>
+      <td>${plBadge(p.risk)}</td>
+      <td>${plBadge(p.status)}</td>
+      <td style="font-variant-numeric:tabular-nums;color:#4B5563">${p.inspection}</td>
+    </tr>`).join('');
+}
+function plHead() {
+  return PL_COLS.map(([k, label, num]) => {
+    const on = state.plSort.key === k;
+    return `<th aria-sort="${on ? (state.plSort.dir > 0 ? 'ascending' : 'descending') : 'none'}"${num ? ' class="num"' : ''}><button type="button" class="pd-th${num ? ' is-num' : ''}${on ? ' is-on' : ''}" data-pl-sort="${k}">${label} ${window.dsSortInd(on, state.plSort.dir > 0)}</button></th>`;
+  }).join('');
+}
+function PropertyList() {
+  return `
+      <div class="pl-wrap" style="height:calc(100% - 53px);display:flex;flex-direction:column;">
+        <div class="pl-toolbar">
+          <span class="pl-count" id="pl-count">${MAP_MARKERS.length} properties</span>
+          <div class="pl-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="pl-search" type="search" placeholder="Search properties" aria-label="Search properties" value="${state.plQuery.replace(/"/g,'&quot;')}" />
+          </div>
+        </div>
+        <div class="scroll-thin" style="flex:1;min-height:0;overflow:auto;">
+          <table class="pl-tbl">
+            <thead><tr>${plHead()}</tr></thead>
+            <tbody>${plRows()}</tbody>
+          </table>
+        </div>
+      </div>`;
+}
+function wirePropertyList() {
+  window.__propMarkers = MAP_MARKERS;
+  const tbl = document.querySelector('.pl-tbl'); if (!tbl) return;
+  const refresh = () => {
+    tbl.querySelector('tbody').innerHTML = plRows();
+    const n = tbl.querySelectorAll('tbody .pl-link').length, c = document.getElementById('pl-count');
+    if (c) c.textContent = n === MAP_MARKERS.length ? `${n} properties` : `${n} of ${MAP_MARKERS.length} properties`;
+  };
+  tbl.addEventListener('click', e => {
+    const th = e.target.closest('[data-pl-sort]');
+    if (th) {
+      const k = th.dataset.plSort, st = state.plSort;
+      state.plSort = st.key === k ? { key:k, dir:-st.dir } : { key:k, dir:1 };
+      tbl.querySelector('thead tr').innerHTML = plHead(); refresh();
+      const again = tbl.querySelector('[data-pl-sort="' + k + '"]'); if (again) again.focus();
+      return;
+    }
+    const a = e.target.closest('[data-pl-idx]');
+    if (a) sessionStorage.setItem('selectedProperty', JSON.stringify(MAP_MARKERS[+a.dataset.plIdx]));
+  });
+  const si = document.getElementById('pl-search');
+  if (si) si.addEventListener('input', () => { state.plQuery = si.value; refresh(); });
 }
 
 /* ----------- CARDS ----------- */
@@ -886,6 +982,7 @@ function Content() {
           </div>
         </div>
       </div>
+      ${state.viewMode === 'List' ? PropertyList() : `
       <div class="relative flex-1" style="height:calc(100% - 53px);">
         <div id="prop-map" class="absolute inset-0"></div>
         <button id="map-fullscreen" class="map-btn map-btn-fs absolute z-[400]" title="Toggle fullscreen" style="top:12px; left:12px;">${Ico.maximize}</button>
@@ -910,6 +1007,7 @@ function Content() {
           </div>
         </div>
       </div>
+      `}
     </section>
   </div>`;
 }
@@ -946,7 +1044,7 @@ window.render = function render() {
   requestAnimationFrame(positionTabPills);
   window.addEventListener('resize', positionTabPills, { passive: true });
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { state.viewMode = b.dataset.view; render(); });
-  setTimeout(initMap, 50);
+  if (state.viewMode === 'List') wirePropertyList(); else setTimeout(initMap, 50);
 };
 window.render();
 </script>
