@@ -534,7 +534,7 @@ function wirePdSort(listId, attr, key, html) {
 /* ----------- PROPERTY LIST (Map / List tab) ----------- */
 state.plSort = { key:null, dir:1 }; state.plQuery = '';
 const RISK_RANK = { Low:0, Medium:1, High:2 };
-const PL_COLS = [['name','Property'],['cat','Category'],['location','Location'],['value','Value',1],['size','Size',1],['risk','Risk']];
+const PL_COLS = [['name','Property'],['cat','Category'],['location','Location'],['size','Size',1],['risk','Risk'],['value','Value',1]];
 const PL_VAL = {
   name:p => p.name.toLowerCase(), cat:p => p.cat.toLowerCase(), location:p => p.location.toLowerCase(),
   value:p => pdMoney(p.value), occupancy:p => parseFloat(p.occupancy) || 0, size:p => parseFloat(String(p.size).replace(/,/g, '')) || 0,
@@ -554,9 +554,9 @@ function plRows() {
       <td><a href="PropertyDetails.html" class="pl-link" data-pl-idx="${MAP_MARKERS.indexOf(p)}">${p.name}</a></td>
       <td>${p.cat}</td>
       <td>${p.location}</td>
-      <td class="num" style="font-weight:600;color:#111827">${p.value}</td>
       <td class="num">${p.size}</td>
       <td>${plBadge(p.risk)}</td>
+      <td class="num" style="font-weight:600;color:#111827">${p.value}</td>
     </tr>`).join('');
 }
 function plHead() {
