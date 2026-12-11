@@ -68,16 +68,19 @@
   .cnr-card-hdr{padding:6px 16px;min-height:57px;border-bottom:1px solid #ECEEF2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .cnr-foot{padding:12px 16px;border-top:1px solid #ECEEF2;background:#F9FAFB;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
   .cnr-foot-status{margin-right:auto;font-size:12px;color:#6B7280}
-  /* Quota (DS alert tones + .ds-progress) */
-  .cnr-quota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:8px;border:1px solid rgba(37,99,235,.18);background:#EFF6FF;color:#1D4ED8}
+  /* Quota (DS metric-strip blues: brand-050 fill, brand-100 border, brand-700 value; red only at the limit) */
+  .cnr-quota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:8px;border:1px solid #DCEFFB;background:#EFF8FD;color:#0f6aa0}
   .cnr-quota.is-full{border-color:rgba(220,38,38,.18);background:#FEF2F2;color:#B91C1C}
-  .cnr-quota-ico{width:30px;height:30px;border-radius:6px;background:#fff;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cnr-quota-ico{width:30px;height:30px;border-radius:6px;background:#fff;border:1px solid #DCEFFB;color:#1485c5;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .cnr-quota-title{font-size:13px;font-weight:600;line-height:18px}
-  .cnr-quota-body{font-size:12px;line-height:16px;color:#111827}
-  .cnr-progress{width:96px;height:6px;border-radius:9999px;background:#ECEEF2;overflow:hidden}
+  .cnr-quota-body{font-size:12px;line-height:16px;color:#0f6aa0}
+  .cnr-quota.is-full .cnr-quota-ico{border-color:#FEE2E2;color:#DC2626}
+  .cnr-quota.is-full .cnr-quota-body{color:#B91C1C}
+  .cnr-progress{width:96px;height:6px;border-radius:9999px;background:#DCEFFB;overflow:hidden}
+  .cnr-quota.is-full .cnr-progress{background:#FEE2E2}
   .cnr-progress>span{display:block;height:100%;border-radius:9999px;background:#1a92d1}
   .cnr-quota.is-full .cnr-progress>span{background:#DC2626}
-  .cnr-quota-n{font-size:20px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cnr-quota-n{font-size:20px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
   .cnr-quota-n small{font-size:13px;font-weight:600;opacity:.7}
   /* Chips (DS .ds-chip--filter) */
   .cnr-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 12px;border-radius:9999px;border:1px solid rgba(20,133,197,.25);background:#EFF8FD;font-size:12px;font-weight:600;color:#111827;white-space:nowrap}
