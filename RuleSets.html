@@ -98,6 +98,19 @@ html[data-theme="dark"] .rs-tbl tbody tr:hover td{background:#15233c !important}
 .rs-rule{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 4px 0 12px;background:#fff;border:1px solid #E5E7EB;border-radius:6px;font-size:13px;font-weight:500;color:#111827}
 .rs-rule-empty{font-size:12px;color:#6B7280}
 .form-select[disabled]{background:#F9FAFB;color:#9CA3AF;cursor:not-allowed}
+/* Edit modal: one row per rule */
+.rs-elist{list-style:none;margin:0;padding:0;border:1px solid #ECEEF2;border-radius:8px;overflow:hidden}
+.rs-elist:empty{display:none}
+.rs-erow{display:grid;grid-template-columns:auto minmax(0,260px) 1fr;align-items:start;gap:8px 12px;padding:10px 12px;background:#fff;border-bottom:1px solid #ECEEF2}
+.rs-erow:nth-child(odd){background:#F9FAFB}
+.rs-erow:last-child{border-bottom:0}
+.rs-erow-lbl{font-size:12px;font-weight:600;color:#111827;line-height:36px;white-space:nowrap}
+.rs-erow-rm{justify-self:end;height:36px}
+.rs-elist .rs-rule-empty{padding:12px}
+@media (max-width:640px){
+  .rs-erow{grid-template-columns:minmax(0,1fr) auto}
+  .rs-erow-lbl{grid-column:1 / -1;line-height:16px}
+}
 /* Mobile: table becomes cards (DS .ds-table-cards) */
 .rs-cards{display:none}
 @media (max-width:640px){
@@ -135,16 +148,16 @@ const SC = window.sharedChrome;
 
 /* ── Data ─────────────────────────────────────────────────────────────────── */
 const RULESETS = [
-  { name:'AOI Monitored Ruleset',          icon:'target',  color:'#7e22ce', regions:['AOI'] },
-  { name:'Constanta Port and Anchorage',   icon:'pin',     color:'#0e7490', regions:['Constanta Port and Anchorage'] },
-  { name:'Libya [JWC] Monitored Ruleset',  icon:'globe',   color:'#dc2626', regions:['Libya [JWC]'] },
-  { name:'STS Hul - 1 Monitored Ruleset',  icon:'shield',  color:'#16a34a', regions:['STS Hul - 1'] },
-  { name:'Zone Loitering',                 icon:'clock',   color:'#c2410c', regions:['Syria - Baniyas','Northern Iraq','Baghdad','Beirut - Lebanon','Beirut - Sanayeh','Beirut district','Damascus','Erbil','Haiphong','Lattakia','Pirenopolis','Tartus'] },
-  { name:'Zone Monitoring',                icon:'shield',  color:'#16a34a', regions:['China - Beijing','Northern Iraq','Baghdad','Erbil'] },
-  { name:'Suez Canal Transit Monitoring',  icon:'pin',     color:'#0e7490', regions:['Suez Canal','Gulf of Suez','Red Sea'] },
-  { name:'North Sea Patrol Zone',          icon:'globe',   color:'#1a92d1', regions:['North Sea','Norwegian Sea','Skagerrak'] },
-  { name:'Gibraltar Strait Watch',         icon:'dot',     color:'#d97706', regions:['Gibraltar Strait','Alboran Sea','Bay of Gibraltar'] },
-  { name:'Black Sea Security Zone',        icon:'shield',  color:'#16a34a', regions:['Black Sea','Sea of Azov','Bosphorus','Dardanelles'] },
+  { name:'AOI Monitored Ruleset',          icon:'target',  color:'#7e22ce', regions:['AOI'], rules:['Entering Alert','Exit Alert'] },
+  { name:'Constanta Port and Anchorage',   icon:'pin',     color:'#0e7490', regions:['Constanta Port and Anchorage'], rules:['Entering Alert','Exit Alert','Loitering'] },
+  { name:'Libya [JWC] Monitored Ruleset',  icon:'globe',   color:'#dc2626', regions:['Libya [JWC]'], rules:['Entering Alert','Exit Alert'] },
+  { name:'STS Hul - 1 Monitored Ruleset',  icon:'shield',  color:'#16a34a', regions:['STS Hul - 1'], rules:['Ship-To-Ship','Loitering'] },
+  { name:'Zone Loitering',                 icon:'clock',   color:'#c2410c', regions:['Syria - Baniyas','Northern Iraq','Baghdad','Beirut - Lebanon','Beirut - Sanayeh','Beirut district','Damascus','Erbil','Haiphong','Lattakia','Pirenopolis','Tartus'], rules:['Loitering'] },
+  { name:'Zone Monitoring',                icon:'shield',  color:'#16a34a', regions:['China - Beijing','Northern Iraq','Baghdad','Erbil'], rules:['Entering Alert','Exit Alert','Moving Alert'] },
+  { name:'Suez Canal Transit Monitoring',  icon:'pin',     color:'#0e7490', regions:['Suez Canal','Gulf of Suez','Red Sea'], rules:['Entering Alert','Exit Alert','Speed Over Ground'] },
+  { name:'North Sea Patrol Zone',          icon:'globe',   color:'#1a92d1', regions:['North Sea','Norwegian Sea','Skagerrak'], rules:['Entering Alert','Moving Alert'] },
+  { name:'Gibraltar Strait Watch',         icon:'dot',     color:'#d97706', regions:['Gibraltar Strait','Alboran Sea','Bay of Gibraltar'], rules:['Entering Alert','Exit Alert','Speed Over Ground'] },
+  { name:'Black Sea Security Zone',        icon:'shield',  color:'#16a34a', regions:['Black Sea','Sea of Azov','Bosphorus','Dardanelles'], rules:['Entering Alert','Exit Alert','Ship-To-Ship'] },
 ];
 
 /* ── State ────────────────────────────────────────────────────────────────── */
@@ -236,7 +249,7 @@ function renderPage() {
           <div class="rs-mcard">
             <div style="display:flex;align-items:center;gap:8px;min-width:0">${rowIcon(rs.icon, rs.color)}<a href="#" class="rs-link" onclick="return false">${rs.name}</a></div>
             <div style="display:inline-flex;gap:1px">
-              <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
+              <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}" data-edit="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.edit}</button>
               <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}" data-del="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.trash}</button>
             </div>
             <div class="rs-mcard-regions">${rs.regions.length ? '' : '<span style="color:#9CA3AF">—</span>'}${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</div>
@@ -263,7 +276,7 @@ function renderPage() {
               <td style="color:#6b7280">${rs.regions.length ? '' : '<span style="color:#9CA3AF">—</span>'}${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</td>
               <td style="text-align:right">
                 <div style="display:inline-flex;align-items:center;gap:1px">
-                  <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
+                  <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}" data-edit="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.edit}</button>
                   <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}" data-del="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.trash}</button>
                 </div>
               </td>
@@ -322,6 +335,11 @@ function wireRS() {
     th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
+  /* Edit: DS modal */
+  document.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', e => { e.stopPropagation(); openEditModal(btn.dataset.edit); });
+  });
+
   /* Delete: DS confirm modal, then remove the rule set */
   document.querySelectorAll('[data-del]').forEach(btn => {
     btn.addEventListener('click', async e => {
@@ -351,6 +369,96 @@ function wireRS() {
   /* Create New Rule Set: DS modal (components/rw-modal) */
   const createBtn = document.getElementById('create-rs-btn');
   if (createBtn) createBtn.addEventListener('click', e => { e.stopPropagation(); openCreateModal(); });
+}
+
+/* ── Edit Rule Set modal: name + current rules (each row a rule type select with Remove rule) ── */
+function openEditModal(origName) {
+  const rs = RULESETS.find(r => r.name === origName); if (!rs) return;
+  let rows = (rs.rules || []).slice();          // '' = not chosen yet
+  let tried = false;
+  const rowHtml = (t, i) => {
+    const used = rows.filter((x, j) => x && j !== i);
+    const opts = RULE_TYPES.filter(o => !used.includes(o));
+    const bad = tried && !t;
+    return `<li class="rs-erow">
+      <label class="rs-erow-lbl" for="ers-type-${i}">Rule type</label>
+      <div class="rs-erow-sel">
+        <div style="position:relative">
+          <select class="form-select" id="ers-type-${i}" data-row="${i}"${bad ? ` aria-invalid="true" aria-describedby="ers-err-${i}"` : ''}>
+            <option value="">Please select…</option>
+            ${opts.map(o => `<option${o === t ? ' selected' : ''}>${esc(o)}</option>`).join('')}
+          </select>
+          <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;color:#6b7280;display:flex">${SVG.chevDown}</span>
+        </div>
+        ${bad ? `<div class="form-error" id="ers-err-${i}">Choose a rule type or remove this rule.</div>` : ''}
+      </div>
+      <button type="button" class="rs-btn rs-btn--secondary rs-erow-rm" data-rm="${i}" aria-label="Remove rule ${i + 1}${t ? ' (' + esc(t) + ')' : ''}">Remove rule</button>
+    </li>`;
+  };
+  let m;
+  const paint = (focusSel) => {
+    m.query('#ers-list').innerHTML = rows.length ? rows.map(rowHtml).join('')
+      : `<li class="rs-rule-empty">No rules. Select Add rule to add one.</li>`;
+    m.query('#ers-add').disabled = rows.length >= RULE_TYPES.length;
+    m.query('#ers-rules-err').hidden = !(tried && !rows.length);
+    if (focusSel) { const f = m.query(focusSel); if (f) f.focus(); }
+  };
+  m = RWModal.open({
+    size: 'lg',
+    title: 'Edit rule set',
+    subtitle: rs.name,
+    body: el => {
+      el.innerHTML = `
+        <div class="rs-mform">
+          <div>
+            <label class="form-label" for="ers-name">Name <span style="color:#DC2626" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+            <input class="form-input" id="ers-name" type="text" autocomplete="off" value="${esc(rs.name)}" />
+            <div class="form-error" id="ers-name-err" hidden>Enter a rule set name.</div>
+          </div>
+          <section class="rs-rules" aria-labelledby="ers-rules-h">
+            <h3 id="ers-rules-h" class="rs-rules-h">Current rules</h3>
+            <ul class="rs-elist" id="ers-list" aria-labelledby="ers-rules-h"></ul>
+            <div class="form-error" id="ers-rules-err" hidden>Add at least one rule.</div>
+            <button type="button" class="rs-btn rs-btn--secondary" id="ers-add" style="margin-top:12px">${SVG.plus} Add rule</button>
+          </section>
+        </div>`;
+    },
+    initialFocus: '#ers-name',
+    footer: [
+      { label: 'Cancel', variant: 'secondary', closeOnClick: true },
+      { label: 'Save', variant: 'primary', onClick: mm => {
+          tried = true;
+          const nameEl = mm.query('#ers-name'), name = nameEl.value.trim();
+          nameEl.toggleAttribute('aria-invalid', !name); mm.query('#ers-name-err').hidden = !!name;
+          if (!name) nameEl.setAttribute('aria-describedby', 'ers-name-err'); else nameEl.removeAttribute('aria-describedby');
+          paint();
+          if (!name) { nameEl.focus(); return false; }
+          const firstBad = rows.findIndex(t => !t);
+          if (firstBad > -1) { mm.query('#ers-type-' + firstBad).focus(); return false; }
+          if (!rows.length) { mm.query('#ers-add').focus(); return false; }
+          rs.name = name; rs.rules = rows.slice();
+          rc();
+          const live = document.getElementById('rs-live'); if (live) live.textContent = name + ' saved.';
+          mm.close(); return false;
+        } },
+    ],
+    onOpen: mm => {
+      m = mm; paint();
+      mm.query('#ers-add').addEventListener('click', () => { rows.push(''); paint('#ers-type-' + (rows.length - 1)); });
+      mm.query('#ers-list').addEventListener('change', e => {
+        const sel = e.target.closest('select[data-row]'); if (!sel) return;
+        rows[+sel.dataset.row] = sel.value; paint('#ers-type-' + sel.dataset.row);
+      });
+      mm.query('#ers-list').addEventListener('click', e => {
+        const b = e.target.closest('[data-rm]'); if (!b) return;
+        const i = +b.dataset.rm; rows.splice(i, 1);
+        paint(rows.length ? '#ers-type-' + Math.min(i, rows.length - 1) : '#ers-add');
+      });
+      mm.query('#ers-name').addEventListener('input', e => {
+        if (e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); mm.query('#ers-name-err').hidden = true; }
+      });
+    },
+  });
 }
 
 /* ── Create New Rule Set modal ───────────────────────────────────────────── */
