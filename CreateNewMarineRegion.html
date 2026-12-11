@@ -32,38 +32,80 @@
   .leaflet-control-zoom,.leaflet-bar{border:1px solid #e5e7eb!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;border-radius:8px!important;overflow:hidden}
   .leaflet-bar a{background:#fff!important;color:#374151!important;line-height:30px!important}
   .leaflet-bar a:hover{background:#f3f4f6!important}
-  .cnr-label{font-size:14px;font-weight:500;color:#374151}
-  .cnr-input{width:100%;height:34px;border:1px solid #e5e7eb;border-radius:8px;padding:0 12px;font-size:14px;color:#111827;background:#fff;outline:none;font-family:inherit;transition:border-color .15s,box-shadow .15s}
-  .cnr-input:focus{border-color:var(--brand-600,#1485c5);box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #1485C5}
-  .cnr-input::placeholder{color:#6b7280}
-  select.cnr-input{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center}
-  .cnr-tab{height:30px;padding:0 16px;border-radius:9999px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#6b7280;background:transparent;transition:background .15s,color .15s}
-  .cnr-tab:hover:not(.active){color:#111827}
-  .cnr-tab.active{background:var(--brand-500,#1a92d1);color:#fff}
-  .cnr-tab-n{display:inline-block;min-width:18px;height:18px;line-height:18px;margin-left:6px;padding:0 5px;border-radius:9999px;background:var(--brand-100,#dceffb);color:var(--brand-700,#0f6aa0);font-size:11px;font-weight:700;text-align:center}
-  .cnr-tab.active .cnr-tab-n{background:#fff}
-  .cnr-check{display:flex;align-items:center;gap:8px;font-size:14px;color:#374151;cursor:pointer;padding:4px 0}
-  .cnr-check input{width:15px;height:15px;accent-color:var(--brand-600,#2563eb);cursor:pointer;flex-shrink:0}
-  .cnr-btn{height:34px;padding:0 16px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s;display:inline-flex;align-items:center;gap:4px}
-  .cnr-btn-primary{background:var(--brand-500,#1a92d1);color:#fff;border:1px solid var(--brand-500,#1a92d1)}
-  .cnr-btn-primary:hover{background:var(--brand-600,#1485c5)}
-  .cnr-btn-ghost{background:#fff;color:#374151;border:1px solid #e5e7eb}
-  .cnr-btn-ghost:hover{background:#f9fafb}
-  .cnr-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 12px;border-radius:9999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600}
-  .cnr-chip button{border:0;background:transparent;cursor:pointer;color:#60a5fa;display:flex;padding:2px;border-radius:9999px}
-  .cnr-chip button:hover{color:#1d4ed8;background:#dbeafe}
-  .cnr-map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;color:#374151;box-shadow:0 1px 2px rgb(15 23 42 / .05);cursor:pointer}
-  .cnr-map-btn:hover{background:#f3f4f6}
-  .cnr-map-btn:active{background:#e5e7eb}
-  .cnr-draw{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5e7eb;color:#374151;cursor:pointer;transition:background .15s,color .15s}
-  .cnr-draw:hover{background:#f3f4f6}
-  .cnr-draw.active{background:#eff6ff;color:#2563eb}
-  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px}
-  .ds-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 20px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color .18s,background .18s;white-space:nowrap}
+  /* ── Skytek DS conformance: form fields (07b · Forms) ── */
+  .cnr-field{display:grid;gap:4px;min-width:0}
+  .cnr-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  .cnr-label{display:block;font-size:12px;font-weight:600;line-height:16px;color:#111827}
+  .cnr-help{font-size:12px;line-height:16px;color:#6B7280}
+  .cnr-input{width:100%;height:32px;border:1px solid #9CA3AF;border-radius:6px;padding:0 12px;font-size:13px;color:#111827;background:#fff;outline:none;font-family:inherit;transition:border-color .12s,box-shadow .12s}
+  .cnr-input:hover{border-color:#4B5563}
+  .cnr-input:focus{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .cnr-input::placeholder{color:#6B7280}
+  .cnr-input[list]::-webkit-calendar-picker-indicator{display:none!important}
+  .cnr-input[disabled]{background:#F9FAFB;border-color:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+  select.cnr-input{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:28px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>") no-repeat right 10px center}
+  /* Checkbox (DS .ds-check) */
+  .cnr-check{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#374151;cursor:pointer;padding:4px 0}
+  .cnr-check input{-webkit-appearance:none;appearance:none;margin:0;width:16px;height:16px;border:1px solid #9CA3AF;border-radius:4px;background:#fff;display:inline-grid;place-content:center;cursor:pointer;flex-shrink:0;transition:background .12s,border-color .12s}
+  .cnr-check input:checked{background:#1485c5;border-color:#1485c5}
+  .cnr-check input:checked::after{content:"";width:9px;height:9px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.5 6.5l2.5 2.5 4.5-5'/></svg>") center/contain no-repeat}
+  .cnr-check input:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  /* Buttons (DS .ds-btn, md) */
+  .cnr-btn{height:32px;padding:0 12px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;text-decoration:none;outline:0;transition:background .12s,color .12s,border-color .12s,box-shadow .12s}
+  .cnr-btn svg{width:14px;height:14px}
+  .cnr-btn:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .cnr-btn-primary{background:#1a92d1;color:#fff;border-color:#1a92d1}
+  .cnr-btn-primary:hover{background:#1485c5;border-color:#1485c5}
+  .cnr-btn-primary:active{background:#0f6aa0;border-color:#0f6aa0;box-shadow:inset 0 1px 2px rgb(15 23 42 / .25)}
+  .cnr-btn-primary[disabled],.cnr-btn-primary[disabled]:hover{background:#E5E7EB;border-color:#E5E7EB;color:#9CA3AF;cursor:not-allowed;box-shadow:none}
+  .cnr-btn-secondary{background:#fff;color:#1F2937;border-color:#E5E7EB}
+  .cnr-btn-secondary:hover{background:#F9FAFB;border-color:#D1D5DB;color:#1F2937}
+  .cnr-btn-secondary:active{background:#F3F4F6}
+  .cnr-btn-ghost-xs{height:24px;padding:0 8px;font-size:12px;background:transparent;color:#0f6aa0}
+  .cnr-btn-ghost-xs:hover{background:#F3F4F6;color:#0f6aa0}
+  /* Card + footer (DS card, form footer: status left, Cancel then the one primary on the right) */
+  .cnr-card{background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden}
+  .cnr-card-hdr{padding:6px 16px;min-height:57px;border-bottom:1px solid #ECEEF2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cnr-foot{padding:12px 16px;border-top:1px solid #ECEEF2;background:#F9FAFB;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  .cnr-foot-status{margin-right:auto;font-size:12px;color:#6B7280}
+  /* Quota (DS alert tones + .ds-progress) */
+  .cnr-quota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:8px;border:1px solid rgba(37,99,235,.18);background:#EFF6FF;color:#1D4ED8}
+  .cnr-quota.is-full{border-color:rgba(220,38,38,.18);background:#FEF2F2;color:#B91C1C}
+  .cnr-quota-ico{width:30px;height:30px;border-radius:6px;background:#fff;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cnr-quota-title{font-size:13px;font-weight:600;line-height:18px}
+  .cnr-quota-body{font-size:12px;line-height:16px;color:#111827}
+  .cnr-progress{width:96px;height:6px;border-radius:9999px;background:#ECEEF2;overflow:hidden}
+  .cnr-progress>span{display:block;height:100%;border-radius:9999px;background:#1a92d1}
+  .cnr-quota.is-full .cnr-progress>span{background:#DC2626}
+  .cnr-quota-n{font-size:20px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cnr-quota-n small{font-size:13px;font-weight:600;opacity:.7}
+  /* Chips (DS .ds-chip--filter) */
+  .cnr-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 12px;border-radius:9999px;border:1px solid rgba(20,133,197,.25);background:#EFF8FD;font-size:12px;font-weight:600;color:#111827;white-space:nowrap}
+  .cnr-chip .chip-label{color:#0f6aa0;font-weight:500}
+  .cnr-chip button{width:18px;height:18px;margin-left:2px;border:0;background:transparent;cursor:pointer;color:#6B7280;display:inline-grid;place-items:center;padding:0;border-radius:4px}
+  .cnr-chip button:hover{color:#111827;background:#F3F4F6}
+  .cnr-chip button:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  /* Map controls (DS .ds-map-btn) */
+  .cnr-map-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #E5E7EB;border-radius:8px;color:#374151;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06);cursor:pointer}
+  .cnr-map-btn:hover{background:#F3F4F6}
+  .cnr-map-btn:focus-visible,.cnr-draw:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  .cnr-draw{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;border:0;color:#374151;cursor:pointer;transition:background .12s,color .12s}
+  .cnr-draw:hover{background:#F3F4F6}
+  .cnr-draw.active{background:#EFF8FD;color:#0f6aa0}
+  /* Tabs (DS .ds-tabs with the sliding pill) */
+  .ds-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #ECEEF2;border-radius:9999px;max-width:100%}
+  .ds-tab{position:relative;font:inherit;font-size:13px;font-weight:600;line-height:18px;padding:8px 16px;background:transparent;border:0;border-radius:9999px;color:#4B5563;cursor:pointer;transition:color 140ms ease;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
   .ds-tab:hover{color:#111827}
-  .ds-tab[aria-selected="true"],.ds-tab[aria-selected="true"]:hover{background:var(--brand-500,#1a92d1);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.12)}
-  @media(max-width:640px){.ds-tabs{width:100%;display:flex}.ds-tab{flex:1 1 0;padding:8px 12px;font-size:12px}}
-  @media(max-width:900px){.cnr-cols{grid-template-columns:1fr!important}.cnr-map-wrap{height:340px!important}}
+  .ds-tab[aria-selected="true"],.ds-tab[aria-selected="true"]:hover{color:#fff}
+  .ds-tab:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1)}
+  .ds-tab-pill.is-init{transition:none}
+  .ds-tab-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px}
+  .cnr-tab-n{display:inline-block;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9999px;background:#DCEFFB;color:#0f6aa0;font-size:11px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+  .ds-tab[aria-selected="true"] .cnr-tab-n{background:#fff}
+  @media (prefers-reduced-motion:reduce){.ds-tab-pill{transition:none}}
+  @media(max-width:640px){.ds-tabs{width:100%;display:flex}.ds-tab{flex:1 1 auto;min-width:0;padding:8px 8px}.ds-tab-label{gap:4px}.cnr-field-grid{grid-template-columns:1fr}.cnr-input{font-size:16px}.cnr-foot-status{flex-basis:100%;margin-right:0}.cnr-foot .cnr-btn{flex:1 1 0}}
+  @media(max-width:900px){.cnr-cols{grid-template-columns:minmax(0,1fr)!important}.cnr-cols>div:first-child{border-right:0!important}.cnr-map-wrap{height:340px!important}}
   html { scrollbar-width:thin; scrollbar-color:#1a92d1 #f3f4f6; }
 </style>
 </head>
@@ -131,11 +173,47 @@ function icon(name, size) {
     (ch||[]).map(([t,ca],i)=>React.createElement(t,{...camelAttrs(ca),key:i})));
 }
 
-function Field({ label, children, hint }) {
+/* DS form field: sentence-case label above the control, no colon; optional help below */
+function Field({ label, children, hint, htmlFor }) {
   return (
-    <div className="grid items-center gap-3" style={{gridTemplateColumns:'190px minmax(0,1fr)'}}>
-      <label className="cnr-label">{label}{hint ? <span className="block text-xs font-normal text-ink-500 mt-0.5">{hint}</span> : null}</label>
-      <div className="min-w-0">{children}</div>
+    <div className="cnr-field">
+      <label className="cnr-label" htmlFor={htmlFor}>{label}</label>
+      {children}
+      {hint ? <span className="cnr-help">{hint}</span> : null}
+    </div>
+  );
+}
+
+/* DS tabs: grey track, the selected tab sits on a sliding brand pill */
+function DsTabs({ tabs, value, onChange, label, count }) {
+  const ref = useRef(null), first = useRef(true);
+  useEffect(() => {
+    const g = ref.current; if (!g) return;
+    const place = () => {
+      const pill = g.querySelector('.ds-tab-pill'), on = g.querySelector('.ds-tab[aria-selected="true"]'); if (!pill || !on) return;
+      if (first.current) pill.classList.add('is-init');
+      pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      if (first.current) requestAnimationFrame(() => pill.classList.remove('is-init'));
+      first.current = false;
+    };
+    place();
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { first.current = true; place(); }) : null;
+    if (ro) ro.observe(g);
+    return () => { if (ro) ro.disconnect(); };
+  }, [value, count && tabs.map(count).join()]);
+  const onKey = (e) => {
+    const i = tabs.indexOf(value), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; onChange(n);
+    requestAnimationFrame(() => { const b = ref.current && ref.current.querySelector('[data-tab="' + n + '"]'); if (b) b.focus(); });
+  };
+  return (
+    <div className="ds-tabs" role="tablist" aria-label={label} ref={ref} onKeyDown={onKey}>
+      <span className="ds-tab-pill is-init" aria-hidden="true"></span>
+      {tabs.map(t => (
+        <button key={t} type="button" role="tab" data-tab={t} className="ds-tab" aria-selected={value===t} tabIndex={value===t?0:-1} onClick={()=>onChange(t)}>
+          <span className="ds-tab-label">{t}{count ? <span className="cnr-tab-n" aria-label={count(t) + ' added'}>{count(t)}</span> : null}</span>
+        </button>
+      ))}
     </div>
   );
 }
@@ -152,30 +230,29 @@ function quotaToneFor(used) {
 
 function QuotaCard({ used }) {
   /* Same layout as SkytekQuotaCard: icon, two lines of text, progress bar, n/limit */
-  const { remaining, atLimit, tone } = quotaToneFor(used);
+  const { remaining, atLimit } = quotaToneFor(used);
   const pct = Math.min(100, used / REGION_LIMIT * 100);
   return (
-    <div className="flex items-center gap-3 px-3 py-3 flex-wrap rounded-lg" style={{background:tone.bg,border:'1px solid '+tone.bd}}>
-      <span style={{width:'30px',height:'30px',borderRadius:'8px',background:'#fff',border:'1px solid '+tone.bd,color:tone.dot,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+    <div className={'cnr-quota' + (atLimit ? ' is-full' : '')} role="status">
+      <span className="cnr-quota-ico">
         {icon(atLimit ? 'CircleAlert' : 'Map', 16)}
       </span>
       <div className="min-w-0" style={{flex:'1 1 220px'}}>
-        <div className="text-sm font-bold" style={{color:tone.fg}}>
+        <div className="cnr-quota-title">
           {atLimit ? 'Custom region limit reached — ' + REGION_LIMIT + ' of ' + REGION_LIMIT + ' used'
                    : used + ' of ' + REGION_LIMIT + ' custom regions used'}
         </div>
-        <div className="text-xs" style={{color:tone.fg,opacity:.85}}>
+        <div className="cnr-quota-body">
           {atLimit
             ? 'Delete an existing custom region on the Regions page before creating a new one.'
             : 'You can create ' + (remaining === 1 ? '1 more' : remaining + ' more') + '. This one will be number ' + (used + 1) + '.'}
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <div role="progressbar" aria-label="Custom regions used" aria-valuemin="0" aria-valuemax={REGION_LIMIT} aria-valuenow={used}
-             style={{width:'96px',height:'8px',borderRadius:'9999px',background:'#fff',border:'1px solid '+tone.bd,overflow:'hidden'}}>
-          <div style={{width:pct+'%',height:'100%',background:tone.dot}}></div>
+        <div className="cnr-progress" role="progressbar" aria-label="Custom regions used" aria-valuemin="0" aria-valuemax={REGION_LIMIT} aria-valuenow={used}>
+          <span style={{width:pct+'%'}}></span>
         </div>
-        <span className="text-xl font-bold whitespace-nowrap" style={{color:tone.fg,fontVariantNumeric:'tabular-nums'}}>{used}<span className="text-sm font-bold" style={{opacity:.6}}>/{REGION_LIMIT}</span></span>
+        <span className="cnr-quota-n">{used}<small>/{REGION_LIMIT}</small></span>
       </div>
     </div>
   );
@@ -269,40 +346,37 @@ const CAT_TONE = {
   'War Risk':   { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca' },
   'Piracy':     { fg:'#b45309', bg:'#fffbeb', bd:'#fef3c7' },
   'Sanctions':  { fg:'#9333ea', bg:'#eff6ff', bd:'#dbeafe' },
-  'Chokepoint': { fg:'#15803d', bg:'#f0fdf4', bd:'#99f6e4' },
-  'Weather':    { fg:'#0369a1', bg:'#f0f9ff', bd:'#bae6fd' },
+  'Chokepoint': { fg:'#15803D', bg:'#F0FDF4', bd:'#DCFCE7' },
+  'Weather':    { fg:'#1D4ED8', bg:'#EFF6FF', bd:'#DBEAFE' },   /* info-700 */
 };
 
-const SHAPE_STYLE = { color:'var(--brand-600,#2563eb)', weight:2, fillColor:'var(--brand-600,#1485c5)', fillOpacity:.18 };
-const DRAFT_STYLE = { color:'var(--brand-600,#2563eb)', weight:2, dashArray:'5 4', fillColor:'var(--brand-600,#1485c5)', fillOpacity:.1 };
+const SHAPE_STYLE = { color:'#1485c5', weight:2, fillColor:'#1485c5', fillOpacity:.18 };   /* brand-600 */
+const DRAFT_STYLE = { color:'#1485c5', weight:2, dashArray:'5 4', fillColor:'#1485c5', fillOpacity:.1 };
 
 function SkytekQuotaCard({ used }) {
   const remaining = Math.max(0, SKYTEK_LIMIT - used), atLimit = remaining === 0;
-  const tone = atLimit ? { fg:'#b91c1c', bg:'#fef2f2', bd:'#fecaca', dot:'#dc2626' }
-                       : { fg:'var(--brand-700,#1d4ed8)', bg:'var(--brand-50,#eff6ff)', bd:'var(--brand-200,#b8ddf5)', dot:'var(--brand-600,#2563eb)' };
   const pct = Math.min(100, used / SKYTEK_LIMIT * 100);
   return (
-    <div className="flex items-center gap-3 px-3 py-3 flex-wrap rounded-lg" style={{background:tone.bg,border:'1px solid '+tone.bd}}>
-      <span style={{width:'30px',height:'30px',borderRadius:'8px',background:'#fff',border:'1px solid '+tone.bd,color:tone.dot,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+    <div className={'cnr-quota' + (atLimit ? ' is-full' : '')} role="status">
+      <span className="cnr-quota-ico">
         {atLimit ? icon('CircleAlert',16) : (icon('Globe',16) || icon('Map',16))}
       </span>
       <div className="min-w-0" style={{flex:'1 1 220px'}}>
-        <div className="text-sm font-bold" style={{color:tone.fg}}>
+        <div className="cnr-quota-title">
           {atLimit ? 'Skytek region limit reached — ' + SKYTEK_LIMIT + ' of ' + SKYTEK_LIMIT + ' monitored'
                    : used + ' of ' + SKYTEK_LIMIT + ' Skytek regions monitored'}
         </div>
-        <div className="text-xs" style={{color:tone.fg,opacity:.85}}>
+        <div className="cnr-quota-body">
           {atLimit
             ? 'Untick a region, or remove one on the Regions page, to add another.'
             : 'You can monitor ' + (remaining === 1 ? '1 more' : remaining + ' more') + '. Skytek regions don\'t count towards your custom region limit.'}
         </div>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <div role="progressbar" aria-label="Skytek regions monitored" aria-valuemin="0" aria-valuemax={SKYTEK_LIMIT} aria-valuenow={used}
-             style={{width:'96px',height:'8px',borderRadius:'9999px',background:'#fff',border:'1px solid '+tone.bd,overflow:'hidden'}}>
-          <div style={{width:pct+'%',height:'100%',background:tone.dot}}></div>
+        <div className="cnr-progress" role="progressbar" aria-label="Skytek regions monitored" aria-valuemin="0" aria-valuemax={SKYTEK_LIMIT} aria-valuenow={used}>
+          <span style={{width:pct+'%'}}></span>
         </div>
-        <span className="text-xl font-bold whitespace-nowrap" style={{color:tone.fg,fontVariantNumeric:'tabular-nums'}}>{used}<span className="text-sm font-bold" style={{opacity:.6}}>/{SKYTEK_LIMIT}</span></span>
+        <span className="cnr-quota-n">{used}<small>/{SKYTEK_LIMIT}</small></span>
       </div>
     </div>
   );
@@ -338,24 +412,18 @@ function SkytekPicker({ selected, onSetSelected, details, onSetDetails }) {
       <SkytekQuotaCard used={used} />
       <div className="rounded-lg border border-ink-200 overflow-hidden">
         <div className="px-3 py-3 border-b border-ink-200 bg-ink-50 flex items-center gap-2 flex-wrap">
-          <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200" role="tablist" aria-label="Skytek region type">
-            {COVERAGE_TABS.map(t => (
-              <button key={t} role="tab" aria-selected={kind===t} className={'cnr-tab' + (kind===t?' active':'')} onClick={()=>setKind(t)}>
-                {t}<span className="cnr-tab-n" aria-label={`${selIn(t)} added`}>{selIn(t)}</span>
-              </button>
-            ))}
-          </div>
+          <DsTabs tabs={COVERAGE_TABS} value={kind} onChange={setKind} label="Skytek region type" count={selIn} />
         </div>
         <div className="p-3 flex flex-col gap-3">
           {kind === 'Country' ? (
             <>
-              <Field label="Add Country:">
-                <input className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} onKeyDown={e=>{ if (e.key==='Enter') add(); }}
+              <Field label="Add country" htmlFor={listId + '-in'}>
+                <input id={listId + '-in'} className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} onKeyDown={e=>{ if (e.key==='Enter') add(); }}
                        placeholder="Search countries" list={listId} disabled={full} />
                 <datalist id={listId}>{options.map(r=><option key={r.id} value={r.name} />)}</datalist>
               </Field>
               <div>
-                <div className="cnr-label mb-1">Include:</div>
+                <div className="cnr-label mb-1">Include</div>
                 <div className="flex flex-col">
                   {COUNTRY_INCLUDES.map(v => (
                     <label key={v} className="cnr-check"><input type="checkbox" checked={includes.includes(v)} onChange={()=>toggleInclude(v)} />{v}</label>
@@ -364,8 +432,8 @@ function SkytekPicker({ selected, onSetSelected, details, onSetDetails }) {
               </div>
             </>
           ) : (
-            <Field label={`Add ${kind}:`}>
-              <select className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} disabled={full}>
+            <Field label={'Add ' + (kind === 'HRA' ? 'HRA' : kind.toLowerCase())} htmlFor={listId + '-sel'}>
+              <select id={listId + '-sel'} className="cnr-input" value={value} onChange={e=>setVal(e.target.value)} disabled={full}>
                 <option value="">{options.length ? `Select ${kind.toLowerCase()}…` : `All ${kind} regions added`}</option>
                 {options.map(r=><option key={r.id} value={r.name}>{r.name}</option>)}
               </select>
@@ -380,20 +448,20 @@ function SkytekPicker({ selected, onSetSelected, details, onSetDetails }) {
             </div>
           ) : null}
           <div className="flex items-center gap-2 flex-wrap">
-            <button className="cnr-btn cnr-btn-primary" onClick={add} disabled={!canAdd} style={!canAdd?{opacity:.45,cursor:'not-allowed'}:null}
+            <button type="button" className="cnr-btn cnr-btn-primary" onClick={add} disabled={!canAdd}
                     title={full ? 'Skytek region limit of ' + SKYTEK_LIMIT + ' reached' : undefined}>{icon('Plus',14)}Add</button>
             <span className="text-xs text-ink-500" aria-live="polite">
               {full ? 'Limit of ' + SKYTEK_LIMIT + ' reached. Remove a region to add another.'
                     : added.length ? added.length + ' ' + kind + ' region' + (added.length>1?'s':'') + ' added' : null}
             </span>
-            {added.length ? <button onClick={()=>onSetSelected(selected.filter(id => SKYTEK_KIND[id] !== kind))} className="ml-auto text-xs font-semibold text-ink-500" style={{border:0,background:'transparent',cursor:'pointer'}}>Remove all {kind}</button> : null}
+            {added.length ? <button type="button" onClick={()=>onSetSelected(selected.filter(id => SKYTEK_KIND[id] !== kind))} className="ml-auto cnr-btn cnr-btn-ghost-xs">Remove all {kind === 'HRA' ? 'HRA' : kind.toLowerCase()}</button> : null}
           </div>
           {added.length ? (
             <div className="flex flex-wrap gap-1 pt-2 border-t border-ink-100 overflow-y-auto scroll-thin" style={{maxHeight:'280px'}}>
               {added.map(r => (
                 <span key={r.id} className="cnr-chip" title={details[r.id] ? 'Include: ' + details[r.id] : r.name}>
-                  <span className="text-xs font-bold uppercase tracking-wide text-brand-400">{kind}</span>{r.name}
-                  <button onClick={()=>remove(r.id)} aria-label={'Remove '+r.name}>{icon('X',12)}</button>
+                  <span className="chip-label">{kind}</span>{r.name}
+                  <button type="button" onClick={()=>remove(r.id)} aria-label={'Remove '+r.name}>{icon('X',12)}</button>
                 </span>
               ))}
             </div>
@@ -440,7 +508,7 @@ function RegionMap({ mapType, tool, shapes, onAddShape, onEraseShape, onDone, ap
         L.DomEvent.stop(e);
         cb.current.onEraseShape(s.id);
       });
-      layer.on('mouseover', () => { if (cb.current.tool === 'erase') layer.setStyle({ color:'#dc2626', fillColor:'#ea580c', fillOpacity:.25 }); });
+      layer.on('mouseover', () => { if (cb.current.tool === 'erase') layer.setStyle({ color:'#DC2626', fillColor:'#DC2626', fillOpacity:.2 }); });
       layer.on('mouseout',  () => layer.setStyle(SHAPE_STYLE));
       grp.addLayer(layer);
     });
@@ -523,7 +591,7 @@ function RegionMap({ mapType, tool, shapes, onAddShape, onEraseShape, onDone, ap
       pts.push(e.latlng);
       draft.clearLayers();
       L.polyline(pts.concat(pts.length > 2 ? [pts[0]] : []), DRAFT_STYLE).addTo(draft);
-      pts.forEach(p => L.circleMarker(p, { radius:4, color:'#fff', weight:2, fillColor:'var(--brand-600,#2563eb)', fillOpacity:1 }).addTo(draft));
+      pts.forEach(p => L.circleMarker(p, { radius:4, color:'#fff', weight:2, fillColor:'#1485c5', fillOpacity:1 }).addTo(draft));
     };
     const finishPoly = () => {
       if (pts.length < 3) return;
@@ -621,13 +689,9 @@ function AddRegion() {
 
   return (
     <div className="p-4 flex flex-col gap-3">
-      <div className="bg-white rounded-lg border border-ink-200 shadow-card overflow-hidden">
-        <div className="px-4 py-3 border-b border-ink-200 flex items-center gap-3 flex-wrap">
-          <div className="ds-tabs" role="tablist">
-            {['Skytek Regions','Create A Custom Region'].map(t => (
-              <button key={t} role="tab" aria-selected={cardTab===t} className="ds-tab" onClick={()=>setCardTab(t)}>{t}</button>
-            ))}
-          </div>
+      <div className="cnr-card">
+        <div className="cnr-card-hdr">
+          <DsTabs tabs={['Skytek Regions','Create A Custom Region']} value={cardTab} onChange={setCardTab} label="Region source" />
         </div>
         <div className="cnr-cols grid" style={{gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)'}}>
           {/* Form column */}
@@ -639,44 +703,43 @@ function AddRegion() {
           {/* Reserved for later: near-limit (blue) and at-limit (red) states */}
           {false && <QuotaCard used={used} />}
           {false && <QuotaCard used={REGION_LIMIT} />}
-            <Field label="Name:">
-              <input className="cnr-input" value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. North Sea Block A" list="cnr-name-suggestions" />
+            <Field label="Name" htmlFor="cnr-name">
+              <input id="cnr-name" className="cnr-input" value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. North Sea Block A" list="cnr-name-suggestions" />
               <datalist id="cnr-name-suggestions"><option>North Sea Block A</option><option>Gulf of Guinea Watch</option><option>Black Sea Exclusion</option></datalist>
             </Field>
-            <Field label="Value Threshold ($):">
-              <input className="cnr-input" type="number" min="0" value={valueThreshold} onChange={e=>setValueThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
+            <div className="cnr-field-grid">
+            <Field label="Value threshold ($)" htmlFor="cnr-value">
+              <input id="cnr-value" className="cnr-input" type="number" min="0" value={valueThreshold} onChange={e=>setValueThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
             </Field>
-            <Field label="Vessel Count Threshold:">
-              <input className="cnr-input" type="number" min="0" value={vesselThreshold} onChange={e=>setVesselThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
+            <Field label="Vessel count threshold" htmlFor="cnr-vessels">
+              <input id="cnr-vessels" className="cnr-input" type="number" min="0" value={vesselThreshold} onChange={e=>setVesselThreshold(e.target.value)} style={{fontVariantNumeric:'tabular-nums'}} />
             </Field>
-            <Field label="Region Type:">
-              <select className="cnr-input" value={regionType} onChange={e=>setRegionType(e.target.value)}>{REGION_TYPES.map(t=><option key={t}>{t}</option>)}</select>
+            <Field label="Region type" htmlFor="cnr-type">
+              <select id="cnr-type" className="cnr-input" value={regionType} onChange={e=>setRegionType(e.target.value)}>{REGION_TYPES.map(t=><option key={t}>{t}</option>)}</select>
             </Field>
-            <Field label="Region Group:">
-              <select className="cnr-input" value={regionGroup} onChange={e=>setRegionGroup(e.target.value)}>{REGION_GROUPS.map(t=><option key={t}>{t}</option>)}</select>
+            <Field label="Region group" htmlFor="cnr-group">
+              <select id="cnr-group" className="cnr-input" value={regionGroup} onChange={e=>setRegionGroup(e.target.value)}>{REGION_GROUPS.map(t=><option key={t}>{t}</option>)}</select>
             </Field>
-            <Field label="Region History Valuations:">
-              <label className="cnr-check"><input type="checkbox" checked={historyValuations} onChange={e=>setHistoryValuations(e.target.checked)} /><span className="text-ink-500 text-xs">Backfill exposure history for this region</span></label>
-            </Field>
+            </div>
+            <div className="cnr-field">
+              <span className="cnr-label">Region history valuations</span>
+              <label className="cnr-check"><input type="checkbox" checked={historyValuations} onChange={e=>setHistoryValuations(e.target.checked)} />Backfill exposure history for this region</label>
+            </div>
 
             {/* Coverage builder */}
             <div className="mt-1 rounded-lg border border-ink-200 overflow-hidden">
               <div className="px-3 py-3 border-b border-ink-200 bg-ink-50 flex items-center gap-2 flex-wrap">
-                <div className="inline-flex gap-1 p-1 rounded-full bg-white border border-ink-200">
-                  {COVERAGE_TABS.map(t => (
-                    <button key={t} className={'cnr-tab' + (tab===t?' active':'')} onClick={()=>setTab(t)}>{t}</button>
-                  ))}
-                </div>
+                <DsTabs tabs={COVERAGE_TABS} value={tab} onChange={setTab} label="Coverage type" />
               </div>
               <div className="p-3 flex flex-col gap-3">
                 {tab === 'Country' ? (
                   <>
-                    <Field label="Add Country:">
-                      <input className="cnr-input" value={country} onChange={e=>setCountry(e.target.value)} placeholder="Search countries" list="cnr-countries" />
+                    <Field label="Add country" htmlFor="cnr-country">
+                      <input id="cnr-country" className="cnr-input" value={country} onChange={e=>setCountry(e.target.value)} placeholder="Search countries" list="cnr-countries" />
                       <datalist id="cnr-countries">{COUNTRIES.map(c=><option key={c}>{c}</option>)}</datalist>
                     </Field>
                     <div>
-                      <div className="cnr-label mb-1">Include:</div>
+                      <div className="cnr-label mb-1">Include</div>
                       <div className="flex flex-col">
                         {COUNTRY_INCLUDES.map(v => (
                           <label key={v} className="cnr-check"><input type="checkbox" checked={includes.includes(v)} onChange={()=>toggleInclude(v)} />{v}</label>
@@ -685,8 +748,8 @@ function AddRegion() {
                     </div>
                   </>
                 ) : (
-                  <Field label={`Add ${tab}:`}>
-                    <select className="cnr-input" value={{HRA:hra,Port:port,Sea:sea}[tab]} onChange={e=>{const v=e.target.value; tab==='HRA'?setHra(v):tab==='Port'?setPort(v):setSea(v);}}>
+                  <Field label={'Add ' + (tab === 'HRA' ? 'HRA' : tab.toLowerCase())} htmlFor="cnr-cov">
+                    <select id="cnr-cov" className="cnr-input" value={{HRA:hra,Port:port,Sea:sea}[tab]} onChange={e=>{const v=e.target.value; tab==='HRA'?setHra(v):tab==='Port'?setPort(v):setSea(v);}}>
                       <option value="">Select {tab.toLowerCase()}…</option>
                       {(tab==='HRA'?HRAS:tab==='Port'?PORTS:SEAS).map(o=><option key={o}>{o}</option>)}
                     </select>
@@ -701,15 +764,15 @@ function AddRegion() {
                   </div>
                 ) : null}
                 <div className="flex items-center gap-2">
-                  <button className="cnr-btn cnr-btn-primary" onClick={addCoverage} disabled={!pending} style={!pending?{opacity:.45,cursor:'not-allowed'}:null}>{icon('Plus',14)}Add</button>
+                  <button type="button" className="cnr-btn cnr-btn-primary" onClick={addCoverage} disabled={!pending}>{icon('Plus',14)}Add</button>
                   {added.length ? <span className="text-xs text-ink-500">{added.length} area{added.length>1?'s':''} added</span> : null}
                 </div>
                 {added.length ? (
                   <div className="flex flex-wrap gap-1 pt-1 border-t border-ink-100">
                     {added.map((a,i) => (
                       <span key={i} className="cnr-chip" title={a.detail || a.kind}>
-                        <span className="text-xs font-bold uppercase tracking-wide text-brand-400">{a.kind}</span>{a.value}
-                        <button onClick={()=>setAdded(list=>list.filter((_,j)=>j!==i))} aria-label={'Remove '+a.value}>{icon('X',12)}</button>
+                        <span className="chip-label">{a.kind}</span>{a.value}
+                        <button type="button" onClick={()=>setAdded(list=>list.filter((_,j)=>j!==i))} aria-label={'Remove '+a.value}>{icon('X',12)}</button>
                       </span>
                     ))}
                   </div>
@@ -726,7 +789,7 @@ function AddRegion() {
             <div className="absolute flex flex-col gap-2" style={{top:'88px',left:'12px',zIndex:400}}>
               <div className="rounded-lg overflow-hidden border border-ink-200 shadow-card flex flex-col divide-y divide-ink-200">
                 {DRAW_TOOLS.map(t => (
-                  <button key={t.id} className={'cnr-draw' + (tool===t.id?' active':'')} title={t.label} onClick={()=>setTool(tool===t.id?null:t.id)}>
+                  <button key={t.id} type="button" className={'cnr-draw' + (tool===t.id?' active':'')} title={t.label} aria-label={t.label} aria-pressed={tool===t.id} onClick={()=>setTool(tool===t.id?null:t.id)}>
                     {icon(t.icon,15)}
                   </button>
                 ))}
@@ -735,7 +798,7 @@ function AddRegion() {
             )}
             <div className="absolute" style={{top:'12px',right:'12px',zIndex:400}}>
               <div className="relative">
-                <button className="cnr-map-btn" title="Layers" aria-expanded={layersOpen} onClick={()=>setLayersOpen(o=>!o)}>{icon('Layers',16)}</button>
+                <button type="button" className="cnr-map-btn" title="Layers" aria-label="Map layers" aria-expanded={layersOpen} onClick={()=>setLayersOpen(o=>!o)}>{icon('Layers',16)}</button>
                 {layersOpen ? (
                   <div className="absolute bg-white border border-ink-200 rounded-xl shadow-card overflow-hidden py-1" style={{top:0,right:'calc(100% + 8px)',width:'160px'}}>
                     {MAP_TYPE_ORDER.map(k => (
@@ -757,7 +820,7 @@ function AddRegion() {
               <div className="absolute flex flex-col gap-1 items-end" style={{top:'12px',right:'56px',zIndex:400}}>
                 {shapes.map(s => (
                   <span key={s.id} className="flex items-center gap-1 pl-2 pr-1 py-1 rounded-lg bg-white border border-ink-200 shadow-card text-xs font-semibold text-ink-700 whitespace-nowrap">
-                    <span style={{width:'8px',height:'8px',borderRadius:'2px',background:'var(--brand-600,#1485c5)',border:'1px solid var(--brand-600,#2563eb)'}}></span>
+                    <span style={{width:'8px',height:'8px',borderRadius:'2px',background:'#1485c5',border:'1px solid #1485c5'}}></span>
                     {s.label}
                     <button onClick={()=>eraseShape(s.id)} aria-label={'Remove '+s.label} style={{border:0,background:'transparent',cursor:'pointer',color:'#6b7280',display:'flex',padding:'2px'}}>{icon('X',11)}</button>
                   </span>
@@ -779,15 +842,14 @@ function AddRegion() {
           </div>
         </div>
 
-        <div className="px-4 py-3 border-t border-ink-200 bg-ink-50 flex items-center justify-end gap-2">
-          <a href="Regions.html" className="cnr-btn cnr-btn-ghost" style={{textDecoration:'none'}}>Cancel</a>
-          {skytekTab ? (<>
-            <span className="mr-auto text-xs text-ink-500">{skytekSel.length ? skytekSel.length + ' Skytek region' + (skytekSel.length>1?'s':'') + ' selected' : 'No regions selected'}</span>
-            <button className="cnr-btn cnr-btn-primary" onClick={saveSkytek} disabled={!skytekSel.length} title={skytekSel.length ? 'Add selected regions' : 'Select at least one region'} style={!skytekSel.length?{opacity:.45,cursor:'not-allowed'}:null}>Save Selection</button>
-          </>) : (<>
-            <span className="mr-auto text-xs text-ink-500">{atLimit ? 'No custom regions remaining' : remaining + ' of ' + REGION_LIMIT + ' custom regions remaining'}</span>
-            <button className="cnr-btn cnr-btn-primary" onClick={saveRegion} disabled={atLimit} title={atLimit ? 'Custom region limit reached' : 'Save region'} style={atLimit?{opacity:.45,cursor:'not-allowed'}:null}>Save</button>
-          </>)}
+        <div className="cnr-foot">
+          <span className="cnr-foot-status" aria-live="polite">{skytekTab
+            ? (skytekSel.length ? skytekSel.length + ' Skytek region' + (skytekSel.length>1?'s':'') + ' selected' : 'No regions selected')
+            : (atLimit ? 'No custom regions remaining' : remaining + ' of ' + REGION_LIMIT + ' custom regions remaining')}</span>
+          <a href="Regions.html" className="cnr-btn cnr-btn-secondary">Cancel</a>
+          {skytekTab
+            ? <button type="button" className="cnr-btn cnr-btn-primary" onClick={saveSkytek} disabled={!skytekSel.length} title={skytekSel.length ? 'Add selected regions' : 'Select at least one region'}>Save selection</button>
+            : <button type="button" className="cnr-btn cnr-btn-primary" onClick={saveRegion} disabled={atLimit} title={atLimit ? 'Custom region limit reached' : 'Save region'}>Save</button>}
         </div>
       </div>
     </div>
