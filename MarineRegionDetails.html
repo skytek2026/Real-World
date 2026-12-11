@@ -387,7 +387,7 @@ function notifRows() {
         <td style="white-space:normal">Vessel: <span class="pol-link">${n.vessel}</span> ${n.action} <span class="pol-link">${NOTIF_REGION}</span></td>
       </tr>`).join('');
 }
-/* Region Voyage History: generated voyage-history extracts for this region */
+/* Region Voyage Reports: generated voyage-history extracts for this region */
 const RVH = [
   { created:'2026-01-16 11:32:06', from:'2026-01-02', to:'2026-01-16', pf:'All Portfolios' },
   { created:'2025-07-25 07:17:32', from:'2025-07-11', to:'2025-07-25', pf:'All Portfolios' },
@@ -406,13 +406,13 @@ function rvhHead() { return sortHead(RVH_COLS, rvhSort, 'data-rvh-sort') + '<th>
 function rvhRows() {
   const q = rvhQuery.trim().toLowerCase();
   const rows = sortBy(RVH.filter(r => !q || (r.created + ' ' + r.from + ' ' + r.to + ' ' + r.pf).toLowerCase().includes(q)), RVH_VAL, rvhSort);
-  if (!rows.length) return '<tr><td colspan="4" style="padding:48px 16px;text-align:center;color:#6b7280">No voyage history matches your search.</td></tr>';
+  if (!rows.length) return '<tr><td colspan="4" style="padding:48px 16px;text-align:center;color:#6b7280">No voyage reports match your search.</td></tr>';
   return rows.map(r => `
       <tr>
         <td style="color:#4b5563;font-variant-numeric:tabular-nums">${r.created} UTC</td>
         <td style="font-variant-numeric:tabular-nums">${r.from} to ${r.to}</td>
         <td>${r.pf}</td>
-        <td><a href="#" class="pol-link rvh-dl" data-rvh-dl="${RVH.indexOf(r)}" aria-label="Download voyage history ${r.from} to ${r.to}, ${r.pf}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</a></td>
+        <td><a href="#" class="pol-link rvh-dl" data-rvh-dl="${RVH.indexOf(r)}" aria-label="Download voyage report ${r.from} to ${r.to}, ${r.pf}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</a></td>
       </tr>`).join('');
 }
 const CAS_COLS = [['date','Date'],['vessel','Vessel'],['place','Place of Incident'],['type','Casualty Type'],['severity','Severity'],['loc','Location Type'],['desc','Description']];
@@ -1207,7 +1207,7 @@ function Content() {
             <button class="ds-tab" aria-selected="${mapTab==='notif'}"      data-mtab="notif"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notifications</span></button>
             <button class="ds-tab" aria-selected="${mapTab==='history'}"    data-mtab="history"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Vessel Region History</span></button>
             <button class="ds-tab" aria-selected="${mapTab==='casualties'}" data-mtab="casualties"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Region Casualties</span></button>
-            <button class="ds-tab" aria-selected="${mapTab==='voyages'}"    data-mtab="voyages"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Region Voyage History</span></button>
+            <button class="ds-tab" aria-selected="${mapTab==='voyages'}"    data-mtab="voyages"><span class="ds-tab-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Region Voyage Reports</span></button>
           </div>
         </div>
         <select class="mobile-tab-select" id="map-tab-sel" aria-label="Select view">
@@ -1216,7 +1216,7 @@ function Content() {
           <option value="notif" ${mapTab==='notif'?'selected':''}>Notifications</option>
           <option value="history" ${mapTab==='history'?'selected':''}>Vessel Region History</option>
           <option value="casualties" ${mapTab==='casualties'?'selected':''}>Region Casualties</option>
-          <option value="voyages" ${mapTab==='voyages'?'selected':''}>Region Voyage History</option>
+          <option value="voyages" ${mapTab==='voyages'?'selected':''}>Region Voyage Reports</option>
         </select>
       </div>
       <!-- Content area -->
@@ -1283,10 +1283,10 @@ function Content() {
       </div>` : mapTab === 'voyages' ? `
       <div style="display:flex;flex-direction:column;flex:1;min-height:0">
         <div class="notif-head">
-          <span class="notif-title">Region Voyage History</span>
+          <span class="notif-title">Region Voyage Reports</span>
           <div class="pol-search" style="flex:0 0 260px;min-width:0">
             ${SC.I.search}
-            <input id="rvh-search-input" type="search" placeholder="Search" aria-label="Search voyage history" value="${rvhQuery.replace(/"/g,'&quot;')}" />
+            <input id="rvh-search-input" type="search" placeholder="Search" aria-label="Search voyage reports" value="${rvhQuery.replace(/"/g,'&quot;')}" />
           </div>
         </div>
         <div style="flex:1;overflow:auto" class="scroll-thin">
@@ -1411,7 +1411,7 @@ function wire() {
     const r = RVH[+a.dataset.rvhDl]; if (!r) return;
     const csv = 'Region,Portfolio,Period from,Period to,Created (UTC)\n"' + NOTIF_REGION + '",' + r.pf + ',' + r.from + ',' + r.to + ',' + r.created + '\n';
     const url = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
-    const dl = document.createElement('a'); dl.href = url; dl.download = 'region-voyage-history_' + r.from + '_' + r.to + '.csv';
+    const dl = document.createElement('a'); dl.href = url; dl.download = 'region-voyage-report_' + r.from + '_' + r.to + '.csv';
     document.body.appendChild(dl); dl.click(); dl.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   const casTbl = document.querySelector('.cas-tbl');
