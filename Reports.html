@@ -182,11 +182,15 @@
   .sg-n{font-size:12px;font-weight:700;color:var(--brand-700,#0f6aa0);letter-spacing:0}
   .sg-rule{flex:1;height:1px;background:#e5e7eb;min-width:12px}
   .sample-group-empty{padding:2px 20px 16px 24px;font-size:14px;color:#6b7280;border:0;font-style:italic}
-  .sample-sort{display:inline-flex;align-items:center;gap:4px;padding:0;background:none;border:0;font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:inherit;cursor:pointer;transition:color .12s}
-  .sample-sort:hover{color:var(--text-primary,#111827)}
-  .sample-sort svg{color:var(--border-strong,#D1D5DB);flex-shrink:0}
-  .sample-sort:hover svg{color:var(--text-muted,#6B7280)}
-  .sample-sort.on,.sample-sort.on svg{color:var(--brand-700,#0f6aa0)}
+  /* DS sortable header (.ds-th-sort): the button fills the cell; hover = slate-100 fill + text-secondary; sorted = text-primary */
+  .sample-sort{display:flex;width:100%;align-items:center;gap:4px;padding:8px 16px;background:transparent;border:0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#6B7280);cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
+  .sample-sort:hover{background:#F3F4F6;color:var(--text-secondary,#4B5563)}
+  .sample-sort:hover .ds-sort-ind{opacity:.7}
+  .sample-sort.on,.sample-sort.on:hover{color:var(--text-primary,#111827)}
+  .sample-sort:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  .sample-th{padding:0 !important}
+  .fleet-table thead th{position:sticky;top:0;z-index:1}
+  .sample-th--first .sample-sort{padding-left:20px}
   .ds-input{font-family:inherit;font-size:14px;height:32px;padding:0 12px;width:100%;border:1px solid var(--border-default,#E5E7EB);border-radius:var(--radius-md,6px);background:var(--white,#fff);color:var(--text-primary,#111827);transition:border-color .12s ease-out,box-shadow .12s ease-out;outline:0}
   .ds-input::placeholder{color:var(--text-muted,#6B7280)}
   .ds-input:hover{border-color:var(--border-strong,#D1D5DB)}
@@ -916,9 +920,9 @@ function fleetTabContent() {
       <table class="fleet-table" style="width:100%;border-collapse:collapse;font-size:14px;">
         <thead>
           <tr style="border-bottom:1px solid #e5e7eb;">
-            <th style="text-align:left;padding:12px 20px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Report Title</th>
-            <th style="text-align:left;padding:12px 16px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Date &amp; Time</th>
-            <th style="text-align:left;padding:12px 16px;font-size:12px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Vessels Included</th>
+            <th style="text-align:left;padding:8px 20px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Report Title</th>
+            <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Date &amp; Time</th>
+            <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Vessels Included</th>
             <th style="text-align:right;padding:8px 20px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Actions</th>
           </tr>
         </thead>
@@ -935,7 +939,7 @@ function fleetTabContent() {
               <td class="fleet-cell" data-label="Date &amp; Time" style="padding:16px 16px;color:#4b5563;white-space:nowrap;">${r.date}</td>
               <td class="fleet-cell" data-label="Vessels Included" style="padding:16px 16px;">${vesselsCell(r.vessels)}</td>
               <td class="fleet-cell fleet-actions-cell" data-label="Actions" style="padding:12px 20px;text-align:right;white-space:nowrap;">
-                <div style="display:inline-flex;align-items:center;gap:4px;" data-report-idx="${start + pageRows.indexOf(r)}">
+                <div style="display:inline-flex;align-items:center;gap:4px;" data-report-idx="${FLEET_REPORTS.indexOf(r)}">
                   ${rowBtn(FLEET_ICONS.eye, 'View', 'view')}
                   ${rowBtn(FLEET_ICONS.dl, 'Download', 'download')}
                 </div>
@@ -1296,17 +1300,17 @@ function sampleTabContent() {
     .filter(r => sampleType === 'All' || r.type === sampleType)
     .filter(r => !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.tags.join(' ').toLowerCase().includes(q));
   const starred = r => DEV_TITLES.includes(r.title) ? 0 : 1;
-  const k = sampleSort.key === 'created' ? 'updated' : 'type', s = sampleSort.dir === 'asc' ? 1 : -1;
+  const k = sampleSort.key === 'created' ? 'updated' : sampleSort.key === 'title' ? 'title' : 'type', s = sampleSort.dir === 'asc' ? 1 : -1;
   rows.sort((a, b) => (starred(a) - starred(b)) || (sampleSort.key ? s * String(a[k]).localeCompare(String(b[k]), undefined, { numeric:true }) : 0));
   const sortIco = (dir) => dir === 'asc'
     ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>'
     : dir === 'desc'
     ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
     : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
-  const sortTh = (label, key) => {
-    const on = sampleSort.key === key;
-    return `<th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">
-            <button type="button" class="sample-sort${on ? ' on' : ''}" data-sort="${key}" aria-label="Sort by ${label}">${label}${sortIco(on ? sampleSort.dir : null)}</button>
+  const sortTh = (label, key, first) => {
+    const on = sampleSort.key === key, asc = sampleSort.dir === 'asc';
+    return `<th class="sample-th${first ? ' sample-th--first' : ''}" aria-sort="${on ? (asc ? 'ascending' : 'descending') : 'none'}" style="text-align:left;background:var(--slate-50,#F9FAFB);">
+            <button type="button" class="sample-sort${on ? ' on' : ''}" data-sort="${key}">${label} ${window.dsSortInd(on, asc)}</button>
           </th>`;
   };
   const rowBtn = (icon, label, href) => href ? `
@@ -1352,7 +1356,7 @@ function sampleTabContent() {
       <table class="fleet-table" style="width:100%;border-collapse:collapse;font-size:14px;">
         <colgroup><col><col style="width:190px"><col style="width:104px"><col style="width:186px"></colgroup>
         <thead><tr style="border-bottom:1px solid #e5e7eb;">
-          <th style="text-align:left;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;padding:8px 20px;">Report</th>
+          ${sortTh('Report','title',true)}
           ${sortTh('Type','type')}
           ${sortTh('Created','created')}
           <th style="text-align:right;padding:8px 20px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;background:var(--slate-50,#F9FAFB);white-space:nowrap;">Actions</th>
@@ -1402,6 +1406,7 @@ function wireSampleTab() {
     const k = b.dataset.sort;
     sampleSort = sampleSort.key === k ? { key:k, dir: sampleSort.dir === 'asc' ? 'desc' : 'asc' } : { key:k, dir:'asc' };
     rerenderSampleTab(false);
+    const again = document.querySelector('.sample-sort[data-sort="' + k + '"]'); if (again) again.focus();
   }; });
   const typeSel = document.getElementById('sample-type');
   if (typeSel) typeSel.onchange = () => { sampleType = typeSel.value; rerenderSampleTab(false); };
