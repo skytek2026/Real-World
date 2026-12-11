@@ -113,6 +113,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="shared/chrome.js?v=61"></script>
 <link rel="stylesheet" href="shared/pagination.css" />
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
 <script src="shared/pagination.js"></script>
 <script>
 const SC = window.sharedChrome;
@@ -294,7 +296,7 @@ function renderPage() {
             <div style="display:flex;align-items:center;gap:8px;min-width:0">${rowIcon(rs.icon, rs.color)}<a href="#" class="rs-link" onclick="return false">${rs.name}</a></div>
             <div style="display:inline-flex;gap:1px">
               <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
-              <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}">${SVG.trash}</button>
+              <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}" data-del="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.trash}</button>
             </div>
             <div class="rs-mcard-regions">${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</div>
           </div>`).join('')}</div>
@@ -321,7 +323,7 @@ function renderPage() {
               <td style="text-align:right">
                 <div style="display:inline-flex;align-items:center;gap:1px">
                   <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
-                  <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}">${SVG.trash}</button>
+                  <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}" data-del="${rs.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${SVG.trash}</button>
                 </div>
               </td>
             </tr>`).join('')}
@@ -379,6 +381,26 @@ function wireRS() {
     };
     th.addEventListener('click', go);
     th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
+  /* Delete: DS confirm modal, then remove the rule set */
+  document.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const name = btn.dataset.del;
+      const ok = await RWModal.confirm({
+        title: 'Delete rule set?',
+        message: name + ' will be deleted and its monitoring rules will stop applying to its regions. This can\u2019t be undone.',
+        confirmLabel: 'Delete rule set',
+        danger: true,
+      });
+      if (!ok) { btn.focus(); return; }
+      const i = RULESETS.findIndex(r => r.name === name);
+      if (i > -1) RULESETS.splice(i, 1);
+      rc();
+      const live = document.getElementById('rs-live'); if (live) live.textContent = name + ' deleted.';
+      const s = document.getElementById('rs-search'); if (s) s.focus();
+    });
   });
 
   /* Pagination (DS-compliant) */
@@ -450,7 +472,7 @@ function wireRS() {
   if (!_outsideBound) {
     _outsideBound = true;
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && ST.showModal) { ST.showModal = false; rc(); const b = document.getElementById('create-rs-btn'); if (b) b.focus(); }
+      if (e.key === 'Escape' && ST.showModal && !document.querySelector('#rw-modal-root .rw-modal-overlay')) { ST.showModal = false; rc(); const b = document.getElementById('create-rs-btn'); if (b) b.focus(); }
     });
     document.addEventListener('click', () => {
       if (ST.showModal && !document.getElementById('modal-panel')) {
@@ -467,6 +489,7 @@ window.render = function() {
     <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
       ${SC.Topbar()}
       <main id="rs-main" class="flex-1 min-h-0 overflow-hidden flex flex-col bg-gray-100"></main>
+      <div id="rs-live" class="sr-only" aria-live="polite"></div>
     </div>
     ${SC.TweaksPanel()}
   `;
