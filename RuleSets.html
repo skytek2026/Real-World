@@ -55,6 +55,43 @@ html[data-theme="dark"] .rs-tbl tbody tr:hover td{background:#15233c !important}
 .rs-tbl th.sorted{color:#0f6aa0 !important}
 .actbtn{border-radius:6px !important}
 .form-label{font-size:12px !important;font-weight:600 !important;color:#111827 !important;text-transform:none !important;letter-spacing:0 !important}
+.rs-tbl th.sortable:hover{color:#111827 !important}
+.rs-tbl th.sortable:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+.rs-link{font-size:13px}
+.actbtn{color:#6B7280}
+.actbtn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+.rs-card{border-color:#ECEEF2 !important}
+.rs-card-hdr{padding:12px 16px !important;border-bottom-color:#ECEEF2 !important}
+.rs-search{height:36px;width:220px;padding:0 12px 0 32px;border:1px solid #9CA3AF;border-radius:6px;font-size:13px;color:#111827;outline:none;font-family:inherit;background:#fff;transition:border-color .12s,box-shadow .12s}
+.rs-search:hover{border-color:#4B5563}
+.rs-search:focus{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+.rs-search::placeholder{color:#6B7280}
+.form-input[aria-invalid="true"]{border-color:#DC2626}
+.form-input[aria-invalid="true"]:focus{box-shadow:0 0 0 2px #fff,0 0 0 4px #DC2626}
+.form-error{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;color:#B91C1C}
+.rs-overline{font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.rs-swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #E5E7EB;cursor:pointer;padding:0}
+.rs-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px #111827}
+.rs-swatch:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+.rs-btn{height:32px;padding:0 12px;border-radius:6px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;transition:background .12s,border-color .12s}
+.rs-btn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+.rs-btn--primary{background:#1a92d1;border-color:#1a92d1;color:#fff}
+.rs-btn--primary:hover{background:#1485c5;border-color:#1485c5}
+.rs-btn--primary:active{background:#0f6aa0;border-color:#0f6aa0}
+.rs-btn--secondary{background:#fff;border-color:#E5E7EB;color:#1F2937}
+.rs-btn--secondary:hover{background:#F9FAFB;border-color:#D1D5DB}
+/* Mobile: table becomes cards (DS .ds-table-cards) */
+.rs-cards{display:none}
+@media (max-width:640px){
+  .rs-tbl-wrap{display:none}
+  .rs-cards{display:block}
+  .rs-card-hdr{flex-wrap:wrap}
+  .rs-card-hdr .rs-search-wrap{flex:1 1 100%}
+  .rs-search{width:100%;font-size:16px}
+}
+.rs-mcard{padding:12px 16px;border-bottom:1px solid #ECEEF2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.rs-mcard:last-child{border-bottom:0}
+.rs-mcard-regions{grid-column:1 / -1;font-size:13px;line-height:20px;color:#6B7280;padding-left:32px}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -78,13 +115,13 @@ const SC = window.sharedChrome;
 
 /* ── Data ─────────────────────────────────────────────────────────────────── */
 const RULESETS = [
-  { name:'AOI Monitored Ruleset',          icon:'target',  color:'#9333ea', regions:['AOI'] },
-  { name:'Constanta Port and Anchorage',   icon:'pin',     color:'#0891b2', regions:['Constanta Port and Anchorage'] },
+  { name:'AOI Monitored Ruleset',          icon:'target',  color:'#7e22ce', regions:['AOI'] },
+  { name:'Constanta Port and Anchorage',   icon:'pin',     color:'#0e7490', regions:['Constanta Port and Anchorage'] },
   { name:'Libya [JWC] Monitored Ruleset',  icon:'globe',   color:'#dc2626', regions:['Libya [JWC]'] },
   { name:'STS Hul - 1 Monitored Ruleset',  icon:'shield',  color:'#16a34a', regions:['STS Hul - 1'] },
-  { name:'Zone Loitering',                 icon:'clock',   color:'#ea580c', regions:['Syria - Baniyas','Northern Iraq','Baghdad','Beirut - Lebanon','Beirut - Sanayeh','Beirut district','Damascus','Erbil','Haiphong','Lattakia','Pirenopolis','Tartus'] },
+  { name:'Zone Loitering',                 icon:'clock',   color:'#c2410c', regions:['Syria - Baniyas','Northern Iraq','Baghdad','Beirut - Lebanon','Beirut - Sanayeh','Beirut district','Damascus','Erbil','Haiphong','Lattakia','Pirenopolis','Tartus'] },
   { name:'Zone Monitoring',                icon:'shield',  color:'#16a34a', regions:['China - Beijing','Northern Iraq','Baghdad','Erbil'] },
-  { name:'Suez Canal Transit Monitoring',  icon:'pin',     color:'#0891b2', regions:['Suez Canal','Gulf of Suez','Red Sea'] },
+  { name:'Suez Canal Transit Monitoring',  icon:'pin',     color:'#0e7490', regions:['Suez Canal','Gulf of Suez','Red Sea'] },
   { name:'North Sea Patrol Zone',          icon:'globe',   color:'#1a92d1', regions:['North Sea','Norwegian Sea','Skagerrak'] },
   { name:'Gibraltar Strait Watch',         icon:'dot',     color:'#d97706', regions:['Gibraltar Strait','Alboran Sea','Bay of Gibraltar'] },
   { name:'Black Sea Security Zone',        icon:'shield',  color:'#16a34a', regions:['Black Sea','Sea of Azov','Bosphorus','Dardanelles'] },
@@ -94,7 +131,7 @@ const RULESETS = [
 let ST = {
   query:'', sortCol:'name', sortDir:'asc',
   page:1, perPage:10, showModal:false,
-  form:{ name:'', type:'target', color:'#9333ea', regions:'' },
+  form:{ name:'', type:'target', color:'#7e22ce', regions:'' },
 };
 
 /* ── Icon SVGs ────────────────────────────────────────────────────────────── */
@@ -153,26 +190,29 @@ function renderModal() {
     {val:'shield', label:'Security Zone'},
     {val:'clock',  label:'Time-based (Loitering)'},
   ];
-  const COLORS = ['#9333ea','#0891b2','#dc2626','#16a34a','#ea580c','#1a92d1','#d97706','#4b5563'];
+  /* DS colours: purple-700, cyan-700, danger-500, success-500, orange-700, brand-500, warning-500, slate-600 */
+  const COLORS = ['#7e22ce','#0e7490','#dc2626','#16a34a','#c2410c','#1a92d1','#d97706','#4b5563'];
+  const COLOR_NAMES = {'#7e22ce':'Purple','#0e7490':'Cyan','#dc2626':'Red','#16a34a':'Green','#c2410c':'Orange','#1a92d1':'Blue','#d97706':'Amber','#4b5563':'Grey'};
 
   return `<div class="modal-bg" id="modal-bg">
-    <div class="modal-panel" id="modal-panel">
+    <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true" aria-labelledby="rs-modal-title">
       <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
         <div>
-          <div class="text-gray-900" style="font-family:Exo,Inter,sans-serif;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:.01em">Create New Rule Set</div>
+          <div id="rs-modal-title" class="text-gray-900" style="font-family:Exo,Inter,sans-serif;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:.01em">Create New Rule Set</div>
           <div class="text-xs text-gray-500 mt-0.5">Define monitoring rules and target regions</div>
         </div>
-        <button id="modal-close" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;border:0;background:transparent;cursor:pointer;color:#6b7280" onmouseover="this.style.background='#f3f4f6';this.style.color='#374151'" onmouseout="this.style.background='transparent';this.style.color='#6b7280'">${SVG.x}</button>
+        <button type="button" id="modal-close" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;border:0;background:transparent;cursor:pointer;color:#6b7280" onmouseover="this.style.background='#f3f4f6';this.style.color='#374151'" onmouseout="this.style.background='transparent';this.style.color='#6b7280'">${SVG.x}</button>
       </div>
       <div class="flex-1 overflow-y-auto scroll-thin px-6 py-5" style="display:flex;flex-direction:column;gap:16px">
 
         <div>
-          <label class="form-label">Rule Set Name</label>
-          <input class="form-input" id="form-name" type="text" placeholder="e.g. Persian Gulf Transit Watch" value="${f.name.replace(/"/g,'&quot;')}" />
+          <label class="form-label" for="form-name">Rule set name <span style="color:#DC2626" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input class="form-input" id="form-name" type="text" placeholder="e.g. Persian Gulf Transit Watch" value="${f.name.replace(/"/g,'&quot;')}"${f.error ? ' aria-invalid="true" aria-describedby="form-name-err"' : ''} />
+          ${f.error ? `<div class="form-error" id="form-name-err">${f.error}</div>` : ''}
         </div>
 
         <div>
-          <label class="form-label">Rule Type</label>
+          <label class="form-label" for="form-type">Rule type</label>
           <div style="position:relative">
             <select class="form-select" id="form-type">
               ${TYPES.map(t => `<option value="${t.val}"${f.type===t.val?' selected':''}>${t.label}</option>`).join('')}
@@ -182,30 +222,30 @@ function renderModal() {
         </div>
 
         <div>
-          <label class="form-label">Icon Colour</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            ${COLORS.map(c => `<button data-pick-color="${c}" style="width:26px;height:26px;border-radius:50%;background:${c};border:${f.color===c?'2.5px solid #111827':'2px solid transparent'};cursor:pointer;outline:2px solid ${f.color===c?'rgba(15,23,42,.15)':'transparent'};outline-offset:1px;transition:transform .1s" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></button>`).join('')}
+          <span class="form-label" id="form-color-lbl">Icon colour</span>
+          <div role="group" aria-labelledby="form-color-lbl" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:2px">
+            ${COLORS.map(c => `<button type="button" class="rs-swatch" data-pick-color="${c}" aria-label="${COLOR_NAMES[c]}" aria-pressed="${f.color===c}" style="background:${c}"></button>`).join('')}
           </div>
         </div>
 
         <div>
-          <label class="form-label">Regions</label>
+          <label class="form-label" for="form-regions">Regions</label>
           <input class="form-input" id="form-regions" type="text" placeholder="e.g. Strait of Hormuz, Gulf of Oman, Red Sea" value="${f.regions.replace(/"/g,'&quot;')}" />
           <div style="font-size:12px;color:#6b7280;margin-top:4px">Enter comma-separated region names.</div>
         </div>
 
         <!-- Preview -->
-        <div style="padding:12px;background:#f9fafb;border-radius:8px;border:1px solid #f3f4f6">
-          <div style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Preview</div>
+        <div style="padding:12px;background:#F9FAFB;border-radius:8px;border:1px solid #ECEEF2">
+          <div class="rs-overline">Preview</div>
           <div style="display:flex;align-items:center;gap:8px">
             ${rowIcon(f.type, f.color)}
-            <span style="font-size:14px;font-weight:600;color:#111827">${f.name || 'Rule Set Name'}</span>
+            <span id="rs-preview-name" style="font-size:13px;font-weight:600;color:#0f6aa0">${f.name ? f.name.replace(/</g,'&lt;') : 'Rule set name'}</span>
           </div>
         </div>
       </div>
-      <div class="shrink-0 px-6 py-4 border-t border-gray-100 flex items-center gap-3">
-        <button id="modal-cancel" style="flex:1;height:36px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:600;color:#1F2937;cursor:pointer;font-family:inherit" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Cancel</button>
-        <button id="modal-create" style="flex:1;height:36px;border-radius:6px;border:0;background:var(--brand-500,#1a92d1);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit" onmouseover="this.style.background='var(--brand-600,#1485c5)'" onmouseout="this.style.background='var(--brand-500,#1a92d1)'">Create Rule Set</button>
+      <div class="shrink-0 px-6 py-4 border-t flex items-center justify-end gap-2" style="border-color:#ECEEF2;background:#F9FAFB">
+        <button type="button" id="modal-cancel" class="rs-btn rs-btn--secondary">Cancel</button>
+        <button type="button" id="modal-create" class="rs-btn rs-btn--primary">Create</button>
       </div>
     </div>
   </div>`;
@@ -230,28 +270,36 @@ function renderPage() {
 
   <!-- Main card -->
   <div class="flex-1 min-h-0 px-4 pb-4 flex flex-col">
-    <div class="bg-white rounded-xl border border-gray-200 flex flex-col overflow-hidden flex-1 min-h-0" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)">
+    <div class="rs-card bg-white rounded-xl border border-gray-200 flex flex-col overflow-hidden flex-1 min-h-0" style="box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)">
 
       <!-- Card header -->
-      <div class="shrink-0 px-5 py-3 border-b border-gray-100 flex items-center gap-3">
+      <div class="rs-card-hdr shrink-0 px-5 py-3 border-b border-gray-100 flex items-center gap-3">
         <div class="text-sm font-semibold text-gray-900">Rule Sets</div>
         <div style="flex:1"></div>
-        <div style="position:relative">
-          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#6b7280;pointer-events:none;display:flex">${SVG.search}</span>
-          <input id="rs-search" type="text" placeholder="Filter records"
-            value="${ST.query.replace(/"/g,'&quot;')}"
-            style="height:32px;width:200px;padding:0 12px 0 32px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;color:#111827;outline:none;font-family:inherit;background:#f9fafb;transition:border-color .15s,box-shadow .15s,background .15s" />
+        <div class="rs-search-wrap" style="position:relative">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#6b7280;pointer-events:none;display:flex">${SVG.search}</span>
+          <input id="rs-search" class="rs-search" type="search" placeholder="Filter records" aria-label="Filter rule sets"
+            value="${ST.query.replace(/"/g,'&quot;')}" />
         </div>
       </div>
 
       <!-- Table -->
       <div class="flex-1 min-h-0 overflow-auto scroll-thin">
-        <table class="rs-tbl">
+        <div class="rs-cards">${pageRows.length === 0 ? `<div style="text-align:center;padding:48px 16px;color:#6b7280;font-size:13px">No rule sets match your filter.</div>` : pageRows.map(rs => `
+          <div class="rs-mcard">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0">${rowIcon(rs.icon, rs.color)}<a href="#" class="rs-link" onclick="return false">${rs.name}</a></div>
+            <div style="display:inline-flex;gap:1px">
+              <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
+              <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}">${SVG.trash}</button>
+            </div>
+            <div class="rs-mcard-regions">${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</div>
+          </div>`).join('')}</div>
+        <table class="rs-tbl rs-tbl-wrap">
           <thead>
             <tr>
-              <th class="sortable ${ST.sortCol==='name'?'sorted':''}" data-sort="name" style="min-width:220px">Name${sortArrow('name')}</th>
-              <th>Regions</th>
-              <th class="sortable ${ST.sortCol==='regions'?'sorted':''}" data-sort="regions" style="width:120px;text-align:right">Actions${sortArrow('regions')}</th>
+              <th class="sortable ${ST.sortCol==='name'?'sorted':''}" data-sort="name" tabindex="0" aria-sort="${ST.sortCol==='name'?(ST.sortDir==='asc'?'ascending':'descending'):'none'}" style="min-width:220px">Name${sortArrow('name')}</th>
+              <th class="sortable ${ST.sortCol==='regions'?'sorted':''}" data-sort="regions" tabindex="0" aria-sort="${ST.sortCol==='regions'?(ST.sortDir==='asc'?'ascending':'descending'):'none'}">Regions${sortArrow('regions')}</th>
+              <th style="width:96px;text-align:right">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -265,11 +313,11 @@ function renderPage() {
                   <a href="#" class="rs-link" onclick="return false">${rs.name}</a>
                 </div>
               </td>
-              <td style="color:#6b7280;font-size:14px">${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</td>
+              <td style="color:#6b7280">${rs.regions.map(r => `<a href="MarineRegionDetails.html" class="rs-region" data-region="${String(r).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r}</a>`).join(', ')}</td>
               <td style="text-align:right">
                 <div style="display:inline-flex;align-items:center;gap:1px">
-                  <button class="actbtn" title="Edit">${SVG.edit}</button>
-                  <button class="actbtn danger" title="Delete" style="color:#fca5a5">${SVG.trash}</button>
+                  <button type="button" class="actbtn" title="Edit" aria-label="Edit ${rs.name}">${SVG.edit}</button>
+                  <button type="button" class="actbtn danger" title="Delete" aria-label="Delete ${rs.name}">${SVG.trash}</button>
                 </div>
               </td>
             </tr>`).join('')}
@@ -314,18 +362,19 @@ function wireRS() {
   const si = document.getElementById('rs-search');
   if (si) {
     si.addEventListener('input', e => { ST.query = e.target.value; ST.page = 1; rc(); });
-    si.addEventListener('focus', e => { e.target.style.borderColor='var(--brand-300)'; e.target.style.boxShadow='0 0 0 3px var(--brand-100)'; e.target.style.background='#fff'; });
-    si.addEventListener('blur',  e => { e.target.style.borderColor='#e5e7eb'; e.target.style.boxShadow=''; e.target.style.background='#f9fafb'; });
   }
 
   /* Sort */
   document.querySelectorAll('.rs-tbl th[data-sort]').forEach(th => {
-    th.addEventListener('click', () => {
+    const go = () => {
       const c = th.dataset.sort;
       if (ST.sortCol === c) ST.sortDir = ST.sortDir === 'asc' ? 'desc' : 'asc';
       else { ST.sortCol = c; ST.sortDir = 'asc'; }
       ST.page = 1; rc();
-    });
+      const again = document.querySelector('.rs-tbl th[data-sort="' + c + '"]'); if (again) again.focus();
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
   /* Pagination (DS-compliant) */
@@ -339,8 +388,9 @@ function wireRS() {
   if (createBtn) createBtn.addEventListener('click', e => {
     e.stopPropagation();
     ST.showModal = true;
-    ST.form = { name:'', type:'target', color:'#9333ea', regions:'' };
+    ST.form = { name:'', type:'target', color:'#7e22ce', regions:'', error:'' };
     rc();
+    const n = document.getElementById('form-name'); if (n) n.focus();
   });
 
   /* Modal */
@@ -368,7 +418,11 @@ function wireRS() {
   const fName = document.getElementById('form-name');
   const fType = document.getElementById('form-type');
   const fReg  = document.getElementById('form-regions');
-  if (fName) fName.addEventListener('input',  e => { ST.form.name    = e.target.value; rc(); });
+  if (fName) fName.addEventListener('input',  e => {
+    ST.form.name = e.target.value;
+    const pv = document.getElementById('rs-preview-name'); if (pv) pv.textContent = ST.form.name || 'Rule set name';
+    if (ST.form.error && ST.form.name.trim()) { ST.form.error = ''; e.target.removeAttribute('aria-invalid'); const er = document.getElementById('form-name-err'); if (er) er.remove(); }
+  });
   if (fType) fType.addEventListener('change', e => { ST.form.type    = e.target.value; rc(); });
   if (fReg)  fReg.addEventListener('input',   e => { ST.form.regions = e.target.value; });
 
@@ -377,7 +431,7 @@ function wireRS() {
   if (createAction) createAction.addEventListener('click', e => {
     e.stopPropagation();
     const f = ST.form;
-    if (!f.name.trim()) { alert('Please enter a rule set name.'); return; }
+    if (!f.name.trim()) { f.error = 'Enter a rule set name.'; rc(); const n = document.getElementById('form-name'); if (n) n.focus(); return; }
     RULESETS.unshift({
       name:    f.name.trim(),
       icon:    f.type,
@@ -391,6 +445,9 @@ function wireRS() {
   /* Outside click closes modal */
   if (!_outsideBound) {
     _outsideBound = true;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && ST.showModal) { ST.showModal = false; rc(); const b = document.getElementById('create-rs-btn'); if (b) b.focus(); }
+    });
     document.addEventListener('click', () => {
       if (ST.showModal && !document.getElementById('modal-panel')) {
         ST.showModal = false; rc();
