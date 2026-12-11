@@ -445,9 +445,9 @@ window.__coCompare = function(i) {
     const slug = co.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.com';
     sessionStorage.setItem('compareCompany', JSON.stringify({
       name: co.name, type: co.type || '—', country: co.country || '—', flag: co.flag || '', code: co.reg || '—',
-      fleet: co.fleet || 0, fleetVal: co.fleetVal || '—', risk: co.avgRisk !== undefined ? co.avgRisk : 55,
+      fleet: co.fleet, fleetVal: co.fleetVal || '—', risk: co.avgRisk,
       hq: co.hq || '—', established: co.est || '—', countryControl: co.countryControl || co.country || '—', countryDomicile: co.countryDomicile || co.country || '—',
-      website: co.website || slug, compliance: co.sanctioned ? 'Sanctioned' : 'Not Sanctioned',
+      website: co.website, compliance: co.sanctioned ? 'Sanctioned' : 'Not Sanctioned',
     }));
     sessionStorage.setItem('reportsTab', 'comp');
   } catch (e) {}

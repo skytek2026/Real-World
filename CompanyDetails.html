@@ -1175,11 +1175,11 @@ window.__goCompare = function() {
     const slug = co.name ? co.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.com' : '—';
     const c = {
       name: co.name || 'Company', type: co.type || '—', country: co.country || '—',
-      flag: co.flag || '', code: co.code || co.reg || '—', fleet: co.fleet || 0,
-      fleetVal: co.fleetVal || '—', risk: (co.avgRisk !== undefined ? co.avgRisk : 55),
+      flag: co.flag || '', code: co.reg || co.code || '—',   /* registration number, as the Companies table sends it */ fleet: co.fleet,
+      fleetVal: co.fleetVal || '—', risk: co.avgRisk,
       hq: co.hq || '—', established: co.est || '—',
       countryControl: co.countryControl || co.country || '—', countryDomicile: co.countryDomicile || co.country || '—',
-      website: co.website || slug, compliance: co.sanctioned ? 'Sanctioned' : 'Not Sanctioned',
+      website: co.website, compliance: co.sanctioned ? 'Sanctioned' : 'Not Sanctioned',
     };
     sessionStorage.setItem('compareCompany', JSON.stringify(c));
     sessionStorage.setItem('reportsTab', 'comp');
