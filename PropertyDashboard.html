@@ -534,7 +534,7 @@ function wirePdSort(listId, attr, key, html) {
 /* ----------- PROPERTY LIST (Map / List tab) ----------- */
 state.plSort = { key:null, dir:1 }; state.plQuery = '';
 const RISK_RANK = { Low:0, Medium:1, High:2 };
-const PL_COLS = [['name','Property'],['cat','Category'],['location','Location'],['value','Value',1],['occupancy','Occupancy',1],['size','Size',1],['risk','Risk'],['status','Status'],['inspection','Last Inspection']];
+const PL_COLS = [['name','Property'],['cat','Category'],['location','Location'],['value','Value',1],['size','Size',1],['risk','Risk']];
 const PL_VAL = {
   name:p => p.name.toLowerCase(), cat:p => p.cat.toLowerCase(), location:p => p.location.toLowerCase(),
   value:p => pdMoney(p.value), occupancy:p => parseFloat(p.occupancy) || 0, size:p => parseFloat(String(p.size).replace(/,/g, '')) || 0,
@@ -547,7 +547,7 @@ const plBadge = (txt, kind) => {
 };
 function plRows() {
   const q = state.plQuery.trim().toLowerCase();
-  const rows = pdSorted(MAP_MARKERS.filter(p => !q || (p.name + ' ' + p.cat + ' ' + p.location + ' ' + p.status).toLowerCase().includes(q)), state.plSort, PL_VAL);
+  const rows = pdSorted(MAP_MARKERS.filter(p => !q || (p.name + ' ' + p.cat + ' ' + p.location).toLowerCase().includes(q)), state.plSort, PL_VAL);
   if (!rows.length) return `<tr><td colspan="${PL_COLS.length}" style="padding:48px 16px;text-align:center;color:#6b7280">No properties match your search.</td></tr>`;
   return rows.map(p => `
     <tr>
@@ -555,11 +555,8 @@ function plRows() {
       <td>${p.cat}</td>
       <td>${p.location}</td>
       <td class="num" style="font-weight:600;color:#111827">${p.value}</td>
-      <td class="num">${p.occupancy}</td>
       <td class="num">${p.size}</td>
       <td>${plBadge(p.risk)}</td>
-      <td>${plBadge(p.status)}</td>
-      <td style="font-variant-numeric:tabular-nums;color:#4B5563">${p.inspection}</td>
     </tr>`).join('');
 }
 function plHead() {
