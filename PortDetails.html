@@ -45,6 +45,14 @@
   @media (prefers-reduced-motion:reduce){ .ds-tab-pill{transition:none} }
   /* DS caption, field label, select (ds-input ds-select) */
   .pd-caption { font-size:12px; line-height:16px; font-weight:400; color:#4B5563; }
+  .pd-mstrip { display:flex; background:#EFF8FD; border:1px solid #DCEFFB; border-radius:8px; overflow:hidden; }
+  .pd-mstrip-cell { flex:1; min-width:0; padding:12px 16px; text-align:center; }
+  .pd-mstrip-cell + .pd-mstrip-cell { border-left:1px solid #DCEFFB; }
+  .pd-mstrip-lbl { font-size:11px; font-weight:500; line-height:16px; color:#6B7280; letter-spacing:.02em; margin-bottom:4px; }
+  .pd-mstrip-val { font-size:24px; font-weight:700; line-height:1; color:#111827; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  html[data-theme="dark"] .pd-mstrip { background:#15233c; border-color:#2a374d; }
+  html[data-theme="dark"] .pd-mstrip-cell + .pd-mstrip-cell { border-left-color:#2a374d; }
+  html[data-theme="dark"] .pd-mstrip-val { color:#e7ecf4; }
   .pd-field-label { display:block; font-size:12px; line-height:16px; font-weight:600; color:#111827; margin-bottom:6px; }
   .pd-select { appearance:none; -webkit-appearance:none; height:32px; padding:0 28px 0 10px; font:inherit; font-size:13px; color:#111827; background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>") no-repeat right 10px center; border:1px solid #9CA3AF; border-radius:6px; cursor:pointer; transition:border-color 120ms, box-shadow 120ms; }
   .pd-select:hover { border-color:#6B7280; }
@@ -414,18 +422,14 @@ function DonutChart(slices) {
 
 /* ---- Sections ---- */
 function CardExposureSummary() {
-  const pill = v => `<div class="pd-metric">${v}</div>`;
   return `
   <div class="card">
     <div class="card-hdr"><span class="card-title">Exposure</span></div>
     <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
-      <div style="text-align:center;">
-        <div class="pd-caption" style="margin-bottom:8px;">Skytek Exposure</div>
-        ${pill('$6.31M')}
-      </div>
-      <div style="text-align:center;">
-        <div class="pd-caption" style="margin-bottom:8px;">Total Exposure</div>
-        ${pill('$7.89B')}
+      <!-- DS metric strip (brand-050 fill, brand-100 border, label 11px, value 24px/700) -->
+      <div class="pd-mstrip" role="group" aria-label="Exposure">
+        <div class="pd-mstrip-cell"><div class="pd-mstrip-lbl">Skytek Exposure</div><div class="pd-mstrip-val">$6.31M</div></div>
+        <div class="pd-mstrip-cell"><div class="pd-mstrip-lbl">Total Exposure</div><div class="pd-mstrip-val">$7.89B</div></div>
       </div>
       <div>
         <label class="pd-field-label" for="pd-past-exposure">Select past exposure</label>
