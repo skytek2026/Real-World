@@ -140,6 +140,30 @@
   .pd-row:hover { background-color:#EFF8FD !important; }
   .divide-ink-50 > :not([hidden]) ~ :not([hidden]) { border-color:#ECEEF2 !important; }
   /* group label inside a table (DS overline) */
+  /* Cards 1 & 2: one grid for header and rows so columns line up */
+  .pd-grid-pf { display:grid !important; grid-template-columns:minmax(0,1fr) 104px 116px; align-items:center; }
+  .pd-grid-rg { display:grid !important; grid-template-columns:minmax(0,1fr) 136px 116px; align-items:center; }
+  .pd-thead { position:sticky; top:0; z-index:1; background:#F9FAFB; border-bottom:1px solid #E5E7EB; }
+  .pd-th { display:flex; align-items:center; gap:4px; width:100%; padding:8px 12px; background:transparent; border:0; font:inherit; font-size:11px; line-height:16px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#6B7280; cursor:pointer; white-space:nowrap; text-align:left; transition:background .12s, color .12s; }
+  .pd-th.is-num { justify-content:flex-end; }
+  .pd-th:hover { background:#F3F4F6; color:#4B5563; }
+  .pd-th:hover .ds-sort-ind { opacity:.7; }
+  .pd-th.is-on, .pd-th.is-on:hover { color:#111827; }
+  .pd-th:focus-visible { outline:0; box-shadow:inset 0 0 0 2px #1485c5; }
+  .pd-td { padding:8px 12px; min-width:0; }
+  .pd-td.is-num { text-align:right; }
+  .pd-row.pd-grid-pf, .pd-row.pd-grid-rg { padding:0; border-bottom:1px solid #ECEEF2; }
+  .pd-row.pd-grid-pf:hover .text-brand-700 { text-decoration:underline; }
+  .pd-row:focus-visible { outline:0; box-shadow:inset 0 0 0 2px #1485c5; }
+  @media (max-width:640px) {
+    .pd-grid-pf { grid-template-columns:minmax(0,1fr) 92px 104px; }
+    .pd-grid-rg { grid-template-columns:minmax(0,1fr) 128px 96px; }
+    .pd-th, .pd-td { padding-left:8px; padding-right:8px; }
+    .pd-th { white-space:normal; line-height:14px; }
+    .pd-th.is-num { text-align:right; }
+    .pd-th:first-child, .pd-td:first-child { padding-left:12px; }
+    .pd-th:last-child, .pd-td:last-child { padding-right:12px; }
+  }
   .pd-group { padding:8px 12px 4px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:#6B7280; }
   .pd-hv { color:#B45309; }   /* warning-700: high-value market */
   /* DS Badge */
@@ -440,6 +464,56 @@ function positionTabPills() {
   });
 }
 
+/* ----------- SORTABLE LISTS (cards 1 & 2) ----------- */
+/* DS sortable header: each header cell is a button filling the cell; hover = slate-100 fill +
+   text-secondary; the sorted column is text-primary; numeric columns right-aligned and lined up
+   with their values (header and rows share one grid). */
+const pdMoney = v => { const m = /([\d.]+)\s*([BMK]?)/.exec(v || ''); return m ? parseFloat(m[1]) * ({B:1e9,M:1e6,K:1e3}[m[2]] || 1) : 0; };
+state.pfSort = { key:null, dir:1 };
+state.rgSort = { key:null, dir:1 };
+function pdSorted(rows, st, val) {
+  if (!st.key) return rows;
+  const f = val[st.key];
+  return rows.map((r, i) => [r, i]).sort((a, b) => { const x = f(a[0]), y = f(b[0]); return (x < y ? -1 : x > y ? 1 : 0) * st.dir || a[1] - b[1]; }).map(x => x[0]);
+}
+function pdHead(cols, st, attr, grid) {
+  return `<div class="pd-thead ${grid}" role="row">${cols.map(([k, label, num]) => {
+    const on = st.key === k;
+    return `<button type="button" class="pd-th${num ? ' is-num' : ''}${on ? ' is-on' : ''}" ${attr}="${k}" role="columnheader" aria-sort="${on ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}">${label} ${window.dsSortInd(on, st.dir > 0)}</button>`;
+  }).join('')}</div>`;
+}
+const PF_VAL = { name:p => p.name.toLowerCase(), props:p => p.props, exposure:p => pdMoney(p.exposure) };
+function pfList() {
+  return pdHead([['name','Name'],['props','Properties',1],['exposure','Our Exposure',1]], state.pfSort, 'data-pf-sort', 'pd-grid-pf') +
+    pdSorted(PORTFOLIOS, state.pfSort, PF_VAL).map(p => { const idx = PORTFOLIOS.indexOf(p); return `
+      <button class="pd-row pd-grid-pf w-full text-left text-xs" onclick="sessionStorage.setItem('selectedPropertyPortfolio', JSON.stringify(window.__PROPERTY_PORTFOLIOS[${idx}])); window.location.href='PropertyPortfolioDetails.html'">
+        <span class="pd-td truncate text-brand-700 font-medium">${p.name}</span>
+        <span class="pd-td is-num tabular-nums text-ink-600">${p.props}</span>
+        <span class="pd-td is-num tabular-nums font-semibold text-ink-900">${p.exposure}</span>
+      </button>`; }).join('');
+}
+const RG_VAL = { name:r => r.name.toLowerCase(), above:r => pdMoney(r.above), ours:r => pdMoney(r.ours) };
+function rgList() {
+  return pdHead([['name','Location'],['above','Above Threshold',1],['ours','Our Exposure',1]], state.rgSort, 'data-rg-sort', 'pd-grid-rg') +
+    `<div class="pd-group">High-value markets</div>` +
+    pdSorted(REGIONS, state.rgSort, RG_VAL).map(r => `
+      <button class="pd-row pd-grid-rg w-full text-left text-xs">
+        <span class="pd-td truncate ${r.color?'pd-hv font-semibold':'text-ink-900 font-medium'}">${r.name}</span>
+        <span class="pd-td is-num tabular-nums text-[#b91c1c] font-semibold">${r.above}</span>
+        <span class="pd-td is-num tabular-nums font-semibold text-ink-900">${r.ours}</span>
+      </button>`).join('');
+}
+function wirePdSort(listId, attr, key, html) {
+  const box = document.getElementById(listId); if (!box) return;
+  const go = th => {
+    const k = th.getAttribute(attr), st = state[key];
+    state[key] = st.key === k ? { key:k, dir:-st.dir } : { key:k, dir:1 };
+    box.innerHTML = html();
+    const again = box.querySelector('[' + attr + '="' + k + '"]'); if (again) again.focus();
+  };
+  box.addEventListener('click', e => { const th = e.target.closest('[' + attr + ']'); if (th) go(th); });
+}
+
 /* ----------- CARDS ----------- */
 function PortfolioCard() {
   return `
@@ -457,22 +531,7 @@ function PortfolioCard() {
         </div>
       </div>
     </div>
-    <div class="flex-1 overflow-y-auto scroll-thin divide-y divide-ink-50">
-      <div class="px-3 pt-2 pb-1 grid grid-cols-[1fr_auto_auto] gap-6 text-xs font-semibold tracking-micro uppercase text-ink-500 sticky top-0 bg-white">
-        <span>Name</span>
-        <span class="text-right">Properties ${window.dsSortInd(false)}</span>
-        <span class="text-right">Our Exposure ${window.dsSortInd(false)}</span>
-      </div>
-      ${PORTFOLIOS.map((p, idx) => `
-        <button class="pd-row w-full text-left px-3 py-2 flex items-center justify-between text-xs" onclick="sessionStorage.setItem('selectedPropertyPortfolio', JSON.stringify(window.__PROPERTY_PORTFOLIOS[${idx}])); window.location.href='PropertyPortfolioDetails.html'">
-          <span class="truncate text-brand-700 font-medium hover:underline">${p.name}</span>
-          <span class="flex items-center gap-6 tabular-nums text-ink-600 shrink-0">
-            <span class="w-10 text-right">${p.props}</span>
-            <span class="w-20 text-right font-semibold text-ink-900">${p.exposure}</span>
-          </span>
-        </button>
-      `).join('')}
-    </div>
+    <div class="flex-1 overflow-y-auto scroll-thin" id="pd-pf-list">${pfList()}</div>
     <div class="ds-card-foot ds-card-foot--between shrink-0">
       <button class="inline-flex items-center gap-1 text-brand-700 font-semibold hover:text-brand-800 tracking-micro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>ADD PORTFOLIO</button>
       <button class="inline-flex items-center gap-1 text-brand-700 font-semibold hover:text-brand-800 tracking-micro">VIEW ALL PORTFOLIOS</button>
@@ -484,21 +543,7 @@ function RegionCard() {
   return `
   <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col" style="max-height:360px">
     <div class="p-3 border-b border-ink-100 shrink-0">${tabs(['Regional Values $','Exposure Aggregation'], state.regionTab, 'data-region-tab')}</div>
-    <div class="px-3 pt-2 pb-1 grid grid-cols-[1fr_auto_auto] gap-6 text-xs font-semibold tracking-micro uppercase text-ink-500 sticky top-0 bg-white">
-      <span>Location</span>
-      <span class="text-right">Above Threshold ${window.dsSortInd(false)}</span>
-      <span class="text-right">Our Exposure ${window.dsSortInd(false)}</span>
-    </div>
-    <div class="pd-group">High-value markets</div>
-    <div class="flex-1 overflow-y-auto scroll-thin divide-y divide-ink-50">
-      ${REGIONS.map(r => `
-        <button class="pd-row w-full text-left px-3 py-2 grid grid-cols-[1fr_auto_auto] gap-6 text-xs items-center">
-          <span class="truncate ${r.color?'pd-hv font-semibold':'text-ink-900 font-medium'}">${r.name}</span>
-          <span class="tabular-nums text-[#b91c1c] font-semibold">${r.above}</span>
-          <span class="tabular-nums text-right font-semibold text-ink-900">${r.ours}</span>
-        </button>
-      `).join('')}
-    </div>
+    <div class="flex-1 overflow-y-auto scroll-thin" id="pd-rg-list">${rgList()}</div>
     <div class="ds-card-foot ds-card-foot--center shrink-0">
       <button class="text-xs font-semibold text-brand-700 hover:text-brand-800 tracking-micro">ALL REGIONS</button>
     </div>
@@ -896,6 +941,8 @@ window.render = function render() {
   };
   wireTab('data-portfolio-tab', 'portfolioTab');
   wireTab('data-region-tab',    'regionTab');
+  wirePdSort('pd-pf-list', 'data-pf-sort', 'pfSort', pfList);
+  wirePdSort('pd-rg-list', 'data-rg-sort', 'rgSort', rgList);
   requestAnimationFrame(positionTabPills);
   window.addEventListener('resize', positionTabPills, { passive: true });
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { state.viewMode = b.dataset.view; render(); });
