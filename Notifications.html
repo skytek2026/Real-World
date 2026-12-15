@@ -248,6 +248,8 @@
   .nt-rpsearch{flex:1;max-width:none}
   .nt-rplist{max-height:168px;overflow-y:auto}
   .nt-cf .nt-cflist{max-height:236px}
+  .nt-cfradios{display:flex;flex-wrap:wrap;gap:4px 20px;margin:-4px 0 0 -8px}
+  .nt-cfradios .nt-opt{padding:6px 8px}
   .nt-cf .nt-seg{max-width:100%;overflow-x:auto}
   .nt-cf .nt-rpchips{max-height:96px;overflow-y:auto}
   .nt-rpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6}
@@ -985,6 +987,7 @@ function cfLoad() {
 let cfSaved = cfLoad(), cf = null, cfModal = null;
 const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), channel:c.channel, freq:c.freq, tab:'vessels', q:'', errors:{} });
 const cfSeg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+const cfRadios = (name, cur, opts, label) => `<div class="nt-cfradios" role="radiogroup" aria-label="${label}">${opts.map(([k, l]) => `<label class="nt-opt"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
 function cfSummary() {
   const ch = { app:'in the app', email:'by email', both:'in the app and by email' }[cf.channel];
   const parts = Object.keys(CF_SCOPES).filter(k => cf[k].size).map(k => `${cf[k].size} ${cf[k].size === 1 ? CF_SCOPES[k].label.toLowerCase().slice(0, -1) : CF_SCOPES[k].label.toLowerCase()}`);
@@ -1007,12 +1010,12 @@ function cfBody() {
           ${err('types')}</fieldset>
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Delivery</legend>
-          ${cfSeg('cf-channel', cf.channel, [['app', 'In app'], ['email', 'Email'], ['both', 'Both']], 'Delivery')}
+          ${cfRadios('cf-channel', cf.channel, [['app', 'In app'], ['email', 'Email'], ['both', 'Both']], 'Delivery')}
           <p class="nt-help">${{ app:'Notifications appear in the bell menu and on this page.', email:'Notifications are emailed to paul.kiernan@skytek.com.', both:'Notifications appear in the app and are emailed to paul.kiernan@skytek.com.' }[cf.channel]}</p>
         </fieldset>
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Frequency</legend>
-          ${cfSeg('cf-freq', cf.freq, [['daily', 'Daily'], ['weekly', 'Weekly']], 'Frequency')}
+          ${cfRadios('cf-freq', cf.freq, [['daily', 'Daily'], ['weekly', 'Weekly']], 'Frequency')}
           <p class="nt-help">${cf.freq === 'daily' ? 'One summary every morning at 08:00 (your local time).' : 'One summary every Monday at 08:00 covering the previous 7 days.'}</p>
         </fieldset>
       </div>
