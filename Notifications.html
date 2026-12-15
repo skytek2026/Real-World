@@ -161,6 +161,16 @@
 
   /* Generate report */
   .nt-genbtn{height:36px;gap:6px}
+  /* DS secondary button (sits left of the primary Generate report) */
+  .nt-secbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#1F2937;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+  .nt-secbtn:hover{background:#F9FAFB;border-color:#D1D5DB}
+  .nt-secbtn:active{background:#F3F4F6}
+  .nt-secbtn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .nt-secbtn svg{width:16px;height:16px}
+  html[data-theme="dark"] .nt-secbtn{background:#1e293b;border-color:#334155;color:#e7ecf4}
+  .nt-genbtn{white-space:nowrap}
+  @media (max-width:767px){ .nt-head .nt-headacts{flex-wrap:wrap} .nt-head .nt-headacts > *{flex:1 1 auto;min-width:0} }
+  @media (max-width:400px){ .nt-head .nt-headacts > *{flex-basis:100%} }
   .nt-headacts{display:flex;align-items:center;gap:8px}
   .nt-tabsrow{padding:12px 16px 0}
   #nt-bar[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
@@ -982,7 +992,7 @@ window.render = function () {
       <main id="main" class="flex-1 min-h-0 overflow-y-auto bg-gray-100">
         <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
           <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1></div>
-            <div class="nt-headacts"><button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
+            <div class="nt-headacts"><button type="button" class="nt-secbtn" id="nt-config">${icon('Settings2')}Configure Notifications</button><button type="button" class="nt-primary nt-genbtn" id="nt-gen">${icon('Download')}Generate report</button></div></div>
           <div class="nt-tabsrow" id="nt-tabs"></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
