@@ -254,6 +254,20 @@ function lucideIcon(alias) {
   return `<${tag} ${attrStr} class="${size}">${inner}</${tag}>`;
 }
 const I = new Proxy({}, { get: (_t, prop) => lucideIcon(prop) });
+/* Bell with a slash, for "notifications are off": the bell is masked under the slash so it reads on any background */
+function bellOffIcon(cls) {
+  const data = window.lucide && lucide.icons && lucide.icons.Bell; if (!data) return '';
+  const inner = (data[2] || []).map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
+  return `<svg viewBox="0 0 24 24" class="${cls || 'h-5 w-5'}" aria-hidden="true"><defs><mask id="rw-belloff-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><line x1="3" y1="3" x2="21" y2="21" stroke="#000" stroke-width="5" stroke-linecap="round"/></mask></defs><g mask="url(#rw-belloff-m)">${inner}</g><line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+/* Notification settings live in localStorage (saved by the Configure notifications modal on Notifications.html) */
+function notifsOff() { try { const v = JSON.parse(localStorage.getItem('rw-notif-config') || 'null'); return !!v && v.enabled === false; } catch (e) { return false; } }
+function syncNotifState() {
+  const off = notifsOff(), btn = document.getElementById('notif-btn'), bar = document.getElementById('notif-offbar');
+  if (btn) { btn.classList.toggle('is-off', off); btn.title = off ? 'Notifications are off' : 'Notifications'; btn.setAttribute('aria-label', off ? 'Notifications (turned off)' : 'Notifications'); }
+  if (bar) bar.hidden = !off;
+}
+window.rwSyncNotif = syncNotifState;
 
 /* ------------------ NAV ------------------ */
 const NAV = [
@@ -321,6 +335,12 @@ function Sidebar() {
   <style>
     #sidebar[data-expanded="true"] .sidebar-logo { opacity:1 !important; pointer-events:auto !important; }
     #sidebar:not([data-expanded="true"]) .sidebar-logo { opacity:0 !important; pointer-events:none !important; width:0 !important; overflow:hidden !important; }
+    #notif-btn .notif-ico-off{display:none} #notif-btn.is-off .notif-ico-on,#notif-btn.is-off .notif-dot{display:none} #notif-btn.is-off .notif-ico-off{display:inline-flex}
+    #notif-btn .notif-ico-on,#notif-btn .notif-ico-off{line-height:0}
+    .notif-offbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;font-size:12px;color:#374151}
+    .notif-offbar[hidden]{display:none}
+    .notif-offbar svg{color:#6b7280}
+    html[data-theme="dark"] .notif-offbar{background:#1e293b;border-color:#2a374d;color:#cbd5e1}
   </style>
   <div id="sidebar-backdrop" class="hidden md:!hidden fixed inset-0 bg-black/40 z-[1999]"></div>
   <aside id="sidebar" class="shrink-0 bg-white border-r border-ink-200 h-screen sticky top-0 flex flex-col transition-[width,transform] duration-200 max-md:fixed max-md:left-0 max-md:top-0 max-md:-translate-x-full" style="width:56px; z-index:2000">
@@ -374,7 +394,7 @@ function Topbar() {
     <div class="flex items-center gap-1 shrink-0">
       <a href="ContactSupport.html?from=${encodeURIComponent(((window.PAGE && window.PAGE.title) || document.title.split(' — ')[0]) + '|' + location.pathname.split('/').pop())}" id="report-issue-btn" class="h-9 px-3 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-100 flex items-center gap-1 ring-focus no-underline text-xs font-semibold" title="Report an issue" aria-label="Report an issue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="hidden lg:inline">Report issue</span></a>
       <button id="notif-btn" class="relative h-9 w-9 rounded-lg text-ink-500 hover:text-ink-800 hover:bg-ink-100 flex items-center justify-center ring-focus" title="Notifications">
-        ${I.bell}<span class="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-red-600 dot-pulse"></span>
+        <span class="notif-ico-on">${I.bell}</span><span class="notif-ico-off">${bellOffIcon()}</span><span class="notif-dot absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-red-600 dot-pulse"></span>
       </button>
       <div class="w-px h-6 bg-ink-200 mx-2"></div>
       <button id="user-btn" class="flex items-center gap-2 h-9 pr-2 pl-2 rounded-lg hover:bg-ink-100 ring-focus">
@@ -390,6 +410,10 @@ function Topbar() {
     <div id="notif-pop" class="hidden fixed top-14 right-2 sm:right-16 left-2 sm:left-auto sm:w-[360px] max-w-[360px] sm:max-w-none mx-auto sm:mx-0 bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden pop-enter" style="z-index:9999">
       <div class="flex items-center justify-between px-4 py-3 border-b border-ink-100">
         <div class="text-sm font-semibold text-ink-900">Notifications</div>
+      </div>
+      <div id="notif-offbar" class="notif-offbar" role="status" hidden>
+        ${bellOffIcon('h-4 w-4 shrink-0')}<span class="flex-1 min-w-0"><span class="font-semibold">Notifications are off.</span> You won’t get new alerts in the app or by email.</span>
+        <button type="button" id="notif-turnon" class="text-xs font-medium text-brand-700 hover:underline bg-transparent border-0 p-0 cursor-pointer whitespace-nowrap">Turn on</button>
       </div>
       <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100" role="list" aria-label="Recent notifications">
         ${NOTIFS.map(n => {
@@ -968,11 +992,21 @@ function wireChrome() {
   }
   if (notifBtn) notifBtn.onclick = (e) => { e.stopPropagation(); closeAll(notifPop); notifPop.classList.toggle('hidden'); };
   const notifCfg = document.getElementById('notif-config');
-  if (notifCfg) notifCfg.onclick = (e) => {   // opens the Configure notifications modal (lives on Notifications.html)
+  const openCfg = (e) => {   // opens the Configure notifications modal (lives on Notifications.html)
     e.stopPropagation(); notifPop.classList.add('hidden');
     if (typeof window.openNotifConfig === 'function') window.openNotifConfig();
     else window.location.href = 'Notifications.html#configure';
   };
+  if (notifCfg) notifCfg.onclick = openCfg;
+  const turnOn = document.getElementById('notif-turnon');
+  if (turnOn) turnOn.onclick = (e) => {   // switch notifications straight back on, keeping the user's other choices
+    e.stopPropagation();
+    try { const v = JSON.parse(localStorage.getItem('rw-notif-config') || '{}') || {}; v.enabled = true; localStorage.setItem('rw-notif-config', JSON.stringify(v)); } catch (err) {}
+    syncNotifState(); if (typeof window.rwNotifReload === 'function') window.rwNotifReload();
+    notifBtn && notifBtn.focus();
+  };
+  syncNotifState();
+  if (!window.__rwNotifStorage) { window.__rwNotifStorage = true; window.addEventListener('storage', e => { if (!e.key || e.key === 'rw-notif-config') syncNotifState(); }); }
 
   if (userBtn)  userBtn.onclick  = (e) => { e.stopPropagation(); closeAll(userPop);  userPop.classList.toggle('hidden'); };
   // Clicks inside a popout never close it, and neither does finishing a text selection that started

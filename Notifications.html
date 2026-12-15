@@ -1017,6 +1017,7 @@ function cfLoad() {
   return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), channel:v.channel || 'both', freq:v.freq || 'daily', enabled:v.enabled !== false };
 }
 let cfSaved = cfLoad(), cf = null, cfModal = null;
+window.rwNotifReload = () => { cfSaved = cfLoad(); };   // the bell popup's Turn on changes the saved settings
 const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), channel:c.channel, freq:c.freq, enabled:c.enabled, tab:'vessels', q:'', errors:{} });
 const cfSeg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
 const cfRadios = (name, cur, opts, label) => `<div class="nt-cfradios" role="radiogroup" aria-label="${label}">${opts.map(([k, l]) => `<label class="nt-opt"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
@@ -1104,11 +1105,12 @@ function cfSave(m) {
   cfSaved = cfClone(cf);
   try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], channel:cf.channel, freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
   const msg = cf.enabled ? 'Notification settings saved' : 'All notifications turned off';
+  if (window.rwSyncNotif) window.rwSyncNotif();
   m.close(); toast(msg);
   document.getElementById('nt-live').textContent = msg + '.';
 }
 function openConfig() {
-  cf = cfClone(cfSaved);
+  cfSaved = cfLoad(); cf = cfClone(cfSaved);   // re-read: the bell popup (on any page) can turn notifications back on
   cfModal = RWModal.open({
     size:'lg', title:'Configure notifications', subtitle:'Choose what you’re notified about, where, and how often.',
     body: cfBody(),
