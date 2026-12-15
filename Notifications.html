@@ -169,7 +169,7 @@
   .nt-secbtn svg{width:16px;height:16px}
   html[data-theme="dark"] .nt-secbtn{background:#1e293b;border-color:#334155;color:#e7ecf4}
   .nt-genbtn{white-space:nowrap}
-  .nt-genbtn[hidden]{display:none}
+  .nt-genbtn[hidden],.nt-tabsrow[hidden]{display:none}
   @media (max-width:767px){ .nt-head .nt-headacts{flex-wrap:wrap} .nt-head .nt-headacts > *{flex:1 1 auto;min-width:0} }
   @media (max-width:400px){ .nt-head .nt-headacts > *{flex-basis:100%} }
   .nt-headacts{display:flex;align-items:center;gap:8px}
@@ -906,7 +906,7 @@ function toast(msg, link) {
 }
 /* ── Saved reports (kept on this page) ─────────────────────────────── */
 const ME = 'Paul Kiernan';
-let ntView = location.hash === '#saved-reports' ? 'saved' : 'all';
+let ntView = 'all';   // All notifications / Saved reports tabs are hidden for now, so always show All notifications
 const savedList = () => window.NotifReports ? NotifReports.list() : [];
 function seedSaved() {   // sample history so the tab isn't empty the first time
   if (!window.NotifReports || !NotifReports.seed) return;
@@ -1100,7 +1100,7 @@ window.render = function () {
         <section class="nt-card" id="nt-card" aria-labelledby="nt-title">
           <div class="nt-head"><div><h1 class="nt-title" id="nt-title">Notifications</h1></div>
             <div class="nt-headacts"><button type="button" class="nt-primary nt-genbtn" id="nt-config">${icon('Settings2')}Configure Notifications</button><button type="button" class="nt-primary nt-genbtn" id="nt-gen" hidden>${icon('Download')}Generate report</button></div></div>
-          <div class="nt-tabsrow" id="nt-tabs"></div>
+          <div class="nt-tabsrow" id="nt-tabs" hidden></div>
           <div class="nt-bar" id="nt-bar" role="search" aria-label="Filter notifications"></div>
           <div class="nt-twrap scroll-thin" id="nt-twrap"></div>
           <div id="nt-foot"></div>
