@@ -1029,7 +1029,7 @@ function cfBody() {
               <button type="button" class="nt-link" id="cf-clearscope" ${set.size ? '' : 'hidden'}>Clear ${lbl}</button></div>
             <div class="nt-rplist nt-cflist scroll-thin" role="group" aria-label="${S.label}">${opts.length ? opts.map(x => `<label class="nt-opt"><input type="checkbox" data-cfitem="${esc(x)}" ${set.has(x) ? 'checked' : ''}>${esc(x)}</label>`).join('') : `<p class="nt-muted" style="padding:8px">No ${lbl} match “${esc(cf.q)}”.</p>`}</div>
           </div>
-          ${chips.length ? `<div class="nt-rpchips" aria-label="Selected">${chips.map(c => `<button type="button" class="nt-rpchip" data-cfremove="${c.k}|${esc(c.x)}" aria-label="Remove ${esc(c.x)}">${esc(c.x)}${icon('Minus')}</button>`).join('')}</div>`
+          ${chips.length ? `<div class="nt-rpchips" aria-label="Selected">${chips.map(c => `<button type="button" class="nt-rpchip" data-cfremove="${c.k}|${esc(c.x)}" aria-label="Remove ${esc(c.x)}" title="Remove">${esc(c.x)}${icon('X')}</button>`).join('')}</div>`
             : '<p class="nt-help">Nothing selected: you’ll be notified about every vessel, region and portfolio you can see.</p>'}
           ${err('scope')}</fieldset>
       </div>
