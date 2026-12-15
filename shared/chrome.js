@@ -184,7 +184,7 @@ try {
     .leaflet-container{isolation:isolate;z-index:0}
     /* Defensive: in case a parent of the map sets z-index, keep header above */
     header.sticky{z-index:50}
-    #sidebar{z-index:60}
+    #sidebar{z-index:1050} /* above page content, below modals (--z-modal 1100) */
     @media(max-width:768px){
       #sidebar{z-index:2000}
       #sidebar-backdrop{z-index:1999}
@@ -343,7 +343,7 @@ function Sidebar() {
     html[data-theme="dark"] .notif-offbar{background:#1e293b;border-color:#2a374d;color:#cbd5e1}
   </style>
   <div id="sidebar-backdrop" class="hidden md:!hidden fixed inset-0 bg-black/40 z-[1999]"></div>
-  <aside id="sidebar" class="shrink-0 bg-white border-r border-ink-200 h-screen sticky top-0 flex flex-col transition-[width,transform] duration-200 max-md:fixed max-md:left-0 max-md:top-0 max-md:-translate-x-full" style="width:56px; z-index:2000">
+  <aside id="sidebar" class="shrink-0 bg-white border-r border-ink-200 h-screen sticky top-0 flex flex-col transition-[width,transform] duration-200 max-md:fixed max-md:left-0 max-md:top-0 max-md:-translate-x-full" style="width:56px">
     <div class="h-14 flex items-center border-b border-ink-200 px-2 gap-2">
       <img src="${(window.__resources&&window.__resources.logoLandscape)||'images/skytek-realworld-landscape-color.png'}" alt="Real World" class="sidebar-logo" style="height:28px;object-fit:contain;opacity:0;pointer-events:none;transition:opacity 150ms;flex:1;min-width:0;" />
       <button id="collapse-btn" class="shrink-0 p-2 rounded-md hover:bg-ink-100 text-ink-700 ring-focus" title="Toggle menu" aria-label="Toggle menu">${I.menu}</button>
