@@ -637,7 +637,7 @@ function Table() {
       <td data-label="Triggered" class="nt-when">${byDay ? n.when.slice(11) : n.when}</td>
       <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
       <td data-label="Region">${regionLink(n.region)}</td>
-      <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? `<span class="nt-vcell">${vesselLink(n.vessel)}${st.q.trim().toLowerCase() === n.vessel.toLowerCase() ? '' : `<button type="button" class="nt-vfilter" data-vfilter="${esc(n.vessel)}" title="Show only ${esc(n.vessel)}" aria-label="Show only entry and exit alerts for ${esc(n.vessel)}">${icon('Filter')}</button>`}</span>` : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
+      <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? `<span class="nt-vcell">${vesselLink(n.vessel)}${st.q.trim().toLowerCase() === n.vessel.toLowerCase() ? '' : `<button type="button" class="nt-vfilter" data-vfilter="${esc(n.vessel)}" title="Show only ${esc(n.vessel)}" aria-label="Show only entry and exit alerts for ${esc(n.vessel)}">${icon('ArrowRightLeft')}</button>`}</span>` : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
       <td data-label="Value"${isMove(n) ? ' class="nt-na"' : ''}>${valueCell(n)}</td>
       <td data-label="Over threshold"${isMove(n) ? ' class="nt-na"' : ''}>${sevCell(n)}</td></tr>`;
   });
