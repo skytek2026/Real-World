@@ -321,10 +321,6 @@ function Sidebar() {
   <style>
     #sidebar[data-expanded="true"] .sidebar-logo { opacity:1 !important; pointer-events:auto !important; }
     #sidebar:not([data-expanded="true"]) .sidebar-logo { opacity:0 !important; pointer-events:none !important; width:0 !important; overflow:hidden !important; }
-    .notif-cfgbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:8px;background:#1a92d1;color:#fff;font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .12s}
-    .notif-cfgbtn:hover{background:#1485c5} .notif-cfgbtn:active{background:#0f6aa0}
-    .notif-cfgbtn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
-    .notif-cfgbtn svg{width:14px;height:14px}
   </style>
   <div id="sidebar-backdrop" class="hidden md:!hidden fixed inset-0 bg-black/40 z-[1999]"></div>
   <aside id="sidebar" class="shrink-0 bg-white border-r border-ink-200 h-screen sticky top-0 flex flex-col transition-[width,transform] duration-200 max-md:fixed max-md:left-0 max-md:top-0 max-md:-translate-x-full" style="width:56px; z-index:2000">
@@ -394,7 +390,6 @@ function Topbar() {
     <div id="notif-pop" class="hidden fixed top-14 right-2 sm:right-16 left-2 sm:left-auto sm:w-[360px] max-w-[360px] sm:max-w-none mx-auto sm:mx-0 bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden pop-enter" style="z-index:9999">
       <div class="flex items-center justify-between px-4 py-3 border-b border-ink-100">
         <div class="text-sm font-semibold text-ink-900">Notifications</div>
-        <button type="button" id="notif-config" class="notif-cfgbtn ring-focus">${I.settings2}Configure Notifications</button>
       </div>
       <div class="max-h-[60vh] sm:max-h-[360px] overflow-y-auto scroll-thin divide-y divide-ink-100" role="list" aria-label="Recent notifications">
         ${NOTIFS.map(n => {
@@ -409,8 +404,10 @@ function Topbar() {
           </div>`;
         }).join('')}
       </div>
-      <div class="px-4 py-3 border-t border-ink-100 bg-ink-50/60 text-center">
+      <div class="px-4 py-3 border-t border-ink-100 bg-ink-50/60 flex items-center justify-center gap-3">
         <a href="Notifications.html" class="text-xs font-medium text-brand-700 hover:underline">View all notifications</a>
+        <span class="h-3 w-px bg-ink-200" aria-hidden="true"></span>
+        <button type="button" id="notif-config" class="text-xs font-medium text-brand-700 hover:underline bg-transparent border-0 p-0 cursor-pointer">Configure Notifications</button>
       </div>
     </div>
     <div id="user-pop" class="hidden fixed top-14 right-2 w-56 bg-white border border-ink-200 rounded-xl shadow-card-hover overflow-hidden pop-enter" style="z-index:9999">
