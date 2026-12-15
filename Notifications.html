@@ -170,6 +170,13 @@
   html[data-theme="dark"] .nt-secbtn{background:#1e293b;border-color:#334155;color:#e7ecf4}
   .nt-genbtn{white-space:nowrap}
   .nt-genbtn[hidden],.nt-tabsrow[hidden]{display:none}
+  .nt-vcell{display:inline-flex;align-items:center;gap:4px}
+  .nt-vfilter{display:inline-grid;place-items:center;width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#9CA3AF;cursor:pointer;flex:none;transition:background .12s,color .12s}
+  .nt-vfilter svg{width:14px;height:14px}
+  .nt-vfilter:hover{background:#EFF8FD;color:#1485c5}
+  .nt-vfilter.is-on{background:#DCEFFB;color:#0f6aa0}
+  .nt-vfilter:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  html[data-theme="dark"] .nt-vfilter:hover,html[data-theme="dark"] .nt-vfilter.is-on{background:#1e293b;color:#8ec5fd}
   @media (max-width:767px){ .nt-head .nt-headacts{flex-wrap:wrap} .nt-head .nt-headacts > *{flex:1 1 auto;min-width:0} }
   @media (max-width:400px){ .nt-head .nt-headacts > *{flex-basis:100%} }
   .nt-headacts{display:flex;align-items:center;gap:8px}
@@ -631,7 +638,7 @@ function Table() {
       <td data-label="Triggered" class="nt-when">${byDay ? n.when.slice(11) : n.when}</td>
       <td data-label="Type"><span class="nt-type"><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</span></td>
       <td data-label="Region">${regionLink(n.region)}</td>
-      <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? vesselLink(n.vessel) : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
+      <td data-label="Vessel"${isMove(n) ? '' : ' class="nt-na"'}>${isMove(n) ? `<span class="nt-vcell">${vesselLink(n.vessel)}<button type="button" class="nt-vfilter${st.q.trim().toLowerCase() === n.vessel.toLowerCase() ? ' is-on' : ''}" data-vfilter="${esc(n.vessel)}" title="Show only ${esc(n.vessel)}" aria-label="Show only entry and exit alerts for ${esc(n.vessel)}">${icon('Filter')}</button></span>` : '<span class="nt-thr" aria-label="Not applicable">—</span>'}</td>
       <td data-label="Value"${isMove(n) ? ' class="nt-na"' : ''}>${valueCell(n)}</td>
       <td data-label="Over threshold"${isMove(n) ? ' class="nt-na"' : ''}>${sevCell(n)}</td></tr>`;
   });
@@ -709,6 +716,15 @@ function pickDay(iso) {
   commitDates(cal.start, clampEnd(cal.start, iso), null);   // second click completes the range (max 12 months)
 }
 function wireTable() {
+  /* Filter icon beside a vessel: search for that vessel, so only its entry and exit alerts are listed */
+  document.querySelectorAll('[data-vfilter]').forEach(b => b.onclick = () => {
+    const v = b.dataset.vfilter;
+    st.q = v; st.page = 1; st.types.add('entry'); st.types.add('exit');
+    paint(['filters'], '#nt-q');
+    const q = document.getElementById('nt-q'); if (q) q.setSelectionRange(q.value.length, q.value.length);
+    document.getElementById('nt-twrap').scrollTop = 0;
+    document.getElementById('nt-live').textContent = `Showing entry and exit alerts for ${v}, ${rows().length}`;
+  });
   document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'when' || k === 'sev' ? -1 : 1) }; st.page = 1; paint([], `[data-sort="${k}"]`); });
   window.dsWirePagination(document.querySelector('#nt-foot .ds-pagination-wrap'), {
     onPage: p => { st.page = p; paint([], '#nt-foot .ds-page-btn.is-active'); document.getElementById('nt-card').scrollIntoView({ block:'start' }); },
