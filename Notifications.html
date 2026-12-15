@@ -1114,6 +1114,8 @@ window.render = function () {
   paint(['filters']);
   document.getElementById('nt-gen').onclick = openReport;
   document.getElementById('nt-config').onclick = openConfig;
+  window.openNotifConfig = openConfig;   // the bell popup's Configure Notifications button calls this
+  if (location.hash === '#configure') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(openConfig, 0); }
   seedSaved(); setView(ntView);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(document.getElementById('nt-tabs')));
 };
