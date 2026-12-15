@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Configure notifications — Real World</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eff6ff',100:'#dbeafe',200:'#b8ddf5',300:'#93c5fd',400:'#60a5fa',500:'#1a92d1',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},ink:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563',500:'#6b7280',400:'#9ca3af',300:'#d1d5db',200:'#e5e7eb',100:'#f3f4f6',50:'#f9fafb'}}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#111827;overflow:hidden}
+  .nt-card{margin:16px;background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)}
+  /* keep the card's bottom corners: the pagination bar and the last saved-report row sit inside the 12px radius (card can't clip, the filter pop-ups overflow it) */
+  #nt-foot .ds-pagination-wrap{border-bottom-left-radius:11px;border-bottom-right-radius:11px}
+  #nt-saved{border-bottom-left-radius:11px;border-bottom-right-radius:11px;overflow:hidden}
+  .nt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #e5e7eb}
+  .nt-title{font-family:Exo,Inter,sans-serif;font-size:18px;font-weight:600;color:#111827}
+  .nt-sub{font-size:13px;color:#4b5563;margin-top:2px}
+  .nt-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:12px 16px;border-bottom:1px solid #e5e7eb}
+  .nt-f{display:flex;flex-direction:column;gap:4px}
+  .nt-f > label,.nt-f > .nt-lbl{font-size:12px;font-weight:600;color:#374151}
+  .nt-input{height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;font:inherit;font-size:13px;color:#111827;background:#fff;font-variant-numeric:tabular-nums}
+  .nt-input:focus{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .nt-search{position:relative;flex:1 1 240px;max-width:360px}
+  .nt-search svg{position:absolute;left:10px;bottom:10px;width:16px;height:16px;color:#6b7280;pointer-events:none}
+  .nt-search .nt-input{width:100%;padding-left:34px}
+  .nt-dates{display:flex;align-items:center;gap:6px;color:#4b5563}
+  .nt-types{display:flex;flex-wrap:wrap;gap:6px}
+  .nt-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer}
+  .nt-chip:hover{background:#f9fafb}
+  .nt-chip[aria-pressed="true"]{background:#eff8fd;border-color:#1a92d1;color:#0f6aa0}
+  .nt-chip:focus-visible,.nt-btn:focus-visible,.nt-sort:focus-visible,.nt-page:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-chip .nt-ico{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .nt-chip .nt-ico svg{width:13px;height:13px}
+  .nt-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer}
+  .nt-btn:hover{background:#f9fafb}
+  .nt-btn[disabled]{opacity:.5;cursor:default}
+  .nt-btn svg{width:14px;height:14px}
+  .nt-twrap{overflow-x:auto}
+  .nt-table{width:100%;border-collapse:collapse;font-size:13px}
+  /* DS .ds-table header: 11px/600 uppercase, letter-spacing .04em, text-muted, slate-050, border-default */
+  .nt-table th{background:#F9FAFB;text-align:left;font-size:11px;font-weight:600;line-height:16px;text-transform:uppercase;letter-spacing:.04em;color:#6B7280;border-bottom:1px solid #E5E7EB;padding:0;white-space:nowrap}
+  .nt-table th.nt-nosort{padding:8px 12px}
+  /* DS .ds-th-sort */
+  .nt-sort{display:inline-flex;align-items:center;gap:4px;width:100%;padding:8px 12px;border:0;background:transparent;font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;cursor:pointer;text-align:left;transition:color 120ms ease,background 120ms ease}
+  .nt-sort:hover{color:#4B5563;background:#F3F4F6}
+  .nt-table th.nt-num .nt-sort{justify-content:flex-end}
+  .nt-sort .nt-si{display:inline-flex;flex-shrink:0;color:#6B7280;opacity:.4;transition:opacity 120ms ease}
+  .nt-sort .nt-si svg{width:12px;height:12px}
+  .nt-sort:hover .nt-si{opacity:.7}
+  .nt-table th[aria-sort="ascending"] .nt-sort,.nt-table th[aria-sort="descending"] .nt-sort{color:#111827}
+  .nt-table th[aria-sort="ascending"] .nt-si,.nt-table th[aria-sort="descending"] .nt-si{opacity:1;color:#1f5fc7}
+  .nt-table td{padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#111827;vertical-align:top}
+  .nt-table tbody tr:nth-child(even){background:#fafafa}
+  .nt-table tbody tr:hover{background:#f3f4f6}
+  .nt-when{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nt-type{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-type .nt-ico{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .nt-type .nt-ico svg{width:14px;height:14px}
+  .nt-link{color:#0f6aa0;font-weight:500;text-decoration:none}
+  .nt-link:hover{text-decoration:underline}
+  .nt-empty{padding:32px 12px;text-align:center;color:#4b5563}
+  .nt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 16px;font-size:13px;color:#374151;border-top:1px solid #e5e7eb}
+  .nt-per{display:inline-flex;align-items:center;gap:8px}
+  .nt-pages{display:flex;align-items:center;gap:6px;margin:0 auto}
+  .nt-page{min-width:34px;height:34px;padding:0 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#0f6aa0;cursor:pointer;font-variant-numeric:tabular-nums}
+  .nt-page:hover{background:#eff8fd}
+  .nt-page[aria-current="page"]{background:#1a92d1;border-color:#1a92d1;color:#fff}
+  .nt-page[disabled]{opacity:.4;cursor:default}
+  .nt-page svg{width:14px;height:14px;vertical-align:middle}
+  .nt-gap{color:#6b7280;padding:0 2px}
+  .nt-count{margin-left:auto}
+  .nt-flip{transform:rotate(180deg)}
+  /* type tones (DS status ramps) */
+  .t-count{background:#FEE2E2;color:#B91C1C} .t-aggr{background:#FEF3C7;color:#B45309} .t-entry{background:#eff8fd;color:#0f6aa0} .t-exit{background:#F3F4F6;color:#374151}
+
+  /* Notification type dropdown */
+  .nt-dd{position:relative}
+  .nt-ddbtn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:220px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;color:#111827;cursor:pointer}
+  .nt-ddbtn svg{width:16px;height:16px;color:#4b5563;flex-shrink:0}
+  .nt-ddbtn:focus-visible,.nt-drbtn:focus-visible{outline:none;border-color:#1a92d1;box-shadow:0 0 0 3px rgba(26,146,209,.2)}
+  .nt-ddpop{position:absolute;left:0;top:calc(100% + 6px);z-index:50;min-width:280px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px -4px rgba(15,23,42,.16);padding:6px}
+  .nt-ddpop[hidden]{display:none}
+  /* Filters: region / vessel pickers */
+  .nt-ddbtn{min-width:180px}
+  .nt-ddbtn > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+  .nt-ddbtn.is-set{border-color:#1a92d1;background:#eff8fd}
+  .nt-ddpop-pick{width:280px;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .nt-ddsearch{max-width:none;flex:none}
+  .nt-ddsearch svg{bottom:10px}
+  .nt-ddhelp{margin:0 4px}
+  .nt-ddlist{max-height:240px;overflow-y:auto}
+  .nt-ddfoot{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;border-top:1px solid #f3f4f6;font-size:12px}
+  .nt-link:disabled{color:#9ca3af;cursor:default;text-decoration:none}
+  /* Structured table */
+  .nt-ntable td{vertical-align:middle}
+  .nt-val{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+  .nt-thr{display:block;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+  .nt-sev{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid}
+  .nt-sevdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .nt-sev.is-high{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+  .nt-sev.is-med{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+  .nt-sev.is-low{background:#F9FAFB;border-color:#E5E7EB;color:#374151}
+  .nt-sev + .nt-thr{margin-top:2px}
+  .nt-table .nt-dayrow th{background:#f3f4f6;padding:7px 12px;text-align:left;font-size:12px;font-weight:700;color:#374151;letter-spacing:.02em;text-transform:none;line-height:18px;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+  .nt-daycount{margin-left:8px;font-weight:600;color:#6b7280}
+  .nt-opt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:#111827;cursor:pointer}
+  .nt-opt:hover{background:#f3f4f6}
+  .nt-opt input{width:16px;height:16px;accent-color:#1485c5}
+  .nt-opt .nt-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .nt-opt .nt-ico svg{width:13px;height:13px}
+  .nt-opt-all{border-bottom:1px solid #e5e7eb;border-radius:8px 8px 0 0;margin-bottom:4px;font-weight:600}
+  /* Date range picker (Skytek DS: trigger + presets + two months) */
+  .nt-dr{position:relative}
+  .nt-drbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid #9CA3AF;border-radius:8px;background:#fff;font:inherit;font-size:13px;color:#111827;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nt-drbtn svg{width:16px;height:16px;color:#0f6aa0}
+  .nt-drpop{position:absolute;left:0;top:calc(100% + 6px);z-index:50}
+  .nt-drpop[hidden]{display:none}
+  .ds-date-range-wrap{display:flex;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 30px -8px rgba(15,23,42,.25);overflow:hidden}
+  .ds-date-presets{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-right:1px solid #f3f4f6;min-width:140px}
+  .ds-date-preset{text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 12px;font:inherit;font-size:12.5px;color:#374151;cursor:pointer}
+  .ds-date-preset:hover{background:#f3f4f6;color:#111827}
+  .ds-date-preset.is-active{background:#eff8fd;color:#0f6aa0;font-weight:600}
+  .nt-drnote{margin:auto 0 0;padding:10px 12px 2px;font-size:11.5px;line-height:16px;color:#6b7280;max-width:150px}
+  .nt-drcal{display:flex;flex-direction:column}
+  .nt-months{display:flex}
+  .ds-datepicker{padding:12px;font-size:12.5px}
+  .ds-datepicker-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;min-height:28px}
+  .ds-datepicker-month{font-weight:600;color:#111827}
+  .ds-datepicker-nav button{width:24px;height:24px;display:inline-grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:6px;color:#374151;cursor:pointer}
+  .ds-datepicker-nav button:hover:not(:disabled){background:#f3f4f6;color:#111827}
+  .ds-datepicker-nav button:disabled{opacity:.35;cursor:default}
+  .ds-datepicker-nav svg{width:14px;height:14px}
+  .ds-datepicker-grid{display:grid;grid-template-columns:repeat(7,32px);gap:2px 0}
+  .ds-datepicker-grid .dow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;text-align:center;padding:4px 0}
+  .ds-datepicker-cell{position:relative;width:32px;height:32px;display:inline-grid;place-items:center;font:inherit;font-size:12.5px;background:transparent;border:0;border-radius:6px;color:#111827;cursor:pointer;font-variant-numeric:tabular-nums}
+  .ds-datepicker-cell:hover:not(:disabled){background:#f3f4f6}
+  .ds-datepicker-cell:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1a92d1}
+  .ds-datepicker-cell.is-other-month{visibility:hidden}
+  .ds-datepicker-cell.is-today{font-weight:700}
+  .ds-datepicker-cell.is-today::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#1485c5}
+  .ds-datepicker-cell.is-in-range{background:#eff8fd;color:#0f6aa0;border-radius:0}
+  .ds-datepicker-cell.is-range-start,.ds-datepicker-cell.is-range-end{background:#1a92d1;color:#fff;font-weight:600}
+  .ds-datepicker-cell.is-range-start{border-radius:6px 0 0 6px}
+  .ds-datepicker-cell.is-range-end{border-radius:0 6px 6px 0}
+  .ds-datepicker-cell.is-range-start.is-range-end{border-radius:6px}
+  .ds-datepicker-cell.is-range-start::after,.ds-datepicker-cell.is-range-end::after{background:#fff}
+  .ds-datepicker-cell:disabled{color:#9ca3af;cursor:not-allowed}
+  .ds-datepicker-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid #f3f4f6}
+  .nt-wire{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;color:#4b5563}
+  .nt-dract{display:flex;gap:8px}
+  .nt-primary{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:0;border-radius:8px;background:#1a92d1;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .nt-primary:hover{background:#1485c5}
+  .nt-primary[disabled]{opacity:.5;cursor:default}
+  .nt-btn-sm{height:32px}
+  .ds-pagination-wrap{border-top:1px solid #e5e7eb}
+  .nt-mnext{display:none}   /* phones show one month, so its own next-month arrow */
+
+  /* Generate report */
+  .nt-genbtn{height:36px;gap:6px}
+  /* DS secondary button (sits left of the primary Generate report) */
+  .nt-secbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#1F2937;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+  .nt-secbtn:hover{background:#F9FAFB;border-color:#D1D5DB}
+  .nt-secbtn:active{background:#F3F4F6}
+  .nt-secbtn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .nt-secbtn svg{width:16px;height:16px}
+  html[data-theme="dark"] .nt-secbtn{background:#1e293b;border-color:#334155;color:#e7ecf4}
+  .nt-genbtn{white-space:nowrap}
+  .nt-genbtn[hidden],.nt-tabsrow[hidden]{display:none}
+  .nt-vcell{display:inline-flex;align-items:center;gap:4px}
+  .nt-vfilter{display:inline-grid;place-items:center;width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#9CA3AF;cursor:pointer;flex:none;transition:background .12s,color .12s}
+  .nt-vfilter svg{width:14px;height:14px}
+  .nt-vfilter:hover{background:#EFF8FD;color:#1485c5}
+  .nt-vfilter:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  html[data-theme="dark"] .nt-vfilter:hover{background:#1e293b;color:#8ec5fd}
+  @media (max-width:767px){ .nt-head .nt-headacts{flex-wrap:wrap} .nt-head .nt-headacts > *{flex:1 1 auto;min-width:0} }
+  @media (max-width:400px){ .nt-head .nt-headacts > *{flex-basis:100%} }
+  .nt-headacts{display:flex;align-items:center;gap:8px}
+  .nt-tabsrow{padding:12px 16px 0}
+  #nt-bar[hidden],#nt-twrap[hidden],#nt-foot[hidden],#nt-saved[hidden]{display:none}
+  #nt-saved{border-top:1px solid #e5e7eb;margin-top:12px}
+  .nt-tabcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:9999px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:700;transition:background 140ms,color 140ms}
+  .nt-segbtn.is-on .nt-tabcount{background:rgba(255,255,255,.25);color:#fff}
+  .nt-stable td{vertical-align:middle}
+  .nt-srep{display:flex;align-items:center;gap:8px;min-width:0}
+  .nt-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid}
+  .nt-badge.is-daily{background:#eff8fd;border-color:#b8ddf5;color:#0f6aa0}
+  .nt-badge.is-weekly{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
+  .nt-srept{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-stitle{font-weight:600;color:#111827}
+  .nt-badge{min-width:24px;justify-content:center;padding:0 6px}
+  .nt-sfile{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:11.5px;color:#6b7280;overflow-wrap:anywhere}
+  .nt-nowrap{white-space:nowrap}
+  .nt-sicons{display:inline-flex;gap:4px}
+  .nt-sicons .nt-ico{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center}
+  .nt-sicons .nt-ico svg{width:13px;height:13px}
+  .nt-sscope{max-width:260px;color:#374151}
+  .nt-num{text-align:right;font-variant-numeric:tabular-nums}
+  .nt-table th.nt-num{text-align:right}
+  .nt-by{display:block;font-family:var(--font-sans,Inter,sans-serif);font-size:12px;color:#6b7280;margin-top:2px}
+  .nt-actcol{width:1%;white-space:nowrap;text-align:right}
+  .nt-acts{display:inline-flex;gap:4px}
+  .nt-iconbtn{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#374151;cursor:pointer}
+  .nt-iconbtn:hover{background:#f3f4f6;border-color:#d1d5db}
+  .nt-iconbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-iconbtn svg{width:15px;height:15px}
+  .nt-iconbtn[data-sdel]:hover{color:#B91C1C;border-color:#fecaca;background:#fef2f2}
+  .nt-sempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center}
+  .nt-sempty > svg{width:28px;height:28px;color:#9ca3af}
+  .nt-sempty-t{font-family:var(--font-display,"Exo",sans-serif);font-weight:600;font-size:15px;color:#111827;margin:0}
+  .nt-sempty .nt-genbtn{margin-top:6px}
+  .nt-secbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827;font-size:13px;font-weight:600;text-decoration:none}
+  .nt-secbtn:hover{background:#f3f4f6}
+  .nt-secbtn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-secbtn svg{width:16px;height:16px;color:#4b5563}
+  .nt-toastbtn{background:none;border:0;padding:0;margin-left:6px;font:inherit;color:#8ec5fd;font-weight:600;text-decoration:underline;cursor:pointer}
+  .nt-genbtn svg{width:16px;height:16px}
+  .nt-rp{display:flex;flex-direction:column;gap:20px}
+  .nt-rpcols{display:grid;grid-template-columns:288px minmax(0,1fr);gap:28px;align-items:start}
+  .nt-rpcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .nt-rpcol + .nt-rpcol{padding-left:28px;border-left:1px solid #e5e7eb;margin-left:-1px}
+  .nt-rpf{border:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .nt-rpf.nt-rpcol{gap:12px}
+  .nt-rph{float:left;width:100%;font-family:var(--font-display,"Exo",sans-serif);font-size:14px;font-weight:600;color:#111827;padding:0;margin:0 0 2px}
+  .nt-rph + *{clear:both}
+  .nt-rphead{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:-6px}
+  .nt-link{background:none;border:0;padding:2px 0;font:inherit;font-size:12px;font-weight:600;color:#0f6aa0;cursor:pointer}
+  .nt-link:hover{text-decoration:underline}
+  .nt-link:focus-visible{outline:2px solid #1a92d1;outline-offset:2px;border-radius:3px}
+  /* DS pill tabs with the sliding pill (same as Reports and other tabbed pages) */
+  .nt-seg{position:relative;display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;width:max-content;max-width:100%}
+  .nt-segbtn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:9999px;font-size:14px;font-weight:600;line-height:20px;color:#6b7280;cursor:pointer;white-space:nowrap;transition:color 140ms ease}
+  .nt-segbtn:hover{color:#111827}
+  .nt-segbtn.is-on{color:#fff}
+  .nt-segbtn input{position:absolute;opacity:0;pointer-events:none}
+  .nt-segbtn:has(input:focus-visible){box-shadow:0 0 0 3px rgba(26,146,209,.35)}
+  .nt-seg .ds-tab-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;background:var(--brand-600,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
+  .nt-seg .ds-tab-pill.is-init{transition:none}
+  @media (prefers-reduced-motion:reduce){ .nt-seg .ds-tab-pill{transition:none} }
+  .nt-rpcalwrap{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+  .nt-rpcal{width:100%}
+  .nt-rpcal .ds-datepicker-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .nt-rpcal .ds-datepicker-cell{width:100%}
+  .nt-rpcovers{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid #e5e7eb;background:#f9fafb;font-size:12px}
+  .nt-rpsel{font-weight:600;color:#111827;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nt-help{font-size:12px;line-height:18px;color:#4b5563;margin:0}
+  .nt-rplistbox{border:1px solid #e5e7eb;border-radius:10px;padding:4px}
+  .nt-rplistbox .nt-opt{padding:7px 8px}
+  .nt-rppick{border:1px solid #e5e7eb;border-radius:10px;padding:8px}
+  .nt-rppick-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .nt-rppick-top .nt-muted{font-size:12px;white-space:nowrap}
+  .nt-rpsearch{flex:1;max-width:none}
+  .nt-rplist{max-height:168px;overflow-y:auto}
+  .nt-cf .nt-cflist{max-height:236px}
+  .nt-cfmaster{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;margin-bottom:20px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb}
+  .nt-cfmaster-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-cfmaster-h{font-size:14px;font-weight:600;color:#111827}
+  .nt-cfmaster .nt-help{margin:0}
+  .nt-cfset{border:0;margin:0;padding:0;min-width:0;transition:opacity .15s}
+  .nt-cfset:disabled{opacity:.45}
+  .nt-cfset:disabled *{cursor:not-allowed !important}
+  .nt-rpsum.is-off{background:#F3F4F6;color:#374151}
+  .nt-rpsum.is-off svg{color:#6B7280}
+  .nt-switch{position:relative;flex-shrink:0;width:44px;height:24px;border:0;border-radius:999px;background:#d1d5db;cursor:pointer;transition:background-color .15s}
+  .nt-switch span{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.3);transition:transform .15s}
+  .nt-switch.is-on{background:#1a92d1}
+  .nt-switch.is-on span{transform:translateX(20px)}
+  .nt-switch:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  html[data-theme="dark"] .nt-cfmaster{background:#1e293b;border-color:#2a374d}
+  html[data-theme="dark"] .nt-cfmaster-h{color:#e7ecf4}
+  .nt-cfradios{display:flex;flex-wrap:wrap;gap:4px 20px;margin:-4px 0 0 -8px}
+  .nt-cfradios .nt-opt{padding:6px 8px}
+  .nt-cf .nt-seg{max-width:100%;overflow-x:auto}
+  .nt-cf .nt-rpchips{max-height:96px;overflow-y:auto}
+  .nt-rpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6}
+  .nt-rpchip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 10px;border:1px solid #b8ddf5;border-radius:9999px;background:#eff8fd;color:#0f6aa0;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .nt-rpchip svg{width:12px;height:12px}
+  .nt-rpchip:hover{background:#dceffb}
+  .nt-err{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:18px;color:#B91C1C;font-weight:500}
+  .nt-err svg{width:14px;height:14px;flex-shrink:0;margin-top:2px}
+  .nt-rpsum{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;font-size:13px;color:#111827}
+  .nt-rpsum svg{width:20px;height:20px;color:#16A34A;flex-shrink:0}
+  .nt-rpsum-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .nt-rpsum .nt-wire{font-size:12px;color:#4b5563}
+  .nt-rpsum .nt-wire{overflow-wrap:anywhere}
+  .nt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#111827;color:#fff;font-size:13px;box-shadow:0 10px 30px -8px rgba(15,23,42,.4);transition:opacity .3s}
+  .nt-toast svg{width:16px;height:16px;color:#4ade80}
+  .nt-toast.is-out{opacity:0}
+  @media (max-width:767px){ .nt-rpcols{grid-template-columns:1fr;gap:20px} .nt-rpcol + .nt-rpcol{padding-left:0;border-left:0;margin-left:0;padding-top:20px;border-top:1px solid #e5e7eb} .nt-headacts{width:100%} .nt-headacts > *{flex:1;justify-content:center} }
+  html[data-theme="dark"] .rw-modal-overlay{--rw-modal-surface:#161f2e;--rw-modal-border:#2a374d;--rw-modal-text:#e7ecf4;--rw-modal-text-muted:#9ca3af;--rw-modal-close-bg:#2a374d;--rw-modal-close-bg-hover:#334155}
+  html[data-theme="dark"] .rw-modal-btn--secondary:hover:not(:disabled){background:#1e293b;border-color:#475569}
+  html[data-theme="dark"] .ds-datepicker-cell:disabled{color:#4b5563}
+  html[data-theme="dark"] .nt-segbtn:not(.is-on){color:#9ca3af}
+  html[data-theme="dark"] .nt-segbtn:not(.is-on):hover{color:#e7ecf4}
+  html[data-theme="dark"] .nt-ddbtn.is-set{background:#15233c;border-color:#1f5fc7}
+  html[data-theme="dark"] .nt-ddfoot{border-color:#2a374d}
+  html[data-theme="dark"] .nt-thr{color:#9ca3af}
+  html[data-theme="dark"] .nt-sev.is-high{background:#3b1416;border-color:#7f1d1d;color:#fca5a5}
+  html[data-theme="dark"] .nt-sev.is-med{background:#3a2a0c;border-color:#78350f;color:#fcd34d}
+  html[data-theme="dark"] .nt-sev.is-low{background:#1e293b;border-color:#334155;color:#cbd5e1}
+  html[data-theme="dark"] .nt-table .nt-dayrow th{background:#0f1726;color:#cbd5e1;border-color:#2a374d}
+  html[data-theme="dark"] .nt-stitle{color:#e7ecf4}
+  html[data-theme="dark"] .nt-tabcount{background:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .t-count{background:#3b1416;color:#fca5a5} html[data-theme="dark"] .t-aggr{background:#3a2a0c;color:#fcd34d} html[data-theme="dark"] .t-entry{background:#15233c;color:#8ec5fd} html[data-theme="dark"] .t-exit{background:#1e293b;color:#cbd5e1}
+  html[data-theme="dark"] .nt-sfile,html[data-theme="dark"] .nt-sscope{color:#cbd5e1}
+  html[data-theme="dark"] .nt-badge.is-daily{background:#15233c;border-color:#1f5fc7;color:#8ec5fd}
+  html[data-theme="dark"] .nt-badge.is-weekly{background:#241a3d;border-color:#5b21b6;color:#c4b5fd}
+  html[data-theme="dark"] .nt-iconbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-iconbtn:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-iconbtn[data-sdel]:hover{background:#3b1416;border-color:#7f1d1d;color:#fca5a5}
+  html[data-theme="dark"] .nt-sempty-t{color:#e7ecf4}
+  html[data-theme="dark"] #nt-saved{border-color:#2a374d}
+  html[data-theme="dark"] .nt-secbtn{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-secbtn:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-secbtn svg{color:#9ca3af}
+  html[data-theme="dark"] .nt-rph,html[data-theme="dark"] .nt-rpsel{color:#e7ecf4}
+  html[data-theme="dark"] .nt-rpcol + .nt-rpcol{border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpcalwrap,html[data-theme="dark"] .nt-rplistbox{border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpcovers{background:#15233c;border-color:#2a374d}
+  html[data-theme="dark"] .nt-link{color:#8ec5fd}
+  html[data-theme="dark"] .nt-rpsum .nt-wire{color:#9ca3af}
+  html[data-theme="dark"] .nt-seg{background:#0b1220;border-color:#2a374d}
+  html[data-theme="dark"] .nt-rpsum,html[data-theme="dark"] .nt-rppick{background:#0b1220;border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-help,html[data-theme="dark"] .nt-muted{color:#9ca3af}
+  @media (max-width:767px){
+    .ds-date-range-wrap{flex-direction:column}
+    .ds-date-presets{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #f3f4f6}
+    .nt-months > :nth-child(2){display:none}
+    .nt-mnext{display:inline-flex}
+    .nt-drpop{position:fixed;left:12px;right:12px;top:auto}
+    .nt-ddbtn{min-width:0;width:100%}
+  }
+  html[data-theme="dark"] .nt-ddbtn,html[data-theme="dark"] .nt-drbtn{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-ddpop,html[data-theme="dark"] .ds-date-range-wrap{background:#161f2e;border-color:#2a374d}
+  html[data-theme="dark"] .nt-opt,html[data-theme="dark"] .ds-datepicker-month,html[data-theme="dark"] .ds-datepicker-cell{color:#e7ecf4}
+  html[data-theme="dark"] .nt-opt:hover,html[data-theme="dark"] .ds-date-preset:hover,html[data-theme="dark"] .ds-datepicker-cell:hover:not(:disabled){background:#1e293b}
+  html[data-theme="dark"] .ds-date-preset{color:#9ca3af}
+  html[data-theme="dark"] .nt-drnote{color:#9ca3af}
+  html[data-theme="dark"] .ds-date-preset.is-active,html[data-theme="dark"] .ds-datepicker-cell.is-in-range{background:#15233c;color:#8ec5fd}
+  html[data-theme="dark"] .ds-date-presets,html[data-theme="dark"] .ds-datepicker-foot{border-color:#2a374d}
+  @media (max-width:767px){
+    .nt-card{margin:12px}
+    .nt-search{max-width:none}
+    /* filters stack: one full-width field per row */
+    .nt-bar{flex-direction:column;align-items:stretch;gap:12px}
+    .nt-bar > .nt-f,.nt-bar > .nt-btn{width:100%;flex:none;max-width:none}
+    .nt-bar .nt-drbtn,.nt-bar .nt-ddbtn{width:100%;min-width:0}
+    .nt-bar .nt-btn{justify-content:center}
+    .nt-bar .nt-ddpop{left:0;right:0;width:auto;min-width:0}
+    .nt-table thead{display:none}
+    .nt-table td.nt-na{display:none}
+    .nt-table tr.nt-dayrow{border:0;margin:14px 12px 0;padding:0;background:transparent !important}
+    .nt-table tr.nt-dayrow th{display:block;background:transparent;border:0;padding:0 2px;position:static}
+      .nt-ddpop-pick{width:auto;left:0;right:0}
+    .nt-stable td.nt-num,.nt-stable td.nt-actcol{text-align:left;width:100%}
+    .nt-table,.nt-table tbody,.nt-table tr,.nt-table td{display:block;width:100%}
+    .nt-table tr{border:1px solid #e5e7eb;border-radius:10px;margin:10px 12px;width:auto;padding:6px 0;background:#fff !important}
+    .nt-table td{border:0;padding:5px 12px}
+    .nt-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4b5563;margin-bottom:2px}
+    .nt-pages{margin:0}
+    .nt-count{margin-left:0}
+  }
+  html[data-theme="dark"] .nt-card{background:#161f2e;border-color:#2a374d}
+  html[data-theme="dark"] .nt-head,html[data-theme="dark"] .nt-bar,html[data-theme="dark"] .nt-foot{border-color:#2a374d;color:#e7ecf4}
+  html[data-theme="dark"] .nt-title,html[data-theme="dark"] .nt-table td{color:#e7ecf4}
+  html[data-theme="dark"] .nt-sub,html[data-theme="dark"] .nt-f > label,html[data-theme="dark"] .nt-f > .nt-lbl{color:#9ca3af}
+  html[data-theme="dark"] .nt-input,html[data-theme="dark"] .nt-chip,html[data-theme="dark"] .nt-btn,html[data-theme="dark"] .nt-page{background:#0b1220;color:#e7ecf4;border-color:#2a374d}
+  html[data-theme="dark"] .nt-page[aria-current="page"]{background:#1a92d1;color:#fff}
+  html[data-theme="dark"] .nt-table th{background:#1e293b;color:#9ca3af;border-color:#2a374d}
+  html[data-theme="dark"] .nt-sort{color:#9ca3af}
+  html[data-theme="dark"] .nt-sort:hover{background:#26324a;color:#cbd5e1}
+  html[data-theme="dark"] .nt-table th[aria-sort="ascending"] .nt-sort,html[data-theme="dark"] .nt-table th[aria-sort="descending"] .nt-sort{color:#e7ecf4}
+  html[data-theme="dark"] .nt-table th[aria-sort="ascending"] .nt-si,html[data-theme="dark"] .nt-table th[aria-sort="descending"] .nt-si{color:#8ec5fd}
+  html[data-theme="dark"] .nt-table td{border-color:#1e293b}
+  html[data-theme="dark"] .nt-table tbody tr:nth-child(even){background:#131c2a}
+  html[data-theme="dark"] .nt-table tbody tr:hover{background:#1e293b}
+  html[data-theme="dark"] .nt-link{color:#8ec5fd}
+
+  /* ── Notifications tables → DS Table / Badge / Severity chip (Skytek DS). Later in the sheet so these win. ── */
+  @media (min-width:768px){
+    .nt-table td{padding:12px;border-bottom:1px solid #ECEEF2;vertical-align:middle}
+    .nt-table tbody tr:not(.nt-dayrow):hover > td{background:#EFF8FD}
+  }
+  .nt-table tbody tr:nth-child(even){background:transparent}
+  /* Phones: one DS row card per notification (2-col key grid, 11px/700 keys, 14px/500 values) */
+  @media (max-width:767px){
+    .nt-table tr:not(.nt-dayrow){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;border:1px solid #ECEEF2;border-radius:8px;padding:12px 16px;margin:8px 12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08),0 1px 2px 0 rgba(15,23,42,.06)}
+    .nt-table tr:not(.nt-dayrow) > td{width:auto;padding:0;border:0;font-size:14px;font-weight:500;color:#4B5563}
+    .nt-table td::before{font-size:11px;font-weight:700;letter-spacing:.05em;color:#6B7280;margin-bottom:2px}
+    .nt-table .nt-link{font-size:14px}
+    .nt-table .nt-type{white-space:normal;align-items:flex-start}
+    .nt-stable tr:not(.nt-dayrow) > td[data-label="Report"],.nt-stable tr:not(.nt-dayrow) > td.nt-actcol{grid-column:1 / -1}
+  }
+  .nt-table th[aria-sort="ascending"] .nt-si,.nt-table th[aria-sort="descending"] .nt-si{color:#0F6AA0}
+  .nt-sort:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485C5}
+  .nt-table .nt-link{font-size:13px;font-weight:500}
+  .nt-table .nt-link:focus-visible{outline:none;border-radius:4px;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485C5}
+  /* Over threshold → DS Severity chip (pill, 12px/600, 4px × 12px, no border) */
+  .nt-sev{height:auto;line-height:1;padding:4px 12px;border:0;border-radius:9999px;font-size:12px;font-weight:600;gap:4px}
+  .nt-sevdot{width:7px;height:7px}
+  .nt-sev.is-high{background:#FEE2E2;color:#B91C1C} .nt-sev.is-high .nt-sevdot{background:#DC2626}
+  .nt-sev.is-med{background:#FEF3C7;color:#B45309}  .nt-sev.is-med .nt-sevdot{background:#D97706}
+  .nt-sev.is-low{background:#F3F4F6;color:#374151}  .nt-sev.is-low .nt-sevdot{background:#9CA3AF}
+  .nt-sev + .nt-thr{margin-top:4px}
+  /* Saved reports: schedule badge → DS Badge (pill, 11px/600, 4px × 8px, 1px tinted border) */
+  .nt-badge{height:auto;line-height:1;padding:4px 8px;border-radius:9999px;font-size:11px;font-weight:600;border:1px solid}
+  .nt-badge.is-daily{background:#DCEFFB;color:#0D5580;border-color:color-mix(in srgb,#1485C5 22%,transparent)}
+  .nt-badge.is-weekly{background:#F3F4F6;color:#374151;border-color:#ECEEF2}
+  .nt-sfile{font-size:12px}   /* DS mono value: 12px */
+
+  /* Configure notifications page */
+  .cfp-wrap{margin:16px}
+  .cfp-wrap .nt-card{margin:0}
+  .cfp-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#0f6aa0;text-decoration:none;border-radius:4px;margin-bottom:12px}
+  .cfp-back svg{width:16px;height:16px}
+  .cfp-back:hover{text-decoration:underline}
+  .cfp-back:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .cfp-body{padding:20px}
+  .cfp-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e5e7eb}
+  a.nt-secbtn{text-decoration:none}
+  @media (max-width:767px){ .cfp-wrap{margin:12px} .cfp-body{padding:16px} .cfp-foot{position:sticky;bottom:0;background:#fff;border-radius:0 0 12px 12px;padding:12px 16px} .cfp-foot > *{flex:1} }
+  html[data-theme="dark"] .cfp-foot{border-color:#2a374d;background:#161f2e}
+  html[data-theme="dark"] .cfp-back{color:#8ec5fd}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+<div id="app" class="h-screen w-full flex overflow-hidden"></div>
+<script>
+window.PAGE = { id:'notifications', title:'Notifications', crumb:'Configure notifications' };   // not in the side navigation, so no item is highlighted
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "comfortable",
+  "accent": "sky",
+  "sidebarExpanded": false,
+  "showSparklines": true
+}/*EDITMODE-END*/;
+</script>
+<link rel="stylesheet" href="shared/pagination.css" />
+<link rel="stylesheet" href="components/rw-modal.css" />
+<script src="components/rw-modal.js"></script>
+<script src="shared/pagination.js"></script>
+<script src="shared/lucide-local.js?v=5"></script>
+<script src="shared/chrome.js?v=61"></script>
+<script src="shared/notif-reports.js?v=2"></script>
+<script>
+/* Configure notifications — its own page (opened from the Notifications page and the bell popup).
+   Settings are kept in localStorage under rw-notif-config; the bell (shared/chrome.js) reads the on/off state. */
+const SC = window.sharedChrome;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function icon(name) {
+  const d = window.lucide && lucide.icons && lucide.icons[name]; if (!d) return '';
+  const [tag, attrs, kids] = d;
+  return `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')} aria-hidden="true">${kids.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('')}</${tag}>`;
+}
+const TYPES = {
+  count: { label:'Asset Count Threshold',        icon:'TriangleAlert', cls:'t-count' },
+  aggr:  { label:'Region Aggregation Threshold', icon:'BarChart3',  cls:'t-aggr' },
+  entry: { label:'Entry Alert',                  icon:'ArrowRight', cls:'t-entry' },
+  exit:  { label:'Exit Alert',                   icon:'ArrowLeft',  cls:'t-exit' },
+};
+const REGIONS = ['Singapore','Strait of Hormuz','Black Sea West','Northern Gulf','Bosphorus Approach','Gulf of Mexico','English Channel','Suez Canal','Malacca Strait','Rotterdam Approaches','Red Sea South','Gulf of Guinea'];
+const VESSELS = ['V PROSPERITY','HE PING HAI','YM TRUST','OCEAN ROYAL','MSC AEBIN','MSC NIKOLETA II','Gas Horizon','DINASTY','MINOAN DIGNITY','GAS HUSKY','CHEM HELEN','CONTSHIP ACE','MARAN HELIOS','STAR KAMILA','ZURICH','AZALEA','MENTOR','EPIC BEATA','NORD STAR','OCEAN PRIDE','ARYA','BLUEFISH','VIRTUOUS STRIKER','MINERVA ASTRA'];
+function rpPillState(body) {
+  const m = {}; body.querySelectorAll('.nt-seg[data-seg]').forEach(g => { const p = g.querySelector('.ds-tab-pill'); m[g.dataset.seg] = { x: p.style.transform, w: p.style.width }; }); return m;
+}
+function rpPlacePills(body, prev) {
+  body.querySelectorAll('.nt-seg[data-seg]').forEach(g => {
+    const p = g.querySelector('.ds-tab-pill'), on = g.querySelector('.nt-segbtn.is-on'); if (!p || !on) return;
+    const to = { x: `translateX(${on.offsetLeft}px)`, w: on.offsetWidth + 'px' }, from = prev && prev[g.dataset.seg];
+    p.classList.add('is-init');
+    if (from && from.w && (from.x !== to.x || from.w !== to.w)) {
+      p.style.transform = from.x; p.style.width = from.w; void p.offsetWidth;
+      p.classList.remove('is-init'); p.style.transform = to.x; p.style.width = to.w;
+    } else { p.style.transform = to.x; p.style.width = to.w; void p.offsetWidth; p.classList.remove('is-init'); }
+  });
+}
+function toast(msg, link) {
+  const t = document.createElement('div'); t.className = 'nt-toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `${icon('CircleCheck')}<span>${esc(msg)}</span>${link ? `<button type="button" class="nt-toastbtn">${esc(link.label)}</button>` : ''}`;
+  if (link) t.querySelector('button').onclick = () => { t.remove(); link.onClick(); };
+  document.body.appendChild(t); setTimeout(() => t.classList.add('is-out'), link ? 6000 : 3200); setTimeout(() => t.remove(), link ? 6400 : 3600);
+}
+const PORTFOLIOS = ['Arctic LNG Carriers','Asian Trade Route Vessels','Black Sea Portfolios','Bulk Carrier Fleet A','Car Carrier Fleet','Container - Post Panamax','Container Ships B','Dung Alon Shipping Ltd','Mediterranean Tanker Fleet','North Sea Oil Support','Offshore Marine Group','Pacific Cruise Lines','Specialized Marine Vessels','Tanker Collection'];
+const CF_KEY = 'rw-notif-config';
+const CF_SCOPES = { vessels:{ label:'Vessels', list:() => VESSELS.slice().sort((a, b) => a.localeCompare(b)) }, regions:{ label:'Regions', list:() => REGIONS.slice().sort() }, portfolios:{ label:'Portfolios', list:() => PORTFOLIOS } };
+function cfLoad() {
+  let v = null; try { v = JSON.parse(localStorage.getItem(CF_KEY) || 'null'); } catch (e) {}
+  v = v || {};
+  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), channel:v.channel || 'both', freq:v.freq || 'daily', enabled:v.enabled !== false };
+}
+let cfSaved = cfLoad(), cf = null;
+window.rwNotifReload = () => { cfSaved = cfLoad(); cf.enabled = cfSaved.enabled; cfPaint(); };   // the bell popup's Turn on changes the saved settings
+const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), channel:c.channel, freq:c.freq, enabled:c.enabled, tab:'vessels', q:'', errors:{} });
+const cfSeg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+const cfRadios = (name, cur, opts, label) => `<div class="nt-cfradios" role="radiogroup" aria-label="${label}">${opts.map(([k, l]) => `<label class="nt-opt"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+function cfSummary() {
+  const ch = { app:'in the app', email:'by email', both:'in the app and by email' }[cf.channel];
+  const parts = Object.keys(CF_SCOPES).filter(k => cf[k].size).map(k => `${cf[k].size} ${cf[k].size === 1 ? CF_SCOPES[k].label.toLowerCase().slice(0, -1) : CF_SCOPES[k].label.toLowerCase()}`);
+  const scope = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'all vessels, regions and portfolios';
+  const when = cf.freq === 'daily' ? 'a daily summary every morning at 08:00' : 'a weekly summary every Monday at 08:00';
+  return `<strong>${cf.types.size} of ${Object.keys(TYPES).length} alert types</strong> for ${scope}, ${ch}, as ${when}.`;
+}
+function cfBody() {
+  const e = cf.errors, err = k => e[k] ? `<p class="nt-err" id="cf-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
+  const allOn = cf.types.size === Object.keys(TYPES).length, S = CF_SCOPES[cf.tab], set = cf[cf.tab];
+  const q = cf.q.trim().toLowerCase(), opts = S.list().filter(x => !q || x.toLowerCase().includes(q)), lbl = S.label.toLowerCase();
+  const chips = Object.keys(CF_SCOPES).flatMap(k => [...cf[k]].map(x => ({ k, x })));
+  const on = cf.enabled;
+  return `<div class="nt-rp nt-cf">
+    <div class="nt-cfmaster">
+      <div class="nt-cfmaster-t"><span class="nt-cfmaster-h" id="cf-enabled-lbl">Receive notifications</span>
+        <span class="nt-help" id="cf-enabled-desc">${on ? 'Turn off to stop all notifications, in the app and by email.' : 'All notifications are off. Your choices below are kept for when you turn them back on.'}</span></div>
+      <button type="button" id="cf-enabled" role="switch" aria-checked="${on}" aria-labelledby="cf-enabled-lbl" aria-describedby="cf-enabled-desc" class="nt-switch${on ? ' is-on' : ''}"><span></span></button>
+    </div>
+    <fieldset class="nt-cfset" ${on ? '' : 'disabled aria-disabled="true"'}>
+    <div class="nt-rpcols">
+      <div class="nt-rpcol">
+        <fieldset class="nt-rpf" ${e.types ? 'aria-describedby="cf-types-err"' : ''}>
+          <legend class="nt-rph">Notification types</legend>
+          <div class="nt-rphead"><span class="nt-muted">${cf.types.size} of ${Object.keys(TYPES).length} selected</span><button type="button" class="nt-link" id="cf-alltypes">${allOn ? 'Clear all' : 'Select all'}</button></div>
+          <div class="nt-rplistbox">${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-cftype="${k}" ${cf.types.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}</div>
+          ${err('types')}</fieldset>
+        <fieldset class="nt-rpf">
+          <legend class="nt-rph">Delivery</legend>
+          ${cfRadios('cf-channel', cf.channel, [['app', 'In app'], ['email', 'Email'], ['both', 'Both']], 'Delivery')}
+          <p class="nt-help">${{ app:'Notifications appear in the bell menu and on this page.', email:'Notifications are emailed to paul.kiernan@skytek.com.', both:'Notifications appear in the app and are emailed to paul.kiernan@skytek.com.' }[cf.channel]}</p>
+        </fieldset>
+        <fieldset class="nt-rpf">
+          <legend class="nt-rph">Frequency</legend>
+          ${cfRadios('cf-freq', cf.freq, [['daily', 'Daily'], ['weekly', 'Weekly']], 'Frequency')}
+          <p class="nt-help">${cf.freq === 'daily' ? 'One summary every morning at 08:00 (your local time).' : 'One summary every Monday at 08:00 covering the previous 7 days.'}</p>
+        </fieldset>
+      </div>
+      <div class="nt-rpcol">
+        <fieldset class="nt-rpf" ${e.scope ? 'aria-describedby="cf-scope-err"' : ''}>
+          <legend class="nt-rph">Vessels, regions and portfolios</legend>
+          ${cfSeg('cf-tab', cf.tab, Object.entries(CF_SCOPES).map(([k, v]) => [k, `${v.label}${cf[k].size ? `<span class="nt-tabcount" aria-label="${cf[k].size} selected">${cf[k].size}</span>` : ''}`]), 'Choose what to follow')}
+          <div class="nt-rppick">
+            <div class="nt-rppick-top"><div class="nt-search nt-rpsearch">${icon('Search')}<input type="search" id="cf-q" class="nt-input" placeholder="Search ${lbl}" aria-label="Search ${lbl}" value="${esc(cf.q)}"></div>
+              <button type="button" class="nt-link" id="cf-clearscope" ${set.size ? '' : 'hidden'}>Clear ${lbl}</button></div>
+            <div class="nt-rplist nt-cflist scroll-thin" role="group" aria-label="${S.label}">${opts.length ? opts.map(x => `<label class="nt-opt"><input type="checkbox" data-cfitem="${esc(x)}" ${set.has(x) ? 'checked' : ''}>${esc(x)}</label>`).join('') : `<p class="nt-muted" style="padding:8px">No ${lbl} match “${esc(cf.q)}”.</p>`}</div>
+          </div>
+          ${chips.length ? `<div class="nt-rpchips" aria-label="Selected">${chips.map(c => `<button type="button" class="nt-rpchip" data-cfremove="${c.k}|${esc(c.x)}" aria-label="Remove ${esc(c.x)}" title="Remove">${esc(c.x)}${icon('X')}</button>`).join('')}</div>`
+            : '<p class="nt-help">Nothing selected: you’ll be notified about every vessel, region and portfolio you can see.</p>'}
+          ${err('scope')}</fieldset>
+      </div>
+    </div>
+    </fieldset>
+    <div class="nt-rpsum${on ? '' : ' is-off'}" role="status">${icon('Bell')}<span class="nt-rpsum-t"><span>${on ? `You’ll get ${cfSummary()}` : '<strong>All notifications are off.</strong> You won’t get any alerts in the app or by email.'}</span></span></div>
+  </div>`;
+}
+function cfPaint(focusSel) {
+  const body = document.getElementById('cf-body'); if (!body) return;
+  const active = document.activeElement, keep = focusSel || (active && active.id ? '#' + active.id : null), pos = active && active.selectionStart;
+  const top = body.scrollTop, lt = (body.querySelector('.nt-cflist') || {}).scrollTop || 0, prev = rpPillState(body);
+  body.innerHTML = cfBody(); cfWire(body); rpPlacePills(body, prev);
+  const list = body.querySelector('.nt-cflist'); if (list && !focusSel?.startsWith('[name="cf-tab"]')) list.scrollTop = lt;
+  const el = keep && body.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
+}
+function cfWire(body) {
+  const en = body.querySelector('#cf-enabled'); if (en) en.onclick = () => { cf.enabled = !cf.enabled; cf.errors = {}; cfPaint('#cf-enabled'); };
+  body.querySelectorAll('[data-cftype]').forEach(i => i.onchange = () => { const k = i.dataset.cftype; i.checked ? cf.types.add(k) : cf.types.delete(k); cf.errors = {}; cfPaint(`[data-cftype="${k}"]`); });
+  const at = body.querySelector('#cf-alltypes'); if (at) at.onclick = () => { cf.types = cf.types.size === Object.keys(TYPES).length ? new Set() : new Set(Object.keys(TYPES)); cf.errors = {}; cfPaint('#cf-alltypes'); };
+  ['channel', 'freq', 'tab'].forEach(n => body.querySelectorAll(`[name="cf-${n}"]`).forEach(r => r.onchange = () => { cf[n] = r.value; if (n === 'tab') cf.q = ''; cfPaint(`[name="cf-${n}"][value="${r.value}"]`); }));
+  const q = body.querySelector('#cf-q'); if (q) q.oninput = () => { cf.q = q.value; cfPaint('#cf-q'); };
+  body.querySelectorAll('[data-cfitem]').forEach(i => i.onchange = () => { const v = i.dataset.cfitem; i.checked ? cf[cf.tab].add(v) : cf[cf.tab].delete(v); cf.errors = {}; cfPaint(`[data-cfitem="${CSS.escape(v)}"]`); });
+  const cs = body.querySelector('#cf-clearscope'); if (cs) cs.onclick = () => { cf[cf.tab].clear(); cf.errors = {}; cfPaint('#cf-q'); };
+  body.querySelectorAll('[data-cfremove]').forEach(b => b.onclick = () => { const [k, ...x] = b.dataset.cfremove.split('|'); cf[k].delete(x.join('|')); cf.errors = {}; cfPaint('#cf-q'); });
+}
+function cfSave() {
+  const e = cf.errors = {};
+  if (cf.enabled) {
+  if (!cf.types.size) e.types = 'Choose at least one notification type.';
+  else if (cf.vessels.size && !cf.regions.size && !cf.portfolios.size && !cf.types.has('entry') && !cf.types.has('exit')) e.scope = 'Vessels only send Entry and Exit alerts. Add one of those types, or choose a region or portfolio.';
+  }
+  if (Object.keys(e).length) { cfPaint(e.types ? '[data-cftype]' : '[data-cftype="entry"]'); document.getElementById('nt-live').textContent = Object.values(e).join(' '); return false; }
+  cfSaved = cfClone(cf);
+  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], channel:cf.channel, freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
+  const msg = cf.enabled ? 'Notification settings saved' : 'All notifications turned off';
+  if (window.rwSyncNotif) window.rwSyncNotif();
+  toast(msg); cfPaint('#cf-save');
+  document.getElementById('nt-live').textContent = msg + '.';
+}
+window.render = function () {
+  document.getElementById('app').innerHTML = `
+    ${SC.Sidebar()}
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
+      ${SC.Topbar()}
+      <main id="main" class="flex-1 min-h-0 overflow-y-auto bg-gray-100">
+        <div class="cfp-wrap">
+          <a href="Notifications.html" class="cfp-back">${icon('ArrowLeft')}Back to notifications</a>
+          <section class="nt-card cfp-card" aria-labelledby="cf-title">
+            <div class="nt-head"><div><h1 class="nt-title" id="cf-title">Configure notifications</h1><p class="nt-sub">Choose what you’re notified about, where, and how often.</p></div></div>
+            <div class="cfp-body" id="cf-body"></div>
+            <div class="cfp-foot">
+              <a href="Notifications.html" class="nt-secbtn" id="cf-cancel">Cancel</a>
+              <button type="button" class="nt-primary nt-genbtn" id="cf-save">Save settings</button>
+            </div>
+            <div class="sr-only" id="nt-live" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    ${SC.TweaksPanel()}`;
+  SC.wireChrome();
+  cfSaved = cfLoad(); cf = cfClone(cfSaved);
+  const body = document.getElementById('cf-body');
+  body.innerHTML = cfBody(); cfWire(body); rpPlacePills(body);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(body));
+  document.getElementById('cf-save').onclick = cfSave;
+  window.openNotifConfig = () => document.getElementById('cf-enabled').focus();   // bell popup link while already here
+};
+window.render();
+window.addEventListener('storage', e => { if (e.key === 'rw-notif-config') window.rwNotifReload(); });
+</script>
+</body>
+</html>

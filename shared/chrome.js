@@ -992,10 +992,10 @@ function wireChrome() {
   }
   if (notifBtn) notifBtn.onclick = (e) => { e.stopPropagation(); closeAll(notifPop); notifPop.classList.toggle('hidden'); };
   const notifCfg = document.getElementById('notif-config');
-  const openCfg = (e) => {   // opens the Configure notifications modal (lives on Notifications.html)
+  const openCfg = (e) => {   // goes to the Configure notifications page
     e.stopPropagation(); notifPop.classList.add('hidden');
     if (typeof window.openNotifConfig === 'function') window.openNotifConfig();
-    else window.location.href = 'Notifications.html#configure';
+    else window.location.href = 'ConfigureNotifications.html';
   };
   if (notifCfg) notifCfg.onclick = openCfg;
   const turnOn = document.getElementById('notif-turnon');

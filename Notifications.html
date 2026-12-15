@@ -1007,121 +1007,6 @@ function paintSaved(focusSel) {
   });
   if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus(); }
 }
-/* ── Configure Notifications (modal) ───────────────────────────────── */
-const PORTFOLIOS = ['Arctic LNG Carriers','Asian Trade Route Vessels','Black Sea Portfolios','Bulk Carrier Fleet A','Car Carrier Fleet','Container - Post Panamax','Container Ships B','Dung Alon Shipping Ltd','Mediterranean Tanker Fleet','North Sea Oil Support','Offshore Marine Group','Pacific Cruise Lines','Specialized Marine Vessels','Tanker Collection'];
-const CF_KEY = 'rw-notif-config';
-const CF_SCOPES = { vessels:{ label:'Vessels', list:() => VESSELS.slice().sort((a, b) => a.localeCompare(b)) }, regions:{ label:'Regions', list:() => REGIONS.slice().sort() }, portfolios:{ label:'Portfolios', list:() => PORTFOLIOS } };
-function cfLoad() {
-  let v = null; try { v = JSON.parse(localStorage.getItem(CF_KEY) || 'null'); } catch (e) {}
-  v = v || {};
-  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), channel:v.channel || 'both', freq:v.freq || 'daily', enabled:v.enabled !== false };
-}
-let cfSaved = cfLoad(), cf = null, cfModal = null;
-window.rwNotifReload = () => { cfSaved = cfLoad(); };   // the bell popup's Turn on changes the saved settings
-const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), channel:c.channel, freq:c.freq, enabled:c.enabled, tab:'vessels', q:'', errors:{} });
-const cfSeg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
-const cfRadios = (name, cur, opts, label) => `<div class="nt-cfradios" role="radiogroup" aria-label="${label}">${opts.map(([k, l]) => `<label class="nt-opt"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
-function cfSummary() {
-  const ch = { app:'in the app', email:'by email', both:'in the app and by email' }[cf.channel];
-  const parts = Object.keys(CF_SCOPES).filter(k => cf[k].size).map(k => `${cf[k].size} ${cf[k].size === 1 ? CF_SCOPES[k].label.toLowerCase().slice(0, -1) : CF_SCOPES[k].label.toLowerCase()}`);
-  const scope = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'all vessels, regions and portfolios';
-  const when = cf.freq === 'daily' ? 'a daily summary every morning at 08:00' : 'a weekly summary every Monday at 08:00';
-  return `<strong>${cf.types.size} of ${Object.keys(TYPES).length} alert types</strong> for ${scope}, ${ch}, as ${when}.`;
-}
-function cfBody() {
-  const e = cf.errors, err = k => e[k] ? `<p class="nt-err" id="cf-${k}-err">${icon('CircleAlert')}${esc(e[k])}</p>` : '';
-  const allOn = cf.types.size === Object.keys(TYPES).length, S = CF_SCOPES[cf.tab], set = cf[cf.tab];
-  const q = cf.q.trim().toLowerCase(), opts = S.list().filter(x => !q || x.toLowerCase().includes(q)), lbl = S.label.toLowerCase();
-  const chips = Object.keys(CF_SCOPES).flatMap(k => [...cf[k]].map(x => ({ k, x })));
-  const on = cf.enabled;
-  return `<div class="nt-rp nt-cf">
-    <div class="nt-cfmaster">
-      <div class="nt-cfmaster-t"><span class="nt-cfmaster-h" id="cf-enabled-lbl">Receive notifications</span>
-        <span class="nt-help" id="cf-enabled-desc">${on ? 'Turn off to stop all notifications, in the app and by email.' : 'All notifications are off. Your choices below are kept for when you turn them back on.'}</span></div>
-      <button type="button" id="cf-enabled" role="switch" aria-checked="${on}" aria-labelledby="cf-enabled-lbl" aria-describedby="cf-enabled-desc" class="nt-switch${on ? ' is-on' : ''}"><span></span></button>
-    </div>
-    <fieldset class="nt-cfset" ${on ? '' : 'disabled aria-disabled="true"'}>
-    <div class="nt-rpcols">
-      <div class="nt-rpcol">
-        <fieldset class="nt-rpf" ${e.types ? 'aria-describedby="cf-types-err"' : ''}>
-          <legend class="nt-rph">Notification types</legend>
-          <div class="nt-rphead"><span class="nt-muted">${cf.types.size} of ${Object.keys(TYPES).length} selected</span><button type="button" class="nt-link" id="cf-alltypes">${allOn ? 'Clear all' : 'Select all'}</button></div>
-          <div class="nt-rplistbox">${Object.entries(TYPES).map(([k, t]) => `<label class="nt-opt"><input type="checkbox" data-cftype="${k}" ${cf.types.has(k) ? 'checked' : ''}><span class="nt-ico ${t.cls}" aria-hidden="true">${icon(t.icon)}</span>${t.label}</label>`).join('')}</div>
-          ${err('types')}</fieldset>
-        <fieldset class="nt-rpf">
-          <legend class="nt-rph">Delivery</legend>
-          ${cfRadios('cf-channel', cf.channel, [['app', 'In app'], ['email', 'Email'], ['both', 'Both']], 'Delivery')}
-          <p class="nt-help">${{ app:'Notifications appear in the bell menu and on this page.', email:'Notifications are emailed to paul.kiernan@skytek.com.', both:'Notifications appear in the app and are emailed to paul.kiernan@skytek.com.' }[cf.channel]}</p>
-        </fieldset>
-        <fieldset class="nt-rpf">
-          <legend class="nt-rph">Frequency</legend>
-          ${cfRadios('cf-freq', cf.freq, [['daily', 'Daily'], ['weekly', 'Weekly']], 'Frequency')}
-          <p class="nt-help">${cf.freq === 'daily' ? 'One summary every morning at 08:00 (your local time).' : 'One summary every Monday at 08:00 covering the previous 7 days.'}</p>
-        </fieldset>
-      </div>
-      <div class="nt-rpcol">
-        <fieldset class="nt-rpf" ${e.scope ? 'aria-describedby="cf-scope-err"' : ''}>
-          <legend class="nt-rph">Vessels, regions and portfolios</legend>
-          ${cfSeg('cf-tab', cf.tab, Object.entries(CF_SCOPES).map(([k, v]) => [k, `${v.label}${cf[k].size ? `<span class="nt-tabcount" aria-label="${cf[k].size} selected">${cf[k].size}</span>` : ''}`]), 'Choose what to follow')}
-          <div class="nt-rppick">
-            <div class="nt-rppick-top"><div class="nt-search nt-rpsearch">${icon('Search')}<input type="search" id="cf-q" class="nt-input" placeholder="Search ${lbl}" aria-label="Search ${lbl}" value="${esc(cf.q)}"></div>
-              <button type="button" class="nt-link" id="cf-clearscope" ${set.size ? '' : 'hidden'}>Clear ${lbl}</button></div>
-            <div class="nt-rplist nt-cflist scroll-thin" role="group" aria-label="${S.label}">${opts.length ? opts.map(x => `<label class="nt-opt"><input type="checkbox" data-cfitem="${esc(x)}" ${set.has(x) ? 'checked' : ''}>${esc(x)}</label>`).join('') : `<p class="nt-muted" style="padding:8px">No ${lbl} match “${esc(cf.q)}”.</p>`}</div>
-          </div>
-          ${chips.length ? `<div class="nt-rpchips" aria-label="Selected">${chips.map(c => `<button type="button" class="nt-rpchip" data-cfremove="${c.k}|${esc(c.x)}" aria-label="Remove ${esc(c.x)}" title="Remove">${esc(c.x)}${icon('X')}</button>`).join('')}</div>`
-            : '<p class="nt-help">Nothing selected: you’ll be notified about every vessel, region and portfolio you can see.</p>'}
-          ${err('scope')}</fieldset>
-      </div>
-    </div>
-    </fieldset>
-    <div class="nt-rpsum${on ? '' : ' is-off'}" role="status">${icon('Bell')}<span class="nt-rpsum-t"><span>${on ? `You’ll get ${cfSummary()}` : '<strong>All notifications are off.</strong> You won’t get any alerts in the app or by email.'}</span></span></div>
-  </div>`;
-}
-function cfPaint(focusSel) {
-  const body = cfModal ? cfModal.query('.rw-modal-body') : null; if (!body) return;
-  const active = document.activeElement, keep = focusSel || (active && active.id ? '#' + active.id : null), pos = active && active.selectionStart;
-  const top = body.scrollTop, lt = (body.querySelector('.nt-cflist') || {}).scrollTop || 0, prev = rpPillState(body);
-  body.innerHTML = cfBody(); cfWire(body); body.scrollTop = top; rpPlacePills(body, prev);
-  const list = body.querySelector('.nt-cflist'); if (list && !focusSel?.startsWith('[name="cf-tab"]')) list.scrollTop = lt;
-  const el = keep && body.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
-}
-function cfWire(body) {
-  const en = body.querySelector('#cf-enabled'); if (en) en.onclick = () => { cf.enabled = !cf.enabled; cf.errors = {}; cfPaint('#cf-enabled'); };
-  body.querySelectorAll('[data-cftype]').forEach(i => i.onchange = () => { const k = i.dataset.cftype; i.checked ? cf.types.add(k) : cf.types.delete(k); cf.errors = {}; cfPaint(`[data-cftype="${k}"]`); });
-  const at = body.querySelector('#cf-alltypes'); if (at) at.onclick = () => { cf.types = cf.types.size === Object.keys(TYPES).length ? new Set() : new Set(Object.keys(TYPES)); cf.errors = {}; cfPaint('#cf-alltypes'); };
-  ['channel', 'freq', 'tab'].forEach(n => body.querySelectorAll(`[name="cf-${n}"]`).forEach(r => r.onchange = () => { cf[n] = r.value; if (n === 'tab') cf.q = ''; cfPaint(`[name="cf-${n}"][value="${r.value}"]`); }));
-  const q = body.querySelector('#cf-q'); if (q) q.oninput = () => { cf.q = q.value; cfPaint('#cf-q'); };
-  body.querySelectorAll('[data-cfitem]').forEach(i => i.onchange = () => { const v = i.dataset.cfitem; i.checked ? cf[cf.tab].add(v) : cf[cf.tab].delete(v); cf.errors = {}; cfPaint(`[data-cfitem="${CSS.escape(v)}"]`); });
-  const cs = body.querySelector('#cf-clearscope'); if (cs) cs.onclick = () => { cf[cf.tab].clear(); cf.errors = {}; cfPaint('#cf-q'); };
-  body.querySelectorAll('[data-cfremove]').forEach(b => b.onclick = () => { const [k, ...x] = b.dataset.cfremove.split('|'); cf[k].delete(x.join('|')); cf.errors = {}; cfPaint('#cf-q'); });
-}
-function cfSave(m) {
-  const e = cf.errors = {};
-  if (cf.enabled) {
-  if (!cf.types.size) e.types = 'Choose at least one notification type.';
-  else if (cf.vessels.size && !cf.regions.size && !cf.portfolios.size && !cf.types.has('entry') && !cf.types.has('exit')) e.scope = 'Vessels only send Entry and Exit alerts. Add one of those types, or choose a region or portfolio.';
-  }
-  if (Object.keys(e).length) { cfPaint(e.types ? '[data-cftype]' : '[data-cftype="entry"]'); document.getElementById('nt-live').textContent = Object.values(e).join(' '); return false; }
-  cfSaved = cfClone(cf);
-  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], channel:cf.channel, freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
-  const msg = cf.enabled ? 'Notification settings saved' : 'All notifications turned off';
-  if (window.rwSyncNotif) window.rwSyncNotif();
-  m.close(); toast(msg);
-  document.getElementById('nt-live').textContent = msg + '.';
-}
-function openConfig() {
-  cfSaved = cfLoad(); cf = cfClone(cfSaved);   // re-read: the bell popup (on any page) can turn notifications back on
-  cfModal = RWModal.open({
-    size:'lg', title:'Configure notifications', subtitle:'Choose what you’re notified about, where, and how often.',
-    body: cfBody(),
-    footer:[
-      { label:'Cancel', variant:'secondary', closeOnClick:true },
-      { label:'Save settings', variant:'primary', onClick: m => cfSave(m) },
-    ],
-    initialFocus:'#cf-enabled',
-    onOpen: m => { cfModal = m; const b = m.query('.rw-modal-body'); cfWire(b); rpPlacePills(b); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(b)); },
-  });
-}
 function openReport() {
   Object.assign(rp, { errors:{}, q:'', focus:rp.day, view:rp.day.slice(0, 7) });
   rpModal = RWModal.open({
@@ -1158,9 +1043,8 @@ window.render = function () {
   SC.wireChrome();
   paint(['filters']);
   document.getElementById('nt-gen').onclick = openReport;
-  document.getElementById('nt-config').onclick = openConfig;
-  window.openNotifConfig = openConfig;   // the bell popup's Configure Notifications button calls this
-  if (location.hash === '#configure') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(openConfig, 0); }
+  document.getElementById('nt-config').onclick = () => { window.location.href = 'ConfigureNotifications.html'; };
+  if (location.hash === '#configure') window.location.replace('ConfigureNotifications.html');   // old links
   seedSaved(); setView(ntView);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => rpPlacePills(document.getElementById('nt-tabs')));
 };
