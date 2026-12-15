@@ -430,6 +430,9 @@
   .sts-ibtn{width:32px;padding:0;justify-content:center;color:#4b5563}
   .sts-ibtn.has-active::after{display:none}
   .sts-ibtn .ds-fdrawer-dot{position:absolute;top:5px;right:5px}
+  .ra-filterbar{display:flex;align-items:center;gap:10px}
+  .ra-filtersum{font-size:12px;color:#6b7280}
+  .ra-fcount{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums;color:#9ca3af}
   .sts-btn--primary{background:var(--brand-500,#1a92d1);border-color:var(--brand-500,#1a92d1);color:#fff}
   .sts-btn--primary:hover:not(:disabled){background:var(--brand-600,#1485c5)!important;border-color:var(--brand-600,#1485c5)!important}
   .env-period-sel.is-set { color:#0F6AA0; border-color:#b8ddf5; background:#eff6ff; }
@@ -3990,28 +3993,67 @@ function InspectionTable() {
 }
 
 function AssocRoleMenu() {
-  const sel = state.assocRoles;
-  const all = ASSOC_ROLE_OPTS.every(o => sel.includes(o));
-  const summary = all ? 'All roles' : sel.length === 0 ? 'None' : sel.length === 1 ? sel[0] : `${sel.length} selected`;
-  const box = on => on
-    ? '<span class="w-3.5 h-3.5 rounded-[4px] inline-flex items-center justify-center shrink-0" style="background:#1485c5"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>'
-    : '<span class="w-3.5 h-3.5 rounded-[4px] border border-ink-300 bg-white inline-flex shrink-0"></span>';
-  return `
-  <div class="relative shrink-0" data-assoc-filter-wrap>
-    <button data-assoc-filter-btn class="h-8 inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 text-xs font-medium text-ink-800 hover:bg-ink-50">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ink-500"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
-      <span class="text-ink-500">Role</span>
-      <span>${summary}</span>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-ink-500"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
-    <div data-assoc-filter-menu class="hidden absolute right-0 top-[calc(100%+4px)] z-30 w-[220px] rounded-lg border border-ink-200 bg-white shadow-lg py-1 max-h-[380px] overflow-y-auto scroll-thin">
-      <button data-assoc-filter="__all" class="w-full flex items-center gap-2 px-3 py-2 text-left text-xs font-medium text-ink-700 hover:bg-ink-50">${box(all)}<span>All</span></button>
-      <div class="my-1 border-t border-ink-100"></div>
-      ${ASSOC_ROLE_OPTS.map(o => `<button data-assoc-filter="${o}" class="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-ink-700 hover:bg-ink-50">${box(sel.includes(o))}<span>${o}</span></button>`).join('')}
-    </div>
+  const sel = state.assocRoles, all = ASSOC_ROLE_OPTS.every(o => sel.includes(o));
+  const summary = all ? 'All roles' : sel.length === 0 ? 'No roles' : sel.length === 1 ? sel[0] : `${sel.length} of ${ASSOC_ROLE_OPTS.length} roles`;
+  return `<div class="ra-filterbar">
+    <span class="ra-filtersum" aria-live="polite">${summary}</span>
+    <button type="button" class="sts-btn sts-ibtn" id="ra-filter-btn" title="Filters" aria-label="Filters${all ? '' : ' (active)'}" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>${all ? '' : '<span class="ds-fdrawer-dot" aria-hidden="true"></span>'}</button>
   </div>`;
 }
-
+/* Risk Associations filter drawer (DS filter drawer, live-apply; same pattern as the Ship-To-Ship drawer) */
+let raAcc = 0;
+function raDrawerBody() {
+  const sel = state.assocRoles, all = ASSOC_ROLE_OPTS.every(o => sel.includes(o));
+  const chev = '<svg class="ds-fdrawer-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  return `<div class="ds-fdrawer-body">
+    <div class="ds-fdrawer-section${raAcc === 0 ? ' is-open' : ''}">
+      <button type="button" class="ds-fdrawer-acc-head" data-ra-acc="0" aria-expanded="${raAcc === 0}"><span class="ds-fdrawer-sec-title">Role${all ? '' : '<span class="ds-fdrawer-dot"></span>'}</span>${chev}</button>
+      <div class="ds-fdrawer-acc-body">
+        <div class="ds-fdrawer-acts"><button type="button" class="ds-fdrawer-act" data-ra-act="all" ${all ? 'disabled' : ''}>Select all</button><button type="button" class="ds-fdrawer-act" data-ra-act="none" ${sel.length ? '' : 'disabled'}>Unselect all</button></div>
+        <div class="ds-fdrawer-list scroll-thin">${ASSOC_ROLE_OPTS.map(o => `<label class="ds-fdrawer-item"><input type="checkbox" data-ra-role="${o}" ${sel.includes(o) ? 'checked' : ''}>${o}<span class="ra-fcount">${ASSOC_ROWS.filter(r => r.role === o).length}</span></label>`).join('')}</div>
+      </div>
+    </div>
+  </div>
+  <div class="ds-fdrawer-foot"><button type="button" class="sts-btn" data-ra-act="clear" ${all ? 'disabled' : ''}>Clear all</button><button type="button" class="sts-btn sts-btn--primary" data-ra-act="done">Done</button></div>`;
+}
+function raDrawerEl() {
+  let el = document.getElementById('ra-fdrawer');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'ra-fdrawer'; el.className = 'ds-fdrawer'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="ds-fdrawer-scrim" data-ra-act="done"></div><div class="ds-fdrawer-panel" role="dialog" aria-modal="true" aria-label="Risk Associations filters"><div class="ds-fdrawer-head">Filters<button type="button" class="ds-fdrawer-close" data-ra-act="done" aria-label="Close filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="ra-fdrawer-inner" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
+  document.body.appendChild(el);
+  const upd = (focusSel) => { render(); const inner = document.getElementById('ra-fdrawer-inner'); inner.innerHTML = raDrawerBody(); const f = focusSel && inner.querySelector(focusSel); if (f) f.focus(); };
+  el.addEventListener('click', e => {
+    const acc = e.target.closest('[data-ra-acc]');
+    if (acc) { raAcc = raAcc === 0 ? -1 : 0; upd('[data-ra-acc]'); return; }
+    const b = e.target.closest('[data-ra-act]'); if (!b) return;
+    const k = b.dataset.raAct;
+    if (k === 'done') return raDrawerClose();
+    if (k === 'all' || k === 'clear') state.assocRoles = ASSOC_ROLE_OPTS.slice();
+    if (k === 'none') state.assocRoles = [];
+    upd(k === 'clear' ? '[data-ra-act="done"]' : '[data-ra-role]');
+  });
+  el.addEventListener('change', e => {
+    const c = e.target, o = c.dataset.raRole; if (!o) return;
+    state.assocRoles = c.checked ? ASSOC_ROLE_OPTS.filter(x => x === o || state.assocRoles.includes(x)) : state.assocRoles.filter(x => x !== o);
+    upd(`[data-ra-role="${o}"]`);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('is-open')) raDrawerClose(); });
+  return el;
+}
+function raDrawerOpen() {
+  const el = raDrawerEl();
+  document.getElementById('ra-fdrawer-inner').innerHTML = raDrawerBody();
+  void el.offsetWidth;
+  el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
+  setTimeout(() => el.querySelector('.ds-fdrawer-close').focus(), 50);
+}
+function raDrawerClose() {
+  const el = document.getElementById('ra-fdrawer'); if (!el) return;
+  el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true');
+  const t = document.getElementById('ra-filter-btn'); if (t) t.focus();
+}
 const STS_DEFAULTS = { ports:true, clusters:true, chains:false, dist:'' };
 const STS_EXCL = [['ports','Exclude Ports'],['clusters','Exclude Clusters'],['chains','Exclude STS Chains']];
 const STS_DIST = [['','Any distance'],['12','> 12 nm'],['24','> 24 nm'],['50','> 50 nm'],['100','> 100 nm'],['200','> 200 nm']];
@@ -5786,26 +5828,8 @@ window.render = function render() {
   wireTab('data-voyage-tab',      'voyageTab');
   wireTab('data-section-tab',     'sectionTab');
   document.querySelectorAll('[data-affil-tab]').forEach(b => { b.onclick = () => { state.affilTab = b.getAttribute('data-affil-tab'); render(); }; });
-  const asBtn = document.querySelector('[data-assoc-filter-btn]');
-  const asMenu = document.querySelector('[data-assoc-filter-menu]');
-  if (asBtn && asMenu) {
-    asBtn.onclick = (ev) => { ev.stopPropagation(); asMenu.classList.toggle('hidden'); };
-    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-assoc-filter-wrap]')) asMenu.classList.add('hidden'); });
-  }
-  document.querySelectorAll('[data-assoc-filter]').forEach(b => {
-    b.onclick = (ev) => {
-      ev.stopPropagation();
-      const o = b.getAttribute('data-assoc-filter');
-      if (o === '__all') {
-        state.assocRoles = ASSOC_ROLE_OPTS.every(x => state.assocRoles.includes(x)) ? [] : ASSOC_ROLE_OPTS.slice();
-      } else {
-        state.assocRoles = state.assocRoles.includes(o) ? state.assocRoles.filter(x => x !== o) : state.assocRoles.concat([o]);
-      }
-      render();
-      const m = document.querySelector('[data-assoc-filter-menu]');
-      if (m) m.classList.remove('hidden');
-    };
-  });
+  const raBtn = document.getElementById('ra-filter-btn');
+  if (raBtn) raBtn.onclick = raDrawerOpen;
   wireTab('data-bottom-left-tab', 'bottomLeftTab');
   const sectionTabSel = document.getElementById('section-tab-mobile-sel');
   if (sectionTabSel) sectionTabSel.onchange = () => { state.sectionTab = sectionTabSel.value; render(); };
