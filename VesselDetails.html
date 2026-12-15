@@ -3543,6 +3543,8 @@ const ASSOC_ROLE_OPTS = ['Owner','Registered Owner','Technical Manager','Commerc
 
 const ASSOC_STS = '<span class="inline-flex items-center gap-1 shrink-0 text-ink-500"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg><span class="text-xs font-semibold tracking-wide uppercase">STS</span></span>';
 
+/* Risk Associations: entity type as a DS badge (Vessel = info, Company and others = neutral) */
+function raTypeBadge(type) { return `<span class="ds-badge ds-badge--${type === 'Vessel' ? 'info' : 'neutral'}">${type}</span>`; }
 const ASSOC_ROWS = [
   { role:'Registered Owner', entity:'Orion Maritime Holdings SA', type:'Company', risk:'Critical', evidence:'OFAC SDN match on registered owner',
     rel:['MV Northern Star','Orion Maritime Holdings SA (sanctioned)'] },
@@ -3615,7 +3617,7 @@ function InspectionTable() {
               <tr class="border-b border-ink-100 last:border-0">
                 <td class="px-3 py-3 text-xs text-ink-700"><span class="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">${r.rel.map((p,idx)=> p==='STS' ? ASSOC_STS : (idx===0||r.rel[idx-1]==='STS'?'':ASSOC_ARROW)+`<span>${p}</span>`).join('')}</span></td>
                 <td class="px-3 py-3 text-xs"><a href="#" class="sc-link" onclick="event.preventDefault()">${r.entity}</a></td>
-                <td class="px-3 py-3 text-xs text-ink-700">${r.type}</td>
+                <td class="px-3 py-3 text-xs text-ink-700">${raTypeBadge(r.type)}</td>
                 <td class="px-3 py-3 text-xs text-ink-700">${r.evidence}</td>
               </tr>`).join('')}
             </tbody>
@@ -3626,7 +3628,7 @@ function InspectionTable() {
           <article class="ra-card" role="listitem">
             <dl class="ra-kv ra-kv--top">
               <div><dt>Connected Entity</dt><dd><a href="#" class="sc-link ra-entity" onclick="event.preventDefault()">${r.entity}</a></dd></div>
-              <div><dt>Entity Type</dt><dd>${r.type}</dd></div>
+              <div><dt>Entity Type</dt><dd>${raTypeBadge(r.type)}</dd></div>
             </dl>
             <dl class="ra-kv">
               <div><dt>Relationship</dt><dd><span class="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">${r.rel.map((p,idx)=> p==='STS' ? ASSOC_STS : (idx===0||r.rel[idx-1]==='STS'?'':ASSOC_ARROW)+`<span>${p}</span>`).join('')}</span></dd></div>
