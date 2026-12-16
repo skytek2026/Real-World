@@ -398,12 +398,12 @@ function Content() {
         <div class="p-3 flex-1 overflow-y-auto scroll-thin">
           <div class="grid grid-cols-2 gap-2">
             ${[
-              ['images/arvind-vallabh-rqWWhKzVCaU-unsplash.jpg', 'MOPU deck view'],
-              ['images/sheng-hu-0wsMNnEFaTo-unsplash.jpg',       'Platform aerial'],
-              ['images/jonathan-gong-EqFU9IjTBQQ-unsplash.jpg',  'Subsea equipment'],
-              ['images/matt-brown-rEJ4CpagzV0-unsplash.jpg',     'Riser system'],
-              ['images/dean-brierley-2987j1bsfxo-unsplash.jpg',  'Accommodation block'],
-              ['images/zach-theo-guADzpF9pDI-unsplash.jpg',      'Flare stack'],
+              ['https://images.unsplash.com/photo-1749073668528-38ab64575f5d?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', 'MOPU deck view'],
+              ['https://images.unsplash.com/photo-1758902064778-c5c68c7e8f82?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', 'Platform aerial'],
+              ['https://images.unsplash.com/photo-1729528465635-867222687995?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', 'Subsea equipment'],
+              ['https://images.unsplash.com/photo-1779906912794-dfe3ef57884c?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', 'Riser system'],
+              ['https://images.unsplash.com/photo-1784915474831-0fd2f1ddccfe?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', 'Accommodation block'],
+              ['images/zach-theo-guADzpF9pDI-unsplash.jpg', 'Flare stack'],
             ].map(([src, lbl], i) => `
               <div data-lightbox-idx="${i}" style="border-radius:8px;overflow:hidden;position:relative;height:130px;cursor:pointer;" class="ref-thumb">
                 <img src="${src}" alt="${lbl}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease;" />
@@ -558,13 +558,14 @@ window.render();
   <div id="lightbox-counter"></div>
 </div>
 <script>
+/* Reference images: Unsplash photos (hotlinked from images.unsplash.com, as Unsplash's guidelines ask) */
 const LB_IMAGES = [
-  { src:'images/arvind-vallabh-rqWWhKzVCaU-unsplash.jpg', lbl:'MOPU deck view' },
-  { src:'images/sheng-hu-0wsMNnEFaTo-unsplash.jpg',       lbl:'Platform aerial' },
-  { src:'images/jonathan-gong-EqFU9IjTBQQ-unsplash.jpg',  lbl:'Subsea equipment' },
-  { src:'images/matt-brown-rEJ4CpagzV0-unsplash.jpg',     lbl:'Riser system' },
-  { src:'images/dean-brierley-2987j1bsfxo-unsplash.jpg',  lbl:'Accommodation block' },
-  { src:'images/zach-theo-guADzpF9pDI-unsplash.jpg',      lbl:'Flare stack' },
+  { src:'https://images.unsplash.com/photo-1749073668528-38ab64575f5d?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', lbl:'MOPU deck view', by:'J.f Manzanero' },
+  { src:'https://images.unsplash.com/photo-1758902064778-c5c68c7e8f82?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', lbl:'Platform aerial', by:'J.f Manzanero' },
+  { src:'https://images.unsplash.com/photo-1729528465635-867222687995?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', lbl:'Subsea equipment', by:'Pierre Goiffon' },
+  { src:'https://images.unsplash.com/photo-1779906912794-dfe3ef57884c?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', lbl:'Riser system', by:'Julia Taubitz' },
+  { src:'https://images.unsplash.com/photo-1784915474831-0fd2f1ddccfe?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200', lbl:'Accommodation block', by:'Julia Taubitz' },
+  { src:'images/zach-theo-guADzpF9pDI-unsplash.jpg', lbl:'Flare stack', by:'Zach Theo' },
 ];
 let lbIdx = 0;
 
@@ -577,7 +578,7 @@ function lbShow(idx) {
   img.style.opacity = '0';
   img.src = LB_IMAGES[lbIdx].src;
   img.onload = () => { img.style.opacity = '1'; };
-  cap.textContent = LB_IMAGES[lbIdx].lbl;
+  cap.textContent = LB_IMAGES[lbIdx].lbl + (LB_IMAGES[lbIdx].by ? ` · Photo: ${LB_IMAGES[lbIdx].by} / Unsplash` : '');
   ctr.textContent = `${lbIdx + 1} / ${LB_IMAGES.length}`;
   lb.classList.add('is-open');
   document.body.style.overflow = 'hidden';
