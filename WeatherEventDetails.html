@@ -93,6 +93,20 @@ tailwind.config={theme:{extend:{colors:{brand:{50:'#eff8fd',100:'#dceffb',200:'#
   .pp-v{font-weight:600;color:#111827;text-align:right}
   .pp-cta{display:block;width:calc(100% - 28px);margin:4px 12px 12px;background:transparent;color:var(--brand-700,#0f6aa0)!important;border:1px solid transparent;border-radius:var(--radius-md,8px);padding:0 12px;height:32px;line-height:32px;font-weight:500;font-size:14px;cursor:pointer;text-align:center;transition:background .15s;text-decoration:none}
   .pp-cta:hover{background:var(--brand-50,#eff8fd)}
+  /* Map asset filter: Skytek DS filter drawer (.ds-fdrawer, live-apply) — same as Vessel Details */
+  .ds-fdrawer{--z-drawer:1080;--bg-surface:#fff;--bg-muted:#f3f4f6;--bg-sunken:#f9fafb;--border-subtle:#f3f4f6;--border-default:#e5e7eb;--text-primary:#111827;--text-secondary:#374151;--text-muted:#6b7280;--danger-500:#DC2626;--radius-sm:6px;--radius-pill:999px;--shadow-focus:0 0 0 3px rgb(45 127 251/.32);--motion-fast:140ms;--motion-base:200ms;--ease-out:cubic-bezier(.2,.8,.2,1);--font-display:inherit;--fdrawer-width:        360px;--fdrawer-max-width:    92vw;--fdrawer-scrim:        rgba(15, 23, 42, 0.38);--fdrawer-shadow:       -10px 0 30px rgba(15, 23, 42, 0.16);--fdrawer-pad-x:        18px;--fdrawer-head-pad:     16px 20px;--fdrawer-slide:        300ms;--fdrawer-slide-ease:   cubic-bezier(0.4, 0, 0.2, 1);--fdrawer-scrim-motion: 250ms;--fdrawer-acc-motion:   220ms;--fdrawer-list-max:     210px;}
+  .ds-fdrawer { position: fixed; inset: 0; z-index: var(--z-drawer); visibility: hidden; } .ds-fdrawer.is-open { visibility: visible; } .ds-fdrawer-scrim { position: absolute; inset: 0; background: var(--fdrawer-scrim); opacity: 0; transition: opacity var(--fdrawer-scrim-motion) var(--ease-out); } .ds-fdrawer.is-open .ds-fdrawer-scrim { opacity: 1; } .ds-fdrawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: var(--fdrawer-width); max-width: var(--fdrawer-max-width); background: var(--bg-surface); box-shadow: var(--fdrawer-shadow); display: flex; flex-direction: column; transform: translateX(100%); transition: transform var(--fdrawer-slide) var(--fdrawer-slide-ease); } .ds-fdrawer.is-open .ds-fdrawer-panel { transform: translateX(0); } .ds-fdrawer-head { display: flex; align-items: center; justify-content: space-between; padding: var(--fdrawer-head-pad); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-primary); flex: 0 0 auto; } .ds-fdrawer-close { border: 0; background: none; cursor: pointer; color: var(--text-muted); padding: 4px; border-radius: 8px; display: inline-flex; transition: background var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); } .ds-fdrawer-close:hover { background: var(--bg-muted); color: var(--text-primary); } .ds-fdrawer-close:focus-visible { outline: 0; box-shadow: var(--shadow-focus); } .ds-fdrawer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px var(--fdrawer-pad-x) 12px; display: flex; flex-direction: column; } .ds-fdrawer-section { padding: 16px 0; border-bottom: 1px solid var(--border-subtle); flex: 0 0 auto; transition: padding var(--motion-base) var(--ease-out); } .ds-fdrawer-section:not(.is-open) { padding: 12px 0; } .ds-fdrawer-section.is-open { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; } .ds-fdrawer-section:last-child { border-bottom: 0; } .ds-fdrawer-acc-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; } .ds-fdrawer-acc-head:focus-visible { outline: 0; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); } .ds-fdrawer-sec-title { font-size:12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0; display: flex; align-items: center; gap: 8px; } .ds-fdrawer-section:not(.is-open) .ds-fdrawer-sec-title { color: var(--brand-700,#0f6aa0); } .ds-fdrawer-acc-chev { color: var(--brand-700,#0f6aa0); transition: transform var(--motion-base) var(--ease-out); flex-shrink: 0; } .ds-fdrawer-section.is-open .ds-fdrawer-acc-chev { transform: rotate(180deg); } .ds-fdrawer-dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--danger-500); display: inline-block; } .ds-fdrawer-acc-body { display: none; padding-top: 12px; } .ds-fdrawer-section.is-open .ds-fdrawer-acc-body { display: flex; flex-direction: column; flex: 1; min-height: 0; animation: ds-fdrawer-acc-in var(--fdrawer-acc-motion) var(--ease-out); } @keyframes ds-fdrawer-acc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } } .ds-fdrawer-acts { display: flex; gap: 4px; padding: 0 0 8px; } .ds-fdrawer-act { flex: 1; padding: 4px 8px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--bg-surface); font: inherit; font-size:12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out); } .ds-fdrawer-act:hover { background: var(--bg-sunken); border-color: var(--brand-300); color: var(--brand-800,#0d5580); } .ds-fdrawer-act:disabled { opacity: 0.45; cursor: default; pointer-events: none; } .ds-fdrawer-list { display: flex; flex-direction: column; max-height: var(--fdrawer-list-max); overflow-y: auto; } .ds-fdrawer-section.is-open .ds-fdrawer-list { max-height: none; flex: 1 1 0; min-height: 0; } .ds-fdrawer-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 8px 12px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: 14px; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; } .ds-fdrawer-item:hover { background: var(--bg-muted); color: var(--text-primary); } .ds-fdrawer-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--brand-600); cursor: pointer; margin: 0; flex-shrink: 0; } .ds-fdrawer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px var(--fdrawer-pad-x); border-top: 1px solid var(--border-subtle); flex: 0 0 auto; } .ds-fdrawer-foot > * { justify-content: center; height: 40px; padding: 0 16px; } .ds-fdrawer-foot > *:disabled { opacity: 0.45; cursor: default; pointer-events: none; } @media (prefers-reduced-motion: reduce) { .ds-fdrawer-panel, .ds-fdrawer-scrim { transition-duration: 1ms; } .ds-fdrawer-section.is-open .ds-fdrawer-acc-body { animation-duration: 1ms; } }
+  .ds-fdrawer-item input[type="radio"]{width:15px;height:15px;accent-color:var(--brand-600);cursor:pointer;margin:0;flex-shrink:0}
+  #evt-fdrawer{--z-drawer:10050}   /* above the fullscreen map card (z 9999) */
+  .evt-fd-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0}
+  #evt-filters-btn{position:relative}
+  #evt-filters-btn .ds-fdrawer-dot{position:absolute;top:5px;right:5px}
+  .evt-fd-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 16px;font:inherit;font-size:14px;font-weight:500;color:#1f2937;background:#fff;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer}
+  .evt-fd-btn:hover:not(:disabled){background:#f9fafb;border-color:#d1d5db}
+  .evt-fd-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .evt-fd-btn:disabled{color:#9ca3af;cursor:not-allowed}
+  .evt-fd-btn--primary{background:#1a92d1;border-color:#1a92d1;color:#fff;font-weight:600}
+  .evt-fd-btn--primary:hover:not(:disabled){background:#1485c5;border-color:#1485c5}
   /* Vessel filter menu */
   .evt-vf-btn{height:24px;padding:0 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-family:inherit;font-size:12px;font-weight:600;color:#374151;cursor:pointer}
   .evt-vf-btn:hover{background:#f3f4f6}
@@ -617,6 +631,87 @@ const EVT_AVIATION_TYPES = [
   { k:'Airports', color:'#06b6d4' },
 ];
 let evtAviationFilter = new Set(EVT_AVIATION_TYPES.map(t => t.k));
+/* ── Asset filter drawer (DS .ds-fdrawer, live-apply: the map updates behind the scrim) ── */
+const EVT_FD = () => [
+  { k:'v',  title:'Vessels',    all:EVT_VESSEL_TYPES.map(t => t.k),   get:() => evtVesselFilter,   set:v => { evtVesselFilter = v; },   apply:() => applyEvtVesselFilter(),
+    ico:k => { const t = EVT_VESSEL_TYPES.find(x => x.k === k); return `<svg viewBox="0 0 24 24" width="15" height="15" style="transform:rotate(45deg);color:${tc(t.color)}" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>`; } },
+  { k:'p',  title:'Properties', all:PROPERTY_CATEGORIES.map(c => c.k), get:() => evtPropertyFilter, set:v => { evtPropertyFilter = v; }, apply:() => applyEvtPropertyFilter(),
+    ico:k => { const c = PROPERTY_CATEGORIES.find(x => x.k === k); return `<span style="display:inline-flex;align-items:center;justify-content:center;border-radius:8px;width:22px;height:22px;background:${c.color};color:#fff">${c.ico.replace('width="16" height="16"','width="13" height="13"')}</span>`; } },
+  { k:'o',  title:'Offshore',   all:EVT_OFFSHORE_TYPES.map(o => o.k),  get:() => evtOffshoreFilter, set:v => { evtOffshoreFilter = v; }, apply:() => applyEvtOffshoreFilter(),
+    ico:k => { const o = EVT_OFFSHORE_TYPES.find(x => x.k === k); return `<span style="display:inline-flex;width:13px;height:13px;border-radius:50%;background:${o.color};border:2px solid #fff;box-shadow:0 0 0 1px ${o.color}"></span>`; } },
+  { k:'a',  title:'Aviation',   all:EVT_AVIATION_TYPES.map(t => t.k),  get:() => evtAviationFilter, set:v => { evtAviationFilter = v; }, apply:() => applyEvtAviationFilter(),
+    ico:k => k === 'Aircraft' ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="#eab308" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>' : '<span style="display:inline-flex;width:14px;height:14px;border-radius:50%;background:#06b6d4;border:2px solid #fff;box-shadow:0 0 0 1px #06b6d4"></span>' },
+];
+const evtSecDirty = s => s.all.some(k => !s.get().has(k));
+function evtFiltersDirty() { try { return EVT_FD().some(evtSecDirty); } catch (e) { return false; } }
+let evtFdAcc = 0;
+function evtDrawerBody() {
+  const secs = EVT_FD(), dirty = secs.some(evtSecDirty);
+  const chev = '<svg class="ds-fdrawer-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  return `<div class="ds-fdrawer-body">${secs.map((sec, i) => { const on = sec.get(), d = evtSecDirty(sec);
+    return `<div class="ds-fdrawer-section${evtFdAcc === i ? ' is-open' : ''}">
+      <button type="button" class="ds-fdrawer-acc-head" data-evt-acc="${i}" aria-expanded="${evtFdAcc === i}"><span class="ds-fdrawer-sec-title">${sec.title}${d ? '<span class="ds-fdrawer-dot"></span>' : ''}</span>${chev}</button>
+      <div class="ds-fdrawer-acc-body">
+        <div class="ds-fdrawer-acts"><button type="button" class="ds-fdrawer-act" data-evt-act="all" data-sec="${i}" ${d ? '' : 'disabled'}>Select all</button><button type="button" class="ds-fdrawer-act" data-evt-act="none" data-sec="${i}" ${on.size ? '' : 'disabled'}>Unselect all</button></div>
+        <div class="ds-fdrawer-list scroll-thin">${sec.all.map(k => `<label class="ds-fdrawer-item"><input type="checkbox" data-sec="${i}" data-evt-item="${k}" ${on.has(k) ? 'checked' : ''}><span class="evt-fd-ico">${sec.ico(k)}</span>${k}</label>`).join('')}</div>
+      </div></div>`; }).join('')}
+  </div>
+  <div class="ds-fdrawer-foot"><button type="button" class="evt-fd-btn" data-evt-act="clear" ${dirty ? '' : 'disabled'}>Clear all</button><button type="button" class="evt-fd-btn evt-fd-btn--primary" data-evt-act="done">Done</button></div>`;
+}
+function evtSyncFilterBtn() {
+  const b = document.getElementById('evt-filters-btn'); if (!b) return;
+  const d = evtFiltersDirty(), dot = b.querySelector('.ds-fdrawer-dot');
+  b.setAttribute('aria-label', 'Filter assets' + (d ? ' (active)' : ''));
+  if (d && !dot) b.insertAdjacentHTML('beforeend', '<span class="ds-fdrawer-dot" aria-hidden="true"></span>');
+  if (!d && dot) dot.remove();
+}
+function evtDrawerEl() {
+  let el = document.getElementById('evt-fdrawer');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'evt-fdrawer'; el.className = 'ds-fdrawer'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="ds-fdrawer-scrim" data-evt-act="done"></div><div class="ds-fdrawer-panel" role="dialog" aria-modal="true" aria-label="Filter assets"><div class="ds-fdrawer-head">Filter Assets<button type="button" class="ds-fdrawer-close" data-evt-act="done" aria-label="Close filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="evt-fdrawer-inner" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
+  document.body.appendChild(el);
+  const upd = (focusSel, sec) => {
+    if (sec) sec.apply();
+    const inner = document.getElementById('evt-fdrawer-inner'), list = inner.querySelector('.ds-fdrawer-section.is-open .ds-fdrawer-list'), top = list ? list.scrollTop : 0;
+    inner.innerHTML = evtDrawerBody(); evtSyncFilterBtn();
+    const l2 = inner.querySelector('.ds-fdrawer-section.is-open .ds-fdrawer-list'); if (l2) l2.scrollTop = top;
+    const f = focusSel && inner.querySelector(focusSel); if (f) f.focus();
+  };
+  el.addEventListener('click', e => {
+    const acc = e.target.closest('[data-evt-acc]');
+    if (acc) { const i = +acc.dataset.evtAcc; evtFdAcc = evtFdAcc === i ? -1 : i; upd(`[data-evt-acc="${i}"]`); return; }
+    const b = e.target.closest('[data-evt-act]'); if (!b) return;
+    const k = b.dataset.evtAct, secs = EVT_FD();
+    if (k === 'done') return evtDrawerClose();
+    if (k === 'clear') { secs.forEach(sc => { sc.set(new Set(sc.all)); sc.apply(); }); return upd('[data-evt-act="done"]'); }
+    const sec = secs[+b.dataset.sec];
+    sec.set(k === 'all' ? new Set(sec.all) : new Set());
+    upd(`[data-evt-item]`, sec);
+  });
+  el.addEventListener('change', e => {
+    const c = e.target, v = c.dataset.evtItem; if (v == null) return;
+    const sec = EVT_FD()[+c.dataset.sec], set = new Set(sec.get());
+    c.checked ? set.add(v) : set.delete(v); sec.set(set);
+    upd(`[data-sec="${c.dataset.sec}"][data-evt-item="${CSS.escape(v)}"]`, sec);
+  });
+  /* Esc closes the drawer first (capture phase, so it doesn't also exit map fullscreen) */
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('is-open')) { e.stopImmediatePropagation(); e.preventDefault(); evtDrawerClose(); } }, true);   // window capture runs before map-ds.js's document handler
+  return el;
+}
+function evtDrawerOpen() {
+  const el = evtDrawerEl();
+  document.getElementById('evt-fdrawer-inner').innerHTML = evtDrawerBody();
+  void el.offsetWidth;
+  el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
+  setTimeout(() => el.querySelector('.ds-fdrawer-close').focus(), 50);
+}
+function evtDrawerClose() {
+  const el = document.getElementById('evt-fdrawer'); if (!el) return;
+  el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true');
+  const t = document.getElementById('evt-filters-btn'); if (t) t.focus();
+}
 let evtAviationMarkers = [];
 function applyEvtAviationFilter() {
   if (!evtMap) return;
@@ -1025,48 +1120,7 @@ window.render = function() {
                   </div>
                 </div>
                 <div style="position:relative">
-                  <button id="evt-filters-btn" class="map-btn" title="Filter assets">${lico('Filter', 16)}</button>
-                  <div id="evt-filters-menu" style="display:none;position:absolute;top:0;right:calc(100% + 8px);width:236px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);overflow:hidden">
-                    <div style="padding:8px 12px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between">
-                      <span style="font-size:14px;font-weight:700;color:#111827">Filter Assets</span>
-                      <span style="display:flex;gap:4px">
-                        <button id="evt-af-all" class="evt-vf-btn">All</button>
-                        <button id="evt-af-none" class="evt-vf-btn">None</button>
-                      </span>
-                    </div>
-                    <div style="max-height:340px;overflow-y:auto" class="scroll-thin">
-                      <div class="evt-vf-head">Vessels</div>
-                      ${EVT_VESSEL_TYPES.map(t => `
-                        <div class="evt-vf-row" data-vtype="${t.k}">
-                          <input type="checkbox" class="evt-vf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
-                          <svg viewBox="0 0 24 24" width="15" height="15" style="transform:rotate(45deg);color:${tc(t.color)}" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>
-                          <span style="font-size:14px;color:#374151">${t.k}</span>
-                        </div>`).join('')}
-                      <div class="evt-vf-head">Properties</div>
-                      ${PROPERTY_CATEGORIES.map(c => `
-                        <div class="evt-vf-row" data-pcat="${c.k}">
-                          <input type="checkbox" class="evt-pf-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
-                          <span style="display:inline-flex;align-items:center;justify-content:center;border-radius:8px;width:22px;height:22px;background:${c.color};color:#fff;flex-shrink:0">${c.ico.replace('width="16" height="16"','width="13" height="13"')}</span>
-                          <span style="font-size:14px;color:#374151">${c.k}</span>
-                        </div>`).join('')}
-                      <div class="evt-vf-head">Offshore</div>
-                      ${EVT_OFFSHORE_TYPES.map(o => `
-                        <div class="evt-vf-row" data-otype="${o.k}">
-                          <input type="checkbox" class="evt-of-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
-                          <span style="display:inline-flex;width:13px;height:13px;border-radius:50%;background:${o.color};border:2px solid #fff;box-shadow:0 0 0 1px ${o.color};flex-shrink:0;margin:0 1px"></span>
-                          <span style="font-size:14px;color:#374151">${o.k}</span>
-                        </div>`).join('')}
-                      <div class="evt-vf-head">Aviation</div>
-                      ${EVT_AVIATION_TYPES.map(t => `
-                        <div class="evt-vf-row" data-avtype="${t.k}">
-                          <input type="checkbox" class="evt-av-cb" checked style="width:15px;height:15px;accent-color:var(--brand-600,#1485c5);margin:0;pointer-events:none" />
-                          ${t.k === 'Aircraft'
-                            ? `<span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;color:#eab308;flex-shrink:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>`
-                            : `<span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#06b6d4;border:2px solid #fff;box-shadow:0 0 0 1px #06b6d4;flex-shrink:0"></span>`}
-                          <span style="font-size:14px;color:#374151">${t.k}</span>
-                        </div>`).join('')}
-                    </div>
-                  </div>
+                  <button id="evt-filters-btn" class="map-btn" title="Filter assets" aria-label="Filter assets${evtFiltersDirty() ? ' (active)' : ''}" aria-haspopup="dialog">${lico('Filter', 16)}${evtFiltersDirty() ? '<span class="ds-fdrawer-dot" aria-hidden="true"></span>' : ''}</button>
                 </div>
               </div>
             </div>
@@ -1162,67 +1216,9 @@ window.render = function() {
     updateEvtLayersMenu();
   }
 
-  /* Combined asset filter (vessels + properties) */
+  /* Asset filter: opens the DS filter drawer */
   const filtersBtn = document.getElementById('evt-filters-btn');
-  const filtersMenu = document.getElementById('evt-filters-menu');
-  function syncEvtFilterUI() {
-    if (!filtersMenu) return;
-    filtersMenu.querySelectorAll('[data-vtype]').forEach(row => {
-      const cb = row.querySelector('.evt-vf-cb');
-      if (cb) cb.checked = evtVesselFilter.has(row.dataset.vtype);
-    });
-    filtersMenu.querySelectorAll('[data-pcat]').forEach(row => {
-      const cb = row.querySelector('.evt-pf-cb');
-      if (cb) cb.checked = evtPropertyFilter.has(row.dataset.pcat);
-    });
-    filtersMenu.querySelectorAll('[data-otype]').forEach(row => {
-      const cb = row.querySelector('.evt-of-cb');
-      if (cb) cb.checked = evtOffshoreFilter.has(row.dataset.otype);
-    });
-    filtersMenu.querySelectorAll('[data-avtype]').forEach(row => {
-      const cb = row.querySelector('.evt-av-cb');
-      if (cb) cb.checked = evtAviationFilter.has(row.dataset.avtype);
-    });
-  }
-  if (filtersBtn && filtersMenu) {
-    filtersBtn.onclick = (e) => { e.stopPropagation(); const open = filtersMenu.style.display === 'block'; filtersMenu.style.display = open ? 'none' : 'block'; var lm = document.getElementById('evt-layers-menu'); if (lm) lm.style.display = 'none'; };
-    filtersMenu.querySelectorAll('[data-vtype]').forEach(row => {
-      row.onclick = (e) => {
-        e.stopPropagation();
-        const t = row.dataset.vtype;
-        if (evtVesselFilter.has(t)) evtVesselFilter.delete(t); else evtVesselFilter.add(t);
-        syncEvtFilterUI(); applyEvtVesselFilter();
-      };
-    });
-    filtersMenu.querySelectorAll('[data-pcat]').forEach(row => {
-      row.onclick = (e) => {
-        e.stopPropagation();
-        const c = row.dataset.pcat;
-        if (evtPropertyFilter.has(c)) evtPropertyFilter.delete(c); else evtPropertyFilter.add(c);
-        syncEvtFilterUI(); applyEvtPropertyFilter();
-      };
-    });
-    filtersMenu.querySelectorAll('[data-otype]').forEach(row => {
-      row.onclick = (e) => {
-        e.stopPropagation();
-        const o = row.dataset.otype;
-        if (evtOffshoreFilter.has(o)) evtOffshoreFilter.delete(o); else evtOffshoreFilter.add(o);
-        syncEvtFilterUI(); applyEvtOffshoreFilter();
-      };
-    });
-    filtersMenu.querySelectorAll('[data-avtype]').forEach(row => {
-      row.onclick = (e) => {
-        e.stopPropagation();
-        const a = row.dataset.avtype;
-        if (evtAviationFilter.has(a)) evtAviationFilter.delete(a); else evtAviationFilter.add(a);
-        syncEvtFilterUI(); applyEvtAviationFilter();
-      };
-    });
-    const allB = document.getElementById('evt-af-all'), noneB = document.getElementById('evt-af-none');
-    if (allB)  allB.onclick  = (e) => { e.stopPropagation(); evtVesselFilter = new Set(EVT_VESSEL_TYPES.map(t => t.k)); evtPropertyFilter = new Set(PROPERTY_CATEGORIES.map(c => c.k)); evtOffshoreFilter = new Set(EVT_OFFSHORE_TYPES.map(t => t.k)); evtAviationFilter = new Set(EVT_AVIATION_TYPES.map(t => t.k)); syncEvtFilterUI(); applyEvtVesselFilter(); applyEvtPropertyFilter(); applyEvtOffshoreFilter(); applyEvtAviationFilter(); };
-    if (noneB) noneB.onclick = (e) => { e.stopPropagation(); evtVesselFilter = new Set(); evtPropertyFilter = new Set(); evtOffshoreFilter = new Set(); evtAviationFilter = new Set(); syncEvtFilterUI(); applyEvtVesselFilter(); applyEvtPropertyFilter(); applyEvtOffshoreFilter(); applyEvtAviationFilter(); };
-    syncEvtFilterUI();
-  }
+  if (filtersBtn) filtersBtn.onclick = (e) => { e.stopPropagation(); var lm = document.getElementById('evt-layers-menu'); if (lm) lm.style.display = 'none'; evtDrawerOpen(); };
 
   /* Document-level handlers (wired once): Esc exits fullscreen, outside-click closes the map menus */
   if (!window.__evtMapDocWired) {
