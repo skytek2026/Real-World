@@ -49,6 +49,8 @@
   .cat-tabs{display:inline-flex;gap:4px;padding:4px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;position:relative}
   .cat-tab{position:relative;font:inherit;font-size:14px;font-weight:600;padding:8px 20px;background:transparent;border:0;border-radius:9999px;color:#6b7280;cursor:pointer;transition:color 140ms;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
   .cat-tab:hover{color:#111827}
+  .cat-tab.is-locked,.cat-tab.is-locked:hover{color:#9CA3AF !important;cursor:not-allowed}   /* !important beats the shared DS tab hover rule */
+  .cat-tab .cat-lock{margin-left:-2px;opacity:.9}
   .cat-tab[aria-selected="true"]{color:#fff}
   .cat-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);background:var(--brand-500,#1a92d1);border-radius:9999px;box-shadow:0 1px 2px rgba(15,23,42,.12);z-index:0;transition:transform 320ms cubic-bezier(.34,1.2,.64,1),width 320ms cubic-bezier(.34,1.2,.64,1);pointer-events:none}
   .cat-pill.is-init{transition:none}
@@ -1213,6 +1215,10 @@ function arWire() {
 
 /* ── Content ──────────────────────────────────────────────────────────────── */
 function Content() {
+  /* Property / Aviation / Offshore-Energy tabs are locked when their module is unticked on the Profile page */
+  const mods = window.rwModules ? window.rwModules() : {};
+  const tabLocked = k => mods[k] === false;
+  if (tabLocked(activeTab)) { activeTab = 'marine'; activeCovTab = TABS_DATA.marine.covTabs[0]; }
   const d = TABS_DATA[activeTab];
   return `
   <div style="display:flex;flex-direction:column;min-height:100%">
@@ -1223,13 +1229,15 @@ function Content() {
         <div class="cat-tabs" id="rg-cat-tabs">
           <span class="cat-pill is-init" id="rg-cat-pill"></span>
           ${Object.entries(TABS_DATA).map(([key,t]) => `
-          <button class="cat-tab" aria-selected="${key===activeTab}" data-main-tab="${key}">
+          ${tabLocked(key) ? `<button type="button" class="cat-tab is-locked" aria-disabled="true" title="Not available for your organisation" aria-label="${t.label}: not available for your organisation">
+            <span class="cat-tab-label">${TAB_ICONS[key]||''} ${t.label}<svg class="cat-lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          </button>` : `<button class="cat-tab" aria-selected="${key===activeTab}" data-main-tab="${key}">
             <span class="cat-tab-label">${TAB_ICONS[key]||''} ${t.label}</span>
-          </button>`).join('')}
+          </button>`}`).join('')}
         </div>
       </div>
       <select class="mobile-tab-select" id="rg-cat-mobile-sel">
-        ${Object.entries(TABS_DATA).map(([key,t])=>`<option value="${key}" ${key===activeTab?'selected':''}>${t.label}</option>`).join('')}
+        ${Object.entries(TABS_DATA).map(([key,t])=>`<option value="${key}" ${key===activeTab?'selected':''} ${tabLocked(key)?'disabled':''}>${t.label}${tabLocked(key)?' (not available)':''}</option>`).join('')}
       </select>
     </div>
 
