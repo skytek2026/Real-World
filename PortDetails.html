@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/pagination.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -154,6 +155,9 @@
   .pd-row-2 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .pd-row-3 { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 5fr); }
   .pd-row-2-rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pd-row-dw { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  @media (max-width:1279px){ .pd-row-dw { grid-template-columns: 1fr; } .rd-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:600px){ .rd-grid{grid-template-columns:1fr 1fr} }
   /* Exposure card inner split */
   .exposure-inner { display: grid; grid-template-columns: 140px 1fr; }
   /* Risk table horizontal scroll on small screens */
@@ -167,7 +171,7 @@
   .trends-summary-scroll { overflow-x: auto; }
 
   @media (max-width: 900px) {
-    .pd-row-2, .pd-row-2-rev, .pd-row-3 { grid-template-columns: 1fr; }
+    .pd-row-2, .pd-row-2-rev, .pd-row-3, .pd-row-dw { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .exposure-inner { grid-template-columns: 1fr; }
@@ -228,6 +232,47 @@
   html[data-theme="dark"] .ds-card-foot { background:#121a27; border-color:#212d40; }
   html[data-theme="dark"] .pd-foot-btn { color:var(--brand-300,#84c5ec); }
   html[data-theme="dark"] .pd-foot-btn:hover { background:#1f2937; }
+
+  /* ── Dwell Time Reports + Reference Documents (bottom row) ── */
+  .dw-card{display:flex;flex-direction:column;min-height:0}
+  .dw-search{display:flex;align-items:center;gap:8px;width:240px;max-width:100%;height:32px;padding:0 10px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;transition:border-color .12s,box-shadow .12s}
+  .dw-search:hover{border-color:#4B5563}
+  .dw-search:focus-within{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .dw-search svg{width:14px;height:14px;color:#6B7280;flex:none}
+  .dw-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:#111827}
+  .dw-search input::placeholder{color:#6B7280}
+  .dw-scroll{overflow-x:auto}
+  .dw-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  .dw-tbl th{padding:0;background:#F9FAFB;border-bottom:1px solid #E5E7EB;text-align:left;white-space:nowrap}
+  .dw-th{display:flex;align-items:center;gap:4px;width:100%;padding:8px 12px;background:transparent;border:0;font:inherit;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;cursor:pointer;white-space:nowrap}
+  .dw-th.is-num{justify-content:flex-end}
+  .dw-th:hover{background:#F3F4F6;color:#4B5563}
+  .dw-th:hover .ds-sort-ind{opacity:.7}
+  .dw-th.is-on,.dw-th.is-on:hover{color:#111827}
+  .dw-th:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  .dw-tbl th.plain{padding:8px 12px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}
+  .dw-tbl td{padding:10px 12px;color:#374151;border-bottom:1px solid #ECEEF2;white-space:nowrap}
+  .dw-tbl tbody tr:hover td{background:#EFF8FD}
+  .dw-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+  /* Status (Download) stays visible when the table scrolls sideways */
+  .dw-tbl td:last-child,.dw-tbl th:last-child{position:sticky;right:0;background:#fff;box-shadow:inset 1px 0 0 #ECEEF2}
+  .dw-tbl th:last-child{background:#F9FAFB}
+  .dw-tbl tbody tr:hover td:last-child{background:#EFF8FD}
+  .dw-dl{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;color:#0f6aa0;cursor:pointer;border-radius:4px}
+  .dw-dl svg{width:14px;height:14px}
+  .dw-dl:hover{text-decoration:underline}
+  .dw-dl:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .dw-empty{padding:32px 16px;text-align:center;color:#6B7280;font-size:13px}
+  .dw-foot{margin-top:auto;border-top:1px solid #ECEEF2}
+  .dw-foot .ds-pagination-wrap{border-top:0}
+  .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;overflow-y:auto}
+  .rd-item{position:relative;display:block;height:150px;border-radius:8px;overflow:hidden;background:#F3F4F6;border:1px solid #ECEEF2}
+  .rd-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+  .rd-item:hover img{transform:scale(1.04)}
+  .rd-item:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .rd-cap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(15,23,42,.65));color:#fff;font-size:12px;font-weight:600;line-height:16px}
+  .rd-cap small{display:block;font-size:10.5px;font-weight:500;opacity:.85}
+  @media (max-width:767px){ .dw-search{width:100%} .rd-item{height:120px} }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased">
@@ -243,6 +288,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="shared/pagination.js"></script>
 <script src="shared/chrome.js?v=61"></script>
 <script src="shared/map-chrome.js?v=4"></script>
 <script src="shared/map-ds.js?v=1"></script>
@@ -761,6 +807,109 @@ function CardBerthPurpose() {
   </div>`;
 }
 
+/* ── Dwell Time Reports ──────────────────────────────────────────────────── */
+const DW_ROWS = (() => {
+  const first = [   // the 10 newest reports, as provided
+    ['2026-01-27 09:48:24','2025-12-01','2025-12-31',3.59,3.09,0.99], ['2025-12-11 10:03:51','2025-11-01','2025-11-30',3.89,3.15,1.25],
+    ['2026-01-27 10:28:23','2025-10-01','2025-10-31',3.70,3.15,1.15], ['2026-01-27 10:28:41','2025-09-01','2025-09-30',3.72,3.29,0.82],
+    ['2026-01-27 10:28:56','2025-08-01','2025-08-31',3.82,3.32,1.02], ['2026-01-27 10:29:34','2025-07-01','2025-07-31',4.19,3.58,1.12],
+    ['2026-01-27 10:51:46','2025-06-01','2025-06-30',3.41,3.12,0.64], ['2026-01-27 10:52:02','2025-05-01','2025-05-31',4.32,3.52,1.69],
+    ['2026-01-27 10:52:12','2025-04-01','2025-04-30',4.01,3.56,0.86], ['2026-01-27 10:52:26','2025-03-01','2025-03-31',3.83,3.33,1.02],
+  ];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const pad = n => String(n).padStart(2, '0'), rows = first.map(r => ({ created:r[0], from:r[1], to:r[2], avg:r[3], berth:r[4], anchor:r[5] }));
+  for (let i = 0; rows.length < 147; i++) {   // older monthly reports, generated
+    const d = new Date(Date.UTC(2025, 1 - i, 1)), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const berth = +(2.9 + rnd() * 0.8).toFixed(2), anchor = +(0.5 + rnd() * 1.3).toFixed(2);
+    const c = new Date(Date.UTC(y, m, 3 + Math.floor(rnd() * 20), 8 + Math.floor(rnd() * 9), Math.floor(rnd() * 60), Math.floor(rnd() * 60)));
+    rows.push({ created:`${c.getUTCFullYear()}-${pad(c.getUTCMonth() + 1)}-${pad(c.getUTCDate())} ${pad(c.getUTCHours())}:${pad(c.getUTCMinutes())}:${pad(c.getUTCSeconds())}`,
+      from:`${y}-${pad(m)}-01`, to:`${y}-${pad(m)}-${pad(last)}`, avg:+(berth + anchor * (0.3 + rnd() * 0.4)).toFixed(2), berth, anchor });
+  }
+  return rows.map((r, i) => ({ ...r, id:i + 1, period:`${r.from} to ${r.to}` }));
+})();
+const DW_COLS = [
+  { k:'created', label:'Created' }, { k:'from', label:'Period' },
+  { k:'avg', label:'Avg Time', num:true }, { k:'berth', label:'Avg Berth Time', num:true }, { k:'anchor', label:'Avg Anchor Time', num:true },
+];
+const DW = { q:'', sort:{ k:'from', dir:-1 }, page:1, perPage:10 };
+const DW_I = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+};
+function dwFiltered() {
+  const q = DW.q.trim().toLowerCase(), { k, dir } = DW.sort;
+  return DW_ROWS.filter(r => !q || `${r.created} ${r.period} ${r.avg} ${r.berth} ${r.anchor}`.toLowerCase().includes(q))
+    .sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * dir || (b.from > a.from ? 1 : -1));
+}
+function dwBody() {
+  const rows = dwFiltered(), total = rows.length, pages = Math.max(1, Math.ceil(total / DW.perPage));
+  DW.page = Math.min(DW.page, pages);
+  const pageRows = rows.slice((DW.page - 1) * DW.perPage, DW.page * DW.perPage);
+  const th = c => { const on = DW.sort.k === c.k, asc = DW.sort.dir === 1;
+    return `<th scope="col" aria-sort="${on ? (asc ? 'ascending' : 'descending') : 'none'}"><button type="button" class="dw-th${c.num ? ' is-num' : ''}${on ? ' is-on' : ''}" data-dw-sort="${c.k}">${c.label}${window.dsSortInd ? dsSortInd(on, asc) : ''}</button></th>`; };
+  return `<div class="dw-scroll scroll-thin">${total ? `<table class="dw-tbl">
+      <thead><tr>${DW_COLS.map(th).join('')}<th scope="col" class="plain">Status</th></tr></thead>
+      <tbody>${pageRows.map(r => `<tr><td class="num" style="text-align:left">${r.created}</td><td>${r.period}</td><td class="num">${r.avg.toFixed(2)}</td><td class="num">${r.berth.toFixed(2)}</td><td class="num">${r.anchor.toFixed(2)}</td>
+        <td><button type="button" class="dw-dl" data-dw-dl="${r.id}" aria-label="Download dwell time report for ${r.period}">${DW_I.dl}Download</button></td></tr>`).join('')}</tbody>
+    </table>` : `<div class="dw-empty">No reports match “${DW.q.replace(/</g, '&lt;')}”.</div>`}</div>
+    <div class="dw-foot" id="dw-foot">${window.dsPagination ? dsPagination({ page:DW.page, totalPages:pages, totalItems:total || 0, perPage:DW.perPage, perPageOptions:[10, 25, 50, 100], label:'reports' }) : ''}</div>`;
+}
+function CardDwellTime() {
+  return `
+  <section class="card dw-card" aria-labelledby="dw-title">
+    <div class="card-hdr"><h2 class="card-title" id="dw-title">Dwell Time Reports</h2>
+      <label class="dw-search">${DW_I.search}<input type="search" id="dw-q" placeholder="Search reports" aria-label="Search dwell time reports" value=""></label></div>
+    <div id="dw-body" style="display:flex;flex-direction:column;flex:1;min-height:0">${dwBody()}</div>
+    <div class="sr-only" id="dw-live" aria-live="polite"></div>
+  </section>`;
+}
+function dwPaint(focusSel) {
+  const b = document.getElementById('dw-body'); if (!b) return;
+  b.innerHTML = dwBody(); wireDwell();
+  const el = focusSel && document.querySelector(focusSel); if (el) el.focus();
+}
+function dwDownload(id) {
+  const r = DW_ROWS.find(x => x.id === id); if (!r) return;
+  const csv = `Port,Period,Avg Time (days),Avg Berth Time (days),Avg Anchor Time (days),Created\n"${PORT.name}","${r.period}",${r.avg},${r.berth},${r.anchor},${r.created}\n`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
+  a.download = `dwell-time-${PORT.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${r.from.slice(0, 7)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const l = document.getElementById('dw-live'); if (l) l.textContent = `Downloaded report for ${r.period}`;
+}
+function wireDwell() {
+  const q = document.getElementById('dw-q');
+  if (q && !q.__w) { q.__w = true; q.addEventListener('input', () => { DW.q = q.value; DW.page = 1; dwPaint(); const l = document.getElementById('dw-live'); if (l) l.textContent = `${dwFiltered().length} reports`; }); }
+  document.querySelectorAll('[data-dw-sort]').forEach(b => b.onclick = () => { const k = b.dataset.dwSort; DW.sort = DW.sort.k === k ? { k, dir:-DW.sort.dir } : { k, dir: k === 'created' || k === 'from' ? -1 : 1 }; DW.page = 1; dwPaint(`[data-dw-sort="${k}"]`); });
+  document.querySelectorAll('[data-dw-dl]').forEach(b => b.onclick = () => dwDownload(+b.dataset.dwDl));
+  const foot = document.getElementById('dw-foot');
+  if (foot && window.dsWirePagination) dsWirePagination(foot, {
+    onPage: p => { DW.page = p; dwPaint('#dw-foot .ds-page-btn.is-active'); },
+    onPerPage: n => { DW.perPage = n; DW.page = 1; dwPaint('#dw-foot .ds-page-perpage-select'); },
+  });
+}
+
+/* ── Reference Documents (Unsplash photos, hotlinked as Unsplash's guidelines ask) ── */
+const RD_IMG = id => `https://images.unsplash.com/${id}?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=`;
+const REF_DOCS = [
+  { id:'photo-1782398138711-72c37bce4b38', lbl:'Port overview (aerial)', by:'Cosmin Andrei Buzamat', page:'https://unsplash.com/photos/b4lmjXJi9e4' },
+  { id:'photo-1586304785796-234dfa36da73', lbl:'Harbour approach',       by:'Kayle Kaupanger',       page:'https://unsplash.com/photos/huZaQwNmbAo' },
+  { id:'photo-1769144256181-698b8f807066', lbl:'Container terminal',     by:'Daniel Miksha',         page:'https://unsplash.com/photos/w8VfTO3TGs8' },
+  { id:'photo-1769144256359-4599d84e9006', lbl:'Cruise terminal',        by:'Daniel Miksha',         page:'https://unsplash.com/photos/_b2rLGFvZ7w' },
+  { id:'photo-1792317155783-4192a852143e', lbl:'Anchorage & berths',     by:'Alexander Gluschenko',  page:'https://unsplash.com/photos/gs4PknqHjAU' },
+  { id:'photo-1769021346845-f4f048b6ec3d', lbl:'Passenger berth',        by:'Konstantin Artyushkevich', page:'https://unsplash.com/photos/2Is488kOlU8' },
+];
+function CardReferenceDocs() {
+  return `
+  <section class="card dw-card" aria-labelledby="rd-title">
+    <div class="card-hdr"><h2 class="card-title" id="rd-title">Reference Documents</h2></div>
+    <div class="rd-grid scroll-thin">
+      ${REF_DOCS.map(d => `<a class="rd-item" href="${RD_IMG(d.id)}1600" target="_blank" rel="noopener" title="${d.lbl} · Photo: ${d.by} / Unsplash" aria-label="${d.lbl}, photo by ${d.by} on Unsplash (opens full size in a new tab)">
+        <img src="${RD_IMG(d.id)}600" alt="" loading="lazy" />
+        <span class="rd-cap">${d.lbl}<small>Photo: ${d.by} / Unsplash</small></span></a>`).join('')}
+    </div>
+  </section>`;
+}
+
 /* ---- Map init ---- */
 let portMap = null;
 let portMapRO = null;
@@ -897,6 +1046,11 @@ window.render = function() {
             ${CardTerminals()}
             ${CardBerthPurpose()}
           </div>
+          <!-- Row 6: Dwell time reports + Reference documents -->
+          <div class="pd-row pd-row-dw">
+            ${CardDwellTime()}
+            ${CardReferenceDocs()}
+          </div>
         </div>
       </div>
     </div>
@@ -907,6 +1061,7 @@ window.render = function() {
   wirePortCargoTabs();
   document.getElementById('trends-download')?.addEventListener('click', downloadTrendsSummary);
   wireMapControls();
+  wireDwell();
   setTimeout(initMap, 80);
 };
 
