@@ -84,6 +84,8 @@
   /* Region rows */
   .r-row{display:flex;align-items:center;gap:8px;padding:8px 16px;margin:0 -16px;border-bottom:1px solid #ECEEF2;font-size:12.5px;transition:background-color 120ms ease}
   .r-row span{font-size:12.5px !important}
+  /* Folder sub-items: same 12.5px as the parent rows */
+  .r-subrow{display:flex;align-items:center;gap:8px;padding:6px 0 6px 12px;border-bottom:1px solid #f9fafb;font-size:12.5px;line-height:18px}
   .r-row:hover{background:#EFF8FD}   /* DS compact table row + brand-050 hover */
   html[data-theme="dark"] .r-row:hover{background:#15233c}
   .r-row:last-child{border-bottom:0}
@@ -896,10 +898,10 @@ function PanelMyRegions(d) {
             <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name} <span style="color:#6b7280;font-weight:400">(${r.count.toLocaleString()})</span></span>
             <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
           </div>
-          ${open && hasSub ? r.sub.map(s => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 12px;border-bottom:1px solid #f9fafb;font-size:14px">
+          ${open && hasSub ? r.sub.map(s => `<div class="r-subrow">
             <span style="width:12px;height:1px;background:#e5e7eb;flex-shrink:0"></span>
             <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer" data-region-link="${s.name.replace(/"/g,'&quot;')}">${s.name}</span>
-            <span style="color:#6b7280;font-variant-numeric:tabular-nums;font-size:12px">${s.exposure}</span>
+            <span style="color:#6b7280;font-variant-numeric:tabular-nums">${s.exposure}</span>
           </div>`).join('') : ''}`;
         }).join('')}
         </div>
@@ -943,10 +945,10 @@ function PanelRealWorldRegions(d) {
           <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis">${r.name}</span>
           <span style="color:#374151;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:8px">${r.exposure}</span>
         </div>
-        ${open && hasSub ? r.sub.map(s => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 12px;border-bottom:1px solid #f9fafb;font-size:14px">
+        ${open && hasSub ? r.sub.map(s => `<div class="r-subrow">
           <span style="width:12px;height:1px;background:#e5e7eb;flex-shrink:0"></span>
           <span style="flex:1;color:var(--brand-700,#0f6aa0);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer" data-region-link="${s.name.replace(/"/g,'&quot;')}">${s.name}</span>
-          <span style="color:#6b7280;font-variant-numeric:tabular-nums;font-size:12px">${s.exposure}</span>
+          <span style="color:#6b7280;font-variant-numeric:tabular-nums">${s.exposure}</span>
         </div>`).join('') : ''}`;
       }).join('')}
     </div>
