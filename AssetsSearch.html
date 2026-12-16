@@ -37,6 +37,8 @@
   /* Selected tab sits on the brand-blue pill — keep its text white even under the dark-mode retrofit. */
   html[data-theme="dark"] .asset-tab.active { color: #fff !important; }
   .asset-tab:not(.active):hover { color: #111827; }
+  .asset-tab.is-locked, .asset-tab.is-locked:hover { color: #9CA3AF !important; cursor: not-allowed; }   /* !important beats the shared DS tab hover rule */
+  .asset-tab svg.asset-lock { width: 12px; height: 12px; margin-left: -2px; opacity: .9; }
   .asset-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
   .asset-pill { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); background: var(--brand-600, #1485c5); border-radius: 999px; box-shadow: 0 1px 2px rgba(15,23,42,.12); z-index: 0; transition: transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); }
   .asset-pill.is-init { transition: none; }
@@ -818,7 +820,11 @@ function renderCards(cfg, pageRows) {
   }).join('')}</div>`;
 }
 
+/* Property / Aviation / Offshore-Energy tabs are locked when their module is unticked on the Profile page */
+const TAB_MODULE = { property:'property', aviation:'aviation', offshore:'energy' };
+const tabLocked = id => { const m = window.rwModules ? window.rwModules() : {}; return !!TAB_MODULE[id] && m[TAB_MODULE[id]] === false; };
 function renderTable() {
+  if (tabLocked(currentTab)) { currentTab = 'marine'; currentPage = 1; }
   const cfg = tabConfig();
   const rows = filteredRows(cfg);
   const total = rows.length;
@@ -846,13 +852,16 @@ function renderTable() {
     <div style="display:flex;justify-content:center;margin-bottom:20px;">
       <div class="asset-tabs">
         <span class="asset-pill is-init" id="asset-pill"></span>
-        ${Object.entries(tabLabels).map(([id, lbl]) => `
+        ${Object.entries(tabLabels).map(([id, lbl]) => tabLocked(id) ? `
+          <button type="button" class="asset-tab is-locked" aria-disabled="true" title="Not available for your organisation" aria-label="${lbl}: not available for your organisation">
+            ${tabIcons[id]} ${lbl}<svg class="asset-lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>` : `
           <button class="asset-tab${currentTab === id ? ' active' : ''}" data-tab="${id}">
             ${tabIcons[id]} ${lbl}
           </button>`).join('')}
       </div>
       <select id="asset-tabs-dd" class="asset-tabs-dd" aria-label="Asset category">
-        ${Object.entries(tabLabels).map(([id, lbl]) => `<option value="${id}" ${currentTab===id?'selected':''}>${lbl}</option>`).join('')}
+        ${Object.entries(tabLabels).map(([id, lbl]) => `<option value="${id}" ${currentTab===id?'selected':''} ${tabLocked(id)?'disabled':''}>${lbl}${tabLocked(id)?' (not available)':''}</option>`).join('')}
       </select>
     </div>
 
