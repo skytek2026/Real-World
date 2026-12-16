@@ -31,6 +31,8 @@
   .cat-tabs { display:inline-flex; gap:4px; padding:4px; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:9999px; position:relative; }
   .cat-tab { position:relative; font:inherit; font-size:14px; font-weight:600; padding:8px 20px; background:transparent; border:0; border-radius:9999px; color:#6b7280; cursor:pointer; transition:color 140ms; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
   .cat-tab:hover { color:#111827; }
+  .cat-tab.is-locked, .cat-tab.is-locked:hover { color:#9CA3AF !important; cursor:not-allowed; }   /* !important beats the shared DS tab hover rule */
+  .cat-tab .cat-lock { margin-left:-2px; opacity:.9; }
   .cat-tab[aria-selected="true"] { color:#fff; }
   .cat-pill { position:absolute; top:4px; left:0; height:calc(100% - 8px); background:var(--brand-500,#1a92d1); border-radius:9999px; box-shadow:0 1px 2px rgba(15,23,42,.12); z-index:0; transition:transform 320ms cubic-bezier(.34,1.2,.64,1), width 320ms cubic-bezier(.34,1.2,.64,1); pointer-events:none; }
   .cat-pill.is-init { transition:none; }
@@ -564,7 +566,11 @@ function GroupsTable(groups) {
     </div>`;
 }
 
+/* Property / Aviation / Offshore tabs are locked when their module is unticked on the Profile page */
+const CAT_MODULE = { Property:'property', Aviation:'aviation', Offshore:'energy' };
+const catLocked = cat => { const m = window.rwModules ? window.rwModules() : {}; return !!CAT_MODULE[cat] && m[CAT_MODULE[cat]] === false; };
 function Content() {
+  if (catLocked(catTab)) { catTab = 'Marine'; curPage = 1; }
   const isGroups = subTab === 'Portfolio Groups';
   const allRows = isGroups
     ? (PORTFOLIO_GROUPS[catTab] || []).filter(g => !searchVal || g.name.toLowerCase().includes(searchVal.toLowerCase()))
@@ -593,14 +599,17 @@ function Content() {
       <div class="flex justify-center cat-tabs-desktop">
         <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Portfolio category">
           <span class="cat-pill is-init" id="cat-pill"></span>
-          ${Object.keys(PORTFOLIOS).map(cat => `
+          ${Object.keys(PORTFOLIOS).map(cat => catLocked(cat) ? `
+            <button type="button" role="tab" class="cat-tab is-locked" aria-selected="false" aria-disabled="true" tabindex="-1" title="Not available for your organisation" aria-label="${cat}: not available for your organisation">
+              <span class="cat-tab-label">${CAT_ICONS[cat]} ${cat}<svg class="cat-lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            </button>` : `
             <button type="button" role="tab" class="cat-tab" aria-selected="${cat === catTab}" tabindex="${cat === catTab ? 0 : -1}" data-cat="${cat}">
               <span class="cat-tab-label">${CAT_ICONS[cat]} ${cat}</span>
             </button>`).join('')}
         </div>
       </div>
       <select class="mobile-tab-select" id="cat-tab-mobile-sel">
-        ${Object.keys(PORTFOLIOS).map(cat=>`<option value="${cat}" ${cat===catTab?'selected':''}>${cat}</option>`).join('')}
+        ${Object.keys(PORTFOLIOS).map(cat=>`<option value="${cat}" ${cat===catTab?'selected':''} ${catLocked(cat)?'disabled':''}>${cat}${catLocked(cat)?' (not available)':''}</option>`).join('')}
       </select>
     </div>
 
