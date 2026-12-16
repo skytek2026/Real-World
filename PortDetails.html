@@ -312,6 +312,19 @@
   .pse-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
   .pse-total{font-size:12px;color:#6B7280;font-variant-numeric:tabular-nums}
   .pse-total strong{color:#111827;font-weight:600}
+
+  /* Berth Purpose donut: big, with hover/focus % tooltips */
+  .donut-wrap{position:relative;width:100%;max-width:320px;margin:0 auto}
+  .donut-svg{display:block;width:100%;height:auto;overflow:visible}
+  .donut-seg{cursor:pointer;transition:opacity .15s,transform .15s;transform-origin:100px 100px;outline:none}
+  .donut-svg.has-hover .donut-seg{opacity:.35}
+  .donut-svg.has-hover .donut-seg.is-on{opacity:1;transform:scale(1.04)}
+  .donut-seg:focus-visible{stroke:#111827;stroke-width:2.5}
+  .donut-c1{font-family:Exo,Inter,sans-serif;font-size:22px;font-weight:700;fill:#111827}
+  .donut-c2{font-size:10px;fill:#6B7280}
+  .donut-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 10px));padding:6px 10px;border-radius:6px;background:#111827;color:#fff;font-size:12px;line-height:16px;white-space:nowrap;box-shadow:0 4px 12px rgba(15,23,42,.2)}
+  .donut-tip strong{font-weight:700;font-variant-numeric:tabular-nums}
+  .donut-tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased">
@@ -485,7 +498,7 @@ function BarChart(row) {
 
 /* ---- Donut chart SVG ---- */
 function DonutChart(slices) {
-  const cx=100, cy=100, r=70, ir=44;
+  const cx=100, cy=100, r=92, ir=58;
   let cumAngle = -Math.PI/2;
   const paths = slices.map(s => {
     const angle = (s.pct/100) * 2*Math.PI;
@@ -500,9 +513,13 @@ function DonutChart(slices) {
     const large = angle > Math.PI ? 1 : 0;
     const d = `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} L ${ix2} ${iy2} A ${ir} ${ir} 0 ${large} 0 ${ix1} ${iy1} Z`;
     cumAngle += angle;
-    return `<path class="donut-seg" d="${d}" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>`;
+    return `<path class="donut-seg" d="${d}" fill="${s.color}" stroke="#fff" stroke-width="2" tabindex="0" role="img" aria-label="${s.label}: ${s.pct}%" data-donut-label="${s.label}" data-donut-pct="${s.pct}"/>`;
   }).join('');
-  return `<svg viewBox="0 0 200 200" style="width:160px;height:160px;">${paths}</svg>`;
+  /* Large, responsive donut; segments show a % tooltip on hover/focus (wireDonut) */
+  return `<div class="donut-wrap"><svg viewBox="0 0 200 200" class="donut-svg" aria-label="Berth purpose breakdown">${paths}
+      <text x="100" y="96" text-anchor="middle" class="donut-c1" id="donut-c1">${slices.length}</text>
+      <text x="100" y="114" text-anchor="middle" class="donut-c2" id="donut-c2">berth purposes</text></svg>
+    <div class="donut-tip" id="donut-tip" role="tooltip" hidden></div></div>`;
 }
 
 /* ---- Sections ---- */
@@ -829,6 +846,23 @@ function CardTerminals() {
   </div>`;
 }
 
+function wireDonut() {
+  const svg = document.querySelector('.donut-svg'), tip = document.getElementById('donut-tip'); if (!svg || !tip) return;
+  const wrap = svg.parentElement, c1 = document.getElementById('donut-c1'), c2 = document.getElementById('donut-c2');
+  const reset = () => { svg.classList.remove('has-hover'); svg.querySelectorAll('.is-on').forEach(x => x.classList.remove('is-on')); tip.hidden = true; c1.textContent = BERTH_PURPOSE.length; c2.textContent = 'berth purposes'; };
+  const show = (seg, x, y) => {
+    svg.classList.add('has-hover'); svg.querySelectorAll('.is-on').forEach(x => x.classList.remove('is-on')); seg.classList.add('is-on');
+    tip.innerHTML = `<i style="background:${seg.getAttribute('fill')}"></i>${seg.dataset.donutLabel} <strong>${seg.dataset.donutPct}%</strong>`; tip.hidden = false;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    c1.textContent = seg.dataset.donutPct + '%'; c2.textContent = seg.dataset.donutLabel;
+  };
+  svg.querySelectorAll('.donut-seg').forEach(seg => {
+    seg.addEventListener('mousemove', e => { const r = wrap.getBoundingClientRect(); show(seg, e.clientX - r.left, e.clientY - r.top); });
+    seg.addEventListener('mouseleave', reset);
+    seg.addEventListener('focus', () => { const b = seg.getBoundingClientRect(), r = wrap.getBoundingClientRect(); show(seg, b.left + b.width / 2 - r.left, b.top - r.top + 8); });
+    seg.addEventListener('blur', reset);
+  });
+}
 function CardBerthPurpose() {
   return `
   <div class="card">
@@ -839,7 +873,7 @@ function CardBerthPurpose() {
         ${BERTH_PURPOSE.map(s => `
           <div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#4b5563;">
             <div style="width:10px;height:10px;border-radius:4px;background:${s.color};flex-shrink:0;"></div>
-            ${s.label}
+            ${s.label} <span style="color:#111827;font-weight:600;font-variant-numeric:tabular-nums">${s.pct}%</span>
           </div>`).join('')}
       </div>
     </div>
@@ -1177,6 +1211,7 @@ window.render = function() {
   wireMapControls();
   wireDwell();
   wireRefDocs();
+  wireDonut();
   setTimeout(initMap, 80);
 };
 
