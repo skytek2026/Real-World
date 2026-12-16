@@ -424,6 +424,17 @@
   @media (max-width:767px){ .cfp-wrap{margin:12px} .cfp-body{padding:16px} .cfp-foot{position:sticky;bottom:0;background:#fff;border-radius:0 0 12px 12px;padding:12px 16px} .cfp-foot > *{flex:1} }
   html[data-theme="dark"] .cfp-foot{border-color:#2a374d;background:#161f2e}
   html[data-theme="dark"] .cfp-back{color:#8ec5fd}
+
+  /* Delivery: in-app always on + email switch */
+  .cf-deliv{display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+  .cf-deliv-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px}
+  .cf-deliv-row + .cf-deliv-row{border-top:1px solid #f3f4f6}
+  .cf-deliv-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cf-deliv-t .nt-help{margin:0}
+  .cf-deliv-h{font-size:13px;font-weight:600;color:#111827}
+  .cf-always{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;background:#ECFDF5;color:#047857;border:1px solid color-mix(in srgb,#047857 20%,transparent)}
+  .cf-always svg{width:12px;height:12px}
+  html[data-theme="dark"] .cf-deliv{border-color:#2a374d} html[data-theme="dark"] .cf-deliv-h{color:#e7ecf4}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -488,15 +499,15 @@ const CF_SCOPES = { vessels:{ label:'Vessels', list:() => VESSELS.slice().sort((
 function cfLoad() {
   let v = null; try { v = JSON.parse(localStorage.getItem(CF_KEY) || 'null'); } catch (e) {}
   v = v || {};
-  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), channel:v.channel || 'both', freq:v.freq || 'daily', enabled:v.enabled !== false };
+  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), email:v.email != null ? !!v.email : (v.channel || 'both') !== 'app', freq:v.freq || 'daily', enabled:v.enabled !== false };
 }
 let cfSaved = cfLoad(), cf = null;
 window.rwNotifReload = () => { cfSaved = cfLoad(); cf.enabled = cfSaved.enabled; cfPaint(); };   // the bell popup's Turn on changes the saved settings
-const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), channel:c.channel, freq:c.freq, enabled:c.enabled, tab:'vessels', q:'', errors:{} });
+const cfClone = c => ({ types:new Set(c.types), vessels:new Set(c.vessels), regions:new Set(c.regions), portfolios:new Set(c.portfolios), email:c.email, freq:c.freq, enabled:c.enabled, tab:'vessels', q:'', errors:{} });
 const cfSeg = (name, cur, opts, label) => `<div class="nt-seg" role="radiogroup" aria-label="${label}" data-seg="${name}"><span class="ds-tab-pill is-init" aria-hidden="true"></span>${opts.map(([k, l]) => `<label class="nt-segbtn${cur === k ? ' is-on' : ''}"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
 const cfRadios = (name, cur, opts, label) => `<div class="nt-cfradios" role="radiogroup" aria-label="${label}">${opts.map(([k, l]) => `<label class="nt-opt"><input type="radio" name="${name}" value="${k}" ${cur === k ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
 function cfSummary() {
-  const ch = { app:'in the app', email:'by email', both:'in the app and by email' }[cf.channel];
+  const ch = cf.email ? 'in the app and by email' : 'in the app';
   const parts = Object.keys(CF_SCOPES).filter(k => cf[k].size).map(k => `${cf[k].size} ${cf[k].size === 1 ? CF_SCOPES[k].label.toLowerCase().slice(0, -1) : CF_SCOPES[k].label.toLowerCase()}`);
   const scope = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'all vessels, regions and portfolios';
   const when = cf.freq === 'daily' ? 'a daily summary every morning at 08:00' : 'a weekly summary every Monday at 08:00';
@@ -524,8 +535,12 @@ function cfBody() {
           ${err('types')}</fieldset>
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Delivery</legend>
-          ${cfRadios('cf-channel', cf.channel, [['app', 'In app'], ['email', 'Email'], ['both', 'Both']], 'Delivery')}
-          <p class="nt-help">${{ app:'Notifications appear in the bell menu and on this page.', email:'Notifications are emailed to paul.kiernan@skytek.com.', both:'Notifications appear in the app and are emailed to paul.kiernan@skytek.com.' }[cf.channel]}</p>
+          <div class="cf-deliv">
+            <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h">In app</span><span class="nt-help">Always shown in the bell menu and on the Notifications page.</span></div>
+              <span class="cf-always">${icon('Check')}Always on</span></div>
+            <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h" id="cf-email-lbl">Email notifications</span><span class="nt-help" id="cf-email-desc">${cf.email ? 'Also emailed to paul.kiernan@skytek.com.' : 'Turn on to also get them by email at paul.kiernan@skytek.com.'}</span></div>
+              <button type="button" id="cf-email" role="switch" aria-checked="${cf.email}" aria-labelledby="cf-email-lbl" aria-describedby="cf-email-desc" class="nt-switch${cf.email ? ' is-on' : ''}"><span></span></button></div>
+          </div>
         </fieldset>
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Frequency</legend>
@@ -563,7 +578,8 @@ function cfWire(body) {
   const en = body.querySelector('#cf-enabled'); if (en) en.onclick = () => { cf.enabled = !cf.enabled; cf.errors = {}; cfPaint('#cf-enabled'); };
   body.querySelectorAll('[data-cftype]').forEach(i => i.onchange = () => { const k = i.dataset.cftype; i.checked ? cf.types.add(k) : cf.types.delete(k); cf.errors = {}; cfPaint(`[data-cftype="${k}"]`); });
   const at = body.querySelector('#cf-alltypes'); if (at) at.onclick = () => { cf.types = cf.types.size === Object.keys(TYPES).length ? new Set() : new Set(Object.keys(TYPES)); cf.errors = {}; cfPaint('#cf-alltypes'); };
-  ['channel', 'freq', 'tab'].forEach(n => body.querySelectorAll(`[name="cf-${n}"]`).forEach(r => r.onchange = () => { cf[n] = r.value; if (n === 'tab') cf.q = ''; cfPaint(`[name="cf-${n}"][value="${r.value}"]`); }));
+  const em = body.querySelector('#cf-email'); if (em) em.onclick = () => { cf.email = !cf.email; cfPaint('#cf-email'); };
+  ['freq', 'tab'].forEach(n => body.querySelectorAll(`[name="cf-${n}"]`).forEach(r => r.onchange = () => { cf[n] = r.value; if (n === 'tab') cf.q = ''; cfPaint(`[name="cf-${n}"][value="${r.value}"]`); }));
   const q = body.querySelector('#cf-q'); if (q) q.oninput = () => { cf.q = q.value; cfPaint('#cf-q'); };
   body.querySelectorAll('[data-cfitem]').forEach(i => i.onchange = () => { const v = i.dataset.cfitem; i.checked ? cf[cf.tab].add(v) : cf[cf.tab].delete(v); cf.errors = {}; cfPaint(`[data-cfitem="${CSS.escape(v)}"]`); });
   const cs = body.querySelector('#cf-clearscope'); if (cs) cs.onclick = () => { cf[cf.tab].clear(); cf.errors = {}; cfPaint('#cf-q'); };
@@ -577,7 +593,7 @@ function cfSave() {
   }
   if (Object.keys(e).length) { cfPaint(e.types ? '[data-cftype]' : '[data-cftype="entry"]'); document.getElementById('nt-live').textContent = Object.values(e).join(' '); return false; }
   cfSaved = cfClone(cf);
-  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], channel:cf.channel, freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
+  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], email:cf.email, channel:cf.email ? 'both' : 'app', freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
   const msg = cf.enabled ? 'Notification settings saved' : 'All notifications turned off';
   if (window.rwSyncNotif) window.rwSyncNotif();
   toast(msg); cfPaint('#cf-save');
