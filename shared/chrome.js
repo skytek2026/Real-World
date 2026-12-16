@@ -270,9 +270,9 @@ function syncNotifState() {
 window.rwSyncNotif = syncNotifState;
 
 /* ------------------ MODULES ------------------ */
-/* Aviation, Property, Offshore/Energy & Cargo can be switched off on the Profile page (Modules). Saved in localStorage 'rw-modules';
+/* Aviation, Property, Offshore/Energy, Cargo & Nat Cat Events can be switched off on the Profile page (Modules). Saved in localStorage 'rw-modules';
    a module that is off is hidden from the sidebar and locked on the Dashboard. */
-const RW_MODULE_IDS = ['aviation', 'property', 'energy', 'cargo'];
+const RW_MODULE_IDS = ['aviation', 'property', 'energy', 'cargo', 'events'];
 function rwModules() {
   let v = {}; try { v = JSON.parse(localStorage.getItem('rw-modules') || '{}') || {}; } catch (e) {}
   const out = {}; RW_MODULE_IDS.forEach(k => { out[k] = v[k] !== false; }); return out;
