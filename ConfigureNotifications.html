@@ -499,7 +499,7 @@ const CF_SCOPES = { vessels:{ label:'Vessels', list:() => VESSELS.slice().sort((
 function cfLoad() {
   let v = null; try { v = JSON.parse(localStorage.getItem(CF_KEY) || 'null'); } catch (e) {}
   v = v || {};
-  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), email:v.email != null ? !!v.email : (v.channel ? v.channel !== 'app' : false), freq:v.freq || 'daily', enabled:v.enabled !== false };
+  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), email:v.emailOn === true, freq:v.freq || 'daily', enabled:v.enabled !== false };
 }
 let cfSaved = cfLoad(), cf = null;
 window.rwNotifReload = () => { cfSaved = cfLoad(); cf.enabled = cfSaved.enabled; cfPaint(); };   // the bell popup's Turn on changes the saved settings
@@ -591,7 +591,7 @@ function cfSave() {
   }
   if (Object.keys(e).length) { cfPaint(e.types ? '[data-cftype]' : '[data-cftype="entry"]'); document.getElementById('nt-live').textContent = Object.values(e).join(' '); return false; }
   cfSaved = cfClone(cf);
-  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], email:cf.email, channel:cf.email ? 'both' : 'app', freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
+  try { localStorage.setItem(CF_KEY, JSON.stringify({ types:[...cf.types], vessels:[...cf.vessels], regions:[...cf.regions], portfolios:[...cf.portfolios], emailOn:cf.email, freq:cf.freq, enabled:cf.enabled })); } catch (err) {}
   const msg = cf.enabled ? 'Notification settings saved' : 'All notifications turned off';
   if (window.rwSyncNotif) window.rwSyncNotif();
   toast(msg); cfPaint('#cf-save');
