@@ -234,7 +234,7 @@
   html[data-theme="dark"] .pd-foot-btn:hover { background:#1f2937; }
 
   /* ── Dwell Time Reports + Reference Documents (bottom row) ── */
-  .dw-card{display:flex;flex-direction:column;min-height:0}
+  .dw-card{display:flex;flex-direction:column;min-height:0;position:relative}   /* relative: keeps its sr-only live region inside the scrolling area (otherwise the document grows a 2nd scrollbar) */
   .dw-search{display:flex;align-items:center;gap:8px;width:240px;max-width:100%;height:32px;padding:0 10px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;transition:border-color .12s,box-shadow .12s}
   .dw-search:hover{border-color:#4B5563}
   .dw-search:focus-within{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
