@@ -114,9 +114,10 @@
 
   /* Dotted world silhouette behind the dashboard cards (images/world-dots.svg, generated from Natural Earth land, 1.8° grid) */
   .dash-wrap{position:relative;min-height:100%;isolation:isolate;overflow-x:clip}
-  .dash-world{position:absolute;z-index:0;left:50%;top:244px;width:min(1500px,112%);aspect-ratio:2000/766;transform:translateX(-50%);background:url(images/world-dots.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
+  /* fixed: stays put while the cards scroll over it; centred on the content area (right of the 56px sidebar, below the 56px top bar) */
+  .dash-world{position:fixed;z-index:0;left:calc(50% + 28px);top:max(calc(56px + (100vh - 56px) * .56), calc(240px + min(1500px,105vw) * .1915));width:min(1500px,105vw);aspect-ratio:2000/766;transform:translate(-50%,-50%);background:url(images/world-dots.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
   html[data-theme="dark"] .dash-world{opacity:.18}
-  @media (max-width:767px){ .dash-world{top:236px;width:180%;opacity:.16} }
+  @media (max-width:767px){ .dash-world{left:50%;width:180vw;top:max(calc(56px + (100vh - 56px) * .56), calc(240px + 180vw * .1915));opacity:.16} }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased" data-density="compact">
