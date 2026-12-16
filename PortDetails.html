@@ -266,13 +266,30 @@
   .dw-foot{margin-top:auto;border-top:1px solid #ECEEF2}
   .dw-foot .ds-pagination-wrap{border-top:0}
   .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;overflow-y:auto}
-  .rd-item{position:relative;display:block;height:150px;border-radius:8px;overflow:hidden;background:#F3F4F6;border:1px solid #ECEEF2}
+  .rd-item{position:relative;display:block;width:100%;padding:0;cursor:zoom-in;text-align:left;font:inherit;height:150px;border-radius:8px;overflow:hidden;background:#F3F4F6;border:1px solid #ECEEF2}
   .rd-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
   .rd-item:hover img{transform:scale(1.04)}
   .rd-item:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   .rd-cap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(15,23,42,.65));color:#fff;font-size:12px;font-weight:600;line-height:16px}
   .rd-cap small{display:block;font-size:10.5px;font-weight:500;opacity:.85}
   @media (max-width:767px){ .dw-search{width:100%} .rd-item{height:120px} }
+
+  /* Reference Documents lightbox (same look as Offshore Asset Details) */
+  #rd-lb{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+  #rd-lb.is-open{opacity:1;visibility:visible;transition:opacity .2s ease}
+  #rd-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:88vw}
+  #rd-lb-img{max-width:88vw;max-height:78vh;border-radius:8px;object-fit:contain;box-shadow:0 24px 64px rgba(0,0,0,.6);display:block;background:#1f2937;min-width:120px;min-height:80px;transition:opacity .15s ease}
+  #rd-lb figcaption{color:#fff;font-size:14px;font-weight:600;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  #rd-lb figcaption small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:rgba(255,255,255,.75)}
+  #rd-lb figcaption a{color:inherit;text-decoration:underline}
+  #rd-lb-count{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:12px;font-weight:600;letter-spacing:.05em}
+  .rd-lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;transition:background .12s}
+  .rd-lb-btn:hover{background:rgba(255,255,255,.25)}
+  .rd-lb-btn:focus-visible{outline:0;box-shadow:0 0 0 2px #0f172a,0 0 0 4px #84c5ec}
+  .rd-lb-nav{top:50%;transform:translateY(-50%);width:44px;height:44px}
+  #rd-lb-prev{left:24px} #rd-lb-next{right:24px}
+  #rd-lb-close{top:16px;right:20px;width:40px;height:40px}
+  @media (max-width:767px){ #rd-lb-prev{left:8px} #rd-lb-next{right:8px} .rd-lb-nav{width:40px;height:40px;top:auto;bottom:24px;transform:none} #rd-lb-img{max-height:64vh} }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased">
@@ -903,12 +920,60 @@ function CardReferenceDocs() {
   <section class="card dw-card" aria-labelledby="rd-title">
     <div class="card-hdr"><h2 class="card-title" id="rd-title">Reference Documents</h2></div>
     <div class="rd-grid scroll-thin">
-      ${REF_DOCS.map(d => `<a class="rd-item" href="${RD_IMG(d.id)}1600" target="_blank" rel="noopener" title="${d.lbl} · Photo: ${d.by} / Unsplash" aria-label="${d.lbl}, photo by ${d.by} on Unsplash (opens full size in a new tab)">
+      ${REF_DOCS.map((d, i) => `<button type="button" class="rd-item" data-rd-idx="${i}" aria-haspopup="dialog" aria-label="${d.lbl}, photo by ${d.by} on Unsplash. Open larger view">
         <img src="${RD_IMG(d.id)}600" alt="" loading="lazy" />
-        <span class="rd-cap">${d.lbl}<small>Photo: ${d.by} / Unsplash</small></span></a>`).join('')}
+        <span class="rd-cap">${d.lbl}<small>Photo: ${d.by} / Unsplash</small></span></button>`).join('')}
     </div>
   </section>`;
 }
+
+/* Lightbox for Reference Documents: Esc / ← → / Tab stays inside; focus returns to the thumbnail */
+let rdIdx = 0, rdOpener = null;
+function rdLightbox() {
+  let el = document.getElementById('rd-lb'); if (el) return el;
+  const ico = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  el = document.createElement('div'); el.id = 'rd-lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Reference document viewer'); el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div id="rd-lb-count" aria-live="polite"></div>
+    <button type="button" class="rd-lb-btn" id="rd-lb-close" aria-label="Close viewer">${ico('<path d="M18 6 6 18M6 6l12 12"/>')}</button>
+    <button type="button" class="rd-lb-btn rd-lb-nav" id="rd-lb-prev" aria-label="Previous image">${ico('<polyline points="15 18 9 12 15 6"/>')}</button>
+    <figure><img id="rd-lb-img" alt="" /><figcaption id="rd-lb-cap"></figcaption></figure>
+    <button type="button" class="rd-lb-btn rd-lb-nav" id="rd-lb-next" aria-label="Next image">${ico('<polyline points="9 18 15 12 9 6"/>')}</button>`;
+  document.body.appendChild(el);
+  el.querySelector('#rd-lb-close').onclick = rdClose;
+  el.querySelector('#rd-lb-prev').onclick = () => rdShow(rdIdx - 1);
+  el.querySelector('#rd-lb-next').onclick = () => rdShow(rdIdx + 1);
+  el.addEventListener('click', e => { if (e.target === el || e.target.tagName === 'FIGURE') rdClose(); });
+  window.addEventListener('keydown', e => {
+    if (!el.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); rdClose(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); rdShow(rdIdx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); rdShow(rdIdx + 1); }
+    else if (e.key === 'Tab') {   // keep focus inside the viewer
+      const f = [...el.querySelectorAll('button, a[href]')], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }, true);
+  return el;
+}
+function rdShow(i) {
+  const el = rdLightbox(); rdIdx = (i + REF_DOCS.length) % REF_DOCS.length;
+  const d = REF_DOCS[rdIdx], img = el.querySelector('#rd-lb-img');
+  img.style.opacity = '0'; img.onload = () => { img.style.opacity = '1'; }; img.onerror = () => { img.style.opacity = '1'; };
+  img.src = RD_IMG(d.id) + '1600'; img.alt = d.lbl;
+  el.querySelector('#rd-lb-cap').innerHTML = `${d.lbl}<small>Photo: <a href="${d.page}" target="_blank" rel="noopener">${d.by}</a> / Unsplash</small>`;
+  el.querySelector('#rd-lb-count').textContent = `${rdIdx + 1} / ${REF_DOCS.length}`;
+}
+function rdOpen(i, opener) {
+  const el = rdLightbox(); rdOpener = opener || null; rdShow(i);
+  el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  setTimeout(() => el.querySelector('#rd-lb-close').focus(), 30);
+}
+function rdClose() {
+  const el = document.getElementById('rd-lb'); if (!el) return;
+  el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  if (rdOpener && rdOpener.isConnected) rdOpener.focus();
+}
+function wireRefDocs() { document.querySelectorAll('[data-rd-idx]').forEach(b => b.onclick = () => rdOpen(+b.dataset.rdIdx, b)); }
 
 /* ---- Map init ---- */
 let portMap = null;
@@ -1062,6 +1127,7 @@ window.render = function() {
   document.getElementById('trends-download')?.addEventListener('click', downloadTrendsSummary);
   wireMapControls();
   wireDwell();
+  wireRefDocs();
   setTimeout(initMap, 80);
 };
 
