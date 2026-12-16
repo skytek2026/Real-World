@@ -23,6 +23,16 @@
   /* Radio rows */
   .radio-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:border-color .1s,background .1s;margin-bottom:8px}
   .radio-row:last-child{margin-bottom:0}
+  /* Module rows (checkboxes) — same look as the organisation rows */
+  .mod-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:border-color .1s,background .1s;margin-bottom:8px}
+  .mod-row:last-child{margin-bottom:0}
+  .mod-row.on{border-color:#1485c5;background:#EFF8FD}
+  .mod-row:hover:not(.on){border-color:#d1d5db;background:#f9fafb}
+  .mod-row input{width:16px;height:16px;margin:0;accent-color:#1485c5;flex-shrink:0;cursor:pointer}
+  .mod-row:focus-within{box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .mod-row input:focus-visible{outline:none}
+  .mod-ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#EFF8FD;color:#0f6aa0;flex-shrink:0}
+  .mod-row.on .mod-ico{background:#fff}
   .radio-row.selected{border-color:#1485c5;background:#EFF8FD}
   .radio-row:hover:not(.selected){border-color:#d1d5db;background:#f9fafb}
   .radio-dot{width:16px;height:16px;border-radius:50%;border:1px solid #9CA3AF;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s}
@@ -64,6 +74,7 @@ const SC = window.sharedChrome;
 /* ── State ────────────────────────────────────────────────────────────────── */
 let ST = {
   selectedOrg:   'skytek',
+  modules: { aviation:true, property:true },   // Modules section: both on by default (behaviour to be defined)
   editMode: false,
 };
 
@@ -73,6 +84,11 @@ const ORGS = [
   { id:'hapag',   name:'Hapag-Lloyd AG',                desc:'Container Shipping Company'     },
   { id:'msc',     name:'Mediterranean Shipping Company',desc:'International Shipping'         },
   { id:'cosco',   name:'COSCO Shipping Lines',          desc:'Chinese State-Owned Shipping'   },
+];
+
+const MODULES = [
+  { id:'aviation', name:'Aviation', ico:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>' },
+  { id:'property', name:'Property', ico:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>' },
 ];
 
 /* ── SVGs ─────────────────────────────────────────────────────────────────── */
@@ -172,6 +188,20 @@ function Content() {
       }).join('')}
     </div>
 
+    <!-- Modules -->
+    <div class="pcard">
+      <h3 style="font-size:14px;font-weight:600;color:#111827;margin-bottom:4px" id="mod-title">Modules</h3>
+      <p style="font-size:14px;color:#6b7280;margin-bottom:16px">Modules for your account.</p>
+      <div role="group" aria-labelledby="mod-title">
+      ${MODULES.map(m => { const on = !!ST.modules[m.id];
+        return `<label class="mod-row ${on ? 'on' : ''}">
+          <input type="checkbox" data-mod="${m.id}" ${on ? 'checked' : ''} />
+          <span class="mod-ico">${m.ico}</span>
+          <span style="font-size:14px;font-weight:600;color:#111827">${m.name}</span>
+        </label>`; }).join('')}
+      </div>
+    </div>
+
     <!-- Account Settings -->
     <div class="pcard">
       <h3 style="font-size:14px;font-weight:600;color:#111827;margin-bottom:4px">Account Settings</h3>
@@ -235,6 +265,12 @@ function wire() {
   });
   const rmBtn = document.getElementById('av-remove');
   if (rmBtn) rmBtn.addEventListener('click', () => { ST.pendingAvatar = null; ST.avError = ''; rc(); });
+
+  /* Modules */
+  document.querySelectorAll('[data-mod]').forEach(c => c.addEventListener('change', () => {
+    ST.modules[c.dataset.mod] = c.checked; rc();
+    const again = document.querySelector(`[data-mod="${c.dataset.mod}"]`); if (again) again.focus();
+  }));
 
   /* Org selection */
   document.querySelectorAll('.radio-row[data-org]').forEach(row => {
