@@ -154,7 +154,7 @@ const CATEGORIES = [
 const QUICK = [
   { label:'Reports',         icon:'docs2',     href:'Reports.html', inline:true, metrics:[['Weekly Reports','24'],['Custom Reports','8']] },
   { label:'Ports',           icon:'anchor2',   href:'Ports.html', inline:true, metrics:[['Major Ports','128'],['Minor Ports','342']] },
-  { label:'Cargo',           icon:'cargo',     href:'CargoDashboard.html', locked:true },
+  { id:'cargo', label:'Cargo', icon:'cargo',     href:'CargoDashboard.html' },   // locked only when the Cargo module is unticked on Profile
   { label:'Regions',         icon:'pin',       href:'Regions.html', inline:true, metrics:[['Monitored','18'],['Real World','24']] },
   { label:'Nat Cat Events',  icon:'cloudrain', href:'NatCatEvents.html', alert:true, newCount:3, alertLabel:'New Events' },
   { label:'Weather',         icon:'cloudicon', href:'Weather.html', alert:true, newCount:5, alertLabel:'Active Weather Alerts' },
@@ -388,11 +388,11 @@ function Content() {
     </section>
 
     <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-density mb-10">
-      ${QUICK.map(q => q.locked ? `<div class="quick-tile-locked relative bg-ink-50 rounded-xl border border-ink-200 p-5 flex flex-col items-center justify-center gap-2 min-h-[116px] cursor-not-allowed select-none" aria-disabled="true" title="Not available to your organization">
+      ${QUICK.map(q => (q.locked || (q.id && window.rwModules && window.rwModules()[q.id] === false)) ? `<div class="quick-tile-locked relative bg-ink-50 rounded-xl border border-ink-200 p-5 flex flex-col items-center justify-center gap-2 min-h-[116px] cursor-not-allowed select-none" aria-disabled="true" title="Not available for your organisation">
         <span class="absolute top-2 right-2.5 inline-flex items-center justify-center text-ink-500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <div class="text-ink-500">${Ico[q.icon]}</div>
         <div class="text-sm font-semibold text-ink-500">${q.label}</div>
-        <div class="text-xs text-ink-500 text-center leading-tight px-1">Not available to your organization</div>
+        <div class="text-xs text-ink-500 text-center leading-tight px-1">Not available for your organisation</div>
       </div>` : `<a href="${q.href}" class="quick-tile group relative bg-white rounded-xl border border-ink-200 p-5 shadow-card hover:shadow-card-hover tile-hover ring-focus flex flex-col items-center justify-center gap-2 min-h-[116px] no-underline transition-colors">
         <div class="text-brand-700 group-hover:text-white transition-colors">${Ico[q.icon]}</div>
         <div class="text-sm font-semibold text-brand-700 group-hover:text-white transition-colors">${q.label}</div>
