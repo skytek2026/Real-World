@@ -74,7 +74,7 @@ const SC = window.sharedChrome;
 /* ── State ────────────────────────────────────────────────────────────────── */
 let ST = {
   selectedOrg:   'skytek',
-  modules: { aviation:true, property:true },   // Modules section: both on by default (behaviour to be defined)
+  modules: (window.rwModules ? window.rwModules() : { aviation:true, property:true }),   // on by default; off = hidden from the sidebar + locked on the Dashboard
   editMode: false,
 };
 
@@ -191,7 +191,7 @@ function Content() {
     <!-- Modules -->
     <div class="pcard">
       <h3 style="font-size:14px;font-weight:600;color:#111827;margin-bottom:4px" id="mod-title">Modules</h3>
-      <p style="font-size:14px;color:#6b7280;margin-bottom:16px">Modules for your account.</p>
+      <p style="font-size:14px;color:#6b7280;margin-bottom:16px">Modules for your account. Unticked modules are locked on the Dashboard and hidden from the menu.</p>
       <div role="group" aria-labelledby="mod-title">
       ${MODULES.map(m => { const on = !!ST.modules[m.id];
         return `<label class="mod-row ${on ? 'on' : ''}">
@@ -268,7 +268,11 @@ function wire() {
 
   /* Modules */
   document.querySelectorAll('[data-mod]').forEach(c => c.addEventListener('change', () => {
-    ST.modules[c.dataset.mod] = c.checked; rc();
+    ST.modules[c.dataset.mod] = c.checked;
+    if (window.rwSetModules) window.rwSetModules(ST.modules);
+    const sc = _main ? _main.querySelector('.scroll-thin') : null, top = sc ? sc.scrollTop : 0;
+    window.render();   // redraw the sidebar too, so the module's link appears/disappears straight away
+    const sc2 = _main ? _main.querySelector('.scroll-thin') : null; if (sc2) sc2.scrollTop = top;
     const again = document.querySelector(`[data-mod="${c.dataset.mod}"]`); if (again) again.focus();
   }));
 

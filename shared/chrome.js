@@ -269,6 +269,17 @@ function syncNotifState() {
 }
 window.rwSyncNotif = syncNotifState;
 
+/* ------------------ MODULES ------------------ */
+/* Aviation & Property can be switched off on the Profile page (Modules). Saved in localStorage 'rw-modules';
+   a module that is off is hidden from the sidebar and locked on the Dashboard. */
+const RW_MODULE_IDS = ['aviation', 'property'];
+function rwModules() {
+  let v = {}; try { v = JSON.parse(localStorage.getItem('rw-modules') || '{}') || {}; } catch (e) {}
+  const out = {}; RW_MODULE_IDS.forEach(k => { out[k] = v[k] !== false; }); return out;
+}
+window.rwModules = rwModules;
+window.rwSetModules = m => { try { localStorage.setItem('rw-modules', JSON.stringify(m)); } catch (e) {} };
+
 /* ------------------ NAV ------------------ */
 const NAV = [
   { id:'dash',       label:'Dashboard',       icon:'grid',         href:'Dashboard.html' },
@@ -349,7 +360,7 @@ function Sidebar() {
       <button id="collapse-btn" class="shrink-0 p-2 rounded-md hover:bg-ink-100 text-ink-700 ring-focus" title="Toggle menu" aria-label="Toggle menu">${I.menu}</button>
     </div>
     <nav class="flex-1 py-3 flex flex-col items-stretch gap-0.5 px-2 overflow-y-auto scroll-thin">
-      ${NAV.map(item => {
+      ${(() => { const mods = rwModules(); return NAV.filter(item => mods[item.id] !== false); })().map(item => {
         const active = item.id === activeId;
         const tag = item.href ? 'a' : 'button';
         const hrefAttr = item.href ? `href="${item.href}"` : '';

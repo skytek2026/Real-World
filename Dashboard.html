@@ -366,6 +366,14 @@ function Content() {
 
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-density mb-6">
       ${CATEGORIES.map(c => {
+        const mods = window.rwModules ? window.rwModules() : {};
+        if (mods[c.id] === false) return `<div class="relative bg-ink-50 rounded-xl border border-ink-200 p-5 flex flex-col items-center justify-center gap-1 cursor-not-allowed select-none" aria-disabled="true" title="${c.label} module is turned off">
+          <span class="absolute top-2 right-2.5 inline-flex items-center justify-center text-ink-500" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <div class="flex items-center justify-center text-ink-500 h-14">${Ico[c.icon]}</div>
+          <div class="mt-2 text-center text-base font-semibold text-ink-500">${c.label}</div>
+          <div class="text-xs text-ink-500 text-center leading-tight px-1">Module turned off</div>
+          <a href="Profile.html" class="mt-2 text-xs font-semibold text-brand-700 hover:underline ring-focus rounded" style="cursor:pointer">Manage in Profile</a>
+        </div>`;
         const tag = c.href ? 'a' : 'button';
         const hrefAttr = c.href ? `href="${c.href}"` : '';
         return `<${tag} ${hrefAttr} class="dashboard-tile group bg-white rounded-xl border border-ink-200 p-5 shadow-card hover:shadow-card-hover tile-hover ring-focus relative overflow-hidden block no-underline transition-colors">
