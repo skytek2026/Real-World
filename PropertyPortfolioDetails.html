@@ -25,6 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/pagination.css" />
+<link rel="stylesheet" href="components/rw-modal.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <style>
@@ -119,6 +121,64 @@
   .ds-card-foot--center{justify-content:center;}
   .ds-card-foot button{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:8px;background:transparent;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-700,#0f6aa0);transition:background .15s,color .15s;white-space:nowrap;}
   .ds-card-foot button:hover{background:#f3f4f6;color:var(--brand-800,#0d5580);}
+
+  /* ── Policies tab (Map / List / Policies card) ── */
+  .ppl{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0;font-size:13px}
+  .ppl-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #ECEEF2;flex-wrap:wrap}
+  .ppl-search{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;transition:border-color .12s,box-shadow .12s}
+  .ppl-search:hover{border-color:#4B5563}
+  .ppl-search:focus-within{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ppl-search svg{width:16px;height:16px;color:#6B7280;flex:none}
+  .ppl-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:#111827}
+  .ppl-search input::placeholder{color:#6B7280}
+  .ppl-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ppl-btn{height:36px;padding:0 12px;border-radius:6px;border:1px solid #E5E7EB;background:#fff;color:#1F2937;font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+  .ppl-btn:hover:not(:disabled){background:#F9FAFB;border-color:#D1D5DB}
+  .ppl-btn[aria-expanded="true"]{background:#F3F4F6}
+  .ppl-btn:disabled{color:#9CA3AF;background:#fff;cursor:not-allowed}
+  .ppl-btn:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ppl-btn svg{width:14px;height:14px;flex:none}
+  .ppl-btn .ppl-chev{color:#6B7280}
+  .ppl-btn.is-active{border-color:#84c5ec;background:#EFF8FD;color:#0f6aa0}
+  .ppl-btn--danger:hover:not(:disabled){background:#FEF2F2;border-color:#FCA5A5;color:#B91C1C}
+  .ppl-dd{position:relative}
+  .ppl-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:220px;max-height:340px;overflow-y:auto;padding:4px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 10px 24px -6px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.06)}
+  .ppl-menu[hidden]{display:none}
+  .ppl-menu-h{padding:8px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}
+  .ppl-opt{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;font-size:13px;color:#111827;cursor:pointer;user-select:none}
+  .ppl-opt:hover{background:#F3F4F6}
+  .ppl-opt input{width:16px;height:16px;accent-color:#1485c5;margin:0;flex:none}
+  .ppl-opt.is-locked{color:#9CA3AF;cursor:not-allowed}
+  .ppl-sel{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#F0F8FD;border-bottom:1px solid #ECEEF2;font-size:12px;color:#374151;flex-wrap:wrap}
+  .ppl-sel .ppl-btn{height:28px;font-size:12px;padding:0 10px}
+  .ppl-link{background:none;border:0;padding:0;font:inherit;color:#0f6aa0;font-weight:600;cursor:pointer;border-radius:4px;text-decoration:none}
+  .ppl-link:hover{text-decoration:underline}
+  .ppl-link:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .ppl-scroll{flex:1;min-height:0;overflow:auto}
+  .ppl-tbl{min-width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  .ppl-tbl th{position:sticky;top:0;z-index:2;padding:0;background:#F9FAFB;border-bottom:1px solid #E5E7EB;text-align:left;vertical-align:bottom}
+  .ppl-th{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:120px;padding:8px 12px;background:transparent;border:0;font:inherit;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;cursor:pointer;text-align:left}
+  .ppl-th span:first-child{max-width:150px}
+  .ppl-th.is-num{justify-content:flex-end;text-align:right}
+  .ppl-th:hover{background:#F3F4F6;color:#4B5563}
+  .ppl-th:hover .ds-sort-ind{opacity:.7}
+  .ppl-th.is-on,.ppl-th.is-on:hover{color:#111827}
+  .ppl-th:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #1485c5}
+  .ppl-tbl td{padding:10px 12px;color:#374151;border-bottom:1px solid #ECEEF2;white-space:nowrap;vertical-align:middle;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+  .ppl-tbl tbody tr:hover td{background:#EFF8FD}
+  .ppl-tbl tbody tr.is-sel td{background:#F0F8FD}
+  .ppl-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+  .ppl-tbl .ppl-none{color:#9CA3AF}
+  /* checkbox column stays put when scrolling sideways */
+  .ppl-tbl .ppl-ck{position:sticky;left:0;z-index:1;width:44px;min-width:44px;padding:0 0 0 16px;background:#fff}
+  .ppl-tbl th.ppl-ck{z-index:3;background:#F9FAFB;padding:8px 0 8px 16px}
+  .ppl-tbl tbody tr:hover td.ppl-ck{background:#EFF8FD}
+  .ppl-tbl tbody tr.is-sel td.ppl-ck{background:#F0F8FD}
+  .ppl-ck input{width:16px;height:16px;accent-color:#1485c5;margin:0;cursor:pointer;display:block}
+  .ppl-empty{padding:48px 16px;text-align:center;color:#6B7280}
+  .ppl-foot{border-top:1px solid #ECEEF2}
+  .ppl-foot .ds-pagination-wrap{border-top:0}
+  @media (max-width:767px){ .ppl-bar{padding:12px} .ppl-acts{width:100%;display:grid;grid-template-columns:1fr 1fr} .ppl-acts > *{min-width:0} .ppl-menu{min-width:200px} .ppl-acts .ppl-btn{width:100%;justify-content:center} .ppl-search input{font-size:16px} .ppl-sel{padding:8px 12px} }
 </style>
 <style>
 /* ── Property Portfolio Details → Skytek DS (last sheet; beats late Tailwind) ── */
@@ -165,6 +225,8 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 <script src="shared/lucide-local.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="components/rw-modal.js"></script>
+<script src="shared/pagination.js"></script>
 <script src="shared/chrome.js?v=61"></script>
 <script src="shared/map-ds.js?v=1"></script>
 <script>
@@ -406,12 +468,7 @@ function MapCard() {
           </div>
         </div>
       ` : state.viewMode === 'Policies' ? `
-        <!-- Policies tab: content to be defined -->
-        <div class="h-full flex flex-col items-center justify-center text-center gap-2 px-6 py-12" data-pp-policies>
-          <span class="inline-flex items-center justify-center rounded-full bg-ink-100 text-ink-500" style="width:44px;height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-          <div class="text-sm font-semibold text-ink-900">Policies</div>
-          <div class="text-xs text-ink-500">Policy details for this portfolio will appear here.</div>
-        </div>
+        <div id="ppl" class="ppl">${PoliciesView()}</div>
       ` : `
         <div class="overflow-y-auto scroll-thin h-full">
           <table class="w-full pp-list-tbl">
@@ -437,6 +494,140 @@ function MapCard() {
       `}
     </div>
   </div>`;
+}
+
+/* ── Policies tab ───────────────────────────────────────────────────────── */
+const PPL_COLS = [
+  { k:'num',   label:'Number', locked:true },
+  { k:'asset', label:'Asset' },
+  { k:'ref',   label:'Policy Ref' },
+  { k:'cref',  label:'Contract Details Ref' },
+  { k:'line',  label:'Signed Line', num:true },
+  { k:'exp',   label:'Exposure', num:true },
+  { k:'war',   label:'War Exposure', num:true },
+  { k:'wtiv',  label:'War Total Insured Value', num:true },
+  { k:'tiv',   label:'Total Insured Value', num:true },
+  { k:'prem',  label:'Premium Details' },
+  { k:'hm',    label:'Hull & Machinery' },
+  { k:'iv',    label:'Increased Value', num:true },
+  { k:'fdd',   label:'Freight, Demurrage & Defence' },
+  { k:'cov',   label:'Coverage Period' },
+  { k:'ptype', label:'Policy Type' },
+  { k:'place', label:'Placement Type' },
+  { k:'ins',   label:'Insurer Details' },
+  { k:'brk',   label:'Broker Details' },
+  { k:'asd',   label:'Assured Details' },
+  { k:'umr',   label:'UMR (Unique Market Reference)' },
+  { k:'del',   label:'Delegate Details' },
+  { k:'uw',    label:'Underwriter Details' },
+];
+const PPL_TYPES = ['Property','Terrorism','Business Interruption','Not specified'];
+const PPL_STATUS = [['active','Active'],['expired','Expired'],['all','All statuses']];
+/* Sample: 63 active policies (one per asset, cycling the portfolio's properties) + a few expired ones */
+let PPL_ROWS = Array.from({ length:71 }, (_, i) => ({ id:i + 1, num:i + 1, asset:PROPERTIES[i % PROPERTIES.length].name, exp:60e6, status:i < 63 ? 'active' : 'expired', ptype:'Not specified' }));
+const PPL = { q:'', status:'active', types:new Set(PPL_TYPES), sort:{ k:'num', dir:1 }, page:1, perPage:25, hidden:new Set(), sel:new Set(), open:null };
+const pplEsc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const pplMoney = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + (v / 1e6).toFixed(1) + 'M';
+const PPL_I = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  chev:'<svg class="ppl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+};
+function pplFiltered() {
+  const q = PPL.q.trim().toLowerCase();
+  const rows = PPL_ROWS.filter(r => (PPL.status === 'all' || r.status === PPL.status) && PPL.types.has(r.ptype)
+    && (!q || `policy ${r.num}`.includes(q) || r.asset.toLowerCase().includes(q)));
+  const { k, dir } = PPL.sort, v = r => k === 'num' ? r.num : k === 'exp' ? r.exp : k === 'asset' ? r.asset.toLowerCase() : '';
+  return rows.slice().sort((a, b) => (v(a) > v(b) ? 1 : v(a) < v(b) ? -1 : a.num - b.num) * dir);
+}
+const pplDirty = () => !!PPL.q || PPL.status !== 'active' || PPL.types.size !== PPL_TYPES.length;
+function pplCell(r, c) {
+  if (c.k === 'num') return `<a href="#" class="ppl-link" data-ppl-open="${r.id}">Policy ${r.num}</a>`;
+  if (c.k === 'asset') return `<a href="PropertyDetails.html" class="ppl-link" title="${pplEsc(r.asset)}">${pplEsc(r.asset)}</a>`;
+  if (c.k === 'exp') return pplMoney(r.exp);
+  return '<span class="ppl-none" aria-label="Not set">–</span>';
+}
+function PoliciesView() {
+  const rows = pplFiltered(), total = rows.length, pages = Math.max(1, Math.ceil(total / PPL.perPage));
+  PPL.page = Math.min(PPL.page, pages);
+  const pageRows = rows.slice((PPL.page - 1) * PPL.perPage, PPL.page * PPL.perPage);
+  const cols = PPL_COLS.filter(c => !PPL.hidden.has(c.k));
+  const pageAll = pageRows.length && pageRows.every(r => PPL.sel.has(r.id)), pageSome = pageRows.some(r => PPL.sel.has(r.id));
+  const allSel = total && rows.every(r => PPL.sel.has(r.id));
+  const statusLbl = PPL_STATUS.find(s => s[0] === PPL.status)[1];
+  const typeLbl = PPL.types.size === PPL_TYPES.length ? 'Policy Type' : PPL.types.size === 1 ? [...PPL.types][0] : `Policy Type (${PPL.types.size})`;
+  const th = c => { const on = PPL.sort.k === c.k, asc = PPL.sort.dir === 1;
+    return `<th scope="col" aria-sort="${on ? (asc ? 'ascending' : 'descending') : 'none'}"><button type="button" class="ppl-th${c.num ? ' is-num' : ''}${on ? ' is-on' : ''}" data-ppl-sort="${c.k}"><span>${pplEsc(c.label)}</span>${window.dsSortInd ? dsSortInd(on, asc) : ''}</button></th>`; };
+  return `
+    <div class="ppl-bar">
+      <label class="ppl-search">${PPL_I.search}<input type="search" id="ppl-q" placeholder="Search" aria-label="Search policies" value="${pplEsc(PPL.q)}"></label>
+      <div class="ppl-acts">
+        <button type="button" class="ppl-btn" id="ppl-reset" ${pplDirty() ? '' : 'disabled'}>${PPL_I.reset}Reset Filters</button>
+        <div class="ppl-dd"><button type="button" class="ppl-btn${PPL.status !== 'active' ? ' is-active' : ''}" data-ppl-menu="status" aria-haspopup="true" aria-expanded="${PPL.open === 'status'}">${statusLbl}${PPL_I.chev}</button>
+          <div class="ppl-menu" role="radiogroup" aria-label="Status" ${PPL.open === 'status' ? '' : 'hidden'}>${PPL_STATUS.map(([v, l]) => `<label class="ppl-opt"><input type="radio" name="ppl-status" value="${v}" ${PPL.status === v ? 'checked' : ''}>${l}</label>`).join('')}</div></div>
+        <div class="ppl-dd"><button type="button" class="ppl-btn${PPL.types.size !== PPL_TYPES.length ? ' is-active' : ''}" data-ppl-menu="type" aria-haspopup="true" aria-expanded="${PPL.open === 'type'}">${pplEsc(typeLbl)}${PPL_I.chev}</button>
+          <div class="ppl-menu" role="group" aria-label="Policy type" ${PPL.open === 'type' ? '' : 'hidden'}>${PPL_TYPES.map(t => `<label class="ppl-opt"><input type="checkbox" data-ppl-type="${t}" ${PPL.types.has(t) ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
+        <div class="ppl-dd"><button type="button" class="ppl-btn" data-ppl-menu="cols" aria-haspopup="true" aria-expanded="${PPL.open === 'cols'}">Edit Columns${PPL_I.chev}</button>
+          <div class="ppl-menu" role="group" aria-label="Columns" ${PPL.open === 'cols' ? '' : 'hidden'}><div class="ppl-menu-h">Show columns</div>${PPL_COLS.map(c => `<label class="ppl-opt${c.locked ? ' is-locked' : ''}"><input type="checkbox" data-ppl-col="${c.k}" ${PPL.hidden.has(c.k) ? '' : 'checked'} ${c.locked ? 'disabled' : ''}>${pplEsc(c.label)}</label>`).join('')}</div></div>
+      </div>
+    </div>
+    <div class="ppl-sel">
+      <button type="button" class="ppl-btn ppl-btn--danger" id="ppl-del" ${PPL.sel.size ? '' : 'disabled'}>${PPL_I.trash}Delete</button>
+      <span>${PPL.sel.size} of ${total} selected${total && !allSel ? ` or <button type="button" class="ppl-link" id="ppl-selall">Select all ${total} policies</button>` : ''}${PPL.sel.size ? ` · <button type="button" class="ppl-link" id="ppl-selnone">Clear selection</button>` : ''}</span>
+    </div>
+    <div class="ppl-scroll scroll-thin" id="ppl-scroll">
+      ${total ? `<table class="ppl-tbl">
+        <thead><tr><th class="ppl-ck" scope="col"><input type="checkbox" id="ppl-ckpage" aria-label="Select all policies on this page" ${pageAll ? 'checked' : ''} data-mixed="${!pageAll && pageSome}"></th>${cols.map(th).join('')}</tr></thead>
+        <tbody>${pageRows.map(r => `<tr class="${PPL.sel.has(r.id) ? 'is-sel' : ''}"><td class="ppl-ck"><input type="checkbox" data-ppl-row="${r.id}" aria-label="Select Policy ${r.num}" ${PPL.sel.has(r.id) ? 'checked' : ''}></td>${cols.map(c => `<td class="${c.num ? 'num' : ''}">${pplCell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>` : `<div class="ppl-empty"><div class="font-semibold text-ink-900 mb-1">No policies match</div><div class="text-xs">Try a different search or <button type="button" class="ppl-link" data-ppl-resetlink>reset the filters</button>.</div></div>`}
+    </div>
+    <div class="ppl-foot" id="ppl-foot">${window.dsPagination ? dsPagination({ page:PPL.page, totalPages:pages, totalItems:total || 0, perPage:PPL.perPage, perPageOptions:[25, 50, 100], label:'policies' }) : ''}</div>
+    <div class="sr-only" id="ppl-live" aria-live="polite"></div>`;
+}
+function pplPaint(focusSel, keepScroll) {
+  const root = document.getElementById('ppl'); if (!root) return;
+  const sc = root.querySelector('#ppl-scroll'), top = sc ? sc.scrollTop : 0, left = sc ? sc.scrollLeft : 0;
+  const a = document.activeElement, keep = focusSel || (a && a.id && root.contains(a) ? '#' + a.id : null), pos = a && a.selectionStart;
+  root.innerHTML = PoliciesView(); pplWire();
+  const sc2 = root.querySelector('#ppl-scroll'); if (sc2) { sc2.scrollLeft = left; if (keepScroll) sc2.scrollTop = top; }
+  const el = keep && root.querySelector(keep); if (el) { el.focus(); if (pos != null && el.setSelectionRange) try { el.setSelectionRange(pos, pos); } catch (e) {} }
+}
+const pplSay = t => { const l = document.getElementById('ppl-live'); if (l) l.textContent = t; };
+function pplWire() {
+  const root = document.getElementById('ppl'); if (!root) return;
+  const mixed = root.querySelector('#ppl-ckpage'); if (mixed) mixed.indeterminate = mixed.dataset.mixed === 'true';
+  const q = root.querySelector('#ppl-q'); q.oninput = () => { PPL.q = q.value; PPL.page = 1; pplPaint('#ppl-q'); pplSay(`${pplFiltered().length} policies`); };
+  const reset = () => { PPL.q = ''; PPL.status = 'active'; PPL.types = new Set(PPL_TYPES); PPL.page = 1; PPL.open = null; pplPaint('#ppl-q'); pplSay('Filters reset'); };
+  root.querySelector('#ppl-reset').onclick = reset;
+  root.querySelectorAll('[data-ppl-resetlink]').forEach(b => b.onclick = reset);
+  root.querySelectorAll('[data-ppl-menu]').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.dataset.pplMenu; PPL.open = PPL.open === m ? null : m; pplPaint(`[data-ppl-menu="${m}"]`, true); });
+  root.querySelectorAll('.ppl-menu').forEach(m => m.onclick = e => e.stopPropagation());
+  root.querySelectorAll('[name="ppl-status"]').forEach(r => r.onchange = () => { PPL.status = r.value; PPL.page = 1; PPL.open = null; pplPaint('[data-ppl-menu="status"]'); pplSay(`${pplFiltered().length} policies`); });
+  root.querySelectorAll('[data-ppl-type]').forEach(c => c.onchange = () => { const t = c.dataset.pplType; c.checked ? PPL.types.add(t) : PPL.types.delete(t); PPL.page = 1; pplPaint(`[data-ppl-type="${t}"]`, true); });
+  root.querySelectorAll('[data-ppl-col]').forEach(c => c.onchange = () => { const k = c.dataset.pplCol; c.checked ? PPL.hidden.delete(k) : PPL.hidden.add(k); pplPaint(`[data-ppl-col="${k}"]`, true); });
+  root.querySelectorAll('[data-ppl-sort]').forEach(b => { const go = () => { const k = b.dataset.pplSort; PPL.sort = PPL.sort.k === k ? { k, dir:-PPL.sort.dir } : { k, dir:1 }; pplPaint(`[data-ppl-sort="${k}"]`, true); };
+    b.onclick = go; });
+  root.querySelectorAll('[data-ppl-row]').forEach(c => c.onchange = () => { const id = +c.dataset.pplRow; c.checked ? PPL.sel.add(id) : PPL.sel.delete(id); pplPaint(`[data-ppl-row="${id}"]`, true); });
+  if (mixed) mixed.onchange = () => { const rows = pplFiltered().slice((PPL.page - 1) * PPL.perPage, PPL.page * PPL.perPage); rows.forEach(r => mixed.checked ? PPL.sel.add(r.id) : PPL.sel.delete(r.id)); pplPaint('#ppl-ckpage', true); };
+  const sa = root.querySelector('#ppl-selall'); if (sa) sa.onclick = () => { pplFiltered().forEach(r => PPL.sel.add(r.id)); pplPaint('#ppl-selnone', true); pplSay(`All ${PPL.sel.size} policies selected`); };
+  const sn = root.querySelector('#ppl-selnone'); if (sn) sn.onclick = () => { PPL.sel.clear(); pplPaint('#ppl-q', true); pplSay('Selection cleared'); };
+  root.querySelector('#ppl-del').onclick = async () => {
+    const n = PPL.sel.size; if (!n) return;
+    const ok = window.RWModal ? await RWModal.confirm({ title:`Delete ${n} ${n === 1 ? 'policy' : 'policies'}?`, message:`This removes ${n === 1 ? 'the selected policy' : `the ${n} selected policies`} from this portfolio. This can’t be undone.`, confirmLabel:'Delete', danger:true }) : true;
+    if (!ok) return document.getElementById('ppl-del')?.focus();
+    PPL_ROWS = PPL_ROWS.filter(r => !PPL.sel.has(r.id)); PPL.sel.clear(); pplPaint('#ppl-q'); pplSay(`${n} ${n === 1 ? 'policy' : 'policies'} deleted`);
+  };
+  root.querySelectorAll('[data-ppl-open]').forEach(a => a.onclick = e => e.preventDefault());
+  const foot = root.querySelector('#ppl-foot');
+  if (window.dsWirePagination) dsWirePagination(foot, {
+    onPage: p => { PPL.page = p; pplPaint(null); const b = document.querySelector('#ppl-foot .ds-page-btn.is-active') || document.querySelector('#ppl-foot .ds-page-btn'); b && b.focus(); },
+    onPerPage: n => { PPL.perPage = n; PPL.page = 1; pplPaint('#ppl-foot .ds-page-perpage-select'); },
+  });
+}
+if (!window.__pplDoc) { window.__pplDoc = true;
+  document.addEventListener('click', () => { if (PPL.open) { PPL.open = null; pplPaint(null, true); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && PPL.open) { const m = PPL.open; PPL.open = null; pplPaint(`[data-ppl-menu="${m}"]`, true); } });
 }
 
 /* ── Map init ───────────────────────────────────────────────────────────── */
@@ -611,6 +802,7 @@ window.render = function() {
   window.addEventListener('resize', positionTabPills, { passive:true });
 
   if (state.viewMode === 'Map') setTimeout(initMap, 60);
+  if (state.viewMode === 'Policies') pplWire();
 };
 
 window.render();
