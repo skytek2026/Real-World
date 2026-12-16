@@ -499,7 +499,7 @@ const CF_SCOPES = { vessels:{ label:'Vessels', list:() => VESSELS.slice().sort((
 function cfLoad() {
   let v = null; try { v = JSON.parse(localStorage.getItem(CF_KEY) || 'null'); } catch (e) {}
   v = v || {};
-  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), email:v.email != null ? !!v.email : (v.channel || 'both') !== 'app', freq:v.freq || 'daily', enabled:v.enabled !== false };
+  return { types:new Set(v.types || Object.keys(TYPES)), vessels:new Set(v.vessels || []), regions:new Set(v.regions || []), portfolios:new Set(v.portfolios || []), email:v.email != null ? !!v.email : (v.channel ? v.channel !== 'app' : false), freq:v.freq || 'daily', enabled:v.enabled !== false };
 }
 let cfSaved = cfLoad(), cf = null;
 window.rwNotifReload = () => { cfSaved = cfLoad(); cf.enabled = cfSaved.enabled; cfPaint(); };   // the bell popup's Turn on changes the saved settings
@@ -536,8 +536,6 @@ function cfBody() {
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Delivery</legend>
           <div class="cf-deliv">
-            <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h">In app</span><span class="nt-help">Always shown in the bell menu and on the Notifications page.</span></div>
-              <span class="cf-always">${icon('Check')}Always on</span></div>
             <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h" id="cf-email-lbl">Email notifications</span><span class="nt-help" id="cf-email-desc">${cf.email ? 'Also emailed to paul.kiernan@skytek.com.' : 'Turn on to also get them by email at paul.kiernan@skytek.com.'}</span></div>
               <button type="button" id="cf-email" role="switch" aria-checked="${cf.email}" aria-labelledby="cf-email-lbl" aria-describedby="cf-email-desc" class="nt-switch${cf.email ? ' is-on' : ''}"><span></span></button></div>
           </div>
