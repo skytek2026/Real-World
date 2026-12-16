@@ -111,6 +111,12 @@
      (var() keeps the shared dark-theme scanner from remapping the plate). */
   .org-logo { display:block; height:32px; width:auto; }
   html[data-theme="dark"] .org-logo-wrap { background: var(--org-logo-plate, #fff); padding:6px 10px; border-radius:8px; }
+
+  /* Dotted world silhouette behind the dashboard cards (images/world-dots.svg, generated from Natural Earth land, 1.8° grid) */
+  .dash-wrap{position:relative;min-height:100%;isolation:isolate;overflow-x:clip}
+  .dash-world{position:absolute;z-index:0;left:50%;top:244px;width:min(1500px,112%);aspect-ratio:2000/766;transform:translateX(-50%);background:url(images/world-dots.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
+  html[data-theme="dark"] .dash-world{opacity:.18}
+  @media (max-width:767px){ .dash-world{top:236px;width:180%;opacity:.16} }
 </style>
 </head>
 <body class="bg-ink-100 text-ink-900 antialiased" data-density="compact">
@@ -315,7 +321,9 @@ function Content() {
   const hour = now.getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   return `
-  <div class="mx-auto max-w-[1200px] px-6 lg:px-8 py-density">
+  <div class="dash-wrap">
+  <div class="dash-world" aria-hidden="true"></div>
+  <div class="mx-auto max-w-[1200px] px-6 lg:px-8 py-density" style="position:relative;z-index:1">
     <section class="flex flex-col items-center text-center gap-3 pt-6 pb-8">
       <div class="relative">
         <div class="h-[72px] w-[72px] rounded-full p-[3px] bg-gradient-to-br from-brand-400 to-brand-600">
@@ -389,6 +397,7 @@ function Content() {
       <div class="flex items-center gap-4"><span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-[#16a34a]"></span>All systems operational</span><span>Last sync just now</span></div>
       <div class="flex items-center gap-4"><span>v2.4.1</span><span>Region · Global</span></div>
     </section>
+  </div>
   </div>`;
 }
 
