@@ -264,10 +264,13 @@
   .nt-cfset:disabled *{cursor:not-allowed !important}
   .nt-rpsum.is-off{background:#F3F4F6;color:#374151}
   .nt-rpsum.is-off svg{color:#6B7280}
-  .nt-switch{position:relative;flex-shrink:0;width:44px;height:24px;border:0;border-radius:999px;background:#d1d5db;cursor:pointer;transition:background-color .15s}
-  .nt-switch span{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.3);transition:transform .15s}
+  .nt-switch{position:relative;flex-shrink:0;width:58px;height:24px;border:0;padding:0;border-radius:999px;background:#d1d5db;cursor:pointer;transition:background-color .15s}
+  .nt-switch span{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.3);transition:transform .15s;z-index:1}
+  /* ON / OFF inside the track (the state is also announced by role="switch" + aria-checked) */
+  .nt-switch::before{content:'OFF';position:absolute;top:0;bottom:0;right:8px;display:flex;align-items:center;font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#374151}
   .nt-switch.is-on{background:#1a92d1}
-  .nt-switch.is-on span{transform:translateX(20px)}
+  .nt-switch.is-on::before{content:'ON';right:auto;left:9px;color:#fff}
+  .nt-switch.is-on span{transform:translateX(34px)}
   .nt-switch:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
   html[data-theme="dark"] .nt-cfmaster{background:#1e293b;border-color:#2a374d}
   html[data-theme="dark"] .nt-cfmaster-h{color:#e7ecf4}
