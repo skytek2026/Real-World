@@ -78,6 +78,13 @@
   .po-btn-primary:active { background:#0f6aa0; }
   .po-btn-primary:focus-visible { outline:0; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
   .ports-table { width:100%; border-collapse:collapse; }
+  /* List view search (DS input: 36px, #9CA3AF border, brand focus ring) */
+  .po-search { display:flex; align-items:center; gap:8px; width:300px; max-width:100%; height:36px; padding:0 12px; border:1px solid #9CA3AF; border-radius:6px; background:#fff; color:#6B7280; transition:border-color .12s, box-shadow .12s; }
+  .po-search:hover { border-color:#4B5563; }
+  .po-search:focus-within { border-color:#1485c5; box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+  .po-search input { flex:1; min-width:0; width:100%; border:0; outline:0; background:transparent; font:inherit; font-size:13px; color:#111827; }
+  .po-search input::placeholder { color:#6B7280; }
+  @media (max-width:640px) { .po-head { flex-wrap:wrap; } .po-search { order:3; width:100%; flex:1 1 100%; min-width:0; margin-left:0 !important; } .po-search input { font-size:16px; } }
   .ports-table th { padding:8px 12px; font-size:11px; font-weight:600; color:var(--text-muted,#6B7280); text-transform:uppercase; letter-spacing:.04em; text-align:left; border-bottom:1px solid var(--border-default,#E5E7EB); background:var(--slate-50,#F9FAFB); white-space:nowrap; }
   .ports-table td { padding:12px 12px; font-size:13px; color:#374151; border-bottom:1px solid #ECEEF2; vertical-align:middle; }
   .ports-table tbody tr:hover td { background:#EFF8FD; }   /* DS row hover: brand-050 */
@@ -131,6 +138,7 @@ const Ico = SC.I;
 let showLabels = false;
 
 let viewMode = 'Map';
+let portQuery = '';   // List view search
 
 /* ---- Port data ---- */
 window.__ports = [
@@ -375,6 +383,28 @@ function MapView() {
   </div>`;
 }
 
+/* List view search: matches port name, country or type */
+function portMatches(p) {
+  const q = portQuery.trim().toLowerCase();
+  return !q || p.name.toLowerCase().includes(q) || p.country.toLowerCase().includes(q) || p.type.toLowerCase().includes(q);
+}
+function portRows() {
+  const rows = window.__ports.map((p, idx) => ({ p, idx })).filter(r => portMatches(r.p));
+  if (!rows.length) return `<tr><td colspan="6" style="padding:40px 16px;text-align:center;color:#6B7280">No ports match “${portQuery.replace(/</g, '&lt;')}”. <button type="button" class="port-link" id="port-q-clear-empty" style="background:none;border:0;padding:0;font:inherit">Clear search</button></td></tr>`;
+  return rows.map(({ p, idx }) => `
+          <tr>
+            <td><a class="port-link" href="PortDetails.html" onclick="sessionStorage.setItem('selectedPort', JSON.stringify(window.__ports[${idx}]))" style="text-decoration:none;">${p.name}${p.sanctioned?` <span class="po-chip">SANCTIONED</span>`:''}</a></td>
+            <td>${flagImg(p.country)}</td>
+            <td class="tabular-nums">${p.lat.toFixed(4)}°</td>
+            <td class="tabular-nums">${p.lng.toFixed(4)}°</td>
+            <td class="tabular-nums font-semibold">${p.terminals}</td>
+            <td><span class="po-badge" style="background:${p.sanctioned?'#fee2e2':'#dceffb'};color:${p.sanctioned?'#b91c1c':'#0d5580'};">${p.type}</span></td>
+          </tr>`).join('');
+}
+function portCountLabel() {
+  const n = window.__ports.filter(portMatches).length, t = window.__ports.length;
+  return viewMode === 'List' && portQuery.trim() ? `${n} of ${t} ports` : `${t} ports worldwide`;
+}
 function ListView() {
   return `
   <div class="flex-1 overflow-y-auto scroll-thin">
@@ -389,16 +419,7 @@ function ListView() {
           <th>Type</th>
         </tr>
       </thead>
-      <tbody>
-        ${window.__ports.map((p, idx) => `
-          <tr>
-            <td><a class="port-link" href="PortDetails.html" onclick="sessionStorage.setItem('selectedPort', JSON.stringify(window.__ports[${idx}]))" style="text-decoration:none;">${p.name}${p.sanctioned?` <span class="po-chip">SANCTIONED</span>`:''}</a></td>
-            <td>${flagImg(p.country)}</td>
-            <td class="tabular-nums">${p.lat.toFixed(4)}°</td>
-            <td class="tabular-nums">${p.lng.toFixed(4)}°</td>
-            <td class="tabular-nums font-semibold">${p.terminals}</td>
-            <td><span class="po-badge" style="background:${p.sanctioned?'#fee2e2':'#dceffb'};color:${p.sanctioned?'#b91c1c':'#0d5580'};">${p.type}</span></td>
-          </tr>`).join('')}
+      <tbody id="ports-tbody">${portRows()}
       </tbody>
     </table>
   </div>`;
@@ -418,7 +439,7 @@ function Content() {
     </div>
     <div class="bg-white rounded-xl border border-ink-200 shadow-card flex flex-col overflow-hidden flex-1">
       <!-- Card header: view toggle + controls -->
-      <div class="shrink-0 px-4 py-3 flex items-center gap-3 border-b border-ink-100">
+      <div class="po-head shrink-0 px-4 py-3 flex items-center gap-3 border-b border-ink-100">
         <div class="ds-tabs" id="ports-view-tabs">
           <span class="ds-tab-pill is-init" id="ports-tab-pill"></span>
           <button class="ds-tab" data-view="Map" aria-selected="${viewMode==='Map'}">
@@ -428,7 +449,9 @@ function Content() {
             <span class="ds-tab-label">${listIco} List</span>
           </button>
         </div>
-        <span class="text-xs text-ink-500 ml-1">${window.__ports.length} ports worldwide</span>
+        <span class="text-xs text-ink-500 ml-1" id="ports-count" aria-live="polite">${portCountLabel()}</span>
+        ${viewMode === 'List' ? `<label class="po-search ml-auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="port-q" placeholder="Search ports, countries or types" aria-label="Search ports" value="${portQuery.replace(/"/g, '&quot;')}" /></label>` : ''}
       </div>
       <!-- Card body -->
       ${viewMode === 'Map' ? MapView() : ListView()}
@@ -489,6 +512,15 @@ window.render = function() {
 
   positionTabPill();
   window.addEventListener('resize', positionTabPill, { passive: true });
+
+  /* List view search: filter the rows in place so the box keeps focus while typing */
+  const pq = document.getElementById('port-q');
+  const paint = () => {
+    const tb = document.getElementById('ports-tbody'); if (tb) tb.innerHTML = portRows();
+    const c = document.getElementById('ports-count'); if (c) c.textContent = portCountLabel();
+    const ce = document.getElementById('port-q-clear-empty'); if (ce) ce.onclick = () => { portQuery = ''; pq.value = ''; paint(); pq.focus(); };
+  };
+  if (pq) { pq.addEventListener('input', () => { portQuery = pq.value; paint(); }); paint(); }
 
   /* Add Port button → open modal */
   const addBtn = document.getElementById('add-port-btn');
