@@ -1151,7 +1151,7 @@ function initMap() {
   L.marker([PORT.lat, PORT.lng], { icon }).bindPopup(`<b>${PORT.name}</b><br>${PORT.country}`).addTo(portMap);
 
   /* Label */
-  const labelIcon = L.divIcon({ className:'', html:`<div style="background:rgba(15,23,42,.65);color:#fff;font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap;backdrop-filter:blur(2px);">${PORT.name}</div>`, iconSize:[0,0], iconAnchor:[-14,28] });
+  const labelIcon = L.divIcon({ className:'', html:`<div style="width:max-content;background:rgba(15,23,42,.82);color:#fff;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none">${PORT.name}</div>`, iconSize:[0,0], iconAnchor:[-22,12] });
   pdLabel = L.marker([PORT.lat, PORT.lng], { icon:labelIcon, interactive:false, keyboard:false });
   if (pdLabelsOn) pdLabel.addTo(portMap);
 
