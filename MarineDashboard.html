@@ -557,8 +557,11 @@ function makeVessels() {
   const r = randV(42);
   const list = [];
   let id = 0;
-  for (const lane of lanes) {
-    const samples = 8 + Math.floor(r()*6);
+  // Two passes over the lanes: the first keeps the original vessels exactly, the second doubles the fleet
+  const laneCounts = [];
+  for (let pass = 0; pass < 2; pass++)
+  for (const [li, lane] of lanes.entries()) {
+    const samples = pass === 0 ? (laneCounts[li] = 8 + Math.floor(r()*6)) : laneCounts[li];
     for (let i=0; i<samples; i++) {
       const t = r();
       const idx = Math.min(lane.length-2, Math.floor(t * (lane.length-1)));
