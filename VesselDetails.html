@@ -4239,7 +4239,7 @@ function EnvironmentalRatingCard() {
         ${bottomTabs.map(t=>`<option value="${t.k}" ${t.k===state.bottomLeftTab?'selected':''}>${t.k}</option>`).join('')}
       </select>
       </div>
-      ${state.bottomLeftTab === 'Environmental Rating' ? `<div class="shrink-0"><span class="env-sw-l"><button type="button" id="env-enabled-sw" class="env-sw" role="switch" aria-checked="${state.envEnabled}" aria-label="Environmental rating feature"></button><span>${state.envEnabled ? 'Enabled' : 'Disabled'}</span></span></div>` : ''}
+      ${state.bottomLeftTab === 'Environmental Rating' ? `<div class="shrink-0"><span class="env-sw-l"><span id="env-enabled-lbl">ESG Enabled</span><button type="button" id="env-enabled-sw" class="env-sw" role="switch" aria-checked="${state.envEnabled}" aria-labelledby="env-enabled-lbl"></button></span></div>` : ''}
     </div>
     ${state.bottomLeftTab === 'Historical Details' ? HistoricalDetailsBody() : state.bottomLeftTab === 'Additional Details' ? AdditionalDetailsBody() : state.bottomLeftTab === 'Full Vessel Details' ? FullVesselDetailsBody() : `
     <div class="p-4 ${state.envEnabled ? '' : 'env-off'}">
