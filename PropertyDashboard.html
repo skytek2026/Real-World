@@ -64,6 +64,9 @@
   #prop-map { background:#e5e7eb; }
   #prop-map .leaflet-top.leaflet-left { top:56px; left:2px; }
   #prop-map .leaflet-top.leaflet-left .leaflet-bar { margin-left:8px !important; }
+  /* Full screen: no card header (Map / List tabs); the map fills the screen */
+  #map-container.is-fullscreen > div:first-child { display:none; }
+  #map-container.is-fullscreen > div.relative { height:100% !important; }
   #map-fullscreen.map-btn-fs { width:32px; height:32px; border-radius:8px !important; left:12px !important; top:12px !important; }
   .leaflet-control-zoom, .leaflet-bar { border:1px solid #e5e7eb !important; box-shadow: 0 1px 2px rgb(15 23 42 / .05) !important; border-radius: 8px !important; overflow:hidden; }
   .leaflet-bar a { background:#fff !important; color:#374151 !important; }
