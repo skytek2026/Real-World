@@ -110,7 +110,7 @@
       .leaflet-bar a.leaflet-control-zoom-in, .leaflet-bar a.leaflet-control-zoom-out { font:600 20px/30px 'Inter', system-ui, sans-serif; }
       /* DS display font for headings in Sky and Dark; Light keeps each page's own heading fonts */
       :is(h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3, .t-h4, .card-title, .ds-rcard-title, .ds-popover-title,
-      .ds-fdrawer-head, .ds-vessel-label, .vp-title, .vp-port-code, .vp-cta, .asset-identity-name) { font-family:var(--font-display); }
+      .ds-fdrawer-head, .ds-vessel-label, .vp-title, .vp-port-code, .asset-identity-name) { font-family:var(--font-display); }
     `;
     document.head.appendChild(st);
   } catch (e) {}

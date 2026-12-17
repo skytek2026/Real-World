@@ -279,7 +279,7 @@
   .vp-v{font-size:14px;color:#111827;margin-top:1px;font-weight:600}
   .vp-strong{font-weight:700;color:#111827}.vp-muted{color:#6b7280;font-weight:500;font-size:12px}
   .vp-nav{color:#15803d;font-weight:700}
-  .vp-cta{display:block;width:calc(100% - 28px);margin:4px 12px 12px;color:var(--brand-700,#0f6aa0)!important;border-radius:8px;height:32px;line-height:32px;font-weight:500;font-size:14px;text-align:center;text-decoration:none;transition:background .15s}
+  .vp-cta{display:block;width:calc(100% - 28px);margin:4px 12px 12px;color:var(--brand-700,#0f6aa0)!important;border-radius:8px;height:32px;line-height:32px;text-align:center;text-decoration:none;transition:background .15s font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-weight:600;font-size:13px;}
   .vp-cta:hover{background:var(--brand-50,#eff6ff)}
   .vessel-popup .leaflet-popup-close-button{color:#fff!important;top:8px!important;right:10px!important;font-size:24px!important;font-weight:400!important;width:24px!important;height:24px!important;line-height:22px!important;padding:0!important;border-radius:8px;opacity:.9}
   .vessel-popup .leaflet-popup-close-button:hover{background:rgba(255,255,255,.18);opacity:1}
