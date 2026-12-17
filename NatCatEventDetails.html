@@ -39,7 +39,7 @@
   .prop-row{display:flex;align-items:flex-start;gap:8px;width:100%;padding:12px 16px;background:transparent;border:0;border-bottom:1px solid #ECEEF2;cursor:pointer;text-align:left;transition:background .1s;font-family:inherit;}
   .prop-row:hover{background:#f9fafb;}
   .prop-row.is-active{background:var(--brand-50,#eff8fd);}
-  .prop-rank{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#9333ea;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .prop-rank{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--ev-color,#9333ea);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px;}
   .prop-name{display:block;font-size:13px;font-weight:600;color:#111827;line-height:1.25;}
   .prop-loc{display:block;font-size:12px;color:#6b7280;margin-top:2px;}
   .prop-note{display:block;font-size:12px;color:#6b7280;margin-top:4px;line-height:1.4;}
@@ -170,6 +170,11 @@ const EVENT_DETAILS = {
 /* Collapsed / severely damaged buildings for the Venezuela Earthquake (event 11).
    Clicking a row flies the map to the building location. */
 const EVENT_PROPERTIES = {
+  15: [
+    { rank:1, name:'Factory site', loc:'Serbia', lat:44.02, lng:20.91,
+      note:'Plant buildings levelled, with large craters across the site; damage extends to neighbouring streets.',
+      img:{ pre:'images/natcat/serbia-explosion-pre.jpg', post:'images/natcat/serbia-explosion-post.jpg', preLabel:'BEFORE', postLabel:'AFTER · Dec 2026', ratio:471/800, credit:'Satellite imagery © Vantor' } },
+  ],
   13: [
     { rank:1, name:'Point Pleasant Beach',       loc:'Point Pleasant, Ocean County, NJ',  lat:40.0912, lng:-74.0418, note:'Voluntary evacuation; roads and vehicles submerged at high tide.' },
     { rank:2, name:'Sea Bright',                 loc:'Sea Bright, Monmouth County, NJ',   lat:40.3615, lng:-73.9740, note:'Barrier-island flooding; emergency crews carried out rescues.' },
@@ -379,7 +384,7 @@ function PropertiesPanel() {
 function Content() {
   return `
   <div class="flex-1 min-h-0 natcat-content" style="padding:16px;overflow:hidden;">
-    <div class="detail-main" style="display:flex;height:100%;gap:16px;">
+    <div class="detail-main" style="display:flex;height:100%;gap:16px;--ev-color:${cfg.color};">
       <div style="width:300px;min-width:300px;background:#fff;border:1px solid #ECEEF2;border-radius:12px;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06);overflow:hidden;display:flex;flex-direction:column;">
         ${AnalyticsPanel()}
       </div>
@@ -495,6 +500,9 @@ function initDetailMap() {
   stamp.className = 'imagery-stamp';
   stamp.title = 'Switch imagery layer';
   el.appendChild(stamp);
+  // The tag sits above Leaflet's panes, so hide it while a popup is open rather than cover the popup
+  detailMap.on('popupopen', () => { stamp.style.visibility = 'hidden'; });
+  detailMap.on('popupclose', () => { stamp.style.visibility = ''; });
   const positionStamp = () => {
     const corner = detailMap.latLngToContainerPoint(overlayBounds.getNorthWest());
     const r = el.getBoundingClientRect();
@@ -654,7 +662,7 @@ function initDetailMap() {
 
       const icon = L.divIcon({
         className: 'prop-marker',
-        html: `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:#9333ea;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;font-size:12px;font-weight:600;">${p.rank}</span></div>`,
+        html: `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${cfg.color};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;font-size:12px;font-weight:600;">${p.rank}</span></div>`,
         iconSize: [26,26], iconAnchor: [13,26],
       });
       const m = L.marker([p.lat, p.lng], { icon }).addTo(detailMap);
@@ -681,6 +689,14 @@ function initDetailMap() {
       }
       const BA_W = 384;
       const IMG_W = BA_W - 28;
+      // Imagery: the property's own before/after captures when supplied, else dated Esri Wayback tiles
+      const BA = p.img ? {
+        pre:p.img.pre, post:p.img.post, preLabel:p.img.preLabel, postLabel:p.img.postLabel, h:Math.round(IMG_W * p.img.ratio),
+        preFile:p.img.pre.split('/').pop(), postFile:p.img.post.split('/').pop(), credit:p.img.credit,
+      } : {
+        pre:wb('60013'), post:wb('32246'), preLabel:'BEFORE · Mar 2024', postLabel:'AFTER · Jun 2026', h:290,
+        preFile:`before-${p.rank}-mar2024.jpg`, postFile:`after-${p.rank}-jun2026.jpg`, credit:'Satellite imagery © Esri, Maxar — World Imagery (Wayback)',
+      };
       m.bindPopup(`
         <div style="font-family:'Inter',sans-serif;width:${BA_W}px;">
           <div class="ba-hd ds-pop-hd">
@@ -688,13 +704,13 @@ function initDetailMap() {
             <div class="ba-hd-loc ds-pop-sub">${rwFlagCountry(p.loc)}</div>
           </div>
           <div style="padding:12px 16px 16px;">
-          <div class="ba-slider" style="position:relative;width:${IMG_W}px;height:290px;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;background:#111827;user-select:none;touch-action:none;">
-            <img src="${wb('32246')}" alt="After" style="position:absolute;inset:0;width:${IMG_W}px;height:100%;object-fit:cover;max-width:none;" loading="lazy" />
+          <div class="ba-slider" style="position:relative;width:${IMG_W}px;height:${BA.h}px;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;background:#111827;user-select:none;touch-action:none;">
+            <img src="${BA.post}" alt="After" style="position:absolute;inset:0;width:${IMG_W}px;height:100%;object-fit:cover;max-width:none;" loading="lazy" />
             <div class="ba-before" style="position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;">
-              <img src="${wb('60013')}" alt="Before" style="position:absolute;top:0;left:0;width:${IMG_W}px;height:100%;object-fit:cover;max-width:none;" loading="lazy" />
+              <img src="${BA.pre}" alt="Before" style="position:absolute;top:0;left:0;width:${IMG_W}px;height:100%;object-fit:cover;max-width:none;" loading="lazy" />
             </div>
-            <span style="position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(15,23,42,.72);padding:4px 8px;border-radius:6px;letter-spacing:.02em;">BEFORE · Mar 2024</span>
-            <span style="position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(185,28,28,.88);padding:4px 8px;border-radius:6px;letter-spacing:.02em;">AFTER · Jun 2026</span>
+            <span style="position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(15,23,42,.72);padding:4px 8px;border-radius:6px;letter-spacing:.02em;">${BA.preLabel}</span>
+            <span style="position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(185,28,28,.88);padding:4px 8px;border-radius:6px;letter-spacing:.02em;">${BA.postLabel}</span>
             <div class="ba-divider" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 4px rgba(0,0,0,.55);">
               <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 3 12 9 18"/><polyline points="15 6 21 12 15 18"/></svg>
@@ -704,16 +720,16 @@ function initDetailMap() {
           </div>
           <div class="ba-dl-row">
             <span class="ba-dl-label">Download</span>
-            <button type="button" class="ba-dl-btn" title="Download before image (Mar 2024)" aria-label="Download before image" onclick="window.baDL(this,'${wb('60013')}','before-${p.rank}-mar2024.jpg')">
+            <button type="button" class="ba-dl-btn" title="Download before image" aria-label="Download before image" onclick="window.baDL(this,'${BA.pre}','${BA.preFile}')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span class="ba-dl-tag">Before</span>
             </button>
-            <button type="button" class="ba-dl-btn" title="Download after image (Jun 2026)" aria-label="Download after image" onclick="window.baDL(this,'${wb('32246')}','after-${p.rank}-jun2026.jpg')">
+            <button type="button" class="ba-dl-btn" title="Download after image" aria-label="Download after image" onclick="window.baDL(this,'${BA.post}','${BA.postFile}')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span class="ba-dl-tag">After</span>
             </button>
           </div>
-          <div style="font-size:12px;color:#6b7280;margin-top:8px;line-height:1.3;">Drag to compare · Satellite imagery © Esri, Maxar — World Imagery (Wayback)</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:8px;line-height:1.3;">Drag to compare · ${BA.credit}</div>
           </div>
         </div>`, { minWidth: BA_W, maxWidth: BA_W, className: 'ba-popup' });
       propMarkers[p.rank] = m;
