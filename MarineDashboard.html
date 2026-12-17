@@ -361,6 +361,26 @@ html[data-theme="dark"] .ds-fdrawer {
 .mfd-btn--primary { background:var(--brand-500,#1a92d1); color:#fff; }
 .mfd-btn--primary:hover { background:var(--brand-600,#1485c5); }
 .mfd-btn:focus-visible { outline:0; box-shadow:var(--shadow-focus); }
+/* Map filter drawer: flag rows + min/max range sliders (same look as the Assets page filters) */
+.mfd-flag { width:18px; height:13px; border-radius:2px; box-shadow:0 0 0 1px rgba(15,23,42,.12); flex-shrink:0; object-fit:cover; }
+.mfd-range { padding:4px 2px 8px; }
+.mfd-range-vals { font-size:14px; font-weight:600; color:#111827; margin-bottom:12px; display:flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums; }
+.mfd-range-vals .rv-sep { color:#6b7280; }
+.mfd-range-track { position:relative; height:20px; }
+.mfd-range-track::before { content:''; position:absolute; top:8px; left:0; right:0; height:4px; background:#e5e7eb; border-radius:999px; }
+.mfd-range-fill { position:absolute; top:8px; height:4px; background:var(--brand-600,#1485c5); border-radius:999px; z-index:1; }
+.mfd-range-track input[type=range] { position:absolute; top:2px; left:0; width:100%; height:16px; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none; z-index:2; }
+.mfd-range-track input[type=range]::-webkit-slider-runnable-track { height:16px; background:transparent; }
+.mfd-range-track input[type=range]::-moz-range-track { height:4px; background:transparent; }
+.mfd-range-track input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; box-sizing:border-box; pointer-events:auto; width:16px; height:16px; border-radius:999px; background:#fff; border:2px solid var(--brand-600,#1485c5); box-shadow:0 1px 3px rgba(15,23,42,.2); cursor:pointer; }
+.mfd-range-track input[type=range]::-moz-range-thumb { box-sizing:border-box; pointer-events:auto; width:16px; height:16px; border-radius:999px; background:#fff; border:2px solid var(--brand-600,#1485c5); box-shadow:0 1px 3px rgba(15,23,42,.2); cursor:pointer; }
+.mfd-range-track input[type=range]:focus, .mfd-range-track input[type=range]:focus-visible { outline:none; }
+.mfd-range-acts .ds-fdrawer-act { flex:0 0 calc(50% - 2px); }
+.mfd-range-track input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+.mfd-range-track input[type=range]:focus-visible::-moz-range-thumb { box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5; }
+.mfd-range-ends { display:flex; justify-content:space-between; font-size:12px; color:#6b7280; margin-top:8px; font-variant-numeric:tabular-nums; }
+html[data-theme="dark"] .mfd-range-vals { color:#f3f4f6; }
+html[data-theme="dark"] .mfd-range-track::before { background:#374151; }
 /* active-filter count on the map's Filter button */
 #map-filters-btn { position:relative; }
 #map-filters-btn.is-active { color:var(--brand-700, #0F6AA0); }
@@ -586,6 +606,18 @@ function makeVessels() {
       });
     }
   }
+  // Particulars used by the map filters (own seed so positions and types above don't change)
+  const SIZE = { Container:[180,400], 'Bulk Carrier':[150,330], Tanker:[150,330], 'Gas Carrier':[120,300], 'LNG Carrier':[250,345], 'General Cargo':[80,190], 'Refrigerated Cargo':[90,180], 'Cruise Passenger':[180,360], 'Vehicle Carrier':[150,235], Yacht:[40,110] };
+  const r2 = randV(7);
+  list.forEach(v => {
+    const [lo, hi] = SIZE[v.type] || [80, 300];
+    v.length = Math.round(lo + r2() * (hi - lo));
+    const k = Math.pow(v.length / 100, 2.6);
+    v.grossTonnage = Math.round(k * (5200 + r2() * 2600) / 100) * 100;
+    v.dwt = Math.round(v.grossTonnage * (v.type === 'Cruise Passenger' || v.type === 'Yacht' ? 0.12 + r2() * 0.1 : 1.1 + r2() * 0.8) / 100) * 100;
+    v.yob = 1996 + Math.floor(r2() * 29);
+    v.flagCC = v.flag.cc;
+  });
   return list;
 }
 
@@ -1213,6 +1245,7 @@ function initMap() {
     m._portfolio = v.portfolio;
     m._compliance = v.compliance;
     m._policyType = v.policyType;
+    m._v = v;
     m._tipHTML = vesselTooltipHTML(v);
     m.addTo(map);
     vesselMarkers.push(m);
@@ -1222,6 +1255,7 @@ function initMap() {
     lbl._portfolio = v.portfolio;
     lbl._compliance = v.compliance;
     lbl._policyType = v.policyType;
+    lbl._v = v;
     labelMarkers.push(lbl);
   });
 
@@ -1247,9 +1281,16 @@ function initMap() {
     if (m && m._icon) m._icon.classList.remove('is-selected');
   });
 
+  // A vessel shows when every drawer section lets it through (checkbox sets + min/max ranges)
+  function vesselPasses(v) {
+    return FD_SECTIONS.every(s => {
+      if (s.range) { const rg = state[s.key]; return !rg || (v[s.field] >= rg.min && v[s.field] <= rg.max); }
+      return state[s.key].has(v[s.field]);
+    });
+  }
   function applyVesselFilter() {
     vesselMarkers.forEach(m => {
-      const show = state.vesselFilter.has(m._vtype) && state.portfolioFilter.has(m._portfolio) && state.complianceFilter.has(m._compliance) && state.policyTypeFilter.has(m._policyType);
+      const show = vesselPasses(m._v);
       if (show && !map.hasLayer(m)) m.addTo(map);
       if (!show && map.hasLayer(m)) map.removeLayer(m);
     });
@@ -1260,7 +1301,7 @@ function initMap() {
   function applyLabels() {
     const zoomOK = map.getZoom() >= LABEL_MIN_ZOOM;
     labelMarkers.forEach(lbl => {
-      const shouldShow = state.showLabels && zoomOK && state.vesselFilter.has(lbl._vtype) && state.portfolioFilter.has(lbl._portfolio) && state.complianceFilter.has(lbl._compliance) && state.policyTypeFilter.has(lbl._policyType);
+      const shouldShow = state.showLabels && zoomOK && vesselPasses(lbl._v);
       if (shouldShow && !map.hasLayer(lbl)) lbl.addTo(map);
       if (!shouldShow && map.hasLayer(lbl)) map.removeLayer(lbl);
     });
@@ -1330,17 +1371,58 @@ function initMap() {
     { key:'portfolioFilter',  title:'Portfolios',        field:'portfolio',  items: PORTFOLIOS.map(p => ({ v:p.name })) },
     { key:'complianceFilter', title:'Compliance Status', field:'compliance', items: [{ v:'Ok', dot:'#16a34a' }, { v:'Warning', dot:'#d97706' }, { v:'Sanctioned', dot:'#dc2626' }] },
     { key:'policyTypeFilter', title:'Policy Type',       field:'policyType', items: POLICY_TYPES.map(v => ({ v })) },
+    { key:'flagFilter',       title:'Flag',              field:'flagCC',     items: fdFlags() },
+    { key:'lengthRange',      title:'Length',            field:'length',       range:true, unit:'m',   step:1 },
+    { key:'gtRange',          title:'Gross Tonnage',     field:'grossTonnage', range:true, unit:'GT',  step:100 },
+    { key:'dwtRange',         title:'Deadweight',        field:'dwt',          range:true, unit:'DWT', step:100 },
+    { key:'yobRange',         title:'YOB',               field:'yob',          range:true, unit:'',    step:1, raw:true },
   ];
-  const fdIsAll  = s => s.items.every(it => state[s.key].has(it.v));
-  const fdIsNone = s => s.items.every(it => !state[s.key].has(it.v));
+  function fdFlags() {
+    const seen = new Map(); vessels.forEach(v => seen.set(v.flag.cc, v.flag.name));
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([cc, nm]) => ({ v:cc, label:nm, flag:cc }));
+  }
+  if (!state.flagFilter) state.flagFilter = new Set(FD_SECTIONS.find(s => s.key === 'flagFilter').items.map(it => it.v));
+  FD_SECTIONS.forEach(s => {
+    if (!s.range) return;
+    const nums = vessels.map(v => v[s.field]);
+    s.lo = Math.floor(Math.min(...nums) / s.step) * s.step; s.hi = Math.ceil(Math.max(...nums) / s.step) * s.step;
+    if (!(s.key in state)) state[s.key] = null;
+  });
+  const fdFmt = (s, n) => s.raw ? String(n) : Number(n).toLocaleString('en-US');
+  const fdIsAll  = s => s.range ? !state[s.key] : s.items.every(it => state[s.key].has(it.v));
+  const fdIsNone = s => s.range ? false : s.items.every(it => !state[s.key].has(it.v));
+  const fdReset  = s => { state[s.key] = s.range ? null : new Set(s.items.map(it => it.v)); };
   const fdActive = () => FD_SECTIONS.filter(s => !fdIsAll(s)).length;
   if (state.fdOpenSection == null) state.fdOpenSection = 0;
   const chev = '<svg class="ds-fdrawer-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function fdRangeHTML(s, i) {
+    const cur = state[s.key] || { min:s.lo, max:s.hi };
+    return `<div class="mfd-range" data-fd-range="${i}">
+      <div class="mfd-range-vals"><span class="rv-min">${fdFmt(s, cur.min)}</span><span class="rv-sep">–</span><span class="rv-max">${fdFmt(s, cur.max)}${s.unit ? ' ' + s.unit : ''}</span></div>
+      <div class="mfd-range-track"><div class="mfd-range-fill"></div>
+        <input type="range" class="rg-min" min="${s.lo}" max="${s.hi}" step="${s.step}" value="${cur.min}" aria-label="Minimum ${s.title.toLowerCase()}">
+        <input type="range" class="rg-max" min="${s.lo}" max="${s.hi}" step="${s.step}" value="${cur.max}" aria-label="Maximum ${s.title.toLowerCase()}">
+      </div>
+      <div class="mfd-range-ends"><span>${fdFmt(s, s.lo)}</span><span>${fdFmt(s, s.hi)}${s.unit ? ' ' + s.unit : ''}</span></div>
+    </div>`;
+  }
   function fdSectionHTML(s, i) {
-    const open = state.fdOpenSection === i, items = s.items.map(it => {
+    const open = state.fdOpenSection === i;
+    if (s.range) return `<div class="ds-fdrawer-section${open ? ' is-open' : ''}" data-fd-section="${i}">
+      <button type="button" class="ds-fdrawer-acc-head" data-fd-acc="${i}" aria-expanded="${open}" aria-controls="mfd-sec-${i}">
+        <span class="ds-fdrawer-sec-title">${s.title}<span class="ds-fdrawer-dot" data-fd-dot="${i}" ${fdIsAll(s) ? 'hidden' : ''} aria-label="Filtered"></span></span>${chev}
+      </button>
+      <div class="ds-fdrawer-acc-body" id="mfd-sec-${i}" role="group" aria-label="${s.title}">
+        <div class="ds-fdrawer-acts mfd-range-acts">
+          <button type="button" class="ds-fdrawer-act" data-fd-act="reset" data-fd-i="${i}" ${fdIsAll(s) ? 'disabled' : ''}>Reset</button>
+        </div>
+        ${fdRangeHTML(s, i)}
+      </div>
+    </div>`;
+    const items = s.items.map(it => {
       const n = fdCount(s.field, it.v);
-      const mark = it.swatch ? `<svg class="mfd-vessel" viewBox="0 0 24 24" width="16" height="16" style="color:${it.swatch}" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>` : it.dot ? `<span class="mfd-dot" style="background:${it.dot}"></span>` : '';
-      return `<label class="ds-fdrawer-item"><input type="checkbox" data-fd-sec="${i}" value="${fdEsc(it.v)}" ${state[s.key].has(it.v) ? 'checked' : ''}>${mark}<span class="mfd-label">${fdEsc(it.v)}</span><span class="mfd-n">${n}</span></label>`;
+      const mark = it.flag ? `<img class="mfd-flag" src="flags/${it.flag}.svg" width="18" height="13" alt="">` : it.swatch ? `<svg class="mfd-vessel" viewBox="0 0 24 24" width="16" height="16" style="color:${it.swatch}" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>` : it.dot ? `<span class="mfd-dot" style="background:${it.dot}"></span>` : '';
+      return `<label class="ds-fdrawer-item"><input type="checkbox" data-fd-sec="${i}" value="${fdEsc(it.v)}" ${state[s.key].has(it.v) ? 'checked' : ''}>${mark}<span class="mfd-label">${fdEsc(it.label || it.v)}</span><span class="mfd-n">${n}</span></label>`;
     }).join('');
     return `<div class="ds-fdrawer-section${open ? ' is-open' : ''}" data-fd-section="${i}">
       <button type="button" class="ds-fdrawer-acc-head" data-fd-acc="${i}" aria-expanded="${open}" aria-controls="mfd-sec-${i}">
@@ -1362,13 +1444,14 @@ function initMap() {
       if (!el) return;
       el.querySelector(`[data-fd-dot="${i}"]`).hidden = fdIsAll(s);
       el.querySelector(`[data-fd-act="reset"][data-fd-i="${i}"]`).disabled = fdIsAll(s);
+      if (s.range) { const rm = el.querySelector(`[data-fd-range="${i}"]`); if (rm && rm._set) rm._set(state[s.key] || { min:s.lo, max:s.hi }); return; }
       el.querySelector(`[data-fd-act="none"][data-fd-i="${i}"]`).disabled = fdIsNone(s);
       el.querySelectorAll(`input[data-fd-sec="${i}"]`).forEach(cb => { cb.checked = state[s.key].has(cb.value); });
     });
     const n = fdActive();
     if (el) {
       el.querySelector('[data-fd-act="reset-all"]').disabled = n === 0;
-      const shown = vessels.filter(v => FD_SECTIONS.every(s => state[s.key].has(v[s.field]))).length;
+      const shown = vessels.filter(vesselPasses).length;
       el.querySelector('#mfd-result').textContent = `Showing ${shown} of ${vessels.length} vessels`;
     }
     const badge = document.getElementById('map-filters-count');
@@ -1424,18 +1507,39 @@ function initMap() {
           const on = +sec.dataset.fdSection === state.fdOpenSection;
           sec.classList.toggle('is-open', on); sec.querySelector('[data-fd-acc]').setAttribute('aria-expanded', String(on));
         });
+        el.querySelectorAll('[data-fd-range]').forEach(rm => rm._paint && rm._paint());
         return;
       }
       const act = e.target.closest('[data-fd-act]'); if (!act) return;
       const a = act.dataset.fdAct, s = FD_SECTIONS[+act.dataset.fdI];
       if (a === 'done') { fdClose(); return; }
-      if (a === 'reset') state[s.key] = new Set(s.items.map(it => it.v));
+      if (a === 'reset') fdReset(s);
       if (a === 'none') state[s.key] = new Set();
-      if (a === 'reset-all') FD_SECTIONS.forEach(x => { state[x.key] = new Set(x.items.map(it => it.v)); });
+      if (a === 'reset-all') FD_SECTIONS.forEach(fdReset);
       applyVesselFilter(); fdSync();
     });
+    el.querySelectorAll('[data-fd-range]').forEach(rm => {
+      const s = FD_SECTIONS[+rm.dataset.fdRange], lo = s.lo, hi = s.hi, span = (hi - lo) || 1;
+      const rgMin = rm.querySelector('.rg-min'), rgMax = rm.querySelector('.rg-max'), track = rm.querySelector('.mfd-range-track');
+      const fill = rm.querySelector('.mfd-range-fill'), rvMin = rm.querySelector('.rv-min'), rvMax = rm.querySelector('.rv-max');
+      const paint = () => {
+        const a = +rgMin.value, b = +rgMax.value, W = track.clientWidth, T = 16;
+        fill.style.left = (T / 2 + (a - lo) / span * (W - T)) + 'px';
+        fill.style.right = (W - (T / 2 + (b - lo) / span * (W - T))) + 'px';
+        rvMin.textContent = fdFmt(s, a); rvMax.textContent = fdFmt(s, b) + (s.unit ? ' ' + s.unit : '');
+      };
+      const commit = () => {
+        const a = +rgMin.value, b = +rgMax.value;
+        state[s.key] = (a <= lo && b >= hi) ? null : { min:a, max:b };
+        applyVesselFilter(); fdSync();
+      };
+      rgMin.addEventListener('input', () => { if (+rgMin.value > +rgMax.value) rgMin.value = rgMax.value; paint(); commit(); });
+      rgMax.addEventListener('input', () => { if (+rgMax.value < +rgMin.value) rgMax.value = rgMin.value; paint(); commit(); });
+      rm._paint = paint;
+      rm._set = cur => { rgMin.value = cur.min; rgMax.value = cur.max; paint(); };
+    });
     fdSync();
-    requestAnimationFrame(() => { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); });
+    requestAnimationFrame(() => { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); el.querySelectorAll('[data-fd-range]').forEach(rm => rm._paint()); });
     filtersBtn && filtersBtn.setAttribute('aria-expanded', 'true');
     const main = document.querySelector('main'); if (main) main.style.overflow = 'hidden';   // scroll-lock (DS: accepted trade)
     document.addEventListener('keydown', fdKeys, true);
