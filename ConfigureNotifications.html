@@ -435,9 +435,10 @@
   .cf-deliv-t{display:flex;flex-direction:column;gap:2px;min-width:0}
   .cf-deliv-t .nt-help{margin:0}
   .cf-deliv-h{font-size:13px;font-weight:600;color:#111827}
+  .cf-deliv .nt-help.is-off{color:#9ca3af}   /* email switch off: the address line is greyed */
   .cf-always{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;background:#ECFDF5;color:#047857;border:1px solid color-mix(in srgb,#047857 20%,transparent)}
   .cf-always svg{width:12px;height:12px}
-  html[data-theme="dark"] .cf-deliv{border-color:#2a374d} html[data-theme="dark"] .cf-deliv-h{color:#e7ecf4}
+  html[data-theme="dark"] .cf-deliv{border-color:#2a374d} html[data-theme="dark"] .cf-deliv-h{color:#e7ecf4} html[data-theme="dark"] .cf-deliv .nt-help.is-off{color:#6b7280}
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900">
@@ -539,7 +540,7 @@ function cfBody() {
         <fieldset class="nt-rpf">
           <legend class="nt-rph">Delivery</legend>
           <div class="cf-deliv">
-            <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h" id="cf-email-lbl">Email notifications</span><span class="nt-help" id="cf-email-desc">Notifications will be emailed to paul.kiernan@skytek.com.</span></div>
+            <div class="cf-deliv-row"><div class="cf-deliv-t"><span class="cf-deliv-h" id="cf-email-lbl">Email notifications</span><span class="nt-help${cf.email ? '' : ' is-off'}" id="cf-email-desc">Notifications will be emailed to paul.kiernan@skytek.com.</span></div>
               <button type="button" id="cf-email" role="switch" aria-checked="${cf.email}" aria-labelledby="cf-email-lbl" aria-describedby="cf-email-desc" class="nt-switch${cf.email ? ' is-on' : ''}"><span></span></button></div>
           </div>
         </fieldset>
