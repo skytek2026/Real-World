@@ -173,6 +173,7 @@ html[data-theme="dark"] .ds-fdrawer {
 
    Visibility (not display) is toggled so the panel can transition. */
 .ds-fdrawer { position: fixed; inset: 0; z-index: var(--z-drawer); visibility: hidden; }
+#map-fdrawer { --z-drawer: 10050; }   /* above the full-screen map card (z 9999) */
 .ds-fdrawer.is-open { visibility: visible; }
 .ds-fdrawer-scrim {
   position: absolute; inset: 0;
