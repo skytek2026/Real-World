@@ -76,6 +76,7 @@
   /* Download btn */
   .download-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;padding:0 16px;background:var(--brand-500,#1a92d1);color:#fff;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
   .download-btn:hover{background:var(--brand-600,#1485c5)}
+  .download-btn[disabled]{opacity:.7;cursor:progress}
 
   /* Before/after property popup */
   .ba-popup .leaflet-popup-content-wrapper{padding:0;overflow:hidden;border-radius:12px;box-shadow:0 12px 32px -8px rgba(15,23,42,.35)}
@@ -295,9 +296,10 @@ function AnalyticsPanel() {
 
   <!-- Download footer — fixed outside scroll -->
   <div style="padding:16px 16px;border-top:1px solid #e5e7eb;flex-shrink:0;background:#fff;">
-    <button class="download-btn">
-      ${IC.download} Download Report
+    <button type="button" class="download-btn" id="nc-report-btn" aria-describedby="nc-report-live">
+      ${IC.download} <span class="nc-report-lbl">Download Report</span>
     </button>
+    <span id="nc-report-live" class="sr-only" aria-live="polite"></span>
   </div>`;
 }
 
@@ -749,6 +751,192 @@ function initDetailMap() {
   }
 }
 
+
+/* ── Download Report: a PDF of the Analytics, the event location map and any before/after imagery ──
+   Built in the browser with jsPDF (loaded on first use, as the portfolio report does). Map tiles and
+   imagery are drawn onto canvases; anything that can't be loaded is left out with a short note. */
+function ncLoadScript(src) {
+  return new Promise((ok, fail) => {
+    if ([...document.scripts].some(s => s.src === src)) return ok();
+    const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = () => fail(new Error('Could not load ' + src));
+    document.head.appendChild(el);
+  });
+}
+function ncImg(src) {
+  return new Promise(ok => {
+    const im = new Image();
+    if (/^https?:/i.test(src) && !src.startsWith(location.origin)) im.crossOrigin = 'anonymous';   // remote tiles need CORS to be drawn; local files and data URLs don't
+    im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src;
+    setTimeout(() => ok(null), 15000);
+  });
+}
+function ncCanvasData(cv, type = 'image/jpeg') { try { return cv.toDataURL(type, 0.88); } catch (e) { return null; } }   // null if a tile tainted the canvas
+const ncFmtCoord = (lat, lng) => `${Math.abs(lat).toFixed(3)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(3)}° ${lng >= 0 ? 'E' : 'W'}`;
+function ncHex(h) { const n = parseInt(h.replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+
+/* Static map of the event: satellite tiles around the event at the map's current zoom, with the
+   event marker, its type rings and numbered affected-property pins. */
+async function ncMapImage(W, H) {
+  const z = Math.max(3, Math.min(17, detailMap ? Math.round(detailMap.getZoom()) : 8));
+  const c = detailMap ? detailMap.getCenter() : { lat: det.lat, lng: det.lng };
+  const S = 256 * 2 ** z;
+  const px = (lat, lng) => { const s = Math.sin(lat * Math.PI / 180); return [(lng + 180) / 360 * S, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * S]; };
+  const [cx, cy] = px(c.lat, c.lng), x0 = cx - W / 2, y0 = cy - H / 2;
+  const draw = async withTiles => {
+    const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2;
+    const g = cv.getContext('2d'); g.scale(2, 2);
+    g.fillStyle = '#1f2937'; g.fillRect(0, 0, W, H);
+    let tiles = 0;
+    if (withTiles) {
+      const jobs = [];
+      for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + W) / 256); tx++)
+        for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + H) / 256); ty++) {
+          if (ty < 0 || ty >= 2 ** z) continue;
+          const wx = ((tx % 2 ** z) + 2 ** z) % 2 ** z;
+          jobs.push(ncImg(TILE_URLS.satellite.replace('{z}', z).replace('{y}', ty).replace('{x}', wx)).then(im => { if (im) { g.drawImage(im, tx * 256 - x0, ty * 256 - y0, 256, 256); tiles++; } }));
+        }
+      await Promise.all(jobs);
+    }
+    const [ex, ey] = px(det.lat, det.lng).map((v, i) => v - (i ? y0 : x0));
+    const mPerPx = 156543.03392 * Math.cos(det.lat * Math.PI / 180) / 2 ** z;
+    const ring = (r, col, dash) => { g.beginPath(); g.setLineDash(dash || []); g.arc(ex, ey, r / mPerPx, 0, Math.PI * 2); g.strokeStyle = col; g.lineWidth = 1.5; g.stroke(); g.setLineDash([]); };
+    if (ev.type === 'earthquake') [20000, 40000, 80000].forEach(r => ring(r, 'rgba(192,132,252,.9)', [4, 4]));
+    if (ev.type === 'explosion') [250, 500, 1000].forEach(r => ring(r, 'rgba(244,114,182,.95)', [4, 4]));
+    if (ev.type === 'wildfire') ring(15000, 'rgba(251,191,36,.95)', [6, 5]);
+    g.beginPath(); g.arc(ex, ey, 11, 0, Math.PI * 2); g.fillStyle = cfg.color; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+    (EVENT_PROPS || []).forEach(p => {
+      const [qx, qy] = px(p.lat, p.lng).map((v, i) => v - (i ? y0 : x0));
+      if (qx < -10 || qy < -10 || qx > W + 10 || qy > H + 10) return;
+      g.beginPath(); g.arc(qx, qy, 9, 0, Math.PI * 2); g.fillStyle = cfg.color; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
+      g.fillStyle = '#fff'; g.font = '600 10px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(p.rank), qx, qy + .5);
+    });
+    return { cv, tiles };
+  };
+  let r = await draw(true), data = ncCanvasData(r.cv);
+  if (!data) { r = await draw(false); data = ncCanvasData(r.cv); r.tiles = 0; }
+  return { data, tiles: r.tiles, w: W, h: H };
+}
+/* An image (local or remote) as a JPEG data URL at a fixed aspect, or null. */
+async function ncPhoto(src, W, H) {
+  const im = await ncImg(src); if (!im) return null;
+  const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2;
+  const g = cv.getContext('2d');
+  const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  g.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+  return ncCanvasData(cv);
+}
+
+async function ncDownloadReport(btn) {
+  const lbl = btn.querySelector('.nc-report-lbl'), live = document.getElementById('nc-report-live');
+  btn.disabled = true; lbl.textContent = 'Preparing report…'; if (live) live.textContent = 'Preparing the PDF report.';
+  try {
+    await ncLoadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const PW = 595.28, PH = 841.89, M = 40, CW = PW - M * 2;
+    const INK = [17, 24, 39], SUB = [75, 85, 99], MUTED = [107, 114, 128], LINE = [229, 231, 235], BRAND = [26, 146, 209], EVC = ncHex(cfg.color);
+    let y = M;
+    // The built-in PDF fonts only cover Western European letters: others (č, ş, ő…) fall back to their base letter
+    const safe = t => Array.isArray(t) ? t.map(safe) : String(t).replace(/[^\u0000-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026]/g, ch => ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\u0000-\u00ff]/g, ''));
+    const _text = doc.text.bind(doc), _split = doc.splitTextToSize.bind(doc);
+    doc.text = (t, ...r) => _text(safe(t), ...r); doc.splitTextToSize = (t, ...r) => _split(safe(t), ...r);
+    const text = (t, x, yy, o = {}) => { doc.setFont('helvetica', o.bold ? 'bold' : 'normal'); doc.setFontSize(o.size || 10); doc.setTextColor(...(o.color || INK)); doc.text(t, x, yy, o.align ? { align: o.align } : undefined); };
+    const need = h => { if (y + h > PH - M - 20) { doc.addPage(); y = M; } };
+    const section = t => { need(40); y += 8; text(t.toUpperCase(), M, y, { size: 9, bold: true, color: MUTED }); y += 6; doc.setDrawColor(...LINE); doc.setLineWidth(.75); doc.line(M, y, PW - M, y); y += 16; };
+
+    // Header
+    const logo = await ncImg((window.__resources && window.__resources.logoLandscape) || 'images/skytek-realworld-landscape-color.png');
+    if (logo) { const lh = 22, lw = lh * logo.naturalWidth / logo.naturalHeight, cv = document.createElement('canvas'); cv.width = logo.naturalWidth; cv.height = logo.naturalHeight; cv.getContext('2d').drawImage(logo, 0, 0); const d = ncCanvasData(cv, 'image/png'); if (d) doc.addImage(d, 'PNG', M, y - 4, lw, lh); }
+    const now = new Date();
+    text('Generated ' + now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + now.toISOString().slice(11, 16) + ' UTC', PW - M, y + 10, { size: 8, color: MUTED, align: 'right' });
+    y += 40;
+    text('NAT CAT EVENT REPORT', M, y, { size: 9, bold: true, color: BRAND }); y += 22;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor(...INK);
+    const title = doc.splitTextToSize(ev.name, CW); doc.text(title, M, y); y += title.length * 23;
+    doc.setFillColor(...EVC); doc.circle(M + 4, y - 3.5, 4, 'F');
+    text(`${cfg.label || ev.type}${ev.cat ? ' · Category ' + ev.cat : ''}  ·  ${ev.location}`, M + 14, y, { size: 11, color: SUB }); y += 16;
+    text(`${ev.dateStart}${ev.dateEnd ? ' – ' + ev.dateEnd : ''}  ·  Updated ${ev.updated || ''}  ·  ${ncFmtCoord(det.lat, det.lng)}`, M, y, { size: 9, color: MUTED }); y += 18;
+
+    // Key figures
+    section('Analytics');
+    const figs = [['People affected', det.people], ['Area (sq km)', det.area], ['RDS classification', det.rdsClass], ['RDS exposure', det.rdsExp]];
+    const bw = (CW - 3 * 10) / 4;
+    figs.forEach(([k, v], i) => {
+      const bx = M + i * (bw + 10);
+      doc.setFillColor(249, 250, 251); doc.setDrawColor(...LINE); doc.roundedRect(bx, y, bw, 50, 6, 6, 'FD');
+      text(k, bx + 10, y + 17, { size: 8, color: MUTED }); text(String(v), bx + 10, y + 37, { size: 14, bold: true });
+    });
+    y += 66;
+    // Damage breakdown
+    text('Damage assessment', M, y, { size: 10, bold: true }); text(`Total properties: ${Number(det.props).toLocaleString('en-US')}`, PW - M, y, { size: 9, color: MUTED, align: 'right' }); y += 14;
+    det.damage.forEach((v, i) => {
+      text(DMG_LABELS[i], M, y + 8, { size: 9, color: SUB }); text(v + '%', PW - M, y + 8, { size: 9, bold: true, align: 'right' });
+      const bx = M + 130, bwid = CW - 130 - 40;
+      doc.setFillColor(243, 244, 246); doc.roundedRect(bx, y + 3, bwid, 7, 3.5, 3.5, 'F');
+      doc.setFillColor(...ncHex(DMG_COLORS[i])); if (v > 0) doc.roundedRect(bx, y + 3, Math.max(7, bwid * v / 100), 7, 3.5, 3.5, 'F');
+      y += 18;
+    });
+    y += 6;
+    // Description
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...SUB);
+    const desc = doc.splitTextToSize(det.desc, CW); need(desc.length * 13); doc.text(desc, M, y + 4, { lineHeightFactor: 1.35 }); y += desc.length * 13.5 + 10;
+
+    // Location map
+    section('Event location');
+    const mw = CW, mh = Math.round(CW * 0.56);
+    const map = await ncMapImage(Math.round(mw), mh);
+    need(mh + 24);
+    if (map.data) { doc.addImage(map.data, 'JPEG', M, y, mw, mh); doc.setDrawColor(...LINE); doc.rect(M, y, mw, mh); }
+    y += mh + 12;
+    text(`${ncFmtCoord(det.lat, det.lng)}  ·  ${map.tiles ? 'Imagery © Esri, Maxar, Earthstar Geographics' : 'Map imagery could not be loaded; markers only'}`, M, y, { size: 8, color: MUTED }); y += 18;
+
+    // Affected properties + before/after imagery
+    if (EVENT_PROPS && EVENT_PROPS.length) {
+      section(`Affected properties (${EVENT_PROPS.length})`);
+      const iw = (CW - 12) / 2;
+      for (const p of EVENT_PROPS) {
+        const ratio = p.img ? p.img.ratio : 0.75, ih = Math.round(iw * ratio);
+        const t = lngLatToTile(p.lat, p.lng, 16);
+        const wbT = rel => `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${rel}/${t.z}/${t.y}/${t.x}`;
+        const pre  = p.img ? p.img.pre  : wbT('60013'), post = p.img ? p.img.post : wbT('32246');
+        const preL = p.img ? p.img.preLabel : 'BEFORE · Mar 2024', postL = p.img ? p.img.postLabel : 'AFTER · Jun 2026';
+        const credit = p.img ? p.img.credit : 'Satellite imagery © Esri, Maxar — World Imagery (Wayback)';
+        const note = doc.splitTextToSize(p.note, CW - 22);
+        need(40 + note.length * 12 + ih + 30);
+        doc.setFillColor(...EVC); doc.circle(M + 8, y - 3, 8, 'F'); text(String(p.rank), M + 8, y, { size: 8, bold: true, color: [255, 255, 255], align: 'center' });
+        text(p.name, M + 22, y, { size: 11, bold: true }); y += 14;
+        text(`${p.loc}  ·  ${ncFmtCoord(p.lat, p.lng)}`, M + 22, y, { size: 9, color: MUTED }); y += 13;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...SUB); doc.text(note, M + 22, y); y += note.length * 12 + 6;
+        const [a, b] = await Promise.all([ncPhoto(pre, Math.round(iw), ih), ncPhoto(post, Math.round(iw), ih)]);
+        [[a, preL, M, [15, 23, 42]], [b, postL, M + iw + 12, [185, 28, 28]]].forEach(([img, lab, x, col]) => {
+          if (img) doc.addImage(img, 'JPEG', x, y, iw, ih);
+          else { doc.setFillColor(243, 244, 246); doc.rect(x, y, iw, ih, 'F'); text('Image unavailable', x + iw / 2, y + ih / 2, { size: 9, color: MUTED, align: 'center' }); }
+          doc.setDrawColor(...LINE); doc.rect(x, y, iw, ih);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8); const tw = doc.getTextWidth(lab) + 12;
+          doc.setFillColor(...col); doc.roundedRect(x + 6, y + 6, tw, 15, 3, 3, 'F'); text(lab, x + 12, y + 16.5, { size: 8, bold: true, color: [255, 255, 255] });
+        });
+        y += ih + 12; text(credit, M, y, { size: 8, color: MUTED }); y += 20;
+      }
+    }
+    // Footer on every page
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      doc.setPage(i); doc.setDrawColor(...LINE); doc.line(M, PH - 30, PW - M, PH - 30);
+      text(`Skytek Real World  ·  ${ev.name}`, M, PH - 18, { size: 8, color: MUTED });
+      text(`Page ${i} of ${n}`, PW - M, PH - 18, { size: 8, color: MUTED, align: 'right' });
+    }
+    const file = ev.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-report.pdf';
+    doc.save(file);
+    if (live) live.textContent = 'Report downloaded.';
+  } catch (e) {
+    console.error(e);
+    if (live) live.textContent = 'The report could not be created. Please try again.';
+    lbl.textContent = 'Couldn’t create report — try again';
+    setTimeout(() => { lbl.textContent = 'Download Report'; }, 4000);
+    btn.disabled = false; return;
+  }
+  btn.disabled = false; lbl.textContent = 'Download Report';
+}
+
 /* ── Render ────────────────────────────────────────────────────────────────── */
 window.render = function() {
   document.getElementById('app').innerHTML = `
@@ -761,6 +949,7 @@ window.render = function() {
   `;
   SC.wireChrome();
   setTimeout(initDetailMap, 60);
+  const rb = document.getElementById('nc-report-btn'); if (rb) rb.onclick = () => ncDownloadReport(rb);
 };
 
 window.render();
