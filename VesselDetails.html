@@ -737,6 +737,57 @@
     return q || 'FRESH BREEZE';
   })();
   document.title = window.VD_NAME + ' — Marine — Real World';
+  /* Full vessel record passed from the Marine Dashboard. Anything not passed is derived from the
+     vessel name (stable: the same vessel always shows the same details). No ?v= → the FRESH BREEZE sample. */
+  window.VD = (() => {
+    const q = new URLSearchParams(location.search);
+    if (!q.get('v')) return null;
+    const clean = (k, max = 60) => { const x = (q.get(k) || '').replace(/[<>"`]/g, '').trim().slice(0, max); return x || null; };
+    const num = k => { const n = parseFloat(q.get(k)); return isFinite(n) ? n : null; };
+    const cc = k => { const x = (q.get(k) || '').toLowerCase(); return /^[a-z]{2}$/.test(x) ? x : null; };
+    let h = 2166136261; for (const ch of window.VD_NAME) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    const pick = a => a[Math.floor(rnd() * a.length)];
+    const region = c => { try { return new Intl.DisplayNames(['en'], { type:'region' }).of(c.toUpperCase()); } catch (e) { return c.toUpperCase(); } };
+    const FLAGS = [['pa','Panama'],['lr','Liberia'],['mh','Marshall Islands'],['hk','Hong Kong'],['sg','Singapore'],['mt','Malta'],['bs','Bahamas'],['gr','Greece'],['cy','Cyprus'],['no','Norway']];
+    const TYPES = ['Container Ship','Bulk Carrier','Crude Oil Tanker','LNG Carrier','General Cargo','Vehicle Carrier'];
+    const PORTS = [['Singapore','sg'],['Rotterdam','nl'],['Shanghai','cn'],['Jebel Ali','ae'],['Hamburg','de'],['Busan','kr'],['Santos','br'],['Houston','us'],['Felixstowe','gb'],['Durban','za']];
+    const NAVS = ['Underway Using Engine','At Anchor','Moored','Restricted Maneuverability'];
+    const df = (cc('cc') && FLAGS.find(f => f[0] === cc('cc'))) || pick(FLAGS);
+    const flagCC = cc('cc') || df[0];
+    const type = clean('t') || pick(TYPES);
+    const len = num('len') || Math.round(120 + rnd() * 240);
+    const gt = num('gt') || Math.round(Math.pow(len / 100, 2.6) * (5200 + rnd() * 2600) / 100) * 100;
+    const dwt = num('dwt') || Math.round(gt * (1.1 + rnd() * 0.8) / 100) * 100;
+    const yob = num('yob') || 1996 + Math.floor(rnd() * 29);
+    const from = clean('fp') ? [clean('fp'), cc('fpc') || 'sg'] : pick(PORTS);
+    let to = clean('tp') ? [clean('tp'), cc('tpc') || 'nl'] : pick(PORTS); if (!clean('tp') && to[0] === from[0]) to = PORTS[(PORTS.indexOf(to) + 1) % PORTS.length];
+    const draught = num('dr') || Math.round((8 + rnd() * 10) * 100) / 100;
+    const maxD = num('mdr') || Math.round((draught + 0.4 + rnd()) * 100) / 100;
+    const imo = String(9100000 + Math.floor(rnd() * 899999)), mmsi = String(200000000 + Math.floor(rnd() * 399999999));
+    return {
+      flag: { cc: flagCC, name: clean('fn') || (FLAGS.find(f => f[0] === flagCC) || [0, region(flagCC)])[1] },
+      type, yearBuilt: String(yob), length: len.toFixed(1), width: (len / 6.4).toFixed(1),
+      grossTonnage: gt.toLocaleString('en-US'), deadweight: dwt.toLocaleString('en-US') + ' t',
+      teu: /container/i.test(type) ? Math.round(gt / 11).toLocaleString('en-US') : '—',
+      draught: draught.toFixed(1), maxDraught: maxD.toFixed(1), speed: (num('spd') ?? Math.round((8 + rnd() * 12) * 10) / 10).toFixed(1),
+      imo, mmsi, callSign: (flagCC.toUpperCase() + String.fromCharCode(65 + Math.floor(rnd() * 26), 65 + Math.floor(rnd() * 26))).slice(0, 4),
+      shipBuilder: pick(['Hyundai Heavy Industries','Samsung Heavy Industries','Daewoo Shipbuilding','Imabari Shipbuilding','Shanghai Waigaoqiao','Mitsubishi Heavy Industries']),
+      shipStatusDate: `${yob}-${String(1 + Math.floor(rnd() * 12)).padStart(2, '0')}-${String(1 + Math.floor(rnd() * 28)).padStart(2, '0')}`,
+      exName: '—',
+      portfolio: clean('pf') || pick(['Bulkcarriers - Panama','Black Sea Portfolios','Container - Post Panamax','Mediterranean Tanker Fleet','Asian Trade Route Vessels']),
+      policyType: clean('pt') || pick(['Hull & Machinery','P&I','War Risks','Cargo','Liability']),
+      from: { name: from[0], cc: from[1], country: region(from[1]) }, to: { name: to[0], cc: to[1], country: region(to[1]) },
+      adt: clean('adt') || '28 Dec, 11:00', eta: clean('eta') || '05 Jan, 18:30',
+      dist: (num('dist') || Math.round(400 + rnd() * 3000)).toLocaleString('en-US'),
+      nav: clean('nav') || pick(NAVS),
+    };
+  })();
+  window.vdVessel = base => window.VD ? Object.assign(base, {
+    flag: VD.flag, type: VD.type, yearBuilt: VD.yearBuilt, imo: VD.imo, mmsi: VD.mmsi, callSign: VD.callSign,
+    shipBuilder: VD.shipBuilder, shipStatusDate: VD.shipStatusDate, width: VD.width, length: VD.length, draught: VD.draught,
+    deadweight: VD.deadweight, grossTonnage: VD.grossTonnage, teu: VD.teu, exName: VD.exName, inPortfolios: VD.portfolio, speed: VD.speed,
+  }) : base;
   window.PAGE = { id:'marine', title:'Marine', crumb:window.VD_NAME };
   window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     "density": "compact",
@@ -838,7 +889,7 @@ let state = {
 };
 
 /* ----------- DATA ----------- */
-const VESSEL = {
+const VESSEL = vdVessel({
   name: window.VD_NAME,
   flag: { cc:'es', name:'Spain' },
   type: 'Crude Oil Tanker',
@@ -863,7 +914,7 @@ const VESSEL = {
   inPortfolios: 'Bulkcarriers - Panama',
   speed: '8.2',
   monitoredFlags: 'No monitored flags are connected with this vessel',
-};
+});
 
 const COMPANY = {
   name: 'Bulkcarriers - Panama',
@@ -877,7 +928,7 @@ const COMPANY = {
 };
 
 const POLICY = {
-  portfolios: 'Bulkcarriers - Panama',
+  portfolios: window.VD ? VD.portfolio : 'Bulkcarriers - Panama',
   signedLine: '0.0100%',
   exposure: '$2.5M',
   totalInsured: '$9.1M',
@@ -886,10 +937,19 @@ const POLICY = {
   premium: '$24.5k',
 };
 
+/* Voyage card values (from the Marine Dashboard vessel when one was passed) */
+const VOY = window.VD ? {
+  dep:{ cc:VD.from.cc, country:VD.from.country, port:VD.from.name }, dest:{ cc:VD.to.cc, country:VD.to.country, port:VD.to.name },
+  arr:'', depT:'Dep: ' + VD.adt, dIn:'', dOut:VD.draught + 'm', eta:'ETA: ' + VD.eta, dist:VD.dist + ' nm', nav:VD.nav,
+} : {
+  dep:{ cc:'sg', country:'Singapore', port:'Singapore' }, dest:{ cc:'de', country:'Germany', port:'Hamburg' },
+  arr:'Arr: 2025-12-28 11:00', depT:'Dep: 2025-12-30 18:30', dIn:'12.4m', dOut:'12.2m', eta:'', dist:'3,031 nm', nav:'Underway using engine',
+};
+
 const PORT_CALLS = {
-  previous: { name:'Singapore', cc:'sg', departed:'2025-12-28 11:00', leg:'2,031 nm' },
+  previous: window.VD ? { name:VD.from.name, cc:VD.from.cc, departed:VD.adt, leg:VD.dist + ' nm' } : { name:'Singapore', cc:'sg', departed:'2025-12-28 11:00', leg:'2,031 nm' },
   current:  { name:'Singapore', cc:'sg', eta:'+2d4m', leg:'1,223 nm' },
-  future:   { name:'Hamburg', cc:'de', destination:true, leg:'Germany' },
+  future:   window.VD ? { name:VD.to.name, cc:VD.to.cc, destination:true, leg:VD.to.country } : { name:'Hamburg', cc:'de', destination:true, leg:'Germany' },
 };
 
 const VOYAGE_HISTORY = [
@@ -1390,7 +1450,7 @@ function VesselDetailsCard() {
 /* Portfolios this vessel's policy sits in (one Policy Details block each). */
 function policyPortfolios() {
   return [
-    { name:POLICY.portfolios, signedLine:POLICY.signedLine, exposure:POLICY.exposure, totalInsured:POLICY.totalInsured, warExp:POLICY.warExp, warTotal:POLICY.warTotal, premium:POLICY.premium, period:'2025-02-20 / 2027-02-20', assured:VESSEL.name, contractRef:'MH-25-00417', umr:'B0509MH2500417', policyType:'Hull & Machinery', placementType:'Open Market', insurer:'Lloyd\'s Syndicate 2987', broker:'Marsh Ltd', delegate:'-', underwriter:'J. Harrington' },
+    { name:POLICY.portfolios, signedLine:POLICY.signedLine, exposure:POLICY.exposure, totalInsured:POLICY.totalInsured, warExp:POLICY.warExp, warTotal:POLICY.warTotal, premium:POLICY.premium, period:'2025-02-20 / 2027-02-20', assured:VESSEL.name, contractRef:'MH-25-00417', umr:'B0509MH2500417', policyType:(window.VD ? VD.policyType : 'Hull & Machinery'), placementType:'Open Market', insurer:'Lloyd\'s Syndicate 2987', broker:'Marsh Ltd', delegate:'-', underwriter:'J. Harrington' },
     { name:'test', signedLine:'-', exposure:POLICY.exposure, totalInsured:POLICY.totalInsured, warExp:'-', warTotal:'-', premium:'-', period:'-', assured:'-', contractRef:'-', umr:'-', policyType:'-', placementType:'-', insurer:'-', broker:'-', delegate:'-', underwriter:'-' },
   ];
 }
@@ -1474,45 +1534,46 @@ function PortCallsCard() {
         <div style="width:100%;border:1.5px solid #e5e7eb;border-radius:8px;padding:8px 12px;background:#f9fafb;">
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;margin-bottom:4px;">Departure Port</div>
           <div class="flex items-center justify-center gap-1 min-w-0">
-            ${flag('sg')}
-            <span class="text-xs text-ink-600 truncate">Singapore</span>
+            ${flag(VOY.dep.cc)}
+            <span class="text-xs text-ink-600 truncate">${VOY.dep.country}</span>
           </div>
           <div class="flex items-center justify-center gap-1 mb-1 min-w-0">
             <svg class="w-3.5 h-3.5 text-ink-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
-            <span class="text-sm font-semibold text-ink-900 truncate">Singapore</span>
+            <span class="text-sm font-semibold text-ink-900 truncate">${VOY.dep.port}</span>
           </div>
           <div class="space-y-0.5 text-xs text-ink-600">
-            <div class="flex items-center justify-center gap-2">
+            ${VOY.arr ? `<div class="flex items-center justify-center gap-2">
               <svg class="w-3 h-3 text-ink-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              <span>Arr: 2025-12-28 11:00</span>
+              <span>${VOY.arr}</span>
               <svg class="w-3 h-3 text-ink-500" style="transform:rotate(90deg);" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 15v-3"/><path d="M14 15v-3"/><path d="M18 15v-3"/><path d="M2 8V4"/><path d="M22 6H2"/><path d="M22 8V4"/><path d="M6 15v-3"/><rect x="2" y="12" width="20" height="6" rx="1"/></svg>
-              <span>12.4m</span>
-            </div>
+              <span>${VOY.dIn}</span>
+            </div>` : ''}
             <div class="flex items-center justify-center gap-2">
               <svg class="w-3 h-3 text-ink-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-              <span>Dep: 2025-12-30 18:30</span>
+              <span>${VOY.depT}</span>
               <svg class="w-3 h-3 text-ink-500" style="transform:rotate(90deg);" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 15v-3"/><path d="M14 15v-3"/><path d="M18 15v-3"/><path d="M2 8V4"/><path d="M22 6H2"/><path d="M22 8V4"/><path d="M6 15v-3"/><rect x="2" y="12" width="20" height="6" rx="1"/></svg>
-              <span>12.2m</span>
+              <span>${VOY.dOut}</span>
             </div>
           </div>
         </div>
 
         <div class="border-l-2 border-dashed border-ink-300 h-3"></div>
-        <div class="text-xs text-ink-500 font-medium">3,031 nm</div>
-        <div class="text-xs text-ink-500">Underway using engine</div>
+        <div class="text-xs text-ink-500 font-medium">${VOY.dist}</div>
+        <div class="text-xs text-ink-500">${VOY.nav}</div>
         <div class="border-l-2 border-dashed border-ink-300 h-3"></div>
 
         <!-- Destination port outlined -->
         <div style="width:100%;border:1.5px solid var(--brand-300,#43a8df);border-radius:8px;padding:8px 12px;background:var(--brand-50,#eff8fd);">
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-700,#0f6aa0);margin-bottom:4px;">Destination Port</div>
           <div class="flex items-center justify-center gap-1 min-w-0">
-            ${flag('de')}
-            <span class="text-xs text-ink-600 truncate">Germany</span>
+            ${flag(VOY.dest.cc)}
+            <span class="text-xs text-ink-600 truncate">${VOY.dest.country}</span>
           </div>
           <div class="flex items-center justify-center gap-1 min-w-0">
             <svg class="w-3.5 h-3.5 text-ink-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
-            <span class="text-sm font-semibold text-ink-900 truncate">Hamburg</span>
+            <span class="text-sm font-semibold text-ink-900 truncate">${VOY.dest.port}</span>
           </div>
+          ${VOY.eta ? `<div class="text-xs text-ink-600 mt-1">${VOY.eta}</div>` : ''}
         </div>
 
       </div>
@@ -4580,7 +4641,7 @@ let state = {
   showAltDesigns: false,
 };
 
-const VESSEL = {
+const VESSEL = vdVessel({
   name: window.VD_NAME,
   flag: { cc:'es', name:'Spain' },
   type: 'Crude Oil Tanker',
@@ -4605,7 +4666,7 @@ const VESSEL = {
   inPortfolios: 'Bulkcarriers - Panama',
   speed: '8.2',
   monitoredFlags: 'No monitored flags are connected with this vessel',
-};
+});
 
 const EVENTS = [
   { type:'exit', ll:[48.3,-5.8], ts:'Sat, 05 Jul 2025 04:52:00 GMT', title:'Exit Alert', detail:'Vessel exited the Bay of Biscay monitored zone.' },
