@@ -136,6 +136,7 @@ const TYPE_CFG = {
   hurricane:  { color:'#dc2626', light:'#fef2f2', label:'Hurricane' },
   flood:      { color:'#43a8df', light:'#f0f9ff', label:'Flood' },
   earthquake: { color:'#9333ea', light:'#faf5ff', label:'Earthquake' },
+  explosion:  { color:'#db2777', light:'#fdf2f8', label:'Explosion' },
 };
 
 const ICON_SVG = {
@@ -144,6 +145,7 @@ const ICON_SVG = {
   hurricane:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`,
   flood:      `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M12 2v9m-4-4 4-4 4 4"/></svg>`,
   earthquake: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  explosion:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L13.8 7.8 L19.1 4.9 L16.2 10.2 L22 12 L16.2 13.8 L19.1 19.1 L13.8 16.2 L12 22 L10.2 16.2 L4.9 19.1 L7.8 13.8 L2 12 L7.8 10.2 L4.9 4.9 L10.2 7.8 Z"/></svg>`,
 };
 
 /* ── Per-event enriched data ───────────────────────────────────────────────── */
@@ -162,6 +164,7 @@ const EVENT_DETAILS = {
   12: { people:'7,758',     area:'1,150',   rdsClass:'Extreme', rdsExp:'$2.6B',  props:4800,  damage:[12,18,30,40], desc:'On the morning of August 26, 2026, part of the glacier on Langtang Lirung collapsed into a rock-ice avalanche that dammed the Lhende river on the Nepal–Tibet border. When the blockage failed, a debris flood destroyed Gyirong Port and swept down the Bhotekoshi–Trishuli river through Rasuwa and Nuwakot. At least 1,494 people were killed and 6,264 remain missing across Nepal and Tibet.', lat:28.2765, lng:85.5194 },
   13: { people:'2,400,000', area:'18,500',  rdsClass:'High',    rdsExp:'$4.3B',  props:21500, damage:[46,32,16,6],  desc:'A rare early-season nor\'easter stalled off the Mid-Atlantic coast from September 23 to 27, 2026. Because it barely moved, repeated high tides drove coastal flooding from the Outer Banks of North Carolina to New Jersey and Long Island, with wind gusts up to 60 mph and up to 5 inches of rain. Downed trees caused about 100,000 power outages, and New Jersey and New York City declared states of emergency.', lat:39.95, lng:-73.60 },
   14: { people:'850,000',   area:'12,600',  rdsClass:'High',    rdsExp:'$2.4B',  props:7300,  damage:[34,30,24,12], desc:'An earthquake struck Gansu Province in north-western China on December 13–14, 2026. Shaking was felt across the mountainous province, damaging homes, roads and other infrastructure in the affected counties. Cold winter conditions complicated rescue and recovery work. Figures on this page are sample values for the prototype.', lat:35.6, lng:103.8 },
+  15: { people:'4,500',     area:'12',      rdsClass:'Medium',  rdsExp:'$310M',  props:640,   damage:[52,28,14,6],  desc:'An explosion at a factory in Serbia on Saturday, December 12, 2026 damaged the plant and nearby buildings. Emergency services cordoned off the surrounding area while the cause was investigated. Figures on this page are sample values for the prototype.', lat:44.02, lng:20.91 },
 };
 
 /* Collapsed / severely damaged buildings for the Venezuela Earthquake (event 11).
@@ -429,7 +432,7 @@ function initDetailMap() {
   if (detailMap) { detailMap.remove(); detailMap = null; }
 
   const imgOverride = EVENT_IMAGERY_OVERRIDE[ev.id];
-  const zoom = imgOverride?.zoom ?? (ev.id === 12 ? 10 : ev.id === 13 ? 7 : ['earthquake','flood'].includes(ev.type) ? 7 : ev.type === 'wildfire' ? 9 : 8);
+  const zoom = imgOverride?.zoom ?? (ev.id === 12 ? 10 : ev.id === 13 ? 7 : ['earthquake','flood'].includes(ev.type) ? 7 : ev.type === 'explosion' ? 13 : ev.type === 'wildfire' ? 9 : 8);
   detailMap = L.map(el, { center:[det.lat, det.lng], zoom, zoomControl:false, scrollWheelZoom:true });
   L.control.zoom({ position:'topleft' }).addTo(detailMap);
 
@@ -443,6 +446,7 @@ function initDetailMap() {
     earthquake:  90000,    // focused on epicentre
     flood:       35000,    // close-in on inundation area
     wildfire:    22000,    // tight on the burn perimeter
+    explosion:    3000,    // the site and its blast radius
   };
   const overlaySizeM = OVERLAY_SIZE_M[ev.type] || 30000;
   const overlayBounds = L.latLng(det.lat, det.lng).toBounds(overlaySizeM);
@@ -557,6 +561,13 @@ function initDetailMap() {
   // Wildfire perimeter circle
   if (ev.type === 'wildfire') {
     L.circle([det.lat, det.lng], { radius:15000, color:cfg.color, fillColor:cfg.color, fillOpacity:0.12, weight:2, dashArray:'6 5' }).addTo(detailMap);
+  }
+
+  // Explosion: blast-radius rings around the site
+  if (ev.type === 'explosion') {
+    [250, 500, 1000].forEach(r => {
+      L.circle([det.lat, det.lng], { radius:r, color:cfg.color, fillOpacity:0, weight:1.5, dashArray:'4 4', opacity:0.6 }).addTo(detailMap);
+    });
   }
 
   // Earthquake epicenter rings

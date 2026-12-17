@@ -125,6 +125,7 @@ const EVENTS = [
   { id:12, name:'Nepal–Tibet Glacial Collapse & Debris Flood', type:'flood', location:'Langtang Lirung, Rasuwa, Nepal–Tibet border', lat:28.28, lng:85.52, dateStart:'08/26/2026', dateEnd:null, cat:null, updated:'Sep 16, 2026, 09:30 UTC' },
   { id:13, name:'U.S. Mid-Atlantic Stalled Nor\'easter', type:'flood', location:'Point Pleasant, New Jersey', lat:40.08, lng:-74.07, dateStart:'09/23/2026', dateEnd:'09/27/2026', cat:null, updated:'Sep 28, 2026, 08:00 UTC' },
   { id:14, name:'China (Gansu Province) Earthquake', type:'earthquake', location:'Gansu Province, China', lat:35.6, lng:103.8, dateStart:'12/13/2026', dateEnd:'12/14/2026', cat:null, updated:'Dec 15, 2026, 08:00 UTC' },
+  { id:15, name:'Serbia Factory Explosion', type:'explosion', location:'Serbia', lat:44.02, lng:20.91, dateStart:'12/12/2026', dateEnd:null, cat:null, updated:'Dec 13, 2026, 10:00 UTC' },
 ];
 
 const TYPE_CFG = {
@@ -133,6 +134,7 @@ const TYPE_CFG = {
   hurricane:  { color:'#dc2626', light:'#fef2f2' },
   flood:      { color:'#43a8df', light:'#f0f9ff' },
   earthquake: { color:'#9333ea', light:'#faf5ff' },
+  explosion:  { color:'#db2777', light:'#fdf2f8' },
 };
 
 const ICON_SVG = {
@@ -141,6 +143,7 @@ const ICON_SVG = {
   hurricane:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`,
   flood:      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M12 2v9m-4-4 4-4 4 4"/></svg>`,
   earthquake: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  explosion:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L13.8 7.8 L19.1 4.9 L16.2 10.2 L22 12 L16.2 13.8 L19.1 19.1 L13.8 16.2 L12 22 L10.2 16.2 L4.9 19.1 L7.8 13.8 L2 12 L7.8 10.2 L4.9 4.9 L10.2 7.8 Z"/></svg>`,
 };
 
 let natMapType = 'satellite';
@@ -326,7 +329,7 @@ const BOLT_ICO   = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" 
 const SEARCH_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
 
 const YEARS = ['2026','2025','2024','2023','2022','2021','2020','2019','2018'];
-const TYPES = [['cyclone','Cyclone'],['wildfire','Wildfire'],['hurricane','Hurricane'],['flood','Flood'],['earthquake','Earthquake']];
+const TYPES = [['cyclone','Cyclone'],['wildfire','Wildfire'],['hurricane','Hurricane'],['flood','Flood'],['earthquake','Earthquake'],['explosion','Explosion']];
 
 window.render = function() {
   document.getElementById('app').innerHTML = `
