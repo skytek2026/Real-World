@@ -731,7 +731,13 @@
 <div id="app" class="min-h-screen w-full flex"></div>
 
 <script>
-  window.PAGE = { id:'marine', title:'Marine', crumb:'FRESH BREEZE' };
+  /* Vessel name passed from the Marine Dashboard (?v=NAME); falls back to the sample vessel */
+  window.VD_NAME = (() => {
+    const q = (new URLSearchParams(location.search).get('v') || '').toUpperCase().replace(/[^A-Z0-9 .'\-\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    return q || 'FRESH BREEZE';
+  })();
+  document.title = window.VD_NAME + ' — Marine — Real World';
+  window.PAGE = { id:'marine', title:'Marine', crumb:window.VD_NAME };
   window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     "density": "compact",
     "accent": "sky",
@@ -833,7 +839,7 @@ let state = {
 
 /* ----------- DATA ----------- */
 const VESSEL = {
-  name: 'FRESH BREEZE',
+  name: window.VD_NAME,
   flag: { cc:'es', name:'Spain' },
   type: 'Crude Oil Tanker',
   yearBuilt: '2009',
@@ -962,7 +968,7 @@ const SUSPICIOUS_ACTIVITY = [
   { start:'2024-11-02 21:05 UTC', end:'2024-11-06 01:45 UTC', duration:'3d 4h 40m', alertType:'Identical Speed & Heading', alertKind:'identical-motion', region:'South China Sea', regionFlag:true, desc:'Speed and heading stayed exactly the same across 1,140 consecutive reports', more:'Every report for 3d 4h 40m gave 12.0 kn and heading 087°, with no variation at all, while wind and current in the area changed. Real vessels show small fluctuations; identical values usually mean the AIS unit is replaying data or the position is being generated.', src:'Terrestrial AIS, satellite AIS, Copernicus ocean currents' },
   { start:'2024-11-02 03:10 UTC', end:'2024-11-02 03:57 UTC', duration:'47m', alertType:'Heading/Course Discrepancy', alertKind:'course-discrepancy', region:'Arabian Sea', regionFlag:true, desc:'Reported heading differed from course over ground by more than 90°', more:'For 47 minutes the bow heading was reported as 300° while the track moved at 140° over ground at 10 kn. Current and wind cannot account for that difference at this speed, which suggests manually entered or manipulated AIS data.', src:'Terrestrial AIS, satellite AIS' },
   { start:'2024-11-01 22:00 UTC', end:'2024-11-01 23:12 UTC', duration:'1h 12m', alertType:'Excessive Average Speed', alertKind:'excessive-speed', region:'Black Sea', regionFlag:false, desc:'Average speed between reports was 31 kn, well above the vessel\'s 14.5 kn design speed', more:'The vessel covered 37 nm in 1h 12m according to its positions, an average of 31 kn. Its maximum service speed is 14.5 kn, so at least some of the reported positions are wrong; this often accompanies position spoofing.', src:'Satellite AIS, IHS vessel particulars' },
-  { start:'2024-11-01 16:30 UTC', end:'', duration:'Ongoing', alertType:'Frequent Identity Changes', alertKind:'identity-changes', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (FRESH BREEZE → BREEZE ONE → FRESH BREEZE) and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
+  { start:'2024-11-01 16:30 UTC', end:'', duration:'Ongoing', alertType:'Frequent Identity Changes', alertKind:'identity-changes', region:'Caribbean Sea', regionFlag:false, desc:'Vessel name and flag changed several times within 48 hours', more:'Three name changes (' + window.VD_NAME + ' → ' + window.VD_NAME.split(' ').slice(-1)[0] + ' ONE → ' + window.VD_NAME + ') and a flag change from Panama to Cameroon within 48 hours, with the same IMO and MMSI. Rapid re-flagging to an open register is a common sanctions-evasion indicator; the change is still being verified with the registry.', src:'IHS registry feed, AIS static data' },
 ];
 /* Monitored-region mark in Suspicious Activity: Lucide "flag" (shared/lucide-local.js), 14px, danger-600, DS tooltip "Your monitored region" */
 function saFlagIcon() {
@@ -997,33 +1003,33 @@ document.addEventListener('click', e => {
 
 const STS_DATA = [
   { id:1, highlight:'orange',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 0.5', dest:'FUJAIRAH' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 0.5', dest:'FUJAIRAH' },
     v2:{ name:'HUNTER ODIN',    compliance:'sanctioned', stsCompliance:'ok',         draught:'-',     dest:'BR ADRI' },
     region:'South Atlantic Ocean', ports:'-', start:'2025-08-17 08:02:0…', end:'2025-08-17 21:57:5…', duration:'13h 55m' },
   { id:2, highlight:'',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 8.7', dest:'ROTTERDAM' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 8.7', dest:'ROTTERDAM' },
     v2:{ name:'NORDIC BREEZE',  compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'ANTWERP' },
     region:'North Sea', ports:'-', start:'2025-09-15 06:45:2…', end:'2025-09-15 19:30:1…', duration:'12h 44m' },
   { id:3, highlight:'orange',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'BR ADRI' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'BR ADRI' },
     mid:{ name:'CORAL MERIDIAN', compliance:'ok',        stsCompliance:'ok',         draught:'↑ 4.1', dest:'BR ADRI',
       region:'South Atlantic Ocean', ports:'-', start:'2025-06-27 11:15:1…', end:'2025-06-27 22:40:0…', duration:'11h 25m' },
     v2:{ name:'HEDDA KNUTSEN',  compliance:'sanctioned', stsCompliance:'ok',         draught:'-',     dest:'BR ADRI' },
     region:'South Atlantic Ocean', ports:'-', start:'2025-06-27 11:15:1…', end:'2025-06-28 17:13:4…', duration:'1d 5h 58m' },
   { id:4, highlight:'',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'SINGAPORE' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'SINGAPORE' },
     v2:{ name:'VANDA ADVENTURE',compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'ALEPRI8' },
     region:'Singapore Strait', ports:'-', start:'2025-05-22 08:10:4…', end:'2025-05-22 21:11:0…', duration:'13h' },
   { id:5, highlight:'',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 9.2', dest:'HAMBURG' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 9.2', dest:'HAMBURG' },
     v2:{ name:'ATLANTIC STAR',  compliance:'ok',         stsCompliance:'ok',         draught:'-',     dest:'LONDON' },
     region:'English Channel', ports:'-', start:'2025-04-10 14:20:3…', end:'2025-04-11 02:15:4…', duration:'11h 55m' },
   { id:6, highlight:'red',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 2.4', dest:'GIBRALTAR' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 2.4', dest:'GIBRALTAR' },
     v2:{ name:'MERIDIAN PEARL', compliance:'ok',         stsCompliance:'sanctioned', draught:'-',     dest:'BR ADRI' },
     region:'Gulf of Oman', ports:'-', start:'2025-03-18 09:05:2…', end:'2025-03-18 23:48:1…', duration:'14h 43m' },
   { id:7, highlight:'red',
-    v1:{ name:'FRESH BREEZE',   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 1.8', dest:'PIRAEUS' },
+    v1:{ name:window.VD_NAME,   compliance:'ok',         stsCompliance:'ok',         draught:'↑ 1.8', dest:'PIRAEUS' },
     v2:{ name:'SEA VANGUARD',   compliance:'sanctioned', stsCompliance:'sanctioned', draught:'-',     dest:'BR ADRI' },
     region:'Eastern Mediterranean', ports:'-', start:'2025-02-06 05:40:1…', end:'2025-02-06 18:22:3…', duration:'12h 42m' },
 ];
@@ -1190,7 +1196,7 @@ function complianceBadge(status) {
    Ok ('Not sanctioned') 0-50, Warning 51-100, Sanctioned = 'With Sanctions' on (score behind it 70-95).
    Seeded from the vessel name so each vessel always shows the same score. */
 function vdRiskBase() {
-  const name = new URLSearchParams(location.search).get('v') || 'FRESH BREEZE';
+  const name = window.VD_NAME;
   let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const s = state.complianceStatus;
   return s === 'Warning' ? 51 + (h % 50) : s === 'Sanctioned' ? 70 + (h % 26) : 10 + (h % 41);
@@ -4575,7 +4581,7 @@ let state = {
 };
 
 const VESSEL = {
-  name: 'FRESH BREEZE',
+  name: window.VD_NAME,
   flag: { cc:'es', name:'Spain' },
   type: 'Crude Oil Tanker',
   yearBuilt: '2009',
@@ -5359,7 +5365,7 @@ function initMap() {
   });
   window._vesselMarker__he = L.marker([50.55, -1.2], { icon: vesselIcon, zIndexOffset:1000 })
     .addTo(map)
-    .bindPopup('<b>FRESH BREEZE</b><br>Lat 50.6° N &nbsp;Lon 1.2° W<br>Speed: 8.2 kts');
+    .bindPopup('<b>' + window.VD_NAME + '</b><br>Lat 50.6° N &nbsp;Lon 1.2° W<br>Speed: 8.2 kts');
   window._vesselRoute__he = route;
   buildTrackPoints(route);
   // Fit the whole route (no animation, so the zoom below isn't overwritten when an animation lands),
