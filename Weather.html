@@ -71,6 +71,13 @@
   .wx-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9999px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);white-space:nowrap}   /* DS Badge */
   .ds-tab{font-size:13px !important}
   .wx-tbl{width:100%;border-collapse:collapse}
+  /* List view search (DS input: 36px, #9CA3AF border, brand focus ring) */
+  .wx-search{display:flex;align-items:center;gap:8px;width:300px;max-width:100%;min-width:0;height:36px;padding:0 12px;border:1px solid #9CA3AF;border-radius:6px;background:#fff;color:#6B7280;transition:border-color .12s,box-shadow .12s}
+  .wx-search:hover{border-color:#4B5563}
+  .wx-search:focus-within{border-color:#1485c5;box-shadow:0 0 0 2px #fff,0 0 0 4px #1485c5}
+  .wx-search input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:#111827}
+  .wx-search input::placeholder{color:#6B7280}
+  @media (max-width:640px){ .wx-head{flex-wrap:wrap} #wx-count{display:none} .wx-search{order:3;flex:1 1 100%;width:100%;margin-left:0 !important} .wx-search input{font-size:16px} .wx-head .wx-badge{margin-left:auto} }
   .wx-tbl th{position:sticky;top:0;z-index:1;padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-muted,#6B7280);text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--border-default,#E5E7EB);background:var(--slate-50,#F9FAFB);white-space:nowrap}
   .wx-tbl td{padding:12px 12px;font-size:13px;color:#374151;border-bottom:1px solid #ECEEF2;vertical-align:middle}
   .wx-tbl tbody tr:hover td{background:#EFF8FD}   /* DS row hover: brand-050 */
@@ -234,6 +241,7 @@ const SYSTEMS = [
 
 /* ── State ────────────────────────────────────────────────────────────────── */
 let viewMode = 'Map';
+let wxQuery = '';   // List view search
 let wxMap = null;
 let wxTile = null;
 
@@ -431,21 +439,16 @@ const SEVERITY = {
 const sevBadge = v => { const c = SEVERITY[v] || SEVERITY.Low;
   return `<span class="wx-badge" style="background:${c.bg};color:${c.fg}"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:${c.dot}"></span>${v}</span>`; };
 
-function ListView() {
-  return `
-  <div class="flex-1 overflow-y-auto scroll-thin">
-    <table class="wx-tbl wx-tbl--wide">
-      <thead>
-        <tr>
-          <th>System</th>
-          <th>Type</th>
-          <th>Category</th>
-          <th>Severity</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${SYSTEMS.map(s => `<tr>
+/* List view search: matches system name, type, category or severity */
+function wxMatches(s) {
+  const q = wxQuery.trim().toLowerCase();
+  return !q || [s.name, s.type, s.cat, s.severity].some(v => String(v).toLowerCase().includes(q));
+}
+const wxEmpty = () => `No weather systems match “${wxQuery.replace(/</g, '&lt;')}”. <button type="button" class="wx-link wx-q-clear" style="background:none;border:0;padding:0;font:inherit;cursor:pointer">Clear search</button>`;
+function wxRows() {
+  const list = SYSTEMS.filter(wxMatches);
+  if (!list.length) return `<tr><td colspan="5" style="padding:40px 16px;text-align:center;color:#6B7280">${wxEmpty()}</td></tr>`;
+  return list.map(s => `<tr>
           <td>
             <div style="display:flex;align-items:center;gap:8px">
               <span style="width:10px;height:10px;border-radius:50%;background:${s.color};flex-shrink:0;box-shadow:0 0 0 2px ${s.glow}"></span>
@@ -456,11 +459,12 @@ function ListView() {
           <td style="font-weight:600;color:#111827">${s.cat}</td>
           <td>${sevBadge(s.severity)}</td>
           <td><span class="wx-badge" style="background:#fee2e2;color:#b91c1c">Ongoing</span></td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
-    <div class="wx-cards" role="list" aria-label="Weather systems">
-      ${SYSTEMS.map(s => `
+        </tr>`).join('');
+}
+function wxCards() {
+  const list = SYSTEMS.filter(wxMatches);
+  if (!list.length) return `<p style="padding:32px 8px;text-align:center;color:#6B7280;font-size:13px">${wxEmpty()}</p>`;
+  return list.map(s => `
       <article class="wx-card" role="listitem">
         <dl class="wx-kv wx-kv--top">
           <div><dt>System</dt><dd>
@@ -476,8 +480,26 @@ function ListView() {
           <div><dt>Category</dt><dd style="font-weight:600;color:#111827">${s.cat}</dd></div>
           <div><dt>Severity</dt><dd>${sevBadge(s.severity)}</dd></div>
         </dl>
-      </article>`).join('')}
-    </div>
+      </article>`).join('');
+}
+const wxCountLabel = () => `${SYSTEMS.filter(wxMatches).length} of ${SYSTEMS.length} systems`;
+
+function ListView() {
+  return `
+  <div class="flex-1 overflow-y-auto scroll-thin">
+    <table class="wx-tbl wx-tbl--wide">
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Severity</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="wx-tbody">${wxRows()}</tbody>
+    </table>
+    <div class="wx-cards" id="wx-cards" role="list" aria-label="Weather systems">${wxCards()}</div>
   </div>`;
 }
 
@@ -491,7 +513,7 @@ function Content() {
   return `
   <div class="flex-1 overflow-hidden px-4 py-4" style="display:flex;flex-direction:column">
     <div class="bg-white rounded-xl border border-gray-200 flex flex-col overflow-hidden flex-1" style="border-color:#ECEEF2;box-shadow:0 2px 4px 0 rgba(15,23,42,.08), 0 1px 2px 0 rgba(15,23,42,.06)">
-      <div class="shrink-0 px-4 py-3 flex items-center gap-3 border-b border-gray-100">
+      <div class="wx-head shrink-0 px-4 py-3 flex items-center gap-3 border-b border-gray-100">
         <div class="ds-tabs" id="view-tabs">
           <span class="ds-tab-pill is-init" data-tab-pill></span>
           <button class="ds-tab" aria-selected="${viewMode==='Map'}" data-view="Map">
@@ -501,7 +523,10 @@ function Content() {
             <span class="ds-tab-label">${lico('List', 13)} List</span>
           </button>
         </div>
-        <span class="wx-badge" style="margin-left:auto;background:#fee2e2;color:#b91c1c"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#dc2626"></span>${SYSTEMS.filter(s=>s.status==='Ongoing').length} Ongoing</span>
+        ${viewMode === 'List' ? `<span class="text-xs" style="color:#6B7280" id="wx-count" aria-live="polite">${wxQuery.trim() ? wxCountLabel() : ''}</span>
+        <label class="wx-search" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="wx-q" placeholder="Search systems, types or severity" aria-label="Search weather systems" value="${wxQuery.replace(/"/g, '&quot;')}" /></label>` : ''}
+        <span class="wx-badge" style="${viewMode === 'List' ? '' : 'margin-left:auto;'}background:#fee2e2;color:#b91c1c"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#dc2626"></span>${SYSTEMS.filter(s=>s.status==='Ongoing').length} Ongoing</span>
       </div>
       ${viewMode === 'Map' ? MapView() : ListView()}
     </div>
@@ -522,6 +547,16 @@ window.render = function() {
   requestAnimationFrame(positionTabPills);
   setTimeout(positionTabPills, 150);
   window.addEventListener('resize', positionTabPills, { passive: true });
+
+  /* List view search: filter rows/cards in place so the box keeps focus while typing */
+  const wq = document.getElementById('wx-q');
+  const paint = () => {
+    const tb = document.getElementById('wx-tbody'); if (tb) tb.innerHTML = wxRows();
+    const cd = document.getElementById('wx-cards'); if (cd) cd.innerHTML = wxCards();
+    const c = document.getElementById('wx-count'); if (c) c.textContent = wxQuery.trim() ? wxCountLabel() : '';
+    document.querySelectorAll('.wx-q-clear').forEach(b => b.onclick = () => { wxQuery = ''; wq.value = ''; paint(); wq.focus(); });
+  };
+  if (wq) { wq.addEventListener('input', () => { wxQuery = wq.value; paint(); }); paint(); }
 
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
     viewMode = b.dataset.view;
